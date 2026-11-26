@@ -1,0 +1,158 @@
+{
+  "id": "reconciliation-he-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:27:12Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "he",
+    "translations": {
+      "a": {
+        "id": "translation-he-a-tpacket-supervisor-support-r5",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-he-b-tpacket-supervisor-support-r5",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "Gender strategy. b's הממונה הישיר שלך uses the masculine adjective הישיר as a generic default, in the very question that asks the supervisor's gender; dq-007's provisional choice rejects a masculine default (and slash forms). a's הממונה עליך ישירות is spelled the same for a male and a female supervisor in unpointed Hebrew (ממונה; the adverb ישירות does not agree), so it carries no gender, like the English 'your immediate supervisor's'. b itself flagged this as an open point. Classified as format, not meaning: a Hebrew reader would most likely read הישיר as generic and answer the same; the difference is conformity with the product's one gender strategy.",
+            "keeps_source": "a"
+          },
+          {
+            "kind": "wording",
+            "description": "Referent term. b keeps the round 1 term (הממונה הישיר שלך, the */m form of the instruction); a rewords it as הממונה עליך ישירות ('the one directly in charge of you'), which differs from the instruction that follows (הממונה הישיר / הישירה שלך, then הממונה שלך). Both keep 'immediate'; same referent."
+          },
+          {
+            "kind": "register",
+            "description": "b's מהו מגדר הממונה (construct state with מהו) is slightly more formal and written; a's מה המגדר של הממונה (analytic with של) is neutral form register. Both are acceptable on a workplace form."
+          }
+        ],
+        "proposed": {
+          "*/*": "מה המגדר של הממונה עליך ישירות?"
+        },
+        "proposed_from": "a",
+        "reason": "Proposed (translator a). It is the only version that names the supervisor without a gender, which a question that selects the supervisor-gender forms needs, and it does so without a slash form or a masculine default, so it follows dq-007's provisional choice as the round 1 units do (forms only where Hebrew agrees, avoided where natural Hebrew allows). It keeps 'immediate' (ישירות), as the source has it. Respondent forms are avoided: שלך / עליך are spelled the same for both genders. The cost is that the referent is worded differently from the round 1 term in the instruction that follows; the panel weighs that against b's masculine default. b's own suggested rewording (האדם הממונה עליך ישירות) is the same solution as a with an added noun, and longer.",
+        "alternative": {
+          "*/*": "מה המגדר של הממונה שלך?"
+        },
+        "open_points": [
+          "Is הממונה עליך ישירות natural and clearly the same person as הממונה הישיר / הישירה שלך in the instruction and the screening question? The Hebrew screening question is not among this reconciliation's inputs, so consistency with it is unchecked.",
+          "Alternative מה המגדר של הממונה שלך? (suggested by translator a): gender-free, and it matches the noun phrase of the instruction's second sentence and of the items (הממונה שלי) exactly, but it drops 'immediate'; the packet note says the screening question has already defined the term at this point. A native speaker judges whether dropping 'immediate' loses anything here.",
+          "Both versions use מגדר (gender), not מין (sex), as the source asks for gender. A native speaker checks that מגדר is understood by all respondent groups (school and business staff, including Russian-speaking staff who chose Hebrew).",
+          "The unit has no gendered forms, so depends_on is empty as in both translations; but the question exists in Hebrew only because of dq-007's provisional choice (versions by supervisor gender). If dq-007 changes, the question is dropped from the Hebrew version, not retranslated."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "differences": [],
+        "proposed": {
+          "*/*": "גבר"
+        },
+        "proposed_from": "a",
+        "reason": "Both translations are identical (גבר). It is the noun Hebrew forms pair with מגדר; both translators rejected זכר as the sex term (and the name of the grammatical gender) for the same reason. A noun, so no respondent or supervisor agreement.",
+        "alternative": {
+          "*/*": "זכר"
+        },
+        "open_points": [
+          "גבר / אישה versus זכר / נקבה: both translators chose the first pair as the usual answer to a gender question; a native speaker confirms. If the second pair is preferred, the Male and Female options change together and must not be mixed.",
+          "Routing of this answer (the male-supervisor forms) is unchanged by translation."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "differences": [],
+        "proposed": {
+          "*/*": "אישה"
+        },
+        "proposed_from": "a",
+        "reason": "Both translations are identical (אישה, full spelling). Pair of גבר; same choice and reason. A noun, so no agreement.",
+        "alternative": {
+          "*/*": "נקבה"
+        },
+        "open_points": [
+          "Goes with the Male option: גבר / אישה or זכר / נקבה, never mixed. נקבה said of a person reads as clinical according to both translators; a native speaker confirms."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "differences": [],
+        "proposed": {
+          "*/*": "מגדר אחר"
+        },
+        "proposed_from": "a",
+        "reason": "Both translations are identical (מגדר אחר). It repeats the question's noun as the English 'Another gender' does; אחר agrees with the masculine noun מגדר, not with the supervisor or the respondent, so one form serves everyone.",
+        "open_points": [
+          "Which item form follows this answer is not a translation matter: per the packet note it waits on dq-024 (owner, with the bilingual experts), which has no provisional choice. dq-024 cannot be named in depends_on (only dq-007 and dq-008 are allowed), so it is recorded here."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a's אעדיף לא לציין ('I would prefer not to state') keeps the preference of 'I prefer not to say', slightly more tentative through the future form; b's אין ברצוני לציין ('I do not wish to state') drops 'prefer' for a plain not-wishing. Both translators noted their own shift. The function of the option (declining to answer) is the same in both, so a reader would choose it in the same cases; not classified as meaning."
+          },
+          {
+            "kind": "register",
+            "description": "b's אין ברצוני is formal, written and somewhat bureaucratic; a's אעדיף is plain form register, matching the English and the rest of the questionnaire."
+          }
+        ],
+        "proposed": {
+          "*/*": "אעדיף לא לציין"
+        },
+        "proposed_from": "a",
+        "reason": "Proposed (translator a). Both versions avoid the respondent-gendered present (מעדיף / מעדיפה) without a slash form, as dq-007's provisional choice requires. a is closer to the source ('prefer') and to its plain register, and it uses the same device as the round 1 items, where the first-person future (אוכל in i-44043860b286 and i-80298ecd0c83) carries no gender. b's אין ברצוני is correct and gender-free but more formal and a little firmer than 'I prefer not to'.",
+        "alternative": {
+          "*/*": "אין ברצוני לציין"
+        },
+        "open_points": [
+          "A native speaker judges אעדיף לא לציין against the variants אעדיף שלא לציין (more normative in written Hebrew) and אעדיף לא לומר (closer to 'say'); the meaning is the same.",
+          "Which item form follows this answer waits on dq-024 (owner, with the bilingual experts), as for 'Another gender'; recorded here because depends_on allows only dq-007 and dq-008."
+        ],
+        "depends_on": []
+      }
+    ],
+    "source_feedback": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "note": "Both translators struggled with 'your immediate supervisor's': the round 1 Hebrew term for 'immediate' is an adjective that agrees with the supervisor's gender, which this question cannot presuppose. a reworded it with an adverb, b kept the masculine form and flagged it. The English is not wrong; for the item writer to consider, without resolving it in translation: since the packet note says the screening question has already defined the term, 'your supervisor's' would carry the same meaning and would let Hebrew use the round 1 noun phrase הממונה שלך unchanged."
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "note": "Both translators had to reword 'I prefer not to say' because the Hebrew present of 'prefer' agrees with the respondent's gender, and both noted a slight shift in meaning. The English is standard and not at fault; recorded only because both struggled with the same unit. A verbless English option such as 'Prefer not to say' would not change the Hebrew difficulty."
+      }
+    ],
+    "escalations": []
+  }
+}

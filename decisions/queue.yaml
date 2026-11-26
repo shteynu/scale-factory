@@ -754,3 +754,18 @@
   opened_at: 2026-11-26
   status: waiting
   driver_key: "ss-emotional-b1|rights|2"
+
+- id: dq-052
+  kind: choose
+  question: "ss-q-gender@9 (\"What is your immediate supervisor's gender?\") has open remarks after 2 question rework rounds (run budget): he reconciler: Both translators struggled with 'your immediate supervisor's': the round 1 Hebrew term for 'immediate' is an adjective that agrees with the supervisor's gender, which this question cannot presuppose. a reworded it with an adverb, b kept the masculine form and flagged it. The English is not wrong; for the item writer to consider, without resolving it in translation: since the packet note says the screening question has already defined the term, 'your supervisor's' would carry the same meaning and would let Hebrew use the round 1 noun phrase הממונה שלך unchanged. / he reconciler: Both translators had to reword 'I prefer not to say' because the Hebrew present of 'prefer' agrees with the respondent's gender, and both noted a slight shift in meaning. The English is standard and not at fault; recorded only because both struggled with the same unit. A verbless English option such as 'Prefer not to say' would not change the Hebrew difficulty.. Ask its writer once more, or keep it as it stands?"
+  options:
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Keep it as it stands", consequence: "A person overrides the remarks"}
+  evidence: [runs/supervisor-support/store/files/ss-q-gender@9.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r5@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-q-gender]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-q-gender|question-rework-cap"

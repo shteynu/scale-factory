@@ -179,3 +179,5 @@
 {"step":"translate-he-b","key":"87d6d66dc1859ca79433c382ef930283","attempt":1,"ok":true,"outputs":["translation-he-b-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}
 {"step":"translate-ru-a","key":"0c07e6e3195ed96ea5b7b6a1965121eb","attempt":1,"ok":true,"outputs":["translation-ru-a-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}
 {"step":"translate-ru-b","key":"da60a6386f76a3dc06253ac4f8b9cfc9","attempt":1,"ok":true,"outputs":["translation-ru-b-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}
+{"step":"reconcile-he","key":"0da418bc5bd775d7a831060d16385367","attempt":1,"ok":true,"outputs":["reconciliation-he-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:28:19Z"}
+{"step":"reconcile-ru","key":"1367ac715a46d4a600273fc738cf5dec","attempt":1,"ok":true,"outputs":["reconciliation-ru-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:28:20Z"}

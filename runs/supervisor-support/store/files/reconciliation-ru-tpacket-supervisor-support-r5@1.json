@@ -1,0 +1,152 @@
+{
+  "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:26:30Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "ru",
+    "translations": {
+      "a": {
+        "id": "translation-ru-a-tpacket-supervisor-support-r5",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-ru-b-tpacket-supervisor-support-r5",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a asks «Какого пола ваш непосредственный руководитель?» (genitive of quality, referent in the nominative); b asks «Каков пол вашего непосредственного руководителя?» (пол as subject, referent in the genitive). Same question, same term «непосредственный руководитель» (round-1 term, generic form), same formal вы in lower case (dq-008). The choice fixes the case of the options: a's frame needs genitive options (Мужского …), b's needs nominative (Мужской …)."
+          },
+          {
+            "kind": "register",
+            "description": "b's «Каков пол …» is more bookish and official, close to a form-field label; a's «Какого пола …» is neutral spoken Russian. Both are acceptable on a workplace questionnaire; neither is informal."
+          }
+        ],
+        "proposed": {
+          "*/*": "Каков пол вашего непосредственного руководителя?"
+        },
+        "proposed_from": "b",
+        "reason": "Proposed as a set with b's options: b's frame lets the options stand in the nominative (Мужской, Женский, Другой), the form Russian respondents meet on almost every form («Пол: мужской / женский»), and the labels stay readable on their own (a button, a data export, a report), whereas the genitive labels «Мужского», «Женского» only make sense next to the question. The referent «вашего непосредственного руководителя» is the round-1 term in the same genitive as the round-1 instruction («касаются вашего непосредственного руководителя»). One */* form is right: the supervisor's gender is not known yet, so no */m or */f form can exist, and nothing agrees with the respondent; this matches how the round-1 choices kept */* for units that do not name the supervisor with a gendered form.",
+        "alternative": {
+          "*/*": "Какого пола ваш непосредственный руководитель?"
+        },
+        "open_points": [
+          "Naturalness: does «Каков пол вашего непосредственного руководителя?» sound too stiff, so that a's «Какого пола ваш непосредственный руководитель?» (with genitive options) reads better? A third option, not proposed by either translator: the imperative «Укажите пол вашего непосредственного руководителя» with nominative options, which is common on Russian forms but changes the question into an instruction.",
+          "The question and its four options must be chosen as one set: b's question with b's nominative options, or a's question with a's genitive options; mixing them is ungrammatical.",
+          "«Пол» renders 'gender' in both versions; Russian readers take it mostly as sex (as on documents). Whether that shift matters is for the bilingual experts; for the routing purpose (choosing the grammatical form of the items) both readings give the same answer for most respondents.",
+          "Whether the generic «руководитель» reads as neutral to a respondent whose supervisor is a woman, here before the gender is asked (both translators judged it standard generic usage)."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Мужского» (genitive, answering «Какого пола …?»); b «Мужской» (nominative, agreeing with «пол» in «Каков пол …?»). Same meaning; the case follows each version's question frame."
+          }
+        ],
+        "proposed": {
+          "*/*": "Мужской"
+        },
+        "proposed_from": "b",
+        "reason": "Follows the proposed question (b): the nominative agrees with «пол» and is the standard, self-explanatory label on Russian forms. It describes the supervisor, not the respondent, so it has one form.",
+        "alternative": {
+          "*/*": "Мужского"
+        },
+        "open_points": [
+          "Chosen together with the question unit i-f82e9e1dc5d9: «Мужской» with «Каков пол …?», «Мужского» with «Какого пола …?»."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Женского» (genitive); b «Женский» (nominative). Same meaning; case follows the question frame, parallel to the previous option."
+          }
+        ],
+        "proposed": {
+          "*/*": "Женский"
+        },
+        "proposed_from": "b",
+        "reason": "Follows the proposed question (b) and stays parallel to «Мужской». One form: it describes the supervisor.",
+        "alternative": {
+          "*/*": "Женского"
+        },
+        "open_points": [
+          "Chosen together with the question unit i-f82e9e1dc5d9 and the other options."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Другого» (genitive, «другого пола»); b «Другой» (nominative, «другой пол»). Same meaning; case follows the question frame. Both leave out the noun so the first three options read as one set."
+          }
+        ],
+        "proposed": {
+          "*/*": "Другой"
+        },
+        "proposed_from": "b",
+        "reason": "Follows the proposed question (b) and keeps the three adjective options parallel. Neither version makes the option more specific or more neutral than the English «Another gender», and neither adds a second term (гендер) that the question does not use.",
+        "alternative": {
+          "*/*": "Другого"
+        },
+        "open_points": [
+          "Because 'gender' is «пол», this option reads as 'another sex'; translator a notes this is less usual on Russian-language forms than 'another gender' on English ones and that some respondents may find it odd. A native speaker, ideally from the Russian-speaking population in Israel the spec names, should judge how it is received and whether a different wording (for example «Другое», which does not agree with either question frame) is preferable.",
+          "Which item form is shown after this answer is dq-024 (owner, with the bilingual experts), outside this packet; the option text does not depend on it, but the answer cannot route until dq-024 is decided.",
+          "Chosen together with the question unit i-f82e9e1dc5d9 and the other options."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "differences": [],
+        "proposed": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "proposed_from": "a",
+        "reason": "Both versions are identical. It is the common Russian survey wording for 'I prefer not to say'; first-person present, so it does not agree with the respondent's gender, and it fits either question frame. Both translators rejected the calque «Предпочитаю не говорить».",
+        "open_points": [
+          "As in English, the option does not separate 'do not want to tell' from 'do not know'; no 'do not know' is added. Which item form follows this answer is dq-024, outside this packet."
+        ],
+        "depends_on": []
+      }
+    ],
+    "source_feedback": [],
+    "escalations": []
+  }
+}
