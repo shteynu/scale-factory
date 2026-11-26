@@ -204,7 +204,17 @@ None.
 
 ### Blocked or not run
 
-None.
+- 2026-11-26, translation round 2, Hebrew translator a (fable), order
+  `translation-he-a-tpacket-supervisor-support-r2`: its read of the round-1
+  Hebrew decision (`translation-decision-supervisor-support-he@1`, order
+  step 8) was refused by the Claude Code auto-mode classifier ("Unauthorized
+  Access"). No output; not retried in any form (task rule). Likely cause:
+  the coordinator's dispatch brief said not to read "any ... decision of
+  this packet", which conflicts with step 8. The Russian translator b read
+  the same kind of file without a refusal. The Hebrew line of round 2
+  waits; the reworked items and the questions cannot reach `translated`
+  (both languages are needed) until it is unblocked by the owner or the
+  managing session.
 
 ### Environment
 
