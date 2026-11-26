@@ -21,7 +21,8 @@ a gate; `Kit version` — it fixes which universal rules apply. Conditional:
 reading or writing project files; `Models` — assigning a model to a role;
 `Values` — a skill asks for a threshold; `Languages` — translating or
 reviewing translations; `Known constraints` — before a pilot or a client
-deployment.
+deployment; `Autonomous operation` — a session runs or coordinates work
+without the owner present.
 
 ## Decisions and owners
 
@@ -122,3 +123,32 @@ concrete assignment is `open`.
 - The real search over the literature is implemented by the owner against
   the retrieval contract; until then agents use the stub through the same
   interface.
+
+## Autonomous operation
+
+The owner's standing instructions, in their words (2026-11-26): «хочу чтобы
+работа была полностью автономной за исключением раг» (I want the work to be
+fully autonomous, except RAG); «можешь пушить все сам» (you can push
+everything yourself); new sessions open «в зависимости от переполнения
+контекста или еще по каким либо параматерам» (depending on context
+overflow or other parameters), with no scheduler. Recorded as dl-004.
+
+- One coordinating session manages worker sessions: it opens, briefs,
+  checks, continues and replaces them. The mechanism is the kit's
+  `session-management` (E10), proposed in shteynu/agent-skills#2.
+- A worker goes step after step without waiting for the owner, and commits
+  and pushes its branch after every step. Pushing covers branches only:
+  merging to `main` and force-pushing are not covered.
+- A new session opens:
+  - at the end of a phase, with a new branch and task file;
+  - for an independent line, on its own branch and worktree;
+  - when a session's context is degraded.
+  It never opens on a schedule.
+- Human decisions follow `Decisions and owners`: provisional in the queue
+  where allowed; otherwise that line waits and independent work goes on.
+- Not autonomous:
+  - the literature search (RAG), which the owner writes against E9. Agents
+    write only the stub, its corpus (dl-003) and the contract tests;
+  - everything the owner or live people decide or do.
+- A block stops its line, is recorded in the task file and reported. A
+  refused command is never retried in another form.

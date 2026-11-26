@@ -6,7 +6,7 @@
 - Base branch: phase-1-core, then main once dq-013 is decided
 - Base commit: 921222c
 - Current HEAD: the commit that adds this file
-- Status: in progress; retrieval stub and supervisor-support corpus done (both branches local only: push refused)
+- Status: in progress; retrieval stub and supervisor-support corpus done; both branches pushed
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), corpus session
 
@@ -115,13 +115,9 @@ None.
 
 ### Blocked or not run
 
-- `git push` is refused by the permission check (phase-1-core, three times
-  in the previous session). In a new session on 2026-11-26, with the allow
-  rules in `.claude/settings.json`, `git push origin phase-1-core` was
-  refused again ("Permission to use Bash ... has been denied"). Per the
-  owner's instruction no other form was tried; `phase-2-pilot` was not
-  pushed. Both branches are local only: phase-1-core 921222c, phase-2-pilot
-  at the corpus commit.
+- Push: refused until 2026-11-26, because `"Bash(git push *)"` was in the
+  deny list of the owner's global settings (deny beats allow). The owner
+  removed it; both branches are on GitHub since then.
 - Cross-language search: the stub is lexical and cannot do it; the draft
   requires it of the real implementation.
 
@@ -156,5 +152,4 @@ None yet.
 Write the E9 question set (section 5 of the ADR-E9 draft) for the
 supervisor-support corpus: questions with expected evidence as a source and
 a quote, never a fragment id; measure recall@k and MRR on the stub and
-record the baseline. The owner pushes both branches (or fixes the push
-permission) before or alongside.
+record the baseline.

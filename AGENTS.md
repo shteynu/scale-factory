@@ -21,7 +21,10 @@ scales. The design is in
    and continue; where it does not, wait on that line of work.
 3. **Provisional is never presented as verified**, in files or reports.
 4. **A block stops and notifies.** No workaround, no invented result.
-5. **Multi-agent workflows run only when the owner asks for them.**
+5. **Multi-agent workflows run only with the owner's consent.** It is given
+   for this project (dl-002, dl-004): work is fully autonomous, except the
+   literature search (RAG), which the owner writes. How sessions are run is
+   in the binding's `Autonomous operation`.
 6. **Parallel work only on separate branches**, each with its own task file.
 7. **The universal kit is read-only here.** `.agents/skills/shared` is a
    pinned submodule of `shteynu/agent-skills`; fix its defects upstream.
@@ -64,6 +67,9 @@ Routing by task:
 - Starting, resuming, saving progress, handoff →
   `.agents/skills/shared/task-tracker/SKILL.md` (task files under
   `docs/agent-tasks/active/`).
+- Coordinating sessions in an autonomous run →
+  `.agents/skills/shared/session-management/SKILL.md` (kit, from the next
+  pin; until then the binding's `Autonomous operation`).
 - Verifying a change → `.agents/skills/shared/verification/SKILL.md`; the
   project matrix is below.
 

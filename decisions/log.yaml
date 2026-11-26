@@ -22,3 +22,24 @@
   scope_not_covered: This does not change who owns any human decision in the binding, and it grants no tool permissions; git push still needs the owner's allow rule.
   overrides_provisional: false
   reopens: []
+
+- id: dl-003
+  queue_entry: null
+  question: Who collects the source texts for the retrieval stub?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: Agents collect the open-access corpus for the stub; the owner writes the real search (RAG) against the E9 contract.
+  basis: 'Asked whether collecting the corpus belongs to the owner''s RAG system, the owner wrote: "да, корпус пусть собирает" (yes, let it collect the corpus).'
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-004
+  queue_entry: null
+  question: How autonomous is the work, and how are sessions run?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: Fully autonomous except the RAG search, which the owner writes; agents push every branch themselves; new sessions open by need (context, phase end, independent line), not on a schedule.
+  basis: 'The owner wrote: "хочу чтобы работа была полностью автономной за исключением раг"; "можешь пушить все сам"; "я хочу чтобы ты все сам делал открывал новые сессии когда надо"; "я не думаю что нужен скедюлер просто в зависимости от переполнения контекста или еще по каким либо параматерам должна открываться новая сессия".'
+  scope_not_covered: The decisions the binding gives to people stay with people; merging to main stays the owner's; this grants no tool permissions.
+  overrides_provisional: false
+  reopens: []
