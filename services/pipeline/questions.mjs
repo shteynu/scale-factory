@@ -32,11 +32,13 @@ function questionReviewedGuard(unit, { evidence }) {
   return null;
 }
 
-const questionTranslatedGuard = (unit, { evidence }) => decidedIn(unit.id, [unit.id, ...unit.content.options.map((o) => optionKey(unit.id, o.id))], evidence);
+const questionTranslatedGuard = (unit, { evidence, read }) => decidedIn(unit.id, [unit.id, ...unit.content.options.map((o) => optionKey(unit.id, o.id))], evidence, {
+  read, texts: { [unit.id]: unit.content.text_en, ...Object.fromEntries(unit.content.options.map((o) => [optionKey(unit.id, o.id), o.text_en])) },
+});
 
-/** A return to draft: a newer question set by the writer that holds this question. */
+/** A return to draft: a newer question set by the question's own writer that holds this question. */
 function questionReturnGuard(unit, { evidence }) {
-  const set = evidence.find((f) => f.schema === 'question-set@1' && f.id === unit.content.set.id && f.version > unit.content.set.version);
+  const set = evidence.find((f) => f.schema === 'question-set@1' && f.id === unit.content.set.id && f.version > unit.content.set.version && f.content.writer === unit.content.writer);
   if (!set) return `${unit.id}: a return to draft needs a newer version of ${unit.content.set.id} in the evidence`;
   if (!set.content.questions.some((q) => q.id === unit.id)) return `${unit.id}: ${set.id}@${set.version} does not hold it`;
   return null;

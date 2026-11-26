@@ -6,11 +6,11 @@ import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
 import { fileRole } from './file-roles.mjs';
 import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, TRANSLATION_PANELISTS } from './item-pipeline.mjs';
-import { recordTranslationDecision } from './panel-translation.mjs';
-import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, QUESTION_WRITER, questionPipeline } from './questions.mjs';
+import { combineTranslationRatings, recordTranslationDecision } from './panel-translation.mjs';
+import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, optionKey, QUESTION_WRITER, questionPipeline } from './questions.mjs';
 import { applyRework, buildReworkPackets, buildRoundReviewPacket, itemsNeedingReview, openRemarks, reviewedVersions, sourceRemarks } from './rework.mjs';
 import { rightsGuardRole } from './rights-guard.mjs';
-import { MAX_SPEC_ROUNDS, PANELISTS, recordPanelDecision, specPipeline } from './spec-pipeline.mjs';
+import { combineRatings, MAX_SPEC_ROUNDS, PANELISTS, recordPanelDecision, specPipeline } from './spec-pipeline.mjs';
 import { applyTranslations, buildRoundTranslationPacket, LANGUAGES, TRANSLATORS, translationChecks } from './translation.mjs';
 
 /**
@@ -93,14 +93,15 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   const store = items.store;
   const pipelines = { spec: [specPipeline, spec], item: [itemPipeline, items], question: [questionPipeline, questions] };
 
-  const report = { construct, done: [], orders: [], waiting: [], held: [], notes: [] };
+  const report = { construct, done: [], orders: [], waiting: [], held: [], notes: [], escalations: [] };
+  const hold = (entry) => { if (!report.held.some((h) => JSON.stringify(h) === JSON.stringify(entry))) report.held.push(entry); };
   const files = () => store.ids().map((id) => store.latest(id)).filter(Boolean);
   const all = (schema) => files().filter((f) => f.schema === schema);
   const codeDone = (name, k) => store.read('attempts').some((a) => a.step === `code:${name}` && a.key === k && a.ok);
   const codeStep = (name, k, fn) => {
     if (codeDone(name, k)) return false;
     const result = fn();
-    store.append('attempts', { step: `code:${name}`, key: k, ok: true, at: clock() });
+    store.append('attempts', { step: `code:${name}`, key: k, ok: true, ...(result && typeof result === 'object' ? { result } : {}), at: clock() });
     report.done.push({ code: name, key: k, ...(result && typeof result === 'object' ? { result } : {}) });
     return true;
   };
@@ -125,17 +126,31 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     const out = outputPath(name);
     if (failed.has(name)) return null;
     if (fs.existsSync(out)) {
+      // The order fixes the file's id, version and model; a file that names others is held, not stored.
+      let given = null;
+      try { given = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { /* the step contract reports it */ }
+      const first = Array.isArray(given) ? given[0] : given;
+      const wrong = first && [
+        ...(first.id !== fileId || first.version !== fileVersion ? [`the order asks for ${fileId}@${fileVersion}, the file is ${first.id}@${first.version}`] : []),
+        ...(first.model !== models.roles[modelOf] ? [`the order assigns ${models.roles[modelOf]} to ${modelOf}, the file says ${first.model}`] : []),
+      ];
       const c = createCoordinator({ ...base, definition, roles: { [s.role]: fileRole(out) } });
+      // Checked once the file meets its step contract, so that a broken file reports the contract's cause.
+      if (wrong?.length && c.checkStep(step, inputs, Array.isArray(given) ? given : [given]).length === 0) {
+        failed.add(name);
+        store.append('attempts', { step, key: name, ok: false, kind: 'not_the_order', cause: wrong.join('; '), at: clock() });
+        hold({ step, order: name, failure: 'not_the_order', cause: wrong.join('; ') });
+        return null;
+      }
       const result = await c.runStep(step, inputs);
       if (result.ok) {
         const [stored] = result.outputs;
         const model = store.get(stored.id, stored.version).model;
         if (!result.reused) report.done.push({ step, stored: key(stored), model });
-        if (model && model !== models.roles[modelOf]) report.notes.push(`${key(stored)}: written by ${model}, models.json assigns ${models.roles[modelOf]} to ${modelOf}`);
         return stored;
       }
       failed.add(name);
-      report.held.push({ step, order: name, failure: result.failure.kind, cause: result.failure.cause });
+      hold({ step, order: name, failure: result.failure.kind, cause: result.failure.cause });
       return null;
     }
     const produces = s.produces[0];
@@ -159,27 +174,38 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       'Do not edit any other file. Reply with a short summary and any escalation.',
     ].join('\n');
     fs.writeFileSync(path.join(orderDir, `${name}.md`), `${text.trimEnd()}\n${footer}\n`);
-    fs.writeFileSync(path.join(orderDir, `${name}.json`), `${JSON.stringify({ pipeline, step, inputs, output: rel(out), model: models.roles[modelOf], role: modelOf }, null, 2)}\n`);
+    fs.writeFileSync(path.join(orderDir, `${name}.json`), `${JSON.stringify({ pipeline, step, inputs, output: rel(out), file: { id: fileId, version: fileVersion }, model: models.roles[modelOf], role: modelOf }, null, 2)}\n`);
     report.orders.push({ order: name, step, role: modelOf, model: models.roles[modelOf], brief: rel(path.join(orderDir, `${name}.md`)) });
     return null;
   }
 
-  function nextQueueId() {
-    const text = fs.readFileSync(queueFile, 'utf8');
+  function nextQueueId(text) {
     const n = Math.max(0, ...[...text.matchAll(/^- id: dq-(\d+)/gm)].map((m) => Number(m[1])));
     return `dq-${String(n + 1).padStart(3, '0')}`;
   }
-  function appendQueue(entry) {
+  /**
+   * The queue entry the driver keeps for `driverKey` (a decision file or a
+   * unit and the reason it waits): found by its `driver_key`, else appended.
+   * Returns its id. Idempotent across runs and interruptions.
+   */
+  function ensureQueue(driverKey, entry) {
+    const text = fs.readFileSync(queueFile, 'utf8');
     const q = (v) => JSON.stringify(v);
+    const found = text.split(/^(?=- id: )/m).find((block) => block.includes(`\n  driver_key: ${q(driverKey)}\n`));
+    if (found) return found.match(/^- id: (dq-\d+)/)[1];
+    const id = nextQueueId(text);
     const lines = [
-      `- id: ${entry.id}`, `  kind: ${entry.kind}`, `  question: ${q(entry.question)}`, '  options:',
+      `- id: ${id}`, `  kind: ${entry.kind}`, `  question: ${q(entry.question)}`, '  options:',
       ...entry.options.map((o) => `    - {id: ${o.id}, summary: ${q(o.summary)}, consequence: ${q(o.consequence)}}`),
       `  evidence: [${entry.evidence.join(', ')}]`,
-      `  recommendation: {option: null, by: ${q('pipeline driver (code)')}, rationale: ${q(entry.rationale)}}`,
-      `  affects: [${entry.affects.join(', ')}]`, `  owner: ${entry.owner}`, `  opened_at: ${clock().slice(0, 10)}`, '  status: waiting', '',
+      `  recommendation: {option: ${entry.recommendation ?? null}, by: ${q('pipeline driver (code)')}, rationale: ${q(entry.rationale)}}`,
+      `  provisional_choice: ${entry.provisional ? q(entry.provisional) : null}`,
+      `  affects: [${entry.affects.join(', ')}]`, `  owner: ${entry.owner}`, `  opened_at: ${clock().slice(0, 10)}`, '  status: waiting',
+      `  driver_key: ${q(driverKey)}`, '',
     ];
     fs.appendFileSync(queueFile, `\n${lines.join('\n')}`);
-    report.notes.push(`queue entry ${entry.id} added to ${rel(queueFile)}`);
+    report.notes.push(`queue entry ${id} added to ${rel(queueFile)}`);
+    return id;
   }
 
   async function specPhase() {
@@ -198,7 +224,18 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     }
     if (ratings.some((r) => !r)) return null;
     const decisionId = `panel-decision-${specId}-v${unit.version}`;
-    const decision = store.get(decisionId, 1) ? { id: decisionId, version: 1 } : recordPanelDecision(spec, ratings, { id: decisionId, at: clock() });
+    let decision = store.get(decisionId, 1) ? { id: decisionId, version: 1 } : null;
+    if (!decision) {
+      const { outcome } = combineRatings(ratings.map((r) => spec.file(r)));
+      const queueEntry = ['split', 'reject'].includes(outcome) ? ensureQueue(decisionId, {
+        kind: 'choose', owner: 'owner; human methodologist',
+        question: `The methodologist panel's outcome on ${key(specRef)} is ${outcome}: decide whether the specification is approved, revised or dropped (methodologist-panel, Combining: a ${outcome} goes to a person).`,
+        options: [{ id: 'approve', summary: 'Approve the specification', consequence: 'Writing starts from it' }, { id: 'revise', summary: 'Send it back to the analyst', consequence: 'A new version and a panel round' }, { id: 'drop', summary: 'Drop the construct', consequence: 'The run stops' }],
+        evidence: ratings.map(storePath), rationale: 'No provisional choice: the panel did not agree.', affects: [specId],
+      }) : null;
+      decision = recordPanelDecision(spec, ratings, { id: decisionId, at: clock(), queueEntry });
+      report.done.push({ code: 'panel-decision', key: key(decision), outcome, queue: queueEntry });
+    }
     const outcome = spec.file(decision).content.outcome;
     if (outcome === 'approve') {
       const moved = spec.transition(specId, 'approved', { kind: 'role', name: 'methodologist-panel' }, { evidence: [decision], remarks: 'Provisional: panel of agents, not calibrated (binding, Panel calibration).' });
@@ -209,7 +246,13 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     if (outcome === 'revise' && unit.version < MAX_SPEC_ROUNDS) {
       await agentStep({ pipeline: 'spec', step: 'revise-construct', inputs: [specRef, decision], name: `${specId}-v${unit.version + 1}`, brief: 'analyst', modelOf: 'analyst' });
     } else {
-      report.waiting.push({ on: 'person', what: `${key(specRef)}: panel outcome ${outcome}${outcome === 'revise' ? ` after ${MAX_SPEC_ROUNDS} rounds` : ''}; the specification goes to a person (methodologist-panel, Combining)` });
+      const queue = spec.file(decision).content.queue_entry ?? ensureQueue(`${key(specRef)}|spec-rounds`, {
+        kind: 'choose', owner: 'owner; human methodologist',
+        question: `${key(specRef)} still needs revision after ${MAX_SPEC_ROUNDS} panel rounds (run budget): approve it as it stands, revise it once more, or drop the construct.`,
+        options: [{ id: 'approve', summary: 'Approve as it stands', consequence: 'Writing starts from it' }, { id: 'revise', summary: 'One more round', consequence: 'The run budget is raised for it' }, { id: 'drop', summary: 'Drop the construct', consequence: 'The run stops' }],
+        evidence: [storePath(decision)], rationale: 'The run budget is spent; the next step is a person\'s.', affects: [specId],
+      });
+      report.waiting.push({ on: 'person', queue, what: `${key(specRef)}: panel outcome ${outcome}${outcome === 'revise' ? ` after ${MAX_SPEC_ROUNDS} rounds` : ''}; the specification goes to a person (methodologist-panel, Combining)` });
     }
     return null;
   }
@@ -245,7 +288,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       let rightsRef = rights ? ref(rights) : null;
       if (!rightsRef) {
         const result = await items.runStep('check-rights', [pRef]);
-        if (!result.ok) throw new Error(`check-rights failed (${result.failure.kind}): ${result.failure.cause}`);
+        if (!result.ok) { hold({ step: 'check-rights', packet: key(pRef), failure: result.failure.kind, cause: result.failure.cause }); pending = true; continue; }
         [rightsRef] = result.outputs;
         report.done.push({ step: 'check-rights', stored: key(rightsRef) });
       }
@@ -262,8 +305,15 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     for (const id of store.ids()) {
       const u = store.latest(id);
       if (u?.schema !== 'item@1' || u.content.construct !== construct) continue;
-      if ((u.content.rework_notes?.length ?? 0) >= MAX_REWORK_ROUNDS && openRemarks(store, id).length) {
-        report.waiting.push({ on: 'person', what: `${id}: open remarks after ${MAX_REWORK_ROUNDS} rework rounds; the writer is not asked again (run budget)` });
+      const open = (u.content.rework_notes?.length ?? 0) >= MAX_REWORK_ROUNDS ? openRemarks(store, id) : [];
+      if (open.length) {
+        const queue = ensureQueue(`${key(u)}|rework-cap`, {
+          kind: 'choose', owner: 'owner; human methodologist',
+          question: `${key(u)} ("${u.content.text_en}") is still returned after ${MAX_REWORK_ROUNDS} rework rounds (run budget): ${open.map((r) => r.text).join(' / ')}. Drop it, ask its writer once more, or accept it as it stands?`,
+          options: [{ id: 'drop', summary: 'Drop the item', consequence: 'Its facet keeps the other items' }, { id: 'rework', summary: 'One more rework round', consequence: 'The run budget is raised for it' }, { id: 'accept', summary: 'Accept it as it stands', consequence: 'A person overrides the review' }],
+          evidence: [storePath(ref(u)), ...open.map((r) => storePath(r.file))], rationale: 'The run budget is spent; the next step is a person\'s.', affects: [id],
+        });
+        report.waiting.push({ on: 'person', queue, what: `${id}: open remarks after ${MAX_REWORK_ROUNDS} rework rounds; the writer is not asked again (run budget)` });
       }
     }
     const capped = new Set(report.waiting.map((w) => w.what.split(':')[0]));
@@ -299,9 +349,9 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     }
     const set = store.latest(setId);
     const setRef = ref(set);
-    if (set.content.questions.some((q) => !sameRef(questions.unit(q.id)?.content.set, setRef))) {
-      const changed = createQuestions(questions, setRef);
-      report.done.push({ code: 'create-questions', key: key(setRef), changed });
+    // Once per set version (an unchanged reviewed question keeps the set it was reviewed in).
+    if (!codeDone('create-questions', key(setRef)) && set.content.questions.some((q) => !sameRef(questions.unit(q.id)?.content.set, setRef))) {
+      codeStep('create-questions', key(setRef), () => ({ changed: createQuestions(questions, setRef) }));
     }
     const review = all('review@1').find((r) => sameRef(r.content.packet, setRef));
     const reviewRef = review ? ref(review) : await agentStep({ pipeline: 'question', step: 'review-questions', inputs: [setRef], name: `review-${setId}-v${set.version}`, brief: 'question-reviewer', modelOf: 'reviewer' });
@@ -310,7 +360,13 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     const returned = set.content.questions.filter((q) => questions.unit(q.id).status === 'draft');
     if (returned.length === 0) return false;
     if (set.version >= MAX_SPEC_ROUNDS) {
-      report.waiting.push({ on: 'person', what: `${setId}@${set.version}: ${returned.map((q) => q.id).join(', ')} still returned after ${MAX_SPEC_ROUNDS} versions (run budget)` });
+      const queue = ensureQueue(`${key(setRef)}|question-rounds`, {
+        kind: 'choose', owner: 'owner; human methodologist',
+        question: `${returned.map((q) => q.id).join(', ')} of ${key(setRef)} are still returned after ${MAX_SPEC_ROUNDS} versions (run budget). Accept them as they stand, or ask the writer once more?`,
+        options: [{ id: 'accept', summary: 'Accept as they stand', consequence: 'A person overrides the review' }, { id: 'revise', summary: 'One more version', consequence: 'The run budget is raised for them' }],
+        evidence: [storePath(setRef), storePath(reviewRef)], rationale: 'The run budget is spent; the next step is a person\'s.', affects: returned.map((q) => q.id),
+      });
+      report.waiting.push({ on: 'person', queue, what: `${setId}@${set.version}: ${returned.map((q) => q.id).join(', ')} still returned after ${MAX_SPEC_ROUNDS} versions (run budget)` });
       return false;
     }
     await agentStep({ pipeline: 'question', step: 'revise-questions', inputs: [setRef, reviewRef], name: `${setId}-v${set.version + 1}`, brief: 'question-writer', modelOf: QUESTION_WRITER, fileId: setId, fileVersion: set.version + 1, values: { ...values, ID_NOTE: `The file's id is \`${setId}\` and its version is ${set.version + 1}: a new version of the set, answering the review \`${storePath(reviewRef)}\`.` } });
@@ -362,22 +418,22 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
         const decisionId = `translation-decision-${packet.id}-${language}`;
         let decision = store.get(decisionId, 1) ? { id: decisionId, version: 1 } : null;
         if (!decision) {
-          const probe = (await import('./panel-translation.mjs')).combineTranslationRatings(ratings.map((r) => items.file(r)), {
+          const probe = combineTranslationRatings(ratings.map((r) => items.file(r)), {
             reconciliation: items.file(recRef), translations: { a: items.file(translations.a), b: items.file(translations.b) }, packet,
           });
-          let queueEntry = null;
-          if (probe.split.length) {
-            queueEntry = nextQueueId();
-            appendQueue({
-              id: queueEntry, kind: 'choose', owner: 'bilingual experts; owner',
-              question: `The ${LANGUAGE_NAMES[language]} panel split on ${probe.split.length} unit(s) of ${packet.id} (${probe.split.map((s) => s.unit).join(', ')}): choose the version for each (binding, Decisions and owners: choose a translation; methodologist-panel, Combining: a split goes to a person). The units' items and questions wait in reviewed.`,
-              options: [{ id: 'choose', summary: 'Choose a version per split unit', consequence: 'A person decision file moves the waiting units to translated' }],
-              evidence: [storePath(recRef), ...ratings.map(storePath)],
-              rationale: 'No provisional choice: the panel skill sends a split to a person (ADR-002, open question 3).',
-              affects: [packet.id],
-            });
-          }
-          decision = recordTranslationDecision(items, ratings, { id: decisionId, at: clock(), queueEntry });
+          // Every panel decision goes to the queue (methodologist-panel, Provisional by construction): the bilingual
+          // experts confirm the agreed units and choose for the split ones.
+          const queueEntry = ensureQueue(decisionId, {
+            kind: probe.split.length ? 'choose' : 'approve', owner: 'bilingual experts; owner',
+            question: `The ${LANGUAGE_NAMES[language]} panel (three agents, provisional) agreed on ${probe.units.length} unit(s) of ${packet.id}${probe.split.length ? ` and split on ${probe.split.length} (${probe.split.map((u) => u.unit).join(', ')})` : ''}. Confirm the agreed versions${probe.split.length ? ' and choose a version for each split unit; the split units\' items and questions wait in reviewed' : ''} (binding, Decisions and owners: choose a translation).`,
+            options: probe.split.length
+              ? [{ id: 'choose', summary: 'Confirm the agreed units and choose per split unit', consequence: 'Recorded in the decision log; applying a person\'s choice to the store is not built yet (ADR-002, open questions)' }]
+              : [{ id: 'confirm', summary: 'Confirm the panel\'s versions', consequence: 'The units stay translated and lose nothing; the decision is no longer provisional once logged' }, { id: 'change', summary: 'Change some versions', consequence: 'The changed units are retranslated or replaced by the expert\'s version' }],
+            evidence: [storePath(recRef), ...ratings.map(storePath)],
+            rationale: probe.split.length ? 'No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3).' : 'The agreed units are provisional until the bilingual experts confirm them.',
+            affects: [packet.id],
+          });
+          decision = recordTranslationDecision(items, ratings, { id: decisionId, at: clock(), queueEntry: probe.split.length ? queueEntry : null });
           report.done.push({ code: 'combine-translation-ratings', key: key(decision), decided: probe.units.length, split: probe.split.length, queue: queueEntry });
         }
         decisions.push(decision);
@@ -393,7 +449,13 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       });
       for (const id of unitIds) {
         const u = store.latest(id);
-        if (u.status === 'reviewed' && inPacket.has(key(u))) report.waiting.push({ on: 'person', what: `${id}: translation split in the panel; see the queue entry of ${decisions.map((d) => d.id).join(', ')}` });
+        if (u.status !== 'reviewed' || !packet.inputs.some((r) => sameRef(r, ref(u)))) continue;
+        const keys = [id, ...(u.schema === 'question@1' ? u.content.options.map((o) => optionKey(id, o.id)) : [])];
+        for (const d of decisions.map((r) => items.file(r))) {
+          if ((d.content.split ?? []).some((x) => keys.some((k) => x.unit === blindId(packet.id, k)))) {
+            report.waiting.push({ on: 'person', queue: d.content.queue_entry, what: `${id}: the ${d.content.language} panel split on it; a person chooses` });
+          }
+        }
       }
       // The persona probe (P, simulated) on the panel's choice, round 2 onward.
       for (const decisionRef of decisions) {
@@ -412,7 +474,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   // next step ready (a rework applied -> a review packet to build).
   for (let pass = 1; pass <= 20; pass++) {
     const before = report.done.length;
-    Object.assign(report, { orders: [], waiting: [], held: [], notes: [] });
+    Object.assign(report, { orders: [], waiting: [], notes: [] });
     const specRef = await specPhase();
     if (specRef) {
       const itemsPending = await itemPhase(specRef);
@@ -423,6 +485,23 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     if (report.done.length === before) break;
   }
 
+  // What code did not act on, from the store, so that every run shows it: reworks not applied, agents' escalations,
+  // and feedback no code routes (ADR-002, open questions).
+  for (const a of store.read('attempts').filter((x) => x.step === 'code:apply-rework' && x.ok && x.result)) {
+    for (const e of [...(a.result.stale ?? []), ...(a.result.refused ?? [])]) hold({ step: 'apply-rework', rework: a.key, failure: 'not_applied', cause: e.reason });
+  }
+  for (const f of files()) {
+    if (Array.isArray(f.content?.escalations) && f.content.escalations.length) report.escalations.push({ file: storePath(ref(f)), escalations: f.content.escalations });
+    if (f.schema === 'persona-report@1') {
+      for (const flag of f.content.flags.filter((x) => x.return_to && x.return_to !== 'writer')) report.escalations.push({ file: storePath(ref(f)), escalations: [`${flag.unit}: return to ${flag.return_to}: ${flag.reason}`] });
+    }
+  }
+  // Remarks from the translation stage on a question or an option: no code routes them to the question writer yet.
+  for (const q of files().filter((f) => f.schema === 'question@1' && f.content.construct === construct)) {
+    const remarks = [q.id, ...q.content.options.map((o) => optionKey(q.id, o.id))].flatMap((k) => sourceRemarks(store, k)
+      .filter((r) => r.text_en === (k === q.id ? q.content.text_en : q.content.options.find((o) => optionKey(q.id, o.id) === k)?.text_en)));
+    if (remarks.length) report.escalations.push({ file: storePath(ref(q)), escalations: remarks.map((r) => `${r.text} (from ${storePath(r.file)}; not routed to ${QUESTION_WRITER} by code, ADR-002 open questions)`) });
+  }
   const units = files().filter((u) => (u.schema === 'item@1' || u.schema === 'question@1') && u.content.construct === construct);
   report.status = {};
   for (const u of units) {
@@ -447,7 +526,12 @@ export function checkOrder(construct, name, { retrieval, runsDir = path.join(roo
   } catch (error) {
     return [`${order.output}: not JSON: ${error.message}`];
   }
-  return c.checkStep(order.step, order.inputs, Array.isArray(parsed) ? parsed : [parsed]);
+  const outputs = Array.isArray(parsed) ? parsed : [parsed];
+  const bound = [
+    ...(order.file && (outputs[0]?.id !== order.file.id || outputs[0]?.version !== order.file.version) ? [`the order asks for ${order.file.id}@${order.file.version}, the file is ${outputs[0]?.id}@${outputs[0]?.version}`] : []),
+    ...(outputs[0]?.model !== order.model ? [`the order assigns ${order.model}, the file says ${outputs[0]?.model}`] : []),
+  ];
+  return [...bound, ...c.checkStep(order.step, order.inputs, outputs)];
 }
 
 export { blindId };

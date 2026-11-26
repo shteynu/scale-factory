@@ -20,6 +20,9 @@ import { compareSetToBaseline, gradeSet } from './graders.mjs';
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const rolesDir = path.join(root, 'evals', 'roles');
 
+// The baselines were recorded on the stub, so the evaluations run on it
+// whatever SCALE_FACTORY_RETRIEVAL names; after a swap, the baselines are
+// recorded again on the new implementation (ADR-002, open questions).
 export function context() {
   const retrieval = openRetrieval({ dir: path.join(root, 'corpus') });
   return { retrieval, comparisonFile: path.join(root, 'corpus', 'comparison', 'comparison-set.json') };

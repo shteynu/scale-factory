@@ -92,6 +92,27 @@ test('keep on a draft item makes a new version with the same text; another write
   assert.deepEqual(itemsNeedingReview(c.store, 'dry-run'), ['dry-run-f1-a2']);
 });
 
+test('a rework that arrives after its item moved on applies while the text is the one it answered, and is reported stale otherwise', async () => {
+  const { c, clock } = await dryStore();
+  const [packet] = buildReworkPackets(c, { construct: 'dry-run', at: clock() });
+  const p = c.file(packet);
+  const copy = (id) => c.intake({ ...p, id, inputs: p.inputs, content: p.content });
+  const late = copy('rework-dry-run-writer-a-late');
+  const stale = copy('rework-dry-run-writer-a-stale');
+  // The item moves on (a keep makes a new draft version with the same text) before the late answer arrives.
+  applyRework(c, answer(c, packet, [{ id: 'dry-run-f1-a2', action: 'keep', note: 'Kept.' }]));
+  const moved = c.unit('dry-run-f1-a2');
+  assert.ok(moved.version > p.content.items[0].version);
+  const r = applyRework(c, answer(c, late, [{ id: 'dry-run-f1-a2', action: 'revise', text_en: 'A late but valid revision.', rationale: 'Clearer.', note: 'n' }]));
+  assert.deepEqual(r.returned, ['dry-run-f1-a2']);
+  assert.equal(c.unit('dry-run-f1-a2').content.text_en, 'A late but valid revision.');
+  // Now the text differs from the one the packet listed: not applied, and said so.
+  const s = applyRework(c, answer(c, stale, [{ id: 'dry-run-f1-a2', action: 'revise', text_en: 'Another revision.', rationale: 'r', note: 'n' }]));
+  assert.deepEqual(s.returned, []);
+  assert.match(s.stale[0].reason, /other English text/);
+  assert.equal(c.unit('dry-run-f1-a2').content.text_en, 'A late but valid revision.');
+});
+
 test('the rework step contract: every packet item answered once, a revision with text and rationale, keep changes nothing', async () => {
   const { c, clock } = await dryStore();
   const [packet] = buildReworkPackets(c, { construct: 'dry-run', at: clock() });
@@ -244,6 +265,7 @@ test('the driver resumes the supervisor-support run from its store: rework order
   assert.ok(first.orders.every((o) => o.model && o.brief));
   const second = await drive('supervisor-support', options);
   assert.deepEqual(second.done, [], 'a second run finds nothing new to do');
+  assert.equal(second.passes, 1, 'and converges at once (no step that repeats every pass)');
   assert.deepEqual(second.orders.map((o) => o.order), first.orders.map((o) => o.order));
   if (first.orders.length) assert.ok(fs.readFileSync(path.join(runsDir, 'supervisor-support/orders', `${first.orders[0].order}.md`), 'utf8').includes('"model": "claude-'));
   // Blinding: no order names a packet's store file; the agent gets its blind view.

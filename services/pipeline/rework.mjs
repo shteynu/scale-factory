@@ -48,6 +48,17 @@ function packetUnits(store, packet) {
     const unit = units.find((u) => u.id === alias);
     if (unit) out.set(itemId, { alias, text_en: unit.text_en });
   }
+  // A question of a later round and its options: remarks go to `source:<question id>`, with the question's text.
+  for (const r of packet.inputs) {
+    const q = store.get(r.id, r.version);
+    if (q?.schema !== 'question@1') continue;
+    const alias = blindId(packet.id, q.id);
+    if (units.some((u) => u.id === alias)) out.set(`source:${q.id}`, { alias, text_en: q.content.text_en });
+    for (const o of q.content.options) {
+      const optionAlias = blindId(packet.id, `${q.id}--${o.id}`);
+      if (units.some((u) => u.id === optionAlias)) out.set(`source:${q.id}--${o.id}`, { alias: optionAlias, text_en: o.text_en, question: q.id });
+    }
+  }
   for (const unit of units) if (['instruction'].includes(unit.kind) && unit.id === unit.kind) out.set(`source:${unit.id}`, { alias: unit.id, text_en: unit.text_en });
   return out;
 }
@@ -172,7 +183,9 @@ export function buildReworkPackets(coordinator, { construct, at, skip = new Set(
 
 /**
  * Code step after a writer's rework is stored: new versions as the rework
- * says. Idempotent: an item whose version moved past the packet's is skipped.
+ * says. Idempotent: an item that already carries this rework in its
+ * `rework_notes` is skipped. An item whose English text changed since the
+ * packet is `stale` (reported, not applied).
  */
 export function applyRework(coordinator, reworkRef) {
   const rework = coordinator.file(reworkRef);
@@ -181,10 +194,17 @@ export function applyRework(coordinator, reworkRef) {
   const returned = [];
   const kept = [];
   const refused = [];
+  const stale = [];
   for (const entry of rework.content.items) {
     const listed = packet.content.items.find((i) => i.id === entry.id);
     const unit = coordinator.unit(entry.id);
-    if (!listed || unit.version !== listed.version) continue;
+    if (!listed) continue;
+    if ((unit.content.rework_notes ?? []).some((n) => n.rework.id === reworkRef.id && n.rework.version === reworkRef.version)) continue;
+    // The packet's text is the one the remarks were about; a later version with that text (reviewed or translated since) still takes the rework.
+    if (unit.version !== listed.version && unit.content.text_en !== listed.text_en) {
+      stale.push({ id: entry.id, reason: `${entry.id} has other English text than ${packetRef.id} listed (now @${unit.version}); the rework is not applied` });
+      continue;
+    }
     if (entry.action === 'keep' && unit.status !== 'draft') {
       kept.push(entry.id);
       continue;
@@ -205,7 +225,7 @@ export function applyRework(coordinator, reworkRef) {
     if (result.ok) returned.push(entry.id);
     else refused.push({ id: entry.id, reason: result.refusal.detail });
   }
-  return { returned, kept, refused };
+  return { returned, kept, refused, stale };
 }
 
 /** Item versions in a review packet: items @1 for a packet built from pools, else its item inputs. */

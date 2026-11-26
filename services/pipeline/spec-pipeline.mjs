@@ -105,6 +105,8 @@ export function combineRatings(ratings) {
 export function recordPanelDecision(coordinator, ratingRefs, { id, at, queueEntry = null }) {
   const ratings = ratingRefs.map((r) => coordinator.file(r));
   const combined = combineRatings(ratings);
+  // methodologist-panel, Combining: a split, and a rejection, go to a person through a queue entry.
+  if (['split', 'reject'].includes(combined.outcome) && !queueEntry) throw new Error(`${id}: outcome ${combined.outcome} needs a queue entry for a person`);
   return coordinator.intake({
     id,
     version: 1,

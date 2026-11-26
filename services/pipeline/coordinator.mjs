@@ -117,6 +117,11 @@ export function createCoordinator({
       if (inheritsProvisional && !out.provisional) errors.push(`${label}: an input is provisional, so the output must be provisional too`);
       if (out.transitions?.length) errors.push(`${label}: a role does not write transitions; the coordinator does`);
       if (step.check) errors.push(...step.check(out, inputs).map((e) => `${label}: ${e}`));
+      // An output never overwrites or shadows a stored file: an existing id@version with other content, or an id held by another kind of file.
+      const existing = store.get(out.id, out.version);
+      if (existing && JSON.stringify(existing) !== JSON.stringify(out)) errors.push(`${label}: ${refKey(out)} already exists with other content`);
+      const holder = store.latest(out.id);
+      if (holder && holder.schema !== out.schema) errors.push(`${label}: the id ${out.id} belongs to a stored ${holder.schema}`);
     }
     return errors;
   }

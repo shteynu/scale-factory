@@ -167,3 +167,35 @@ Option 1.
    split goes to a person. The binding allows a provisional choice of a
    translation; whether a majority that includes the cross-cultural
    panelist may stand provisionally is the owner's question.
+4. A person's choice on a split or a confirmation is recorded in the
+   decision log, but no step applies it to the store yet: there is no
+   schema or transition for a person's translation choice. The units wait
+   in `reviewed` (split) or stay `translated`, provisional (confirmed).
+5. Remarks from the translation stage on a question or an option, persona
+   flags that return to the reconciler, and agents' `escalations` lists are
+   shown in every driver report (`escalations`) but routed by no code; a
+   session or a person acts on them.
+6. The interface wrapper (`conform`) is synchronous: an implementation
+   whose operations return promises fails the contract. The evaluations
+   run on the stub, where their baselines were recorded; a swap records
+   them again.
+
+## Changes after the reviews (E3, E4)
+
+- A translation decision moves a unit only if its packet holds the unit's
+  current English text (and its options'); a unit revised after its packet
+  is translated in a later round.
+- A writer's rework applies to a later version of the item while its text
+  is the one the packet listed; otherwise it is reported (`held`) as not
+  applied, in every run.
+- Agents read blind views of review and translation packets (no
+  provenance).
+- An agent's file must have the id, version and model its order names, and
+  may not reuse a stored id or id@version; otherwise it is held and logged.
+- Every panel decision, split or not, every specification outcome that
+  goes to a person, and every run-budget cap has a queue entry, found
+  again by its `driver_key`.
+- A failed rights check is held, not thrown; failures stay in the report
+  for the whole run; the driver converges in one pass when nothing is new.
+- A question returns to draft only on a newer set by its own writer; a
+  split or rejected specification needs a queue entry.

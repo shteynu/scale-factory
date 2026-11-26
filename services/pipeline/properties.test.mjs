@@ -294,7 +294,8 @@ function specFixture({ verdicts = ['approve', 'approve', 'approve'], id = 'spec-
   const ratings = PANELISTS.map((p, i) => s.intake(env(`rating-${id}-${p}`, 'panel-rating@1', 'done', [sRef], {
     subject, panelist: p, verdict: verdicts[i], sections: [{ section: 'all', assessment: 'assessed' }], changes: verdicts[i] === 'approve_with_changes' ? ['a change'] : [], escalations: [],
   }, RS(`panel-${p}`, 'methodologist-panel@draft'))));
-  const decision = recordPanelDecision(s, ratings, { id: `decision-${id}`, at: T0 });
+  // A split or a rejection needs its queue entry (methodologist-panel, Combining; fixed with the P7c defect).
+  const decision = recordPanelDecision(s, ratings, { id: `decision-${id}`, at: T0, queueEntry: 'dq-900' });
   return { s, sRef, ratings, decision };
 }
 
@@ -720,7 +721,7 @@ test('P5 a failed step can be run again: the failure is not a stored result, and
   assert.deepEqual(attempts(c).filter((a) => a.step === 'write-items-a').map((a) => a.ok), [false, true]);
 });
 
-test('P5 an output that collides with an existing file of other content is a recorded failure, not an exception, and the existing file stays', { todo: 'defect: runStep lets putValidated\'s "already exists with other content" escape as an exception; no failure is recorded in attempts.jsonl' }, async () => {
+test('P5 an output that collides with an existing file of other content is a recorded failure, not an exception, and the existing file stays', async () => {
   const { c, spec } = failureStore({ 'item-writing': async ({ inputs }) => [await validPool(inputs[0])] });
   const existing = await validPool(c.file(spec));
   existing.content.target_per_facet = 2;
@@ -787,7 +788,10 @@ function scenarioRun() {
 function poolFile(spec, specRefStored, writer, id) {
   const w = writer.replace('writer-', '');
   const pool = {
-    id, version: 1, schema: 'item-pool@1', produced_by: { role: 'item-writing', skill: 'item-writing@draft' }, inputs: [specRefStored], produced_at: T0, status: 'draft', provisional: true,
+    id, version: 1, schema: 'item-pool@1', produced_by: { role: 'item-writing', skill: 'item-writing@draft' },
+    // The order names the writer's model (models.json); the driver holds a file that names another.
+    model: JSON.parse(fs.readFileSync(path.join(root, 'runs/supervisor-support/models.json'), 'utf8')).roles[writer],
+    inputs: [specRefStored], produced_at: T0, status: 'draft', provisional: true,
     content: {
       construct_spec: specRefStored, writer, target_per_facet: 1,
       items: spec.content.facets.map((facet, i) => ({ id: `qa-run-${facet.id}-${w}${i + 1}`, facet: facet.id, text_en: `Placeholder ${writer} item for ${facet.id}.`, response_type: 'frequency', keying: 'positive', rationale: 'Placeholder rationale.' })),
@@ -836,7 +840,7 @@ test('P5 the driver holds an invalid agent output with its cause, stores none of
   assert.deepEqual(report.held, []);
 });
 
-test('P5 a failed agent output stays in the final report when other work moves on in the same run', { todo: 'defect: drive clears report.held on every pass and silently skips a failed order on later passes, so a failure beside any code step that makes progress is not reported' }, async () => {
+test('P5 a failed agent output stays in the final report when other work moves on in the same run', async () => {
   const run = scenarioRun();
   await drive('qa-run', run.options);
   fs.mkdirSync(run.outputs, { recursive: true });
@@ -1043,7 +1047,7 @@ test('P7a a question returns to draft only on a newer set by its writer that hol
   assert.equal(q.unit(unit.id).version, unit.version + 1);
 });
 
-test('P7a a question is not returned on another writer\'s newer set', { todo: 'defect: questionReturnGuard does not check that the newer question-set is by the question\'s writer (item returnGuard does)' }, async () => {
+test('P7a a question is not returned on another writer\'s newer set', async () => {
   const { q } = await dryStore();
   const set1 = q.intake(env('questions-dry-run', 'question-set@1', 'draft', [specRef], { construct_spec: specRef, writer: 'writer-q', questions: QUESTIONS }, R('item-writing')));
   createQuestions(q, set1);
@@ -1102,7 +1106,7 @@ test('P7b a unit split in one language only waits too; translation needs both la
   assert.match(heOnly.held[0].reason, /no panel decision on the ru translation/);
 });
 
-test('P7b a panel decision moves only the version of the item it was about, not a later version with other text', { todo: 'defect: the translated guard finds a unit by its blind id (item id), not its version, so a round-2 decision translates a version revised after the packet was built (also found by the E3 review)' }, async () => {
+test('P7b a panel decision moves only the version of the item it was about, not a later version with other text', async () => {
   const base = await dryStore();
   const { c, clock } = base;
   const id = 'dry-run-f1-a3';
@@ -1279,7 +1283,7 @@ test('P7c the specification combination needs one rating from each of the three 
   assert.equal(combineRatings([rate('psychometrician'), rate('subject-expert', 'reject'), rate('cross-cultural')]).outcome, 'split');
 });
 
-test('P7c a split specification decision carries a queue entry for a person', { todo: 'defect: recordPanelDecision accepts a split with queue_entry null (recordTranslationDecision refuses it); methodologist-panel, Combining: a split is a queue entry for a person' }, () => {
+test('P7c a split specification decision carries a queue entry for a person', () => {
   const s = createCoordinator({ dir: tmp(), definition: specPipeline, clock: fixedClock(), maxAttempts: 1 });
   const spec = placeholderSpec(T0);
   Object.assign(spec, { id: 'spec-split', status: 'proposed' });
@@ -1291,7 +1295,7 @@ test('P7c a split specification decision carries a queue entry for a person', { 
   assert.throws(() => recordPanelDecision(s, ratings, { id: 'decision-split', at: T0 }), /queue/);
 });
 
-test('P7c the driver puts a split specification decision in the queue for a person instead of only reporting it', { todo: 'defect: drive reports a split (or exhausted) specification as `waiting` but appends no queue entry, and the decision file records queue_entry null' }, async () => {
+test('P7c the driver puts a split specification decision in the queue for a person instead of only reporting it', async () => {
   const run = scenarioRun();
   fs.rmSync(path.join(run.runDir, 'store'), { recursive: true, force: true });
   const s = createCoordinator({ dir: path.join(run.runDir, 'store'), definition: specPipeline, clock: fixedClock() });

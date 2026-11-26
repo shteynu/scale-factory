@@ -103,28 +103,42 @@ export const DECISION_SCHEMAS = ['translation-decision@1', 'translation-decision
  * `reviewed -> translated`: a panel decision in each target language that
  * holds a version of each of `keys` (the unit's own id, and for a question
  * its options). A decision@2 lists only the units the three panelists agreed
- * on; a split unit is not there, so its unit waits for a person.
+ * on; a split unit is not there, so its unit waits for a person. With
+ * `texts` (key -> current English text) and `read`, a decision counts only if
+ * the packet it decided holds that text: a unit revised after its packet was
+ * built is translated in a later round, never with the old text's wording.
  */
-export function decidedIn(unitId, keys, evidence) {
+export function decidedIn(unitId, keys, evidence, { read, texts } = {}) {
+  const about = (d, key) => {
+    if (!read || texts?.[key] === undefined) return true;
+    const packet = read(d.content.packet);
+    const unit = packet?.content.units.find((u) => u.id === blindId(packet.id, key));
+    return !unit || unit.text_en === texts[key];
+  };
   for (const language of ['he', 'ru']) {
     const decisions = evidence.filter((f) => DECISION_SCHEMAS.includes(f.schema) && f.content.language === language);
     if (decisions.length === 0) return `${unitId}: no panel decision on the ${language} translation in the evidence`;
     for (const key of keys) {
-      if (!decisions.some((d) => d.content.units.some((u) => u.unit === blindId(d.content.packet.id, key)))) {
+      const holding = decisions.filter((d) => d.content.units.some((u) => u.unit === blindId(d.content.packet.id, key)));
+      if (holding.length === 0) {
         const split = decisions.some((d) => (d.content.split ?? []).some((u) => u.unit === blindId(d.content.packet.id, key)));
         return `${unitId}: the ${language} decision ${split ? 'is split on' : 'holds no version of'} ${key === unitId ? 'this unit' : key}${split ? '; a person decides' : ''}`;
+      }
+      if (!holding.some((d) => about(d, key))) {
+        return `${unitId}: the ${language} decision ${holding.map((d) => d.id).join(', ')} is about other English text of ${key === unitId ? 'this unit' : key}; it was revised after the packet, and a later round translates it`;
       }
     }
   }
   return null;
 }
 
-const translatedGuard = (unit, { evidence }) => decidedIn(unit.id, [unit.id], evidence);
+const translatedGuard = (unit, { evidence, read }) => decidedIn(unit.id, [unit.id], evidence, { read, texts: { [unit.id]: unit.content.text_en } });
 
 /**
  * `<any status before verified> -> draft`: a return, performed only on the
  * writer's rework of this version (item-writing, Rework): the evidence holds
- * an item-rework@1 by the item's writer whose packet lists this version, and
+ * an item-rework@1 by the item's writer whose packet lists this version (or
+ * the same English text at an earlier version), and
  * revises it - or keeps it while it is still in draft, so that it is
  * reviewed again.
  */
@@ -135,7 +149,8 @@ function returnGuard(unit, { evidence, read }) {
     const entry = rework.content.items.find((i) => i.id === unit.id);
     const listed = read(rework.content.packet).content.items.find((i) => i.id === unit.id);
     if (rework.content.writer !== unit.content.writer) continue;
-    if (!listed || listed.version !== unit.version) continue;
+    // The rework answers the text the packet listed: the same version, or a later one with that text (moved on by review or translation).
+    if (!listed || (listed.version !== unit.version && listed.text_en !== unit.content.text_en)) continue;
     if (entry.action === 'revise' || unit.status === 'draft') return null;
   }
   return `${unit.id}@${unit.version}: no rework by ${unit.content.writer} of this version that returns it to draft`;
