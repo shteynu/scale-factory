@@ -20,6 +20,11 @@ import { createStore } from '../pipeline/store.mjs';
  * - `draft -> published` and `published -> deprecated` belong to the owner.
  *   A published entry is never rewritten: if its source changes, the build
  *   holds it and reports it for the owner (D11, Escalate when).
+ * - The owner releases a held entry by deprecating it (`published ->
+ *   deprecated`); the next build then writes the changed source as a new
+ *   draft version (`deprecated -> draft`, by code), which the owner may
+ *   publish. An entry the owner deprecated from draft stays deprecated: that
+ *   is a retirement, not a release.
  */
 
 export const LICENCE = "project's own; terms not set (dq-038)";
@@ -33,6 +38,7 @@ const STATUSES = (schema) => ({
     { from: 'draft', to: 'published', by: { kind: 'person', name: 'owner' } },
     { from: 'published', to: 'deprecated', by: { kind: 'person', name: 'owner' } },
     { from: 'draft', to: 'deprecated', by: { kind: 'person', name: 'owner' } },
+    { from: 'deprecated', to: 'draft', by: CODE },
   ],
   steps: {},
 });
@@ -180,7 +186,8 @@ function upsert(coordinators, schema, entryId, content, { sourceRef, why, at, us
   const co = coordinators[schema];
   const prev = co.unit(entryId);
   if (prev && JSON.stringify(strip(prev.content)) === JSON.stringify(content)) return { action: 'unchanged', entry: entryId };
-  if (prev && prev.status !== 'draft') {
+  const released = prev?.status === 'deprecated' && prev.transitions?.at(-1)?.from === 'published';
+  if (prev && prev.status !== 'draft' && !released) {
     if (JSON.stringify(published(prev.content)) === JSON.stringify(published(content))) return { action: 'live_fields_stale', entry: entryId, reason: `${entryId}@${prev.version} is ${prev.status}; only its open decisions or trail changed, which are read from the run and the queue, not rewritten here` };
     return { action: 'held', entry: entryId, reason: `${entryId}@${prev.version} is ${prev.status}; its published content changed (${describeChange(prev.content, content)}), and a published entry is never rewritten. A new version needs the owner (scale-catalog-keeping, Escalate when).` };
   }

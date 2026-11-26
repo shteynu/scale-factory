@@ -154,3 +154,58 @@ test('bundle: the completion estimate comes from the specification\'s per-unit t
   assert.equal(e.minutes, Math.round(((e.items * s.seconds_per_item + e.questions * s.seconds_per_question) / 60) * 10) / 10);
   assert.equal(e.within_target, e.minutes <= s.target_minutes);
 });
+
+test('bundle (re-review, important 3): a published entry whose source is rejected or moved on is refused; the owner releases it by deprecating', async () => {
+  const { buildCatalog, definitions } = await import('../catalog/catalog.mjs');
+  const { paths } = await import('../catalog/build.mjs');
+  const { createCoordinator } = await import('../pipeline/coordinator.mjs');
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'bundle-held-'));
+  const runDir = path.join(base, 'runs/supervisor-support/store');
+  fs.cpSync(path.join(root, 'runs/supervisor-support/store'), runDir, { recursive: true });
+  const catalogDir = path.join(base, 'catalog');
+  fs.cpSync(path.join(root, 'catalog/store'), path.join(catalogDir, 'store'), { recursive: true });
+  const decisions = new Map([['dl-900', { decided_by: 'owner', option: 'publish' }], ['dl-901', { decided_by: 'owner', option: 'release' }]]);
+  const member = catalog.get('cat-form-supervisor-support-interview-candidate', 1).content.items[0].entry.id;
+  const sourceId = catalog.latest(member).content.source.id;
+  const co = createCoordinator({ dir: path.join(catalogDir, 'store'), definition: definitions['catalog-item@1'], clock: () => '2026-11-26T17:00:00Z', decisions });
+  assert.equal(co.transition(member, 'published', { kind: 'person', name: 'owner' }, { decision: 'dl-900' }).ok, true);
+  const runs = createStore(runDir);
+  const sources = (store, id) => { assert.equal(store, 'runs/supervisor-support/store'); return runs.latest(id); };
+  const cat = createStore(path.join(catalogDir, 'store'));
+  assert.ok(assemble(spec, cat, { sources }).bundle, 'control: the published entry with an unchanged source is placed');
+
+  // The source moves on after publication: the catalog holds the entry, and the assembler refuses it.
+  const latest = runs.latest(sourceId);
+  const moved = { ...latest, version: latest.version + 1, inputs: [{ id: latest.id, version: latest.version }], transitions: [...latest.transitions, { from: latest.status, to: latest.status, by: { kind: 'code', name: 'coordinator' }, at: '2026-11-26T17:10:00Z', evidence: [], remarks: 'after publication' }], content: { ...latest.content, text_en: 'Changed after publication.' } };
+  runs.put(moved);
+  const build = (at) => buildCatalog({ ...paths(), runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at });
+  assert.ok(build('2026-11-26T17:20:00Z').some((r) => r.action === 'held' && r.entry === member));
+  const refusedWith = (opts) => { try { assemble(spec, createStore(path.join(catalogDir, 'store')), opts); return []; } catch (e) { return e.problems ?? [String(e)]; } };
+  assert.ok(refusedWith({ sources }).some((p) => new RegExp(`${member}@1: its source is now ${sourceId}@\\d+ .*holds a published entry`).test(p)), 'a held entry is refused');
+  assert.equal(refusedWith({}).length, 0, 'without the run the assembler cannot see it (stated in assemble)');
+
+  // The source is rejected: refused, whatever the catalog holds.
+  runs.put({ ...moved, version: moved.version + 1, status: 'rejected', inputs: [{ id: moved.id, version: moved.version }], transitions: [...moved.transitions, { from: moved.status, to: 'rejected', by: { kind: 'person', name: 'owner' }, at: '2026-11-26T17:30:00Z', evidence: [], remarks: 'rejected by the owner' }] });
+  assert.ok(refusedWith({ sources }).some((p) => new RegExp(`its source ${sourceId}@\\d+ is rejected`).test(p)));
+
+  // The owner releases the held entry by deprecating it; the next build writes a new draft version, and the pinned version is retired.
+  assert.equal(co.transition(member, 'deprecated', { kind: 'person', name: 'owner' }, { decision: 'dl-901' }).ok, true);
+  const report = build('2026-11-26T17:40:00Z');
+  const entry = report.find((r) => r.entry?.startsWith(member));
+  assert.equal(entry.action, 'updated', JSON.stringify(entry));
+  const now = createStore(path.join(catalogDir, 'store')).latest(member);
+  assert.equal(now.status, 'draft');
+  assert.equal(now.content.source_status, 'rejected');
+  assert.ok(refusedWith({}).some((p) => new RegExp(`${member}@1: its later version ${member}@\\d+ is deprecated`).test(p)), 'every later version is read, not only the newest');
+});
+
+test('bundle (re-review, important 4): a translated unit with no text in a language and no decision named is not fieldable', () => {
+  const member = catalog.get('cat-form-supervisor-support-interview-candidate', 1).content.items[0].entry;
+  const change = (e) => (e && e.id === member.id ? { ...e, content: { ...e.content, source_status: 'translated', open_decisions: ['dq-038'], texts: { ...e.content.texts, ru: { waiting: ['not translated'] } } } } : e);
+  const wrapped = { get: (id, v) => change(catalog.get(id, v)), latest: (id) => change(catalog.latest(id)) };
+  const consented = withContent({ consent: { text: 'Consent text for the test.', waiting: [] } });
+  const b = assemble(consented, wrapped).bundle;
+  assert.equal(b.content.fieldable, false);
+  assert.ok(b.content.not_fieldable_because.some((r) => /units in ru have no text and no decision named/.test(r)), JSON.stringify(b.content.not_fieldable_because));
+  assert.ok(!b.content.not_fieldable_because.some((r) => /units in he/.test(r)), 'only the language that lacks the text');
+});

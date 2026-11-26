@@ -16,10 +16,15 @@ import { assemble } from './assemble.mjs';
  */
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-export function buildBundle(specFile, { catalogDir = path.join(root, 'catalog'), logFile = path.join(root, 'decisions/log.yaml') } = {}) {
+export function buildBundle(specFile, { catalogDir = path.join(root, 'catalog'), logFile = path.join(root, 'decisions/log.yaml'), root: base = root } = {}) {
   const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
   const store = createStore(path.join(catalogDir, 'store'));
-  const { bundle, rendered } = assemble(spec, store, { decisions: loadDecisionLog(logFile) });
+  const runs = new Map();
+  const sources = (storeDir, id) => {
+    if (!runs.has(storeDir)) runs.set(storeDir, createStore(path.resolve(base, storeDir)));
+    return runs.get(storeDir).latest(id);
+  };
+  const { bundle, rendered } = assemble(spec, store, { decisions: loadDecisionLog(logFile), sources });
   const co = createCoordinator({ dir: path.join(catalogDir, 'store'), definition: { name: 'bundle.1', transitions: [], steps: {} }, clock: () => spec.produced_at });
   co.intake(spec);
   co.intake(bundle);

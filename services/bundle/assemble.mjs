@@ -87,11 +87,20 @@ function placeAdmitted(entry, lang, spec, status) {
   return { ...rest, waiting: pending, reason: `the unit is ${entry.content.source_status}; a ${s.purpose} bundle needs ${ALLOWED[s.purpose]}, and the step there waits on people` };
 }
 
-function waitingIn(node, acc = new Set()) {
-  if (Array.isArray(node)) node.forEach((n) => waitingIn(n, acc));
+/**
+ * Collects the queue entries every placed node waits on. A node that waits
+ * on nothing named (`waiting: []`: no text and no person's entry) is counted
+ * in `unnamed` with its language, so the bundle is not fieldable for it
+ * either (re-review, important 4): one place for every block kind.
+ */
+function waitingIn(node, acc = new Set(), unnamed = new Set(), lang = null) {
+  if (Array.isArray(node)) node.forEach((n) => waitingIn(n, acc, unnamed, lang));
   else if (node && typeof node === 'object') {
-    if (Array.isArray(node.waiting)) node.waiting.forEach((w) => acc.add(w));
-    for (const [k, v] of Object.entries(node)) if (k !== 'waiting' && k !== 'open_decisions') waitingIn(v, acc);
+    if (Array.isArray(node.waiting)) {
+      node.waiting.forEach((w) => acc.add(w));
+      if (node.waiting.length === 0) unnamed.add(lang);
+    }
+    for (const [k, v] of Object.entries(node)) if (k !== 'waiting' && k !== 'open_decisions') waitingIn(v, acc, unnamed, lang);
   }
   return acc;
 }
@@ -101,10 +110,13 @@ function waitingIn(node, acc = new Set()) {
  * `catalog.latest(id)` its newest version (a pinned version whose later
  * version is rejected or deprecated is refused). `decisions` is the decision
  * log as a map (services/pipeline/decisions.mjs): a published scale needs the
- * owner's decision in it. The bundle's version is the specification's.
+ * owner's decision in it, naming the card's scale. `sources(store, id)`, if
+ * given, reads the newest run version of an entry's source: a rejected source,
+ * or one that moved past an entry the catalog holds, is refused. The bundle's
+ * version is the specification's.
  * Returns `{ bundle, rendered: { <lang>: text } }` or throws AssemblyRefused.
  */
-export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = spec.version, decisions = null } = {}) {
+export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = spec.version, decisions = null, sources = null } = {}) {
   const s = spec.content;
   const problems = [];
   const allowed = ALLOWED[s.purpose];
@@ -116,7 +128,18 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = sp
     else if (e.status === 'deprecated') problems.push(`${what} ${refKey(ref)} is deprecated`);
     else {
       const newest = catalog.latest(ref.id);
-      if (newest && newest.version > e.version && (newest.status === 'deprecated' || newest.content.source_status === 'rejected')) problems.push(`${what} ${refKey(ref)}: its later version ${refKey(newest)} is ${newest.status === 'deprecated' ? 'deprecated' : 'rejected'}`);
+      // Every later version, not only the newest: a deprecation followed by a new draft still retires the pinned one.
+      const later = [];
+      for (let v = e.version + 1; newest && v <= newest.version; v++) later.push(catalog.get(ref.id, v) ?? { id: ref.id, version: v, status: 'missing', content: {} });
+      const retired = later.find((l) => l.status === 'deprecated' || l.content.source_status === 'rejected');
+      if (retired) problems.push(`${what} ${refKey(ref)}: its later version ${refKey(retired)} is ${retired.status === 'deprecated' ? 'deprecated' : 'rejected'}`);
+      else if (sources && e.content.source && e.content.source_store) {
+        // The run behind the entry: a published entry is held, not rewritten, so its source may have moved on (re-review, important 3).
+        const run = sources(e.content.source_store, e.content.source.id);
+        if (!run) problems.push(`${what} ${refKey(ref)}: its source ${e.content.source.id} is not in ${e.content.source_store}`);
+        else if (run.status === 'rejected') problems.push(`${what} ${refKey(ref)}: its source ${refKey(run)} is rejected`);
+        else if (run.version > (newest ?? e).content.source.version) problems.push(`${what} ${refKey(ref)}: its source is now ${refKey(run)} (${run.status}), past the catalog's newest entry ${refKey(newest ?? e)} (${(newest ?? e).status}, from ${refKey((newest ?? e).content.source)}); the catalog holds a published entry until the owner releases it, or was not rebuilt`);
+      }
     }
     return e;
   };
@@ -184,7 +207,11 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = sp
     languages[lang] = { blocks };
     rendered[lang] = render(lang, blocks, s);
   }
-  const waiting = [...waitingIn(languages)].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+  const unnamed = new Set();
+  const named = new Set();
+  for (const [lang, l] of Object.entries(languages)) waitingIn(l, named, unnamed, lang);
+  for (const lang of unnamed) notFieldable.add(`units in ${lang} have no text and no decision named that would give one`);
+  const waiting = [...named].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
   const itemCount = members.flat().length;
   const questionCount = questions.length + forms.filter((x) => x.instruction).length + (s.client_block?.questions.length ?? 0);
   const minutes = Math.round(((itemCount * s.seconds_per_item + questionCount * s.seconds_per_question) / 60) * 10) / 10;
