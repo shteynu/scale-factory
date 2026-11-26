@@ -1,0 +1,83 @@
+{
+  "id": "translation-he-b-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:35:11Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-b",
+    "strategy": "dq-007 provisional choice: no respondent-gendered forms (first-person past verbs and possessives are not gendered); each item has */m and */f forms because the supervisor is the subject of a past verb. Plain workplace-form register, analytic possessive (שלי) and the round-1 terms (ממונה, תרומה, מועיל) kept for consistency with the earlier panel choices.",
+    "terms": [
+      {
+        "en": "supervisor",
+        "target": "הממונה שלי",
+        "note": "Round-1 referent term (ממונה), kept; מנהל/ת avoided because school staff read it as the principal."
+      },
+      {
+        "en": "contribution",
+        "target": "תרומה",
+        "note": "As in the round-1 decision (התרומה שלי)."
+      },
+      {
+        "en": "acknowledged",
+        "target": "הכיר ב / הכירה ב",
+        "note": "Same verb as the round-1 item on extra effort (הכיר במאמץ)."
+      },
+      {
+        "en": "useful",
+        "target": "מועיל / מועילה",
+        "note": "Same adjective as the round-1 item i-a9faeff3070e (היה מועיל); here it agrees with the feminine noun עבודה."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "forms": {
+          "*/m": "הממונה שלי הכיר בתרומה שלי לעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה שלי לעבודה."
+        },
+        "notes": [
+          "The English is ambiguous: \"the work\" can be the respondent's own work, or the shared work of the team or organization. Hebrew לעבודה (the work, definite) keeps both readings open; no possessive added, so the source is not resolved in translation. For the writer and reconciler.",
+          "\"Acknowledged\" is הכיר ב, as in the round-1 effort item; it can imply the acknowledgement was shown or said, which matches the source. It is not the stronger \"praised\" or \"appreciated\" (שיבח, העריך), and not הערכה, which the specification excludes (appraisal).",
+          "The verb varies with the supervisor's gender only (dq-007); no respondent gender is involved. No need condition, as the specification requires for appreciation items."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "forms": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שלי הייתה מועילה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שלי הייתה מועילה."
+        },
+        "notes": [
+          "The English is slightly ambiguous: \"useful\" can mean useful to the supervisor, to the team, or in general. Hebrew מועילה keeps the same open reading; no beneficiary added.",
+          "Past הייתה follows the English past tense inside the reported clause. The supervisor's gender changes only אמר/אמרה (dq-007).",
+          "מועילה agrees with עבודה (feminine) for both supervisor genders; the round-1 מועיל agreed with a masculine antecedent, so the stem is the same adjective."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "escalations": []
+  }
+}

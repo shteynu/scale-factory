@@ -90,3 +90,7 @@
 {"step":"review-items","key":"5336300ae6f5f4e551b89ab1639e2273","attempt":1,"ok":true,"outputs":["review-packet-supervisor-support-r4-v1@1"],"at":"2026-11-26T12:34:10Z"}
 {"step":"code:advance-reviewed","key":"packet-supervisor-support-r4@1","ok":true,"result":{"moved":["ss-appreciation-a4","ss-appreciation-a5"],"held":[]},"at":"2026-11-26T12:34:10Z"}
 {"step":"intake","ok":true,"outputs":["tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:34:11Z"}
+{"step":"translate-he-a","key":"ad4b2edd4d6625938ad90de4203bb81a","attempt":1,"ok":true,"outputs":["translation-he-a-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:36:11Z"}
+{"step":"translate-he-b","key":"cc149c1ba72e906cdc3de1b753b9f18b","attempt":1,"ok":true,"outputs":["translation-he-b-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:36:11Z"}
+{"step":"translate-ru-a","key":"37ca5fc3e02a0e1cd56b94f9783f3f0b","attempt":1,"ok":true,"outputs":["translation-ru-a-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:36:11Z"}
+{"step":"translate-ru-b","key":"7617d60f5b370b9853ca866f546666b6","attempt":1,"ok":true,"outputs":["translation-ru-b-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:36:11Z"}
