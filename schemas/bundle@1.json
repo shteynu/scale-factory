@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bundle@1",
+  "title": "Assembled questionnaire bundle",
+  "description": "Output of the deterministic assembler (services/bundle/assemble.mjs): per language the ordered blocks with every unit placed by its catalog entry version, as text, as branches on the supervisor-gender answer (dq-007, provisional), or as waiting with the queue entries a person must answer. fieldable is false while anything waits.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "bundle@1"
+        },
+        "status": {
+          "const": "draft"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "spec",
+            "purpose",
+            "statement",
+            "fieldable",
+            "waiting_on",
+            "languages",
+            "estimate"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "purpose": {
+              "enum": [
+                "interview",
+                "pilot",
+                "client"
+              ]
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldable": {
+              "type": "boolean"
+            },
+            "waiting_on": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^dq-[0-9]+$"
+              },
+              "uniqueItems": true
+            },
+            "languages": {
+              "type": "object"
+            },
+            "estimate": {
+              "type": "object",
+              "required": [
+                "items",
+                "questions",
+                "minutes",
+                "target_minutes",
+                "within_target"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "questions": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minutes": {
+                  "type": "number"
+                },
+                "target_minutes": {
+                  "type": "number"
+                },
+                "within_target": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -30,6 +30,7 @@
             "rule",
             "construct_spec",
             "items",
+            "response_format",
             "scoring",
             "licence",
             "changelog"
@@ -150,6 +151,99 @@
                   "revisit_earlier_results": {
                     "type": "string",
                     "minLength": 1
+                  }
+                }
+              }
+            },
+            "response_format": {
+              "type": "object",
+              "required": [
+                "type",
+                "anchors",
+                "not_needed",
+                "offered_on_facets",
+                "sources",
+                "open_decisions"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "frequency",
+                    "agreement",
+                    "intensity"
+                  ]
+                },
+                "anchors": {
+                  "type": "object",
+                  "required": [
+                    "en",
+                    "he",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "en": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "$ref": "translation@1#/$defs/forms"
+                      }
+                    },
+                    "he": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "$ref": "translation@1#/$defs/forms"
+                      }
+                    },
+                    "ru": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "$ref": "translation@1#/$defs/forms"
+                      }
+                    }
+                  }
+                },
+                "not_needed": {
+                  "type": "object",
+                  "required": [
+                    "en",
+                    "he",
+                    "ru"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "en": {
+                      "$ref": "translation@1#/$defs/forms"
+                    },
+                    "he": {
+                      "$ref": "translation@1#/$defs/forms"
+                    },
+                    "ru": {
+                      "$ref": "translation@1#/$defs/forms"
+                    }
+                  }
+                },
+                "offered_on_facets": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "envelope@1#/$defs/id"
+                  }
+                },
+                "sources": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  }
+                },
+                "open_decisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^dq-[0-9]+$"
                   }
                 }
               }

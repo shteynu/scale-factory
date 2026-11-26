@@ -1,0 +1,219 @@
+import { seededRandom } from '../analysis/numeric.mjs';
+
+/**
+ * The bundle assembler (bundle-assembly, D12; ADR-003). Code, deterministic:
+ * the same `bundle-spec@1` and the same catalog entry versions give the same
+ * `bundle@1` and the same rendered text in every language, byte for byte.
+ *
+ * Status by purpose: interview -> `translated`; pilot -> `in_pilot`;
+ * client -> `verified`. A unit at the status before the allowed one whose
+ * way forward waits on a person (an open queue entry naming it) is placed as
+ * `waiting` with those entries; any other unit below the allowed status is a
+ * refusal. Above the allowed status is allowed too (a verified item may go to
+ * a pilot).
+ *
+ * Under dq-007 (provisional), a text with supervisor-gender forms is placed
+ * as branches on the supervisor-gender answer: male -> `*\/m`, female ->
+ * `*\/f`, and the answers dq-024 leaves open -> waiting. In a language where
+ * the gender question is not asked, choosing between the forms itself waits
+ * on dq-024. Forms that vary by the respondent's gender are waiting too: no
+ * question asks it.
+ */
+
+export const ORDER = ['draft', 'reviewed', 'translated', 'interviewed', 'in_pilot', 'verified'];
+export const ALLOWED = { interview: 'translated', pilot: 'in_pilot', client: 'verified' };
+const GENDER_OPEN = ['other', 'nosay'];
+const OPEN_FOR_GENDER = 'dq-024';
+
+export class AssemblyRefused extends Error {
+  constructor(problems) {
+    super(`the assembler refuses this specification: ${problems.join('; ')}`);
+    this.problems = problems;
+  }
+}
+
+const refKey = (r) => `${r.id}@${r.version}`;
+
+function shuffle(list, seed) {
+  const rng = seededRandom(seed);
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rng.uniform() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/** Places one text (forms of a language) for a language. Returns `{ text }`, `{ branches, ... }` or `{ waiting }`. */
+function placeForms(forms, lang, spec) {
+  if (lang === 'en') return { text: forms['*/*'] };
+  const keys = Object.keys(forms);
+  if (keys.some((k) => !k.startsWith('*/'))) return { waiting: ['dq-007'], reason: 'a form varies by the respondent\'s gender, and no question asks it' };
+  if (keys.length === 1 && keys[0] === '*/*') return { text: forms['*/*'] };
+  const asked = spec.content.modules.supervisor_gender_question.asked_in.includes(lang);
+  const branches = {
+    male: { text: forms['*/m'] },
+    female: { text: forms['*/f'] },
+    ...Object.fromEntries(GENDER_OPEN.map((a) => [a, { waiting: [OPEN_FOR_GENDER] }])),
+  };
+  return { branches, ...(asked ? {} : { selection: { waiting: [OPEN_FOR_GENDER], reason: `the supervisor-gender question is not asked in ${lang}` } }) };
+}
+
+function placeEntry(entry, lang, spec) {
+  const c = entry.content;
+  const base = { entry: { id: entry.id, version: entry.version }, source: c.source, kind: c.kind, ...(c.facet ? { facet: c.facet } : {}), provisional: entry.provisional, open_decisions: c.open_decisions };
+  const t = c.texts[lang];
+  if (lang === 'en') {
+    return { ...base, text: c.texts.en.text, ...(Object.keys(c.texts.en.options).length ? { options: Object.fromEntries(Object.entries(c.texts.en.options).map(([k, v]) => [k, { text: v }])) } : {}) };
+  }
+  if (t.waiting) return { ...base, waiting: c.open_decisions.filter((d) => d !== 'dq-037'), reason: t.waiting.join('; ') };
+  const placed = placeForms(t.forms, lang, spec);
+  const options = t.options && Object.keys(t.options).length ? Object.fromEntries(Object.entries(t.options).map(([k, f]) => [k, placeForms(f, lang, spec)])) : undefined;
+  return { ...base, ...placed, ...(options ? { options } : {}), depends_on: t.depends_on };
+}
+
+/** Places an admitted entry; a waiting one shows no text in the languages it waits in. */
+function placeAdmitted(entry, lang, spec, status) {
+  const p = placeEntry(entry, lang, spec);
+  if (status.get(entry.id) !== 'waiting') return p;
+  const pending = entry.content.open_decisions.filter((d) => d !== 'dq-037');
+  if (lang === 'en') return { ...p, waiting_in_other_languages: pending };
+  const { text, branches, selection, options, ...rest } = p;
+  return { ...rest, waiting: pending, reason: `the unit is ${entry.content.source_status}; its translation waits on people` };
+}
+
+function waitingIn(node, acc = new Set()) {
+  if (Array.isArray(node)) node.forEach((n) => waitingIn(n, acc));
+  else if (node && typeof node === 'object') {
+    if (Array.isArray(node.waiting)) node.waiting.forEach((w) => acc.add(w));
+    for (const [k, v] of Object.entries(node)) if (k !== 'waiting' && k !== 'open_decisions') waitingIn(v, acc);
+  }
+  return acc;
+}
+
+/**
+ * Assembles a bundle. `catalog.get(id, version)` reads a catalog entry.
+ * `cards` maps a card entry ref key to the entry (for published scales).
+ * Returns `{ bundle, rendered: { <lang>: text } }` or throws AssemblyRefused.
+ */
+export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 } = {}) {
+  const s = spec.content;
+  const problems = [];
+  const allowed = ALLOWED[s.purpose];
+  if (!allowed) throw new AssemblyRefused([`unknown purpose ${s.purpose}`]);
+  const need = ORDER.indexOf(allowed);
+  const get = (ref, what) => {
+    const e = catalog.get(ref.id, ref.version);
+    if (!e) problems.push(`${what} ${refKey(ref)} is not in the catalog`);
+    else if (e.status === 'deprecated') problems.push(`${what} ${refKey(ref)} is deprecated`);
+    return e;
+  };
+  const admit = (entry) => {
+    const status = entry.content.source_status;
+    const at = ORDER.indexOf(status);
+    if (at >= need) return 'ok';
+    const personal = entry.content.open_decisions.filter((d) => d !== 'dq-037');
+    if (at === need - 1 && personal.length > 0) return 'waiting';
+    problems.push(`${entry.content.source.id}@${entry.content.source.version} is ${status}; a ${s.purpose} bundle needs ${allowed}${at === need - 1 ? ' and no person\'s decision is pending on it' : ''}`);
+    return 'refused';
+  };
+
+  const questions = s.questions.map((q) => ({ q, entry: get(q.entry, 'question') }));
+  const gender = get(s.modules.supervisor_gender_question.entry, 'supervisor-gender question');
+  const forms = s.forms.map((f) => ({ f, form: get(f.entry, 'form'), instruction: f.instruction ? get(f.instruction, 'instruction') : null }));
+  const members = forms.map(({ f, form }) => (form ? form.content.items.map((i) => ({ i, entry: get(i.entry, 'item') })) : []));
+  for (const p of s.published_scales) {
+    const card = get(p.card, 'card');
+    if (card && !(card.content.licence.commercial_use === 'free' && card.content.licence.permission_required === 'false')) problems.push(`${refKey(p.card)}: its licence (${card.content.licence.commercial_use}, permission ${card.content.licence.permission_required}) does not cover the bundle without the owner`);
+    if (!p.rights_decision) problems.push(`${refKey(p.card)}: no owner's rights decision (rights questions are the owner's)`);
+  }
+  if (problems.length) throw new AssemblyRefused(problems);
+
+  const status = new Map();
+  for (const { entry } of [...questions, ...members.flat(), ...forms.filter((x) => x.instruction).map((x) => ({ entry: x.instruction }))]) status.set(entry.id, admit(entry));
+  if (gender && !questions.some(({ entry }) => entry.id === gender.id)) problems.push('the supervisor-gender question module names a question the bundle does not ask');
+  if (problems.length) throw new AssemblyRefused(problems);
+
+  const languages = {};
+  const rendered = {};
+  for (const lang of s.languages) {
+    const blocks = [];
+    blocks.push({ id: 'consent', kind: 'consent', ...(s.consent.text ? { text: s.consent.text } : { waiting: s.consent.waiting, reason: 'no consent text exists; it is not an agent\'s text to write' }) });
+    const qUnits = questions.filter(({ q }) => !q.languages || q.languages.includes(lang))
+      .filter(({ entry }) => entry.id !== gender.id || s.modules.supervisor_gender_question.asked_in.includes(lang))
+      .map(({ entry }) => placeAdmitted(entry, lang, spec, status));
+    blocks.push({ id: 'questions', kind: 'questions', units: qUnits });
+    forms.forEach(({ f, form, instruction }, k) => {
+      const order = f.order === 'seeded' ? shuffle(members[k], `${s.seed}|${refKey(f.entry)}`) : members[k];
+      const units = order.map(({ entry }) => placeAdmitted(entry, lang, spec, status));
+      const rf = form.content.response_format;
+      blocks.push({
+        id: `scale-${form.content.construct}`,
+        kind: 'scale',
+        form: { id: form.id, version: form.version },
+        ...(instruction ? { instruction: placeAdmitted(instruction, lang, spec, status) } : {}),
+        response: { anchors: rf.anchors[lang].map((a) => placeForms(a, lang, spec)), not_needed: placeForms(rf.not_needed[lang], lang, spec), not_needed_on: rf.offered_on_facets, open_decisions: rf.open_decisions },
+        units,
+      });
+    });
+    if (s.client_block) {
+      blocks.push({ id: 'client', kind: 'client', title: s.client_block.title, statement: 'The client\'s own questions: not reviewed, translated or validated by the pipeline.', units: s.client_block.questions.map((q) => (lang === 'en' ? { id: q.id, text: q.text_en } : { id: q.id, waiting: [], reason: 'not translated by the pipeline (not commissioned)' })) });
+    }
+    languages[lang] = { blocks };
+    rendered[lang] = render(lang, blocks, s);
+  }
+  const waiting = [...waitingIn(languages)].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+  const itemCount = members.flat().length;
+  const questionCount = questions.length + forms.filter((x) => x.instruction).length + (s.client_block?.questions.length ?? 0);
+  const minutes = Math.round(((itemCount * s.seconds_per_item + questionCount * s.seconds_per_question) / 60) * 10) / 10;
+  const bundle = {
+    id,
+    version,
+    schema: 'bundle@1',
+    produced_by: { role: 'assembler', skill: 'bundle-assembly@draft' },
+    inputs: [{ id: spec.id, version: spec.version }, ...[...new Set([...questions.map((x) => x.entry), ...forms.map((x) => x.form), ...forms.filter((x) => x.instruction).map((x) => x.instruction), ...members.flat().map((x) => x.entry)].map((e) => refKey(e)))].sort().map((k) => ({ id: k.split('@')[0], version: Number(k.split('@')[1]) }))],
+    produced_at: spec.produced_at,
+    status: 'draft',
+    provisional: true,
+    content: {
+      spec: { id: spec.id, version: spec.version },
+      purpose: s.purpose,
+      statement: `Draft ${s.purpose} bundle assembled from catalog drafts. Every text is provisional; nothing here has passed cognitive interviews or a pilot, and the bundle is not to be given to anyone while it waits on people.`,
+      fieldable: waiting.length === 0,
+      waiting_on: waiting,
+      languages,
+      estimate: { items: itemCount, questions: questionCount, minutes, target_minutes: s.target_minutes, within_target: minutes <= s.target_minutes },
+    },
+  };
+  return { bundle, rendered };
+}
+
+function renderPlaced(u) {
+  if (u.waiting) return `WAITING (${u.waiting.join(', ') || 'see reason'})${u.reason ? `: ${u.reason}` : ''}`;
+  if (u.text !== undefined) return u.text;
+  if (u.branches) {
+    const sel = u.selection ? `[form selection WAITING (${u.selection.waiting.join(', ')}): ${u.selection.reason}] ` : '';
+    return `${sel}${Object.entries(u.branches).map(([a, b]) => `[supervisor ${a}] ${b.text ?? `WAITING (${b.waiting.join(', ')})`}`).join(' / ')}`;
+  }
+  return '';
+}
+
+/** A plain rendering for people to read; derived from the bundle only, so it is as deterministic as the bundle. */
+export function render(lang, blocks, spec) {
+  const lines = [`# Questionnaire (${spec.purpose}, ${lang}) - DRAFT, provisional, not for respondents`, ''];
+  for (const b of blocks) {
+    lines.push(`## ${b.kind}${b.title ? `: ${b.title}` : ''}`, '');
+    if (b.kind === 'consent') lines.push(renderPlaced(b), '');
+    if (b.statement) lines.push(b.statement, '');
+    if (b.instruction) lines.push(`Instruction: ${renderPlaced(b.instruction)}`, '');
+    if (b.response) lines.push(`Answers: ${b.response.anchors.map(renderPlaced).join(' | ')}; not needed (${b.response.not_needed_on.join(', ')}): ${renderPlaced(b.response.not_needed)}`, '');
+    (b.units ?? []).forEach((u, i) => {
+      const pending = (u.open_decisions ?? []).filter((d) => d !== 'dq-037' && !(u.waiting ?? []).includes(d));
+      lines.push(`${i + 1}. ${renderPlaced(u)}${u.source ? `  <${u.source.id}@${u.source.version}>` : ''}${pending.length ? `  [provisional; pending: ${pending.join(', ')}]` : ''}`);
+      if (u.options) for (const [k, o] of Object.entries(u.options)) lines.push(`   - ${k}: ${renderPlaced(o)}`);
+      if (u.waiting_in_other_languages) lines.push(`   (waiting in other languages: ${u.waiting_in_other_languages.join(', ')})`);
+    });
+    lines.push('');
+  }
+  return `${lines.join('\n').trimEnd()}\n`;
+}

@@ -251,6 +251,38 @@ function scoringFromSpec(spec) {
 }
 
 /**
+ * The response scale of the construct's items: the English anchors and the
+ * not-needed option from the first translation packet (drafted from the
+ * specification), and their Hebrew and Russian versions from that packet's
+ * decisions, with the queue entries that name those decisions.
+ */
+function responseFormat(run, queue, spec, members) {
+  const types = [...new Set(members.map((u) => u.content.response_type))];
+  if (types.length !== 1) throw new Error(`the form's items do not share one response type: ${types.join(', ')}`);
+  const packet = run.of('translation-packet@1').find((p) => p.content.construct_spec.id === spec.id && p.content.units.some((u) => u.kind === 'anchor'));
+  if (!packet) throw new Error(`no translation packet with the anchors of ${spec.id}`);
+  const anchors = packet.content.units.filter((u) => u.kind === 'anchor').sort((a, b) => a.id.localeCompare(b.id));
+  const notNeeded = packet.content.units.find((u) => u.kind === 'not-needed');
+  const decisions = Object.fromEntries(['he', 'ru'].map((l) => [l, run.of('translation-decision@1').find((d) => d.content.language === l && d.inputs.some((r) => r.id === packet.id))]));
+  const final = (l, unitId) => {
+    const u = decisions[l]?.content.units.find((x) => x.unit === unitId);
+    if (!u) throw new Error(`${l}: no decided version of ${unitId}`);
+    return u.final;
+  };
+  const sources = [{ id: packet.id, version: packet.version }, ...['he', 'ru'].map((l) => ({ id: decisions[l].id, version: decisions[l].version }))];
+  const ids = new Set();
+  for (const s of sources.slice(1)) for (const e of queue) if (mentions(e.text, s.id)) ids.add(e.id);
+  return {
+    type: types[0],
+    anchors: { en: anchors.map((a) => ({ '*/*': a.text_en })), he: anchors.map((a) => final('he', a.id)), ru: anchors.map((a) => final('ru', a.id)) },
+    not_needed: { en: { '*/*': notNeeded.text_en }, he: final('he', notNeeded.id), ru: final('ru', notNeeded.id) },
+    offered_on_facets: [...new Set(packet.content.units.filter((u) => u.kind === 'item' && u.offers_not_needed).map((u) => u.facet))].sort(),
+    sources,
+    open_decisions: [...ids].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3))),
+  };
+}
+
+/**
  * Builds or updates the catalog. Returns a report of every entry's action.
  * `at` is the timestamp of this build.
  */
@@ -288,6 +320,7 @@ export function buildCatalog({ catalogDir, runDir, runLabel, cardsDir, queueFile
         const e = entries.get(u.id);
         return { entry: { id: e.id, version: e.version }, source: { id: u.id, version: u.version }, facet: u.content.facet, source_status: u.status };
       }),
+      response_format: responseFormat(run, queue, spec, members),
       scoring: { rules: scoringFromSpec(spec), source: { id: spec.id, version: spec.version } },
       open_decisions: [...new Set(members.flatMap((u) => entries.get(u.id).content.open_decisions))].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3))),
       licence: LICENCE,

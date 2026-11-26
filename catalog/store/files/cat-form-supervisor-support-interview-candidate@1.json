@@ -332,6 +332,95 @@
         "source_status": "translated"
       }
     ],
+    "response_format": {
+      "type": "frequency",
+      "anchors": {
+        "en": [
+          {
+            "*/*": "Never"
+          },
+          {
+            "*/*": "Rarely"
+          },
+          {
+            "*/*": "Sometimes"
+          },
+          {
+            "*/*": "Often"
+          },
+          {
+            "*/*": "Always"
+          }
+        ],
+        "he": [
+          {
+            "*/*": "אף פעם"
+          },
+          {
+            "*/*": "לעיתים רחוקות"
+          },
+          {
+            "*/*": "לפעמים"
+          },
+          {
+            "*/*": "לעיתים קרובות"
+          },
+          {
+            "*/*": "תמיד"
+          }
+        ],
+        "ru": [
+          {
+            "*/*": "Никогда"
+          },
+          {
+            "*/*": "Редко"
+          },
+          {
+            "*/*": "Иногда"
+          },
+          {
+            "*/*": "Часто"
+          },
+          {
+            "*/*": "Всегда"
+          }
+        ]
+      },
+      "not_needed": {
+        "en": {
+          "*/*": "I did not need this / there was no occasion"
+        },
+        "he": {
+          "*/*": "לא נזקקתי לכך / לא התעורר מקרה כזה"
+        },
+        "ru": {
+          "*/*": "Мне это не требовалось / не было повода"
+        }
+      },
+      "offered_on_facets": [
+        "emotional",
+        "informational",
+        "instrumental"
+      ],
+      "sources": [
+        {
+          "id": "tpacket-supervisor-support",
+          "version": 1
+        },
+        {
+          "id": "translation-decision-supervisor-support-he",
+          "version": 1
+        },
+        {
+          "id": "translation-decision-supervisor-support-ru",
+          "version": 1
+        }
+      ],
+      "open_decisions": [
+        "dq-021"
+      ]
+    },
     "scoring": {
       "rules": [
         "Scores are the mean of answered items; not-needed answers are missing by design and not at random, and their treatment, the minimum answered items (proposed: three quarters of the items for the total; three per facet if facet scores are admitted after the pilot) and the rule for items or facets with a high not-needed rate are fixed in the pilot protocol.",

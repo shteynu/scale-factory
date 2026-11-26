@@ -1,0 +1,110 @@
+{
+  "id": "bundle-spec-supervisor-support-interview-1",
+  "version": 1,
+  "schema": "bundle-spec@1",
+  "produced_by": {
+    "role": "implementer",
+    "skill": "bundle-assembly@draft"
+  },
+  "inputs": [
+    {
+      "id": "cat-form-supervisor-support-interview-candidate",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-screening",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-gender",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-role",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-tenure",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-instruction",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T17:00:00Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "purpose": "interview",
+    "languages": [
+      "en",
+      "he",
+      "ru"
+    ],
+    "consent": {
+      "text": null,
+      "waiting": [
+        "dq-038"
+      ]
+    },
+    "questions": [
+      {
+        "entry": {
+          "id": "cat-ss-q-screening",
+          "version": 1
+        }
+      },
+      {
+        "entry": {
+          "id": "cat-ss-q-gender",
+          "version": 1
+        }
+      },
+      {
+        "entry": {
+          "id": "cat-ss-q-role",
+          "version": 1
+        }
+      },
+      {
+        "entry": {
+          "id": "cat-ss-q-tenure",
+          "version": 1
+        }
+      }
+    ],
+    "forms": [
+      {
+        "entry": {
+          "id": "cat-form-supervisor-support-interview-candidate",
+          "version": 1
+        },
+        "order": "seeded",
+        "instruction": {
+          "id": "cat-ss-q-instruction",
+          "version": 1
+        }
+      }
+    ],
+    "modules": {
+      "supervisor_gender_question": {
+        "entry": {
+          "id": "cat-ss-q-gender",
+          "version": 1
+        },
+        "asked_in": [
+          "he"
+        ],
+        "note": "Order and languages from the questions' own routing: screening, then gender (Hebrew only, dq-007 provisional), role, tenure, the instruction and the items. Whether Russian asks it waits on dq-024."
+      }
+    },
+    "client_block": null,
+    "published_scales": [],
+    "seed": "supervisor-support-interview-1",
+    "target_minutes": 8,
+    "seconds_per_item": 8,
+    "seconds_per_question": 10,
+    "note": "Cognitive-interview draft (ADR-003 adds the interview purpose; bundle-assembly, provisional). seconds_per_item and seconds_per_question are the specification author's assumptions, not measured; target_minutes likewise."
+  }
+}
