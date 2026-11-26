@@ -1,0 +1,162 @@
+# Decision queue: everything waiting for a person. Format: agent-skills
+# human-gates/references/decision-record.md. When decided, the entry's
+# status becomes `decided` and a log entry is added to decisions/log.yaml.
+
+- id: dq-001
+  kind: choose
+  question: How does this project pin the universal kit (skills plan, open decision 2)?
+  options:
+    - {id: submodule, summary: Git submodule at .agents/skills/shared, consequence: Exact commit pinned; clone needs --recurse-submodules and access to the private kit}
+    - {id: copy, summary: Copy with a checksum, consequence: No submodule step; a gate must compare the copy to the source}
+  evidence: [docs/scale-factory-research-2026-11-26/skills-plan.md]
+  recommendation: {option: submodule, by: setup session, rationale: Pins exactly and keeps one source; the project gate already checks the pin}
+  provisional_choice: submodule
+  affects: [.agents/skills/shared, scale-factory-binding]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-002
+  kind: choose
+  question: Who owns the universal kit once more than one project uses it (open decision 3)?
+  options:
+    - {id: owner, summary: The current owner, consequence: One approver for U and E}
+    - {id: rotating, summary: Owner per layer or per consuming project, consequence: More reviewers, slower changes}
+  evidence: []
+  recommendation: {option: owner, by: setup session, rationale: Only one project exists now}
+  provisional_choice: owner
+  affects: []
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-003
+  kind: choose
+  question: Do item writers and the reviewer share one set of quality rules, or does the reviewer get a rubric the writers cannot see (open decision 4)?
+  options:
+    - {id: shared, summary: One rule set (item-quality-rules), consequence: Writers aim at what is checked; risk of writing to the test}
+    - {id: separate, summary: Hidden reviewer rubric, consequence: Independent check; writers get less guidance}
+  evidence: [docs/scale-factory-research-2026-11-26/skills-plan.md]
+  recommendation: {option: shared, by: skills plan, rationale: Clear standards make better first drafts; independence comes from blind review and separate models}
+  provisional_choice: shared
+  affects: [item-quality-rules, item-writing, item-review]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-004
+  kind: approve
+  question: Approve the retrieval contract (ADR-E9 draft) before the owner starts implementing the search (open decision 5)?
+  options:
+    - {id: approve, summary: Approve as drafted, consequence: Stub and contract tests can be built against it}
+    - {id: revise, summary: Resolve its four open questions first, consequence: Stub waits}
+  evidence: [docs/scale-factory-research-2026-11-26/adr-e9-retrieval-contract.md]
+  recommendation: {option: revise, by: setup session, rationale: Fragment ids, transport, implementation language and Hebrew quote length change the stub}
+  affects: [retrieval-corpus, construct-analysis]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-005
+  kind: admit
+  question: Is an agent methodologist panel acceptable where the instrument will be used (open decision 6)? For Israeli schools a responsible human researcher and Chief Scientist approval are probably required; clients and publications usually expect a human panel.
+  options:
+    - {id: check-first, summary: Verify requirements before the first pilot, consequence: Pilot date depends on the answer}
+    - {id: human-panel, summary: Plan a human expert panel for school pilots, consequence: Cost and time; agent panel stays as preparation}
+  evidence: [docs/scale-factory-research-2026-11-26/skills-plan.md]
+  recommendation: {option: check-first, by: skills plan, rationale: The requirement is not confirmed}
+  affects: [methodologist-panel, scale-factory-binding]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-006
+  kind: choose
+  question: Minimum group size below which no aggregate is shown.
+  options:
+    - {id: k5, summary: 5, consequence: More results visible; higher re-identification risk in small teams}
+    - {id: k10, summary: 10, consequence: Safer; small schools or teams see little}
+  evidence: [.agents/skills/shared/personal-data-handling/SKILL.md]
+  recommendation: {option: k10, by: setup session, rationale: Staff in one school or team are easy to single out}
+  affects: [psychometric-analysis, scale-factory-binding]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-007
+  kind: choose
+  question: Hebrew gender strategy for items and instructions.
+  options:
+    - {id: plural, summary: Plural address, consequence: Neutral; can sound like addressing a group}
+    - {id: paired, summary: Paired forms (masculine/feminine), consequence: Inclusive; longer and harder to read}
+    - {id: versions, summary: Separate versions by self-reported gender, consequence: Natural reading; two versions to translate, interview and test for invariance}
+  evidence: [.agents/skills/shared/multilingual-equivalence/references/language-notes.md]
+  recommendation: {option: versions, by: setup session, rationale: Each person reads natural Hebrew; the cost is extra translation and an invariance test. Not yet checked against Hebrew survey practice}
+  affects: [item-translation, item-quality-rules, scale-factory-binding]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-008
+  kind: approve
+  question: Russian address is formal вы throughout.
+  options:
+    - {id: vy, summary: Formal вы, consequence: Standard for workplace forms}
+    - {id: ty, summary: Informal ты, consequence: Friendlier; unusual in official surveys}
+  evidence: []
+  recommendation: {option: vy, by: setup session, rationale: Workplace survey register}
+  provisional_choice: vy
+  affects: [item-translation, scale-factory-binding]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-009
+  kind: choose
+  question: Which models serve which roles (writers, reviewer, panelists, personas, translators)?
+  options: []
+  evidence: [.agents/skills/scale-factory-binding/SKILL.md]
+  recommendation: {option: null, by: setup session, rationale: Needs the owner's model access and budget; the only fixed rule is that writer and reviewer differ}
+  affects: [scale-factory-binding]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-010
+  kind: approve
+  question: Panel calibration statistic and threshold.
+  options:
+    - {id: wkappa, summary: Weighted kappa on 1-4 relevance ratings, threshold to be set, consequence: Standard for ordinal ratings}
+  evidence: [.agents/skills/methodologist-panel/SKILL.md]
+  recommendation: {option: wkappa, by: setup session, rationale: Ratings are ordinal; the threshold is the owner's call with the human methodologist}
+  affects: [methodologist-panel]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-011
+  kind: choose
+  question: First constructs for the pilot branch.
+  options:
+    - {id: research, summary: Supervisor support first, then burnout and intention to leave, from the research already done, consequence: Uses existing cards and sources}
+  evidence: [docs/scale-factory-research-2026-11-26/skills-plan.md]
+  recommendation: {option: research, by: skills plan, rationale: Sources and cards already exist}
+  provisional_choice: research
+  affects: [construct-analysis]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-012
+  kind: approve
+  question: CI for this repository needs read access to the private kit submodule. Add a repository secret with a read-only token for shteynu/agent-skills, or make the kit public?
+  options:
+    - {id: secret, summary: Fine-grained token as a secret, consequence: CI can run the project gate}
+    - {id: public, summary: Make agent-skills public, consequence: No secret needed; the kit is visible to everyone}
+    - {id: local, summary: Keep gates local only, consequence: No CI}
+  evidence: []
+  recommendation: {option: secret, by: setup session, rationale: Keeps the kit private}
+  affects: [scripts/check-skills.mjs]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting

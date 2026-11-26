@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "shteynu": {
+      "source": {
+        "source": "github",
+        "repo": "shteynu/agent-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "agent-skills@shteynu": true
+  }
+}

@@ -1,0 +1,13 @@
+# Decision log: decisions people have made. Format: agent-skills
+# human-gates/references/decision-record.md. Entries are never edited;
+# a changed decision is a new entry.
+
+- id: dl-001
+  queue_entry: null
+  question: Where does the universal kit live (skills plan, open decision 1)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: The kit is its own repository (shteynu/agent-skills); this project has its own repository.
+  basis: The owner asked to put the universal skills in the skills repository, then to create a Git repository for this project and enable the universal and project skills there.
+  overrides_provisional: false
+  reopens: []

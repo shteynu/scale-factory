@@ -43,4 +43,5 @@ for noncommercial educational or research use, "no one is charging anyone a
 fee" — see [`cards/smbm.yaml`](cards/smbm.yaml), `license`. A free pilot fits
 those terms; charging a school does not, without the authors' written
 permission or a replacement scale. Recorded as item 27 of
-[`../open-decisions.md`](../open-decisions.md).
+`docs/open-decisions.md` in the Shalomut repository (`shalomut-map-demo`),
+which did not move with this folder.
