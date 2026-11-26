@@ -177,31 +177,34 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
 
 ## In progress
 
-- Phase check met in the real run, provisionally (701776c): the reworked
-  items whose units both panels agreed on are `translated` (among them
-  ss-appreciation-a1@4, b5@5, ss-emotional-a2@6, ss-informational-a2@6,
-  a5@4, ss-instrumental-a4@6, a5@4, b2@7), as are the instruction,
-  screening and tenure questions. People's decisions only: the owner's two
-  re-run answers; every other step was code or a driver order.
-- Waiting for a person: the gender and role questions (split units, dq-029
-  Russian, dq-030 Hebrew); ss-emotional-b3 and -b4 (Russian split units,
-  dq-029). Applying a person's choice by code is dq-027.
-- Running: the five round-2 persona probes (haiku) and the six round-3
-  ratings (a4@5, a5@7). The round-3 reconcilers' source feedback put a4
-  and a5 at the rework cap (dq-031, dq-032).
-- The Hebrew subject-expert rating of round 2 was re-run on the owner's
-  answer with the fixed brief, with no refusal.
-- The driver test of round 2 ran on the live run and broke when the run
-  moved on; it now runs on the run as of 492a402 (65a7a01). Gate: 195
-  tests, 194 pass, 1 todo.
+- Nothing running. The run has converged (84312cf): no order, nothing
+  held, a rerun does nothing. Everything left waits on people.
+- Phase check met in the real run, provisionally (701776c, 5899d8f): the
+  reworked items whose units both panels agreed on are `translated`
+  (ss-appreciation-a1@4, a4@6, b5@5, ss-emotional-a2@6,
+  ss-informational-a2@6, a5@4, ss-instrumental-a4@6, a5@4, b2@7), and so
+  are the instruction, screening and tenure questions. The only people's
+  decisions were the owner's two re-run answers.
+- Waiting (driver report): dq-029 ×4 (Russian splits: the gender and role
+  questions, ss-emotional-b3, b4), dq-030 (Hebrew split on the role
+  options), dq-033 (Hebrew split on a5's tense), dq-025, dq-028, dq-031,
+  dq-032 (rework cap: b3, b5, a4, a5), dq-014 ×11, dq-018 ×3. dq-034
+  confirms the Russian round 3.
+- Persona flags not routed by code (dq-027): to the reconciler, Hebrew
+  רווחה (read as welfare services), לחץ (read as time pressure), Russian
+  «давал мне понять» (read as hinting only); to the writer, the
+  school-only role option for a hospital reader. Escalations: whether
+  workplaces outside schools and businesses are covered (owner); who the
+  immediate supervisor is for a newcomer (methodologist).
+- The driver test of round 2 runs on the run as of 492a402 (65a7a01).
+  Gate: 195 tests, 194 pass, 1 todo.
 
 ## Remaining
 
-1. Store the persona reports and the round-3 ratings (driver), apply.
-2. dq-027: if `build`, a person-side decision format the driver reads,
+1. dq-027: if `build`, a person-side decision format the driver reads,
    person transitions for the expert choice and the caps, routing of
    question remarks.
-3. A re-review of the second round of fixes (not done).
+2. A re-review of the second round of fixes (not done).
 
 ## Changed files
 
@@ -301,7 +304,7 @@ macOS, Node 22, zsh.
 
 ## Questions requiring an owner decision
 
-- dq-007, dq-008, dq-013, dq-016 to dq-032. The permission question on the
+- dq-007, dq-008, dq-013, dq-016 to dq-034. The permission question on the
   round-2 a translators is answered (re-run).
 - From the Russian reconciler, for dq-024: the Russian items carry male and
   female supervisor forms, but the routing note asks the gender question
@@ -309,6 +312,6 @@ macOS, Node 22, zsh.
 
 ## Next concrete step
 
-When the five persona probes and the six round-3 ratings have reported, run
-`node services/pipeline/run.mjs supervisor-support`, commit and push, and
-report. Everything after that waits for people (queue) or for dq-027.
+Nothing an agent can do moves the run. Next: the owner's answers in the
+queue, above all dq-027 (whether to build the code that applies a
+person's choice), then the re-review of the second round of fixes.
