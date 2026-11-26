@@ -72,14 +72,19 @@ function placeEntry(entry, lang, spec) {
   return { ...base, ...placed, ...(options ? { options } : {}), depends_on: t.depends_on };
 }
 
-/** Places an admitted entry; a waiting one shows no text in the languages it waits in. */
+/**
+ * Places an admitted entry. A waiting one (one status below what the purpose
+ * allows, a person's decision pending) shows no text in any language,
+ * English included: the step it waits for is a person's, and the bundle is
+ * not fieldable while it waits.
+ */
 function placeAdmitted(entry, lang, spec, status) {
   const p = placeEntry(entry, lang, spec);
   if (status.get(entry.id) !== 'waiting') return p;
   const pending = entry.content.open_decisions.filter((d) => d !== 'dq-038');
-  if (lang === 'en') return { ...p, waiting_in_other_languages: pending };
-  const { text, branches, selection, options, ...rest } = p;
-  return { ...rest, waiting: pending, reason: `the unit is ${entry.content.source_status}; its translation waits on people` };
+  const { text, branches, selection, options, waiting, reason, ...rest } = p;
+  const s = spec.content;
+  return { ...rest, waiting: pending, reason: `the unit is ${entry.content.source_status}; a ${s.purpose} bundle needs ${ALLOWED[s.purpose]}, and the step there waits on people` };
 }
 
 function waitingIn(node, acc = new Set()) {
@@ -92,11 +97,14 @@ function waitingIn(node, acc = new Set()) {
 }
 
 /**
- * Assembles a bundle. `catalog.get(id, version)` reads a catalog entry.
- * `cards` maps a card entry ref key to the entry (for published scales).
+ * Assembles a bundle. `catalog.get(id, version)` reads a catalog entry and
+ * `catalog.latest(id)` its newest version (a pinned version whose later
+ * version is rejected or deprecated is refused). `decisions` is the decision
+ * log as a map (services/pipeline/decisions.mjs): a published scale needs the
+ * owner's decision in it. The bundle's version is the specification's.
  * Returns `{ bundle, rendered: { <lang>: text } }` or throws AssemblyRefused.
  */
-export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 } = {}) {
+export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = spec.version, decisions = null } = {}) {
   const s = spec.content;
   const problems = [];
   const allowed = ALLOWED[s.purpose];
@@ -106,6 +114,10 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 
     const e = catalog.get(ref.id, ref.version);
     if (!e) problems.push(`${what} ${refKey(ref)} is not in the catalog`);
     else if (e.status === 'deprecated') problems.push(`${what} ${refKey(ref)} is deprecated`);
+    else {
+      const newest = catalog.latest(ref.id);
+      if (newest && newest.version > e.version && (newest.status === 'deprecated' || newest.content.source_status === 'rejected')) problems.push(`${what} ${refKey(ref)}: its later version ${refKey(newest)} is ${newest.status === 'deprecated' ? 'deprecated' : 'rejected'}`);
+    }
     return e;
   };
   const admit = (entry) => {
@@ -126,6 +138,8 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 
     const card = get(p.card, 'card');
     if (card && !(card.content.licence.commercial_use === 'free' && card.content.licence.permission_required === 'false')) problems.push(`${refKey(p.card)}: its licence (${card.content.licence.commercial_use}, permission ${card.content.licence.permission_required}) does not cover the bundle without the owner`);
     if (!p.rights_decision) problems.push(`${refKey(p.card)}: no owner's rights decision (rights questions are the owner's)`);
+    else if (!decisions) problems.push(`${refKey(p.card)}: the decision log was not given, so the rights decision ${p.rights_decision} cannot be checked`);
+    else if (decisions.get(p.rights_decision)?.decided_by !== 'owner') problems.push(`${refKey(p.card)}: ${p.rights_decision} is not the owner's decision in the log`);
   }
   if (problems.length) throw new AssemblyRefused(problems);
 
@@ -136,9 +150,11 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 
 
   const languages = {};
   const rendered = {};
+  const notFieldable = new Set();
   for (const lang of s.languages) {
     const blocks = [];
     blocks.push({ id: 'consent', kind: 'consent', ...(s.consent.text ? { text: s.consent.text } : { waiting: s.consent.waiting, reason: 'no consent text exists; it is not an agent\'s text to write' }) });
+    if (!s.consent.text) notFieldable.add(s.consent.waiting.length ? 'no consent text' : 'no consent text, and no decision named that would give one');
     const qUnits = questions.filter(({ q }) => !q.languages || q.languages.includes(lang))
       .filter(({ entry }) => entry.id !== gender.id || s.modules.supervisor_gender_question.asked_in.includes(lang))
       .map(({ entry }) => placeAdmitted(entry, lang, spec, status));
@@ -156,8 +172,13 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 
         units,
       });
     });
+    for (const p of s.published_scales) {
+      blocks.push({ id: `published-${p.card.id}`, kind: 'published', card: p.card, rights_decision: p.rights_decision, waiting: [], reason: 'the catalog holds no item texts of a published scale; they are placed from the licensed source by a person' });
+      notFieldable.add(`the items of ${refKey(p.card)} are not placed`);
+    }
     if (s.client_block) {
       blocks.push({ id: 'client', kind: 'client', title: s.client_block.title, statement: 'The client\'s own questions: not reviewed, translated or validated by the pipeline.', units: s.client_block.questions.map((q) => (lang === 'en' ? { id: q.id, text: q.text_en } : { id: q.id, waiting: [], reason: 'not translated by the pipeline (not commissioned)' })) });
+      if (lang !== 'en') notFieldable.add(`the client's questions have no ${lang} text`);
     }
     languages[lang] = { blocks };
     rendered[lang] = render(lang, blocks, s);
@@ -171,7 +192,7 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 
     version,
     schema: 'bundle@1',
     produced_by: { role: 'assembler', skill: 'bundle-assembly@draft' },
-    inputs: [{ id: spec.id, version: spec.version }, ...[...new Set([...questions.map((x) => x.entry), ...forms.map((x) => x.form), ...forms.filter((x) => x.instruction).map((x) => x.instruction), ...members.flat().map((x) => x.entry)].map((e) => refKey(e)))].sort().map((k) => ({ id: k.split('@')[0], version: Number(k.split('@')[1]) }))],
+    inputs: [{ id: spec.id, version: spec.version }, ...[...new Set([...questions.map((x) => x.entry), ...forms.map((x) => x.form), ...forms.filter((x) => x.instruction).map((x) => x.instruction), ...members.flat().map((x) => x.entry), ...s.published_scales.map((p) => p.card)].map((e) => refKey(e)))].sort().map((k) => ({ id: k.split('@')[0], version: Number(k.split('@')[1]) }))],
     produced_at: spec.produced_at,
     status: 'draft',
     provisional: true,
@@ -179,8 +200,9 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 
       spec: { id: spec.id, version: spec.version },
       purpose: s.purpose,
       statement: `Draft ${s.purpose} bundle assembled from catalog drafts. Every text is provisional; nothing here has passed cognitive interviews or a pilot, and the bundle is not to be given to anyone while it waits on people.`,
-      fieldable: waiting.length === 0,
+      fieldable: waiting.length === 0 && notFieldable.size === 0,
       waiting_on: waiting,
+      not_fieldable_because: [...notFieldable].sort(),
       languages,
       estimate: { items: itemCount, questions: questionCount, minutes, target_minutes: s.target_minutes, within_target: minutes <= s.target_minutes },
     },
@@ -211,7 +233,6 @@ export function render(lang, blocks, spec) {
       const pending = (u.open_decisions ?? []).filter((d) => d !== 'dq-038' && !(u.waiting ?? []).includes(d));
       lines.push(`${i + 1}. ${renderPlaced(u)}${u.source ? `  <${u.source.id}@${u.source.version}>` : ''}${pending.length ? `  [provisional; pending: ${pending.join(', ')}]` : ''}`);
       if (u.options) for (const [k, o] of Object.entries(u.options)) lines.push(`   - ${k}: ${renderPlaced(o)}`);
-      if (u.waiting_in_other_languages) lines.push(`   (waiting in other languages: ${u.waiting_in_other_languages.join(', ')})`);
     });
     lines.push('');
   }

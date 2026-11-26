@@ -10,8 +10,8 @@ WAITING (dq-039): no consent text exists; it is not an agent's text to write
 1. האם יש מי שממונה עליך ישירות, כלומר אדם אחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה?  <ss-q-screening@5>  [provisional; pending: dq-008, dq-029, dq-030]
    - yes: כן
    - no: לא
-2. WAITING (dq-024, dq-029, dq-030): the unit is reviewed; its translation waits on people  <ss-q-gender@3>
-3. WAITING (dq-029, dq-030): the unit is reviewed; its translation waits on people  <ss-q-role@3>
+2. WAITING (dq-024, dq-029, dq-030): the unit is reviewed; a interview bundle needs translated, and the step there waits on people  <ss-q-gender@3>
+3. WAITING (dq-029, dq-030): the unit is reviewed; a interview bundle needs translated, and the step there waits on people  <ss-q-role@3>
 4. כמה זמן האדם הזה ממונה עליך?  <ss-q-tenure@4>  [provisional; pending: dq-007, dq-008, dq-029, dq-030]
    - under4w: פחות מ-4 שבועות
    - 4w3m: בין 4 שבועות ל-3 חודשים
@@ -24,12 +24,12 @@ Instruction: [supervisor male] השאלות שלהלן עוסקות בממונה
 Answers: אף פעם | לעיתים רחוקות | לפעמים | לעיתים קרובות | תמיד; not needed (emotional, informational, instrumental): לא נזקקתי לכך / לא התעורר מקרה כזה
 
 1. [supervisor male] כשהיה לי קשה בעבודה, הממונה שלי הראה שאכפת לו ממני. / [supervisor female] כשהיה לי קשה בעבודה, הממונה שלי הראתה שאכפת לה ממני. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-emotional-a4@3>  [provisional; pending: dq-007, dq-021]
-2. WAITING (dq-029, dq-030): the unit is reviewed; its translation waits on people  <ss-emotional-b3@4>
+2. WAITING (dq-029, dq-030): the unit is reviewed; a interview bundle needs translated, and the step there waits on people  <ss-emotional-b3@4>
 3. [supervisor male] הממונה שלי הודה לי על עבודה שעשיתי. / [supervisor female] הממונה שלי הודתה לי על עבודה שעשיתי. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-appreciation-b1@3>  [provisional; pending: dq-007, dq-021]
 4. [supervisor male] כשנזקקתי לכך, הממונה שלי התייחס ברצינות לבעיות שלי בעבודה. / [supervisor female] כשנזקקתי לכך, הממונה שלי התייחסה ברצינות לבעיות שלי בעבודה. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-emotional-a5@3>  [provisional; pending: dq-007, dq-021]
 5. [supervisor male] כשהיה חסר לי משהו שנזקקתי לו לעבודה שלי, הממונה שלי השיג אותו בשבילי. / [supervisor female] כשהיה חסר לי משהו שנזקקתי לו לעבודה שלי, הממונה שלי השיגה אותו בשבילי. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-instrumental-b3@3>  [provisional; pending: dq-007, dq-021]
 6. [supervisor male] כשלא היה לי ברור איך לבצע משימה, הממונה שלי הסביר לי. / [supervisor female] כשלא היה לי ברור איך לבצע משימה, הממונה שלי הסבירה לי. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-informational-b2@3>  [provisional; pending: dq-007, dq-021]
-7. WAITING (dq-021, dq-029, dq-030, dq-032, dq-033, dq-034): the unit is reviewed; its translation waits on people  <ss-appreciation-a5@7>
+7. WAITING (dq-021, dq-029, dq-030, dq-032, dq-033, dq-034): the unit is reviewed; a interview bundle needs translated, and the step there waits on people  <ss-appreciation-a5@7>
 8. [supervisor male] הממונה שלי הכיר במאמץ מעבר לרגיל שהשקעתי. / [supervisor female] הממונה שלי הכירה במאמץ מעבר לרגיל שהשקעתי. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-appreciation-b4@3>  [provisional; pending: dq-007, dq-021]
 9. [supervisor male] כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי. / [supervisor female] כשרציתי לדבר על קושי בעבודה, הממונה שלי מצאה זמן בשבילי. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-emotional-b5@3>  [provisional; pending: dq-007, dq-021]
 10. [supervisor male] כשנזקקתי למידע לצורך העבודה שלי, הממונה שלי נתן לי אותו. / [supervisor female] כשנזקקתי למידע לצורך העבודה שלי, הממונה שלי נתנה לי אותו. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-informational-b1@3>  [provisional; pending: dq-007, dq-021]
@@ -45,6 +45,6 @@ Answers: אף פעם | לעיתים רחוקות | לפעמים | לעיתים �
 20. [supervisor male] כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיע לי על כך מספיק מוקדם כדי שאוכל להתכונן. / [supervisor female] כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיעה לי על כך מספיק מוקדם כדי שאוכל להתכונן. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-informational-a2@6>  [provisional; pending: dq-007, dq-021, dq-029, dq-030]
 21. [supervisor male] הממונה שלי אמר לי שהתרומה שלי בעלת ערך לעבודה שלנו. / [supervisor female] הממונה שלי אמרה לי שהתרומה שלי בעלת ערך לעבודה שלנו. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-appreciation-b5@5>  [provisional; pending: dq-007, dq-028, dq-029, dq-030]
 22. [supervisor male] כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקח על עצמו חלק ממנה. / [supervisor female] כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקחה על עצמה חלק ממנה. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-instrumental-b2@7>  [provisional; pending: dq-007, dq-021, dq-029, dq-030]
-23. WAITING (dq-029, dq-030): the unit is reviewed; its translation waits on people  <ss-emotional-b4@3>
+23. WAITING (dq-029, dq-030): the unit is reviewed; a interview bundle needs translated, and the step there waits on people  <ss-emotional-b4@3>
 24. [supervisor male] כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמר לי. / [supervisor female] כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמרה לי. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-informational-b5@3>  [provisional; pending: dq-007, dq-021]
 25. [supervisor male] הממונה שלי נתן לי לדעת שהוא מעריך את העבודה שלי. / [supervisor female] הממונה שלי נתנה לי לדעת שהיא מעריכה את העבודה שלי. / [supervisor other] WAITING (dq-024) / [supervisor nosay] WAITING (dq-024)  <ss-appreciation-a1@4>  [provisional; pending: dq-007, dq-029, dq-030]

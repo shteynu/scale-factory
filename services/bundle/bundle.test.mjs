@@ -88,11 +88,12 @@ test('bundle: units whose translation waits on people are waiting with their ent
   const form = catalog.get(spec.content.forms[0].entry.id, spec.content.forms[0].entry.version);
   const reviewed = form.content.items.filter((i) => i.source_status === 'reviewed').map((i) => i.source.id).sort();
   assert.ok(reviewed.length >= 1);
-  for (const lang of ['he', 'ru']) {
+  for (const lang of ['en', 'he', 'ru']) {
     const waiting = scale(lang).units.filter((u) => u.waiting).map((u) => u.source.id).sort();
     assert.deepEqual(waiting, reviewed, lang);
+    // A waiting unit shows no text in any language, English included (E3 blocking finding 1).
+    for (const u of scale(lang).units.filter((x) => reviewed.includes(x.source.id))) assert.ok(u.text === undefined && !u.branches && u.waiting.length > 0, lang);
   }
-  for (const u of scale('en').units.filter((x) => reviewed.includes(x.source.id))) assert.ok(u.text && u.waiting_in_other_languages.length > 0);
   assert.equal(bundle.content.fieldable, false);
   for (const dq of ['dq-024', 'dq-039']) assert.ok(bundle.content.waiting_on.includes(dq), dq);
   assert.equal(bundle.status, 'draft');
@@ -114,6 +115,26 @@ test('bundle: a published scale needs a covering licence and the owner\'s rights
     .map((f) => JSON.parse(fs.readFileSync(path.join(root, 'catalog/store/files', f), 'utf8'))).find((c) => c.content.licence.commercial_use !== 'free');
   assert.ok(restricted, 'some card is not free for commercial use');
   assert.throws(() => assemble(withContent({ published_scales: [{ card: { id: restricted.id, version: restricted.version }, rights_decision: 'dl-999' }] }), catalog), /does not cover/);
+  // A free card still needs the owner's decision in the log (E3 important; QA D10).
+  const free = fs.readdirSync(path.join(root, 'catalog/store/files')).filter((f) => f.startsWith('cat-card-'))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(root, 'catalog/store/files', f), 'utf8'))).find((c) => c.content.licence.commercial_use === 'free' && c.content.licence.permission_required === 'false');
+  if (free) {
+    const ps = { published_scales: [{ card: { id: free.id, version: free.version }, rights_decision: 'dl-999' }] };
+    assert.throws(() => assemble(withContent(ps), catalog), /decision log was not given/);
+    assert.throws(() => assemble(withContent(ps), catalog, { decisions: new Map([['dl-999', { decided_by: 'agent' }]]) }), /not the owner's decision/);
+    const b = assemble(withContent(ps), catalog, { decisions: new Map([['dl-999', { decided_by: 'owner' }]]) }).bundle;
+    assert.ok(b.inputs.some((r) => r.id === free.id), 'the card is in the bundle inputs');
+    assert.equal(b.content.fieldable, false);
+  }
+});
+
+test('bundle: a pinned entry whose later version is rejected is refused; the bundle version is the specification\'s', () => {
+  const form = catalog.get(spec.content.forms[0].entry.id, spec.content.forms[0].entry.version);
+  const pinned = catalog.get(form.content.items[0].entry.id, form.content.items[0].entry.version);
+  const later = { ...pinned, version: pinned.version + 1, content: { ...pinned.content, source_status: 'rejected' } };
+  const wrapped = { get: (id, v) => (id === later.id && v === later.version ? later : catalog.get(id, v)), latest: (id) => (id === later.id ? later : catalog.latest(id)) };
+  assert.throws(() => assemble(spec, wrapped), /later version .* is rejected/);
+  assert.equal(assemble({ ...spec, version: 3 }, catalog).bundle.version, 3);
 });
 
 test('bundle: a client block comes after the scales, marked unvalidated, and changes nothing in them', () => {

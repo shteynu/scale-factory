@@ -23,6 +23,7 @@
             "statement",
             "fieldable",
             "waiting_on",
+            "not_fieldable_because",
             "languages",
             "estimate"
           ],
@@ -52,6 +53,14 @@
                 "pattern": "^dq-[0-9]+$"
               },
               "uniqueItems": true
+            },
+            "not_fieldable_because": {
+              "description": "Reasons the bundle is not fieldable that are not a queue entry: no consent text, untranslated client questions, items of a published scale not placed.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
             },
             "languages": {
               "type": "object"

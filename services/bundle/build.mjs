@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createCoordinator } from '../pipeline/coordinator.mjs';
+import { loadDecisionLog } from '../pipeline/decisions.mjs';
 import { createStore } from '../pipeline/store.mjs';
 import { assemble } from './assemble.mjs';
 
@@ -15,10 +16,10 @@ import { assemble } from './assemble.mjs';
  */
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-export function buildBundle(specFile, { catalogDir = path.join(root, 'catalog') } = {}) {
+export function buildBundle(specFile, { catalogDir = path.join(root, 'catalog'), logFile = path.join(root, 'decisions/log.yaml') } = {}) {
   const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
   const store = createStore(path.join(catalogDir, 'store'));
-  const { bundle, rendered } = assemble(spec, store);
+  const { bundle, rendered } = assemble(spec, store, { decisions: loadDecisionLog(logFile) });
   const co = createCoordinator({ dir: path.join(catalogDir, 'store'), definition: { name: 'bundle.1', transitions: [], steps: {} }, clock: () => spec.produced_at });
   co.intake(spec);
   co.intake(bundle);
@@ -30,5 +31,5 @@ export function buildBundle(specFile, { catalogDir = path.join(root, 'catalog') 
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { bundle, out } = buildBundle(path.resolve(process.argv[2]));
-  console.log(JSON.stringify({ bundle: `${bundle.id}@${bundle.version}`, fieldable: bundle.content.fieldable, waiting_on: bundle.content.waiting_on, estimate: bundle.content.estimate, rendered: path.relative(root, out) }, null, 2));
+  console.log(JSON.stringify({ bundle: `${bundle.id}@${bundle.version}`, fieldable: bundle.content.fieldable, waiting_on: bundle.content.waiting_on, not_fieldable_because: bundle.content.not_fieldable_because, estimate: bundle.content.estimate, rendered: path.relative(root, out) }, null, 2));
 }

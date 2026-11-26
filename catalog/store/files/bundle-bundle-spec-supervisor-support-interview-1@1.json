@@ -157,6 +157,9 @@
       "dq-034",
       "dq-039"
     ],
+    "not_fieldable_because": [
+      "no consent text"
+    ],
     "languages": {
       "en": {
         "blocks": [
@@ -215,31 +218,11 @@
                   "dq-030",
                   "dq-038"
                 ],
-                "text": "Which of these best describes your supervisor's role?",
-                "options": {
-                  "principal": {
-                    "text": "School principal or deputy principal"
-                  },
-                  "coordinator": {
-                    "text": "Coordinator"
-                  },
-                  "teacher": {
-                    "text": "Teacher"
-                  },
-                  "manager": {
-                    "text": "Manager or team leader"
-                  },
-                  "owner": {
-                    "text": "Business owner or senior executive"
-                  },
-                  "other": {
-                    "text": "Other (please specify)"
-                  }
-                },
-                "waiting_in_other_languages": [
+                "waiting": [
                   "dq-029",
                   "dq-030"
-                ]
+                ],
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -368,11 +351,11 @@
                   "dq-030",
                   "dq-038"
                 ],
-                "text": "My supervisor asked me whether anything at work was troubling me.",
-                "waiting_in_other_languages": [
+                "waiting": [
                   "dq-029",
                   "dq-030"
-                ]
+                ],
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -471,15 +454,15 @@
                   "dq-034",
                   "dq-038"
                 ],
-                "text": "My supervisor told me that my work was useful.",
-                "waiting_in_other_languages": [
+                "waiting": [
                   "dq-021",
                   "dq-029",
                   "dq-030",
                   "dq-032",
                   "dq-033",
                   "dq-034"
-                ]
+                ],
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -799,11 +782,11 @@
                   "dq-030",
                   "dq-038"
                 ],
-                "text": "My supervisor asked me whether my work was causing me stress.",
-                "waiting_in_other_languages": [
+                "waiting": [
                   "dq-029",
                   "dq-030"
-                ]
+                ],
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -912,7 +895,7 @@
                   "dq-029",
                   "dq-030"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -934,7 +917,7 @@
                   "dq-029",
                   "dq-030"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -1108,7 +1091,7 @@
                   "dq-029",
                   "dq-030"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -1295,7 +1278,7 @@
                   "dq-033",
                   "dq-034"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -1919,7 +1902,7 @@
                   "dq-029",
                   "dq-030"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -2068,7 +2051,7 @@
                   "dq-029",
                   "dq-030"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -2258,7 +2241,7 @@
                   "dq-029",
                   "dq-030"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -2469,7 +2452,7 @@
                   "dq-033",
                   "dq-034"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {
@@ -3183,7 +3166,7 @@
                   "dq-029",
                   "dq-030"
                 ],
-                "reason": "the unit is reviewed; its translation waits on people"
+                "reason": "the unit is reviewed; a interview bundle needs translated, and the step there waits on people"
               },
               {
                 "entry": {

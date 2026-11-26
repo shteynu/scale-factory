@@ -69,7 +69,8 @@ function cardEntry(id, { commercial = 'free', permission = 'false', status = 'dr
 
 const asCatalog = (entries) => {
   const m = new Map(entries.map((e) => [`${e.id}@${e.version}`, e]));
-  return { get: (id, version) => structuredClone(m.get(`${id}@${version}`) ?? null) };
+  const newest = (id) => [...m.values()].filter((e) => e.id === id).sort((a, b) => b.version - a.version)[0] ?? null;
+  return { get: (id, version) => structuredClone(m.get(`${id}@${version}`) ?? null), latest: (id) => structuredClone(newest(id)) };
 };
 const ref = (e) => ({ id: e.id, version: e.version });
 
@@ -242,8 +243,9 @@ test('bundle S1: for every purpose and every item status, the unit is placed, pl
             assert.ok(odds.every((u) => !u.waiting || /* a unit of an allowed status never waits as a whole */ u.text === undefined), label);
             assert.equal(odds.filter((u) => u.waiting).length, 0, label);
           } else {
-            assert.ok(odds[1].waiting.includes('dq-031') && odds[2].waiting.includes('dq-031'), `${label}: waits with its queue entry`);
-            assert.ok(odds[0].text, 'English is shown');
+            assert.ok(odds.every((u) => u.waiting.includes('dq-031')), `${label}: waits with its queue entry in every language`);
+            // Changed after E3 (blocking 1): a waiting unit shows no text in English either.
+            assert.ok(odds.every((u) => u.text === undefined), `${label}: no text while it waits`);
             assert.equal(bundle.content.fieldable, false, label);
             assert.ok(bundle.content.waiting_on.includes('dq-031'), label);
           }
@@ -298,7 +300,7 @@ test('bundle S6: published scales need a free, no-permission card, a decision, a
   const card = cardEntry('cat-card-free');
   const catalog = (extra) => asCatalog([...f.entries, ...extra]);
   const spec = (ps) => withContent(f.spec, { published_scales: ps });
-  assert.ok(assemble(spec([{ card: ref(card), rights_decision: 'dl-1' }]), catalog([card])).bundle, 'control: a free card with a decision is accepted');
+  assert.ok(assemble(spec([{ card: ref(card), rights_decision: 'dl-1' }]), catalog([card]), { decisions: new Map([['dl-1', { decided_by: 'owner' }]]) }).bundle, 'control: a free card with the owner\'s logged decision is accepted');
   for (const rights_decision of [null, undefined, '', 0]) assert.match(refused(spec([{ card: ref(card), rights_decision }]), catalog([card])).join(), /rights decision/, String(rights_decision));
   for (const [commercial, permission] of [['no', 'false'], ['free', 'true'], ['not stated on the card', 'not stated on the card'], ['unknown', 'unknown'], ['free', 'not stated on the card'], ['restricted', 'true']]) {
     assert.match(refused(spec([{ card: ref(cardEntry('cat-card-r', { commercial, permission })), rights_decision: 'dl-1' }]), catalog([cardEntry('cat-card-r', { commercial, permission })])).join(), /does not cover/, `${commercial}/${permission}`);
@@ -307,10 +309,13 @@ test('bundle S6: published scales need a free, no-permission card, a decision, a
   assert.match(refused(spec([{ card: { id: 'cat-card-none', version: 1 }, rights_decision: 'dl-1' }]), catalog([])).join(), /not in the catalog/);
 });
 
-test('bundle S7 (defect): a rights decision that is not in the owner\'s log does not open a published scale', { todo: 'defect D10: assemble() cannot check the decision (no decision log in its interface); published_scales [{card: free, rights_decision: "dl-does-not-exist"}] is accepted, so "the rights guard has passed it / rights questions are the owner\'s" rests on a string' }, () => {
+test('bundle S7 (D10, fixed): a rights decision that is not in the owner\'s log does not open a published scale', () => {
   const f = fixture();
   const card = cardEntry('cat-card-free');
-  assert.ok(refused(withContent(f.spec, { published_scales: [{ card: ref(card), rights_decision: 'dl-does-not-exist' }] }), asCatalog([...f.entries, card])), 'refused');
+  const spec = withContent(f.spec, { published_scales: [{ card: ref(card), rights_decision: 'dl-does-not-exist' }] });
+  assert.ok(refused(spec, asCatalog([...f.entries, card])), 'refused without a log');
+  const problems = (() => { try { assemble(spec, asCatalog([...f.entries, card]), { decisions: new Map([['dl-1', { decided_by: 'owner' }]]) }); return null; } catch (e) { return e.problems; } })();
+  assert.ok(problems?.some((p) => /not the owner's decision/.test(p)), 'refused with a log that lacks it');
 });
 
 // ===== Waiting and fieldable =====
@@ -371,15 +376,14 @@ test('bundle W3: a waiting unit shows no text in the language it waits in - noth
   const odd = itemEntry('odd', { status: 'reviewed', open: ['dq-038', 'dq-031'], he: null, ru: null, en: 'The English text.' });
   const form = formEntry('cat-form-qa', [...f.items, odd]);
   const { bundle, rendered } = assemble(f.spec, asCatalog([...f.entries.filter((e) => e.schema !== 'catalog-form@1'), odd, form]));
-  for (const lang of ['he', 'ru']) {
+  for (const lang of ['en', 'he', 'ru']) {
     const u = scaleOf(bundle, lang).units.find((x) => x.source.id === 'odd');
     assert.equal(u.text, undefined);
     assert.equal(u.branches, undefined);
     assert.deepEqual(u.waiting, ['dq-031']);
     assert.match(rendered[lang], /WAITING \(dq-031\)/);
-    assert.ok(!rendered[lang].includes('The English text.'), 'no English fallback in the Hebrew or Russian rendering');
+    assert.ok(!rendered[lang].includes('The English text.'), 'no text while the unit waits (changed after E3 blocking 1: English included)');
   }
-  assert.equal(scaleOf(bundle, 'en').units.find((x) => x.source.id === 'odd').text, 'The English text.');
 });
 
 test('bundle W4: the consent block carries the given text, or what it waits on - never a text written by the assembler', () => {
@@ -394,7 +398,7 @@ test('bundle W4: the consent block carries the given text, or what it waits on -
   }
 });
 
-test('bundle W5 (defect): consent with neither a text nor a waiting decision cannot make a fieldable bundle', { todo: 'defect D9a: consent {text: null, waiting: []} is accepted and the bundle is fieldable:true with no consent text at all (the block is "waiting" with an empty list, which waiting_on does not see)' }, () => {
+test('bundle W5 (D9a, fixed): consent with neither a text nor a waiting decision cannot make a fieldable bundle', () => {
   const f = fixture();
   const spec = withContent(f.spec, { consent: { text: null, waiting: [] } });
   const problems = refused(spec, f.catalog);
@@ -402,7 +406,7 @@ test('bundle W5 (defect): consent with neither a text nor a waiting decision can
   assert.equal(assemble(spec, f.catalog).bundle.content.fieldable, false);
 });
 
-test('bundle W6 (defect): a client block, whose questions are untranslated in Hebrew and Russian, makes the bundle not fieldable', { todo: 'defect D9b: with a client block {questions:[{id:"c1", text_en}]} the he and ru units are placed {waiting: [], reason: "not translated by the pipeline"} and waiting_on stays [], so a bundle with untranslated client questions in two of three languages reports fieldable:true' }, () => {
+test('bundle W6 (D9b, fixed): a client block, whose questions are untranslated in Hebrew and Russian, makes the bundle not fieldable', () => {
   const f = fixture();
   const spec = withContent(f.spec, { client_block: { title: 'Client', questions: [{ id: 'c1', text_en: 'Client question one?' }] } });
   const { bundle } = assemble(spec, f.catalog);
@@ -589,7 +593,7 @@ test('bundle F1: building twice into one catalog never overwrites the stored bun
   void first;
 });
 
-test('bundle F2 (defect): a new version of a specification can be built into a bundle next to the first one', { todo: 'defect D11: buildBundle() stores the bundle as bundle-<spec id>@1 whatever the specification\'s version, so a spec at version 2 (new seed or new catalog versions) collides with the first bundle and is refused as "already exists"; there is no way to build the second bundle of a specification (a change after use is "a new version")' }, () => {
+test('bundle F2 (D11, fixed): a new version of a specification can be built into a bundle next to the first one', () => {
   const dir = tmp();
   fs.cpSync(path.join(root, 'catalog/store'), path.join(dir, 'store'), { recursive: true });
   const spec = JSON.parse(fs.readFileSync(path.join(root, 'catalog/bundle-specs/bundle-spec-supervisor-support-interview-1.json'), 'utf8'));
