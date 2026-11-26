@@ -102,11 +102,33 @@ if a new folder pattern), `decisions/queue.yaml`.
 
 ## Completed
 
-- Task file.
+- Task file (5e3fb81).
+- ADR-003 proposed, dq-035 to dq-038 queued (b8df634).
+- Analysis service code, not yet under test or schema (this commit):
+  `services/analysis/numeric.mjs` (matrices, seeded RNG, chi-square),
+  `cfa.mjs` (ML CFA with means, multi-group configural/metric/scalar,
+  stepwise location of non-invariant loadings/intercepts),
+  `efa.mjs` (parallel analysis, PAF, varimax/promax),
+  `suppress.mjs` (primary + complementary suppression; dq-006 read from
+  the log, no default), `synthetic.mjs`, `analyze.mjs`; true model
+  `models/supervisor-support-1.json`; thresholds
+  `criteria/test-only.json` (status test_only; not the protocol's).
+- Scratch run (not a gate test yet), seed phase-5-recovery-1, k = 10 as a
+  test value: failing items exactly the three planted ones
+  (syn-informational-4 weak: loading .26, item-total .22;
+  syn-instrumental-2 intercept across languages; syn-emotional-3
+  intercept across the Hebrew supervisor-gender versions, and across
+  languages because Hebrew mixes both versions); pooled CFA CFI .9997,
+  RMSEA .003; omega .72 to .81; factor correlations within .05 of the
+  truth; he|other (6) suppressed with complements. Runtime about 3.3 s.
+  Note: parallel analysis suggests 3 factors, not 4 (so
+  `structure_differs_from_specification` is true); the four extracted
+  factors match the four facets. Decide in the test whether the
+  parallel-analysis count is part of the known answer.
 
 ## In progress
 
-- ADR-003 and the schemas.
+- Nothing running. Stopped at the usage limit after the analysis code.
 
 ## Remaining
 
@@ -159,4 +181,13 @@ None.
 
 ## Next concrete step
 
-Write ADR-003 (analysis, catalog, bundle) and the schema drafts.
+Write schemas `synthetic-model@1`, `dataset@1`, `analysis-criteria@1`,
+`analysis-output@1` (model_sample values may be the string `suppressed`),
+then `services/analysis/analysis.test.mjs`: recovery within stated
+tolerances (loadings from the partial-scalar model within .10, omega
+within .07 of `trueOmega`, factor correlations within .10, exact sets of
+flagged items computed from the model), suppression cases at k = 5 and
+10, refusals (persona report, pilot without dq-006 decision, pilot with
+test_only criteria), determinism. Store the phase-check output through a
+coordinator intake in `runs/synthetic-supervisor-support/store/`. Then
+catalog, bundle, skills/E5, E3/E4 (Remaining 3 to 7).
