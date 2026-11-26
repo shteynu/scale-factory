@@ -4,7 +4,7 @@ description: Project binding of the scale factory - who owns each human decision
 metadata:
   tree-code: P1
   depends-on: scale-domain-foundations, human-gates, orchestration, retrieval-corpus
-  kit-commit: 4460584
+  kit-commit: dc32fd9
 ---
 
 # Scale Factory Binding
@@ -37,6 +37,7 @@ without the owner present.
 | Architecture records, merges to `main` | approve | owner | no |
 | Send letters to rights holders | admit | owner sends; agents draft | no |
 | Rights questions | approve | owner | no |
+| Accept a new or changed project skill (development-factory `Skill gaps`) | approve | owner; domain skills are also reviewed by the human methodologist at audit | `open`, see `Values` |
 
 "Owner" is the project owner. The human methodologist has two one-time
 tasks, both at the end: calibration of the panel and audit of the final
@@ -92,6 +93,7 @@ calibration, no panel decision leaves provisional status.
 | Evaluation sets and baselines (E5 role sets, E9 quality set) | `evals/` |
 | Pipeline runs: analyst drafts, agent outputs, coordinator stores | `runs/` |
 | Run registers of autonomous runs, one file per run, written by the managing session (session-management `The run register`) | `docs/agent-tasks/runs/` (planned) |
+| Skill gap log, kept across runs (development-factory `Skill gaps`) | `docs/agent-tasks/skill-gaps.md` (planned) |
 | Rights-guard comparison set (published items quoted from the corpus) | `corpus/comparison/` |
 
 ## Models
@@ -112,6 +114,9 @@ concrete assignment is `open` (dq-009); a run's provisional assignment is
 | Pilot sample | hundreds per language; exact size set in the pilot protocol |
 | Worker sessions writing at once in an autonomous run | `open`; the kit default of two applies until the owner sets one |
 | Automatic turns without an owner message | the client's own limit; none set here |
+| Times a skill gap signal is seen before it is acted on | the kit default of two |
+| New skills started at once in a run | the kit default of one |
+| Provisional use of a new or changed project skill before it is accepted | `open`, asked of the owner on 2026-11-26; until answered, not allowed: a skill line waits for acceptance |
 
 ## Languages
 
@@ -147,6 +152,12 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   `session-management` (E10), in force from kit commit 4460584. Its
   register is `docs/agent-tasks/runs/<run-id>.md` (`Paths`); its limits
   are in `Values`.
+- Every substantial task first passes the kit's `development-factory`
+  (E11), in force from kit commit dc32fd9. It chooses the topology with
+  recorded reasons, staffs lines with skills and keeps the gap log
+  (`Paths`). Consent to multi-agent work is given (dl-002, dl-004). Its
+  thresholds are in `Values`; accepting a skill is in `Decisions and
+  owners`.
 - A worker goes step after step without waiting for the owner, and commits
   and pushes its branch after every step. Pushing covers branches only:
   merging to `main` and force-pushing are not covered.
