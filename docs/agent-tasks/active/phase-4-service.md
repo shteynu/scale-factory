@@ -136,12 +136,26 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   `question@1` units in draft. dq-024 added: routing of `other`/`nosay` on
   the supervisor-gender question (writer-q escalated; no provisional
   choice; bundle assembly waits on it, translation does not).
+- Run, review r2 (0489a25): 9 of 13 reworked items accepted (reviewed), 4
+  returned (all writer-b). Question review v1: screening accepted;
+  instruction, role, gender returned. Defect fixed: the rework round number
+  counted the writer's `-answer` ids, so writer-b's round-2 packet is named
+  `-r3` (store is append-only; the name stays); test added.
+- Question kind `referent-tenure` (a31143e): the question review found no
+  question for the specification's under-four-weeks flag; writer-q's
+  escalation answered by the coordinator (the flag is in the approved
+  specification, not a person's choice). Schemas, check, brief, tests,
+  ADR-002.
+- Run, round 3 (b5f849c): writer-b revised its 4 items (packet r3, rights
+  r3); question set v2 with five questions. Rebased onto the owner's merge
+  of PR #1 (kit pin 4460584, session-management) before pushing; no
+  conflict.
 
 ## In progress
 
 - Independent code review (E3, fable) and property tests from the
   specification (E4, sonnet), by subagents.
-- Run: review r2 of the 13 reworked items and the question review (opus
+- Run: review r3 (writer-b's 4 items) and question review v2 (opus
   subagents).
 
 ## Remaining
