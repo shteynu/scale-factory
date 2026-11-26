@@ -519,3 +519,17 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
+
+- id: dq-045
+  kind: choose
+  question: "Persona runs at medium, the writers at high. The persona's flags (return_to: writer) feed the writers' rework, and the kit rule says work that feeds other work never runs at lower effort than that work (session-management, Choosing the worker). dq-044's rationale said the pairs followed the rule; the code review found they did not cover this relation, nor two others now added (panelists over the reconciler, the analyst over the writers). Raise persona, or keep it as a recorded exception?"
+  options:
+    - {id: raise, summary: "Persona at high, with pairs persona not below writer-a, writer-b and writer-q", consequence: "Follows the kit rule; persona orders cost more, on the smallest model"}
+    - {id: keep, summary: "Persona stays at medium, recorded as an exception to the rule", consequence: "Cheaper persona orders; their flags feed the writers from lower effort"}
+  evidence: [runs/supervisor-support/models.json, services/pipeline/rework.mjs, services/pipeline/run.mjs, .agents/skills/shared/session-management/SKILL.md]
+  recommendation: {option: raise, by: pipeline-effort session, rationale: "The rule exists so that work feeding other work is not the weak link, and the persona already runs on the smallest model."}
+  provisional_choice: keep
+  affects: [runs/supervisor-support/models.json]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting

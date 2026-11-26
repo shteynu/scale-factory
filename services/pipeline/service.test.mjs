@@ -259,6 +259,12 @@ test('effort: every role at a level the client offers, judging work not below th
   assert.match(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'high' }, effort_not_below: [['reviewer', 'ghost']] }).join(), /effort_not_below names ghost/);
   assert.match(checkModels({ roles, effort_not_below: pair }).join(), /effort_not_below is set but effort is not/);
   assert.deepEqual(checkModels({ roles }), [], 'a file without effort stays valid');
+  assert.deepEqual(checkModels({ roles, effort: null }), [], 'null effort is no effort, not a crash');
+  assert.match(checkModels({ roles, effort: 'high' }).join(), /effort must be an object/);
+  assert.match(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'high' }, effort_not_below: [['reviewer', 'toString']] }).join(), /names toString, which has no effort/, 'inherited object keys are not roles');
+  assert.match(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'high' }, effort_not_below: ['reviewer'] }).join(), /pair "reviewer" is not \[role, role\]/);
+  assert.equal(effortOf({ roles, effort: null }, 'reviewer'), 'inherited');
+  assert.equal(effortOf({ roles, effort: {} }, 'toString'), 'inherited');
   assert.equal(effortOf({ roles }, 'reviewer'), 'inherited');
   assert.equal(effortOf({ roles, effort: { reviewer: 'high' } }, 'reviewer'), 'high');
 });

@@ -70,7 +70,10 @@ Option 1.
 - The model for each role comes from `runs/<construct>/models.json` (dq-009,
   provisional) and is written into the order; the driver refuses an
   assignment that gives two independent roles of one comparison the same
-  model where the file says they must differ.
+  model where the file says they must differ. The same file gives each role
+  an effort level (dq-044, dl-008), written into the order next to the
+  model; the driver refuses a level the client does not offer, or an
+  `effort_not_below` pair whose first role runs at lower effort.
 - State is recognized by content, not by command history: a translation of
   packet P by translator a in Hebrew is done when the store holds one.
 

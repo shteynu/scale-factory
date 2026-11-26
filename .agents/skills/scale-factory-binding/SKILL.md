@@ -109,7 +109,10 @@ the owner, dl-008); the driver writes it into each order next to the model and r
 level the client does not offer, or an `effort_not_below` pair in which the
 first role (one that judges or feeds the second's work) runs at lower effort.
 A run whose file sets no effort has its orders say `inherited`: the handing
-session's own effort.
+session's own effort. An order shows the assigned effort only; the session
+that hands it records the model and effort the client actually applied in
+its run register or task file (session-management `Choosing the worker`).
+Persona below the writers is an open conflict with the kit rule (dq-045).
 
 Development roles (`Autonomous operation`) take their model and effort from
 this table; development-factory `Where each role runs` and

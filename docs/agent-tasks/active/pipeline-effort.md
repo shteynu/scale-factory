@@ -46,13 +46,21 @@ models: {source: "binding Models, development roles (dl-007)", conflicts: []}
 - Binding `Models` and `AGENTS.md`: orders are handed on their model and
   effort.
 - `decisions/queue.yaml`: dq-044, decided; `decisions/log.yaml`: dl-008.
+- Code review (fable, high): pass with fixes. Fixed: the pairs now cover
+  panelists over the reconciler and the analyst over the writers; `effort:
+  null` reports instead of crashing; inherited object keys and malformed
+  pairs are refused; ADR-002 and the binding name effort and where the
+  applied level is recorded. Open: persona (dq-045).
 
 ## Open
 
+- dq-045: persona runs at medium below the writers whose rework its flags
+  feed; the owner raises it or keeps it as a recorded exception.
 - Effort is not part of a stored file's envelope (schema `envelope@1`
-  unchanged), so a stored file does not record the effort it was made at.
-  The committed order file records it.
+  unchanged): a subagent cannot check its own effort. The order shows the
+  assigned level only, and is rewritten while it is open; the handing
+  session records the applied model and effort (binding `Models`).
 
 ## Next concrete step
 
-Gates, the review on fable, then a PR into phase-4-service.
+The owner answers dq-045; then a PR into main, merged on the owner's word («мерджи сразу в мэин после»).
