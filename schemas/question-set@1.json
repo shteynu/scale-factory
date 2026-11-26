@@ -53,7 +53,8 @@
                       "instruction",
                       "screening",
                       "referent-role",
-                      "referent-gender"
+                      "referent-gender",
+                      "referent-tenure"
                     ]
                   },
                   "text_en": {

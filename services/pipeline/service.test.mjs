@@ -130,6 +130,7 @@ const QUESTIONS = [
   { id: 'dr-q-screening', kind: 'screening', text_en: 'Do you have a supervisor?', options: [{ id: 'yes', text_en: 'Yes' }, { id: 'no', text_en: 'No' }], routing: 'No skips the items.', rationale: 'r' },
   { id: 'dr-q-referent-role', kind: 'referent-role', text_en: 'What is their role?', options: [{ id: 'manager', text_en: 'Manager' }, { id: 'other', text_en: 'Other' }], rationale: 'r' },
   { id: 'dr-q-referent-gender', kind: 'referent-gender', text_en: 'Is your supervisor a man or a woman?', options: [{ id: 'man', text_en: 'A man' }, { id: 'woman', text_en: 'A woman' }, { id: 'na', text_en: 'Prefer not to say' }], routing: 'na shows the masculine form', rationale: 'r' },
+  { id: 'dr-q-referent-tenure', kind: 'referent-tenure', text_en: 'How long have you worked with your supervisor?', options: [{ id: 'short', text_en: 'Less than four weeks' }, { id: 'long', text_en: 'Four weeks or more' }], routing: 'short is flagged.', rationale: 'r' },
 ];
 
 test('a question set needs one question of each kind, options where the kind needs them', () => {
@@ -145,19 +146,19 @@ test('questions go draft -> reviewed on an accepting review, and -> translated o
   const items = createCoordinator({ dir, definition: itemPipeline, clock, contentChecks: translationChecks });
   const specRef = { id: 'spec-dry-run', version: 1 };
   const setRef = q.intake(env('questions-dry-run', 'question-set@1', 'draft', [specRef], { construct_spec: specRef, writer: 'writer-q', questions: QUESTIONS }));
-  assert.equal(createQuestions(q, setRef).length, 4);
+  assert.equal(createQuestions(q, setRef).length, 5);
   assert.equal(q.transition('dr-q-screening', 'reviewed', CODE).refusal.reason, 'guard_failed');
   const rating = (item, verdict) => ({ item, relevance: 4, other_facet: null, neighbor_confusion: null, clarity: 'clear', double_barreled: false, leading: false, other_rule: null, verdict, ...(verdict === 'return' ? { remark: 'fix' } : {}) });
   const review = q.intake({ ...env('review-questions-dry-run', 'review@1', 'done', [setRef], { packet: setRef, ratings: QUESTIONS.map((x) => rating(x.id, x.kind === 'referent-role' ? 'return' : 'accept')), patterns: [] }), produced_by: { role: 'item-review', skill: 'item-review@draft' } });
   const { moved, held } = advanceQuestionsReviewed(q, QUESTIONS.map((x) => x.id), review);
-  assert.equal(moved.length, 3);
+  assert.equal(moved.length, 4);
   assert.deepEqual(held.map((h) => h.id), ['dr-q-referent-role']);
 
   const tpacket = buildRoundTranslationPacket(items, { questionIds: moved, id: 'tpacket-dry-run-r2', at: clock() });
   const packet = items.file(tpacket);
   assert.deepEqual(validateFile(packet, schemas), []);
   const options = packet.content.units.filter((u) => u.kind === 'option');
-  assert.equal(options.length, 5);
+  assert.equal(options.length, 7);
   assert.ok(options.every((o) => packet.content.units.some((u) => u.id === o.of)));
 
   // Decisions that hold every unit except one option of the gender question.
@@ -171,7 +172,7 @@ test('questions go draft -> reviewed on an accepting review, and -> translated o
     }), produced_by: { role: 'coordinator', skill: 'orchestration@item-pipeline.1' },
   });
   const result = applyQuestionTranslations(q, moved, [decision('he'), decision('ru')]);
-  assert.deepEqual(result.moved.sort(), ['dr-q-instruction', 'dr-q-screening']);
+  assert.deepEqual(result.moved.sort(), ['dr-q-instruction', 'dr-q-referent-tenure', 'dr-q-screening']);
   assert.match(result.held[0].reason, /split on .*na; a person decides/);
   const screening = q.unit('dr-q-screening');
   assert.equal(screening.provisional, true);

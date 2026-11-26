@@ -4,7 +4,8 @@ import { blindId, decidedIn, DECISION_SCHEMAS } from './item-pipeline.mjs';
  * The questionnaire units that are not items (ADR-002, Questions besides
  * the items): the instruction, the screening question (does the respondent
  * have an immediate supervisor), and the questions about the supervisor the
- * referent rule (role) and the Hebrew gender strategy (gender, dq-007) need.
+ * referent rule (role), the Hebrew gender strategy (gender, dq-007) and the
+ * specification's time frame (tenure: under four weeks is flagged) need.
  * Each is a `question@1` unit with the same statuses as an item. A writer
  * writes them from the approved specification, the reviewer reviews them,
  * and they are translated in a TRAPD round of their own; the panel chooses,
@@ -95,7 +96,7 @@ export function setProblems(set) {
   const problems = [];
   const ids = set.content.questions.map((q) => q.id);
   if (new Set(ids).size !== ids.length) problems.push('two questions share an id');
-  for (const kind of ['instruction', 'screening', 'referent-role', 'referent-gender']) {
+  for (const kind of ['instruction', 'screening', 'referent-role', 'referent-gender', 'referent-tenure']) {
     if (set.content.questions.filter((q) => q.kind === kind).length !== 1) problems.push(`needs exactly one ${kind} question`);
   }
   for (const q of set.content.questions) {

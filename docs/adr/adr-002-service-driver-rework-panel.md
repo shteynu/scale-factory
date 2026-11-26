@@ -100,8 +100,11 @@ Option 1.
 ### Questions besides the items
 
 - A new unit `question@1` (statuses as items) for the instruction, the
-  screening question, the supervisor-role question and the
-  supervisor-gender question, with answer options and routing. Pipeline
+  screening question, the supervisor-role question, the
+  supervisor-gender question and the time with the supervisor
+  (`referent-tenure`, added when the question review found that the
+  specification's under-four-weeks flag had no question), with answer
+  options and routing. Pipeline
   `question-pipeline.1`: `write-questions` (a writer, from the approved
   specification, `question-set@1`), `review-questions` (the reviewer,
   `review@1` with the set as its packet), `revise-questions` after a

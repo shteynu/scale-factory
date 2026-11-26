@@ -21,7 +21,7 @@ Read, in this order, and nothing else from `runs/`:
 
 {{ID_NOTE}}
 
-Write exactly four questions, one of each `kind`:
+Write exactly five questions, one of each `kind`:
 - `instruction`: what the items are about and the time frame; no options.
   The coordinator drafted this text in phase 3, no writer or reviewer has
   seen it: "{{DRAFT_INSTRUCTION}}". Remarks on it:
@@ -35,6 +35,11 @@ Write exactly four questions, one of each `kind`:
 - `referent-gender`: the supervisor's gender, asked once, so that the Hebrew
   items can agree with it (dq-007); neutral wording, an option for not
   saying, and `routing` for that option (which form is shown).
+- `referent-tenure`: how long the respondent has worked with this
+  supervisor, with options that separate the specification's time-frame
+  cases (under four weeks is flagged; under the time frame, the respondent
+  answers about the time since they started with the supervisor), and
+  `routing` that says which answer is flagged.
 
 Every question: short, plain English that carries into Hebrew and Russian;
 no question that agrees with the respondent's own gender; a one-sentence
