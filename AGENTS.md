@@ -70,7 +70,7 @@ Routing by task:
 - Running the pipeline for a construct → `node services/pipeline/run.mjs <construct>`
   (ADR-002): it runs code steps, stores agent outputs, and writes an order
   per agent step to `runs/<construct>/orders/`; hand each order to a
-  subagent on the order's model, then run it again.
+  subagent on the order's model and effort, then run it again.
 - Organising any substantial task: whether it needs more sessions,
   subagents, parallel lines or new skills, and which development roles
   (product, architect, implementer, reviewer, QA, evals) each line needs →
@@ -110,5 +110,5 @@ Clone with submodules:
 git clone --recurse-submodules <this repository>
 ```
 
-The kit repository is private, so cloning it needs access to
-`shteynu/agent-skills` with the machine's Git credentials.
+The kit repository `shteynu/agent-skills` is public (dl-006), so cloning
+it needs no access of its own.

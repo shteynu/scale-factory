@@ -179,7 +179,7 @@ if a new folder pattern), `decisions/queue.yaml`.
 ## In progress
 
 - Delegated decisions (coordinating session, 2026-11-26): the owner's
-  delegation relayed as dl-006; dl-007 to dl-030 decided under it
+  delegation relayed as dl-009 (renumbered at the merge of main 42b93ca and e0b9f4b, which hold dl-006 to dl-008); dl-010 to dl-033 decided under it
   (fb20785); provisional reconciler versions on dq-029, dq-030, dq-033
   (645b4fd); tags `gate/phase-4-round2-snapshot` (492a402) and
   `gate/phase-4-first-pass-snapshot` (db56b9b) pushed (dq-035).

@@ -48,8 +48,8 @@ None has an evaluation set yet, so by the kit's own rule all are drafts.
 git clone --recurse-submodules https://github.com/shteynu/scale-factory
 ```
 
-The kit is a private repository; cloning it needs access to
-`shteynu/agent-skills`. In Claude Code the kit is also enabled as the
+The kit `shteynu/agent-skills` is a public repository (dl-006); cloning it
+needs no access of its own. In Claude Code the kit is also enabled as the
 project plugin `agent-skills@shteynu` (`.claude/settings.json`).
 
 ## Checks
@@ -61,5 +61,5 @@ node --test scripts/*.test.mjs && node scripts/check-skills.mjs
 The gate runs the kit's tree checks over project and kit skills together,
 and checks that the binding's kit pin matches the submodule, that
 `AGENTS.md` routes to every project skill, and that the binding's paths
-exist. There is no CI yet: it needs read access to the private kit
-(`decisions/queue.yaml`, `dq-012`).
+exist. There is no CI yet. Since the kit became public (dl-006, closing
+dq-012), CI needs no token to read it.

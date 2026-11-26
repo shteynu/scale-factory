@@ -4,7 +4,7 @@ description: Project binding of the scale factory - who owns each human decision
 metadata:
   tree-code: P1
   depends-on: scale-domain-foundations, human-gates, orchestration, retrieval-corpus
-  kit-commit: 4ade577
+  kit-commit: 841b5da
 ---
 
 # Scale Factory Binding
@@ -96,7 +96,7 @@ calibration, no panel decision leaves provisional status.
 | Synthetic analysis run (not pilot data) | `runs/synthetic-supervisor-support/` |
 | Retrieval interface (E9): the only way code reaches the corpus; contract tests; quality set runner | `services/retrieval/` |
 | Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
-| Corpus of source texts for the stub (supervisor support; kept while the repository is private, dl-017; a rights review before it is made public) | `corpus/` |
+| Corpus of source texts for the stub (supervisor support; kept while the repository is private, dl-020; a rights review before it is made public) | `corpus/` |
 | Evaluation sets and baselines (E5 role sets, E9 quality set) | `evals/` |
 | Pipeline runs: analyst drafts, agent outputs, coordinator stores | `runs/` |
 | Run registers of autonomous runs, one file per run, written by the managing session (session-management `The run register`) | `docs/agent-tasks/runs/` (planned) |
@@ -110,14 +110,44 @@ Writer and reviewer run on different models so their errors do not
 coincide; the three panelists on different models where available. The
 concrete assignment is `open` (dq-009); a run's provisional assignment is
 `runs/<construct>/models.json`, whose `distinct` pairs the driver enforces.
+Effort for the pipeline roles is set in the same file (`effort`, confirmed by
+the owner, dl-008); the driver writes it into each order next to the model and refuses a
+level the client does not offer, or an `effort_not_below` pair in which the
+first role (one that judges or feeds the second's work) runs at lower effort.
+A run whose file sets no effort has its orders say `inherited`: the handing
+session's own effort. An order shows the assigned effort only; the session
+that hands it records the model and effort the client actually applied in
+its run register or task file (session-management `Choosing the worker`).
+Persona below the writers is an open conflict with the kit rule (dq-045).
+
+Development roles (`Autonomous operation`) take their model and effort from
+this table; development-factory `Where each role runs` and
+session-management `Choosing the worker` apply them. The owner confirmed
+the table on 2026-11-26 (dl-007); it is the field the run plan's
+`models.source` names.
+
+| Work | Model | Effort |
+| --- | --- | --- |
+| product | opus | high |
+| architect | opus | xhigh |
+| implementer | `inherited`: the coordinating session's model | high |
+| reviewer | fable, another model than the implementer's | high |
+| QA | sonnet, another model than the implementer's | high |
+| evals | the role under test on its own row's model and effort; the rubric grader on sonnet | the role's |
+| read-only searches and lookups in subagents | haiku | low |
+| mechanical edits (renames, formatting, moving text) | sonnet | medium |
+
+A session cannot start above the coordinating session's model or effort
+(client profile `Model and effort`), so a role above that level runs as a
+subagent or in a session the owner starts.
 
 ## Values
 
 | Value | Setting |
 | --- | --- |
-| Minimum group size for any reported aggregate | 10 (dq-006; decided under the owner's delegation, dl-011) |
+| Minimum group size for any reported aggregate | 10 (dq-006; decided under the owner's delegation, dl-014) |
 | Minimum quote length for the quote check | 20 characters, proposed; `open` for Hebrew |
-| Rights-guard similarity threshold | 0.6 (dq-016; decided under the owner's delegation, dl-018) |
+| Rights-guard similarity threshold | 0.6 (dq-016; decided under the owner's delegation, dl-021) |
 | Item pool size per facet | three to five times the target |
 | Pilot sample | hundreds per language; exact size set in the pilot protocol |
 | Worker sessions writing at once in an autonomous run | `open`; the kit default of two applies until the owner sets one |
@@ -162,7 +192,7 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   are in `Values`.
 - Every substantial task first passes the kit's `development-factory`
   (E11), in force from kit commit dc32fd9, with development roles from
-  4ade577. It chooses the topology with recorded reasons, gives each line
+  4ade577 and model and effort for each role from 841b5da. It chooses the topology with recorded reasons, gives each line
   its chain of roles, staffs them with skills and keeps the gap log
   (`Paths`). Consent to multi-agent work is given (dl-002, dl-004). Its
   thresholds are in `Values`; accepting a skill is in `Decisions and
@@ -176,8 +206,9 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   evals `agent-evals`. A change to a pipeline role skill is a role-change
   line, checked against that role's set in `evals/`. Specs and decision
   records are approved by the owner, never provisionally (`Decisions and
-  owners`). No other model is named for the reviewer and QA; their fresh
-  context is required all the same.
+  owners`). Their models and efforts are in `Models`, confirmed by the
+  owner (dl-007); the reviewer's and QA's fresh context is required
+  whatever the model.
 - A worker goes step after step without waiting for the owner, and commits
   and pushes its branch after every step. Pushing covers branches only:
   merging to `main` and force-pushing are not covered.

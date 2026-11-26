@@ -15,7 +15,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-007
+  decided_in: dl-010
 
 - id: dq-002
   kind: choose
@@ -30,7 +30,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-008
+  decided_in: dl-011
 
 - id: dq-003
   kind: choose
@@ -45,7 +45,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-009
+  decided_in: dl-012
 
 - id: dq-004
   kind: approve
@@ -72,7 +72,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-010
+  decided_in: dl-013
 
 - id: dq-006
   kind: choose
@@ -86,7 +86,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-011
+  decided_in: dl-014
 
 - id: dq-007
   kind: choose
@@ -116,7 +116,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-012
+  decided_in: dl-015
 
 - id: dq-009
   kind: choose
@@ -129,7 +129,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-013
+  decided_in: dl-016
 
 - id: dq-010
   kind: approve
@@ -142,7 +142,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
-  partly_decided: 'dl-014 (under the owner''s delegation dl-006): the statistic is weighted kappa; the threshold stays open for the owner and the human methodologist.'
+  partly_decided: 'dl-017 (under the owner''s delegation dl-009): the statistic is weighted kappa; the threshold stays open for the owner and the human methodologist.'
 
 - id: dq-011
   kind: choose
@@ -156,7 +156,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-015
+  decided_in: dl-018
 
 - id: dq-012
   kind: approve
@@ -170,7 +170,7 @@
   affects: [scripts/check-skills.mjs]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
 
 - id: dq-013
   kind: approve
@@ -183,7 +183,8 @@
   affects: [schemas/, services/pipeline/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-034
 
 - id: dq-014
   kind: choose
@@ -198,7 +199,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-016
+  decided_in: dl-019
   driver_key: "rejected-items"
 
 - id: dq-015
@@ -214,7 +215,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-017
+  decided_in: dl-020
 
 - id: dq-016
   kind: choose
@@ -229,7 +230,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-018
+  decided_in: dl-021
 
 - id: dq-017
   kind: approve
@@ -257,7 +258,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-019
+  decided_in: dl-022
 
 - id: dq-019
   kind: choose
@@ -324,7 +325,8 @@
   affects: [services/pipeline/, services/retrieval/, schemas/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-035
 
 - id: dq-024
   kind: choose
@@ -340,7 +342,7 @@
   owner: owner, with the bilingual experts
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-020
+  decided_in: dl-023
 
 - id: dq-025
   kind: choose
@@ -356,7 +358,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-021
+  decided_in: dl-024
   driver_key: "ss-appreciation-b3|rework-cap"
 
 - id: dq-026
@@ -372,7 +374,7 @@
   owner: owner; human methodologist at audit
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-022
+  decided_in: dl-025
 
 - id: dq-027
   kind: choose
@@ -387,7 +389,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-023
+  decided_in: dl-026
 
 - id: dq-028
   kind: choose
@@ -403,7 +405,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-024
+  decided_in: dl-027
   driver_key: "ss-appreciation-b5|rework-cap"
 
 - id: dq-029
@@ -414,7 +416,7 @@
   evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r2@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
   provisional_choice: proposed
-  provisional_basis: 'Under the owner''s delegation (dl-006), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
+  provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r2]
   owner: bilingual experts; owner
   opened_at: 2026-11-26
@@ -429,7 +431,7 @@
   evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r2@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
   provisional_choice: proposed
-  provisional_basis: 'Under the owner''s delegation (dl-006), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
+  provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r2]
   owner: bilingual experts; owner
   opened_at: 2026-11-26
@@ -450,7 +452,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-025
+  decided_in: dl-028
   driver_key: "ss-appreciation-a4|rework-cap"
 
 - id: dq-032
@@ -467,7 +469,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-026
+  decided_in: dl-029
   driver_key: "ss-appreciation-a5|rework-cap"
 
 - id: dq-033
@@ -478,7 +480,7 @@
   evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r3@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
   provisional_choice: proposed
-  provisional_basis: 'Under the owner''s delegation (dl-006), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-033 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
+  provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-033 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r3]
   owner: bilingual experts; owner
   opened_at: 2026-11-26
@@ -514,7 +516,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-027
+  decided_in: dl-030
 
 - id: dq-036
   kind: approve
@@ -527,7 +529,8 @@
   affects: [services/analysis/, services/catalog/, services/bundle/, catalog/, schemas/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-036
 
 - id: dq-037
   kind: approve
@@ -542,7 +545,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-028
+  decided_in: dl-031
 
 - id: dq-038
   kind: approve
@@ -586,7 +589,7 @@
   owner: owner, with the human methodologist
   opened_at: 2026-11-26
   status: waiting
-  note: 'Folded into the methodologist panel''s proposal under dq-037 (dl-028); the proposal must answer it, and the owner fixes it with the criteria.'
+  note: 'Folded into the methodologist panel''s proposal under dq-037 (dl-031); the proposal must answer it, and the owner fixes it with the criteria.'
 
 - id: dq-041
   kind: choose
@@ -601,7 +604,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-029
+  decided_in: dl-032
 
 - id: dq-042
   kind: choose
@@ -616,4 +619,59 @@
   owner: owner
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-030
+  decided_in: dl-033
+
+- id: dq-043
+  kind: approve
+  question: "Which model and effort each development role runs on (binding, Models: product, architect, implementer, reviewer, QA, evals, read-only and mechanical work). The table was filled provisionally when the kit added model and effort per role (shteynu/agent-skills#5, 841b5da). Confirm or change it."
+  options:
+    - {id: confirm, summary: "Confirm the table as written", consequence: "Roles run on these values; the table is no longer provisional once logged"}
+    - {id: change, summary: "Change some rows", consequence: "The changed rows apply from the next run plan; plans already recorded keep their values"}
+  evidence: [.agents/skills/scale-factory-binding/SKILL.md, .agents/skills/shared/development-factory/SKILL.md, .agents/skills/shared/session-management/references/claude-code-desktop.md]
+  recommendation: {option: confirm, by: kit-pin-model-effort session, rationale: "The reviewer on fable matches the phase-4 code reviews; QA on sonnet differs from the implementer; nothing judging or feeding other work runs below the implementer's effort."}
+  provisional_choice: confirm
+  affects: [.agents/skills/scale-factory-binding/SKILL.md]
+  owner: owner
+  opened_at: 2026-11-26
+  status: decided
+
+- id: dq-044
+  kind: approve
+  question: "At which effort does each pipeline role run (runs/supervisor-support/models.json, `effort`)? Provisionally every role runs at high except persona at medium; the reviewer runs at no lower effort than the writers, the reconciler than the translators, and each panelist than the analyst and the translators (`effort_not_below`). Confirm or change."
+  options:
+    - {id: confirm, summary: "Confirm the levels as written", consequence: "Orders keep these levels; the assignment is no longer provisional once logged"}
+    - {id: change, summary: "Change some levels or pairs", consequence: "Orders written after the change carry the new levels; stored files are not affected, since effort is not part of a file's envelope"}
+  evidence: [runs/supervisor-support/models.json, services/pipeline/run.mjs, .agents/skills/scale-factory-binding/SKILL.md]
+  recommendation: {option: confirm, by: pipeline-effort session, rationale: "Every judging and authoring role at high matches the development roles' table (dl-007); simulated respondents are many short answers on the smallest model, so medium; the pairs follow the kit rule that work judging other work never runs at lower effort."}
+  provisional_choice: confirm
+  affects: [runs/supervisor-support/models.json]
+  owner: owner
+  opened_at: 2026-11-26
+  status: decided
+
+- id: dq-045
+  kind: choose
+  question: "Persona runs at medium, the writers at high. The persona's flags (return_to: writer) feed the writers' rework, and the kit rule says work that feeds other work never runs at lower effort than that work (session-management, Choosing the worker). dq-044's rationale said the pairs followed the rule; the code review found they did not cover this relation, nor two others now added (panelists over the reconciler, the analyst over the writers). Raise persona, or keep it as a recorded exception?"
+  options:
+    - {id: raise, summary: "Persona at high, with pairs persona not below writer-a, writer-b and writer-q", consequence: "Follows the kit rule; persona orders cost more, on the smallest model"}
+    - {id: keep, summary: "Persona stays at medium, recorded as an exception to the rule", consequence: "Cheaper persona orders; their flags feed the writers from lower effort"}
+  evidence: [runs/supervisor-support/models.json, services/pipeline/rework.mjs, services/pipeline/run.mjs, .agents/skills/shared/session-management/SKILL.md]
+  recommendation: {option: raise, by: pipeline-effort session, rationale: "The rule exists so that work feeding other work is not the weak link, and the persona already runs on the smallest model."}
+  provisional_choice: keep
+  affects: [runs/supervisor-support/models.json]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-046
+  kind: approve
+  question: 'Approve ADR-004 (the driver applies people''s decided answers from the decision log: a decision is accepted on its queue entry by an owner role, or by delegation under an owner''s delegates_to entry, and is marked; rework-cap, rights and translation-split answers become person transitions; a provisional token only on a translation entry; remarks on questions and decisions that reopen a question go to writer-q)?'
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: 'The dq-027 code stays; it can be merged'}
+    - {id: revise, summary: Change the design first, consequence: 'The person-decision code is redone; the decisions it applied in the run are applied again'}
+  evidence: [docs/adr/adr-004-person-decisions.md, services/pipeline/person-decisions.test.mjs, services/pipeline/decisions.mjs]
+  recommendation: {option: approve, by: phase-5 worker session, rationale: 'It removes the hand edits dq-027 named and keeps every applied answer traceable to a log entry; a delegated answer is never shown as the owner''s. A review by claude-fable-5-2 is pending when this entry is written.'}
+  affects: [services/pipeline/, schemas/, decisions/log.yaml]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting

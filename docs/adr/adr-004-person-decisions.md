@@ -1,11 +1,11 @@
 # ADR-004: The driver applies people's decisions
 
-- **Status:** proposed, waiting for the owner (binding, Decisions and
-  owners: architecture records are the owner's, no provisional). Code built
+- **Status:** proposed, waiting for the owner (dq-046; binding, Decisions
+  and owners: architecture records are the owner's, no provisional). Code built
   on it in branch `claude/phase-5-data-aaef82` is provisional.
 - **Date:** 2026-11-26.
-- **Builds on:** ADR-001 (proposed): files with an envelope, the
-  coordinator as code; ADR-002 (proposed): the driver, the queue entries it
+- **Builds on:** ADR-001 (accepted, dq-013): files with an envelope, the
+  coordinator as code; ADR-002 (accepted, dq-023): the driver, the queue entries it
   keeps by `driver_key`, rework, the panel's translation decision.
 - **Answers:** ADR-002 open questions 3, 4 and 5. Built on the queue entry
   dq-027, option `build`, which is a delegated decision (decided by the

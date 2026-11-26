@@ -56,55 +56,88 @@
   reopens: []
 
 - id: dl-006
+  queue_entry: dq-012
+  question: CI for this repository needs read access to the kit submodule. Add a read-only token as a secret, make the kit public, or keep gates local?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: public
+  basis: 'The owner asked "давай проверим что репозиторий скилов публичный", then "Проверь историю, потом сделаем публичным". The history check found no secrets and reported the owner''s email in commit authors and the missing licence; the owner answered "Да, публичным". shteynu/agent-skills was made public the same day.'
+  scope_not_covered: Adding CI, and choosing a licence for the kit, are not decided here.
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-007
+  queue_entry: dq-043
+  question: Which model and effort each development role runs on (binding, Models).
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: confirm
+  basis: 'The owner wrote: "Подтверждаю таблицу dq-043" (I confirm the dq-043 table).'
+  scope_not_covered: Effort for the pipeline roles (runs/<construct>/models.json) is not set here; the pipeline roles' models stay with dq-009.
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-008
+  queue_entry: dq-044
+  question: At which effort does each pipeline role run (runs/supervisor-support/models.json, `effort` and `effort_not_below`)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: confirm
+  basis: 'The owner wrote: "Подтверждаю dq-044" (I confirm dq-044).'
+  scope_not_covered: The pipeline roles' models stay provisional under dq-009; a change to the levels or pairs that the code review asks for goes back to the owner.
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-009
   queue_entry: null
   question: May the coordinating agent session answer, for the owner, the queue questions it can answer?
   decided_by: owner
   decided_at: 2026-11-26
-  option: Yes, within a scope. The coordinating agent session of the autonomous run answers queue questions whose owner is the project owner alone and that are about process, technical or reversible matters. Each answer is a log entry with decided_by "coordinating agent session under dl-006 (owner's delegation)" and delegated_under dl-006, never recorded as the owner's own judgment.
+  option: Yes, within a scope. The coordinating agent session of the autonomous run answers queue questions whose owner is the project owner alone and that are about process, technical or reversible matters. Each answer is a log entry with decided_by "coordinating agent session under dl-009 (owner's delegation)" and delegated_under dl-009, never recorded as the owner's own judgment.
   basis: 'The owner wrote: "ответь сам на эти вопросы на которые ты можешь ответить" (answer yourself the questions you can answer). Relayed to the phase-5 worker session by the coordinating session on 2026-11-26; this worker session did not see the owner''s message itself.'
   delegates_to: coordinating agent session
   scope_not_covered: 'Questions owned by the bilingual experts, the human methodologist, or a responsible researcher or ethics body; architecture records and merges to main; the licence of the project''s items (dq-038); consent (dq-039); anything that needs the owner''s own account or tokens (dq-012). The binding''s owners and AGENTS.md rule 2 are not changed by this entry; a delegated answer stays the owner''s to reverse.'
   overrides_provisional: false
   reopens: []
 
-- id: dl-007
+- id: dl-010
   queue_entry: dq-001
   question: How does this project pin the universal kit?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: submodule
   basis: The coordinating session chose the provisional choice and the recommendation; the project gate already checks the pin.
   overrides_provisional: false
   reopens: []
 
-- id: dl-008
+- id: dl-011
   queue_entry: dq-002
   question: Who owns the universal kit once more than one project uses it?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: owner
   basis: The coordinating session chose the provisional choice; only one project uses the kit.
   overrides_provisional: false
   reopens: []
 
-- id: dl-009
+- id: dl-012
   queue_entry: dq-003
   question: Do item writers and the reviewer share one set of quality rules?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: shared
   basis: The coordinating session chose the provisional choice and the skills plan's recommendation.
   overrides_provisional: false
   reopens: []
 
-- id: dl-010
+- id: dl-013
   queue_entry: dq-005
   question: Is an agent methodologist panel acceptable where the instrument will be used?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: check-first
   basis: 'The coordinating session chose the plan only: the requirement (a responsible human researcher, Chief Scientist approval, a human panel) is checked before the first pilot.'
@@ -112,33 +145,33 @@
   overrides_provisional: false
   reopens: []
 
-- id: dl-011
+- id: dl-014
   queue_entry: dq-006
   question: Minimum group size below which no aggregate is shown.
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: k10
   basis: The coordinating session chose the more protective option; staff in one school or team are easy to single out.
   overrides_provisional: false
   reopens: []
 
-- id: dl-012
+- id: dl-015
   queue_entry: dq-008
   question: Russian address is formal вы throughout.
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: vy
   basis: The coordinating session chose the provisional choice; workplace survey register.
   overrides_provisional: false
   reopens: []
 
-- id: dl-013
+- id: dl-016
   queue_entry: dq-009
   question: Which models serve which roles?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: the provisional assignment (runs/supervisor-support/models.json), for this run only
   basis: The coordinating session kept the assignment the run already uses; it is not a choice for later runs.
@@ -146,11 +179,11 @@
   overrides_provisional: false
   reopens: []
 
-- id: dl-014
+- id: dl-017
   queue_entry: dq-010
   question: Panel calibration statistic and threshold.
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: wkappa (the statistic only)
   basis: The coordinating session chose weighted kappa on the 1-4 ratings, which are ordinal.
@@ -158,33 +191,33 @@
   overrides_provisional: false
   reopens: []
 
-- id: dl-015
+- id: dl-018
   queue_entry: dq-011
   question: First constructs for the pilot branch.
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: research
   basis: The coordinating session chose the provisional choice; sources and cards already exist.
   overrides_provisional: false
   reopens: []
 
-- id: dl-016
+- id: dl-019
   queue_entry: dq-014
   question: What status does an item get when the content reviewer rejects it?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: stay-draft
   basis: The coordinating session kept the provisional choice; no new status, and selection code skips items with a reject verdict.
   overrides_provisional: false
   reopens: []
 
-- id: dl-017
+- id: dl-020
   queue_entry: dq-015
   question: May the corpus store full texts that are open to read but carry no open licence, while the repository is private?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: store-private
   basis: The coordinating session chose the provisional choice, on a condition.
@@ -192,33 +225,33 @@
   overrides_provisional: false
   reopens: []
 
-- id: dl-018
+- id: dl-021
   queue_entry: dq-016
   question: Rights-guard similarity threshold.
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: t060
   basis: The coordinating session chose the provisional choice; it separates the known paraphrases from independent items in the tests (not calibrated on a labeled set).
   overrides_provisional: false
   reopens: []
 
-- id: dl-019
+- id: dl-022
   queue_entry: dq-018
   question: Rights questions on ss-emotional-b1, ss-instrumental-b1 and ss-appreciation-b2 - is each independent of the published item?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: paraphrase
   basis: The coordinating session chose the conservative option for all three items; each is rewritten through its writer, then review and rights again.
   overrides_provisional: false
   reopens: [ss-emotional-b1, ss-instrumental-b1, ss-appreciation-b2]
 
-- id: dl-020
+- id: dl-023
   queue_entry: dq-024
   question: Which supervisor form do respondents see when they answer "Another gender" or "I prefer not to say"?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: respondent-picks
   basis: The coordinating session chose the recommendation; it applies to Russian as well, since the Russian past verbs agree with the supervisor.
@@ -226,11 +259,11 @@
   overrides_provisional: false
   reopens: [ss-q-gender]
 
-- id: dl-021
+- id: dl-024
   queue_entry: dq-025
   question: ss-appreciation-b3 is still returned after 2 rework rounds - drop, rework or accept?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: rework
   basis: 'One more round. Guidance for the rework packet: use a verb that carries recognition while staying factual, keeping the public setting (the reviewer''s fix in dq-025).'
@@ -238,11 +271,11 @@
   overrides_provisional: false
   reopens: [ss-appreciation-b3]
 
-- id: dl-022
+- id: dl-025
   queue_entry: dq-026
   question: Let the round-2 and round-3 content reviews stand, or review the 17 items again blind?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: stand
   basis: The coordinating session chose the provisional choice; the leak is recorded, and reviews stay provisional until the human audit.
@@ -250,11 +283,11 @@
   overrides_provisional: false
   reopens: []
 
-- id: dl-023
+- id: dl-026
   queue_entry: dq-027
   question: Is the phase-4 check met on the main path, or must applying a person's answer by code be built?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: build
   basis: 'The coordinating session chose the recommendation: a person-side decision format the driver reads from decisions/log.yaml (a delegated decision accepted as such and marked), person transitions for the expert or provisional translation choice and for the rework and rights caps, and routing of question remarks; the design goes to the owner as a proposed ADR-002 amendment.'
@@ -262,11 +295,11 @@
   overrides_provisional: false
   reopens: []
 
-- id: dl-024
+- id: dl-027
   queue_entry: dq-028
   question: ss-appreciation-b5 is still returned after 2 rework rounds - drop, rework or accept?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: rework
   basis: 'One more round. Guidance for the rework packet: name whose work is meant, and keep the item distinct from ss-appreciation-a4 and from i-566254ab85b2 (the reconcilers'' remark in dq-028).'
@@ -274,11 +307,11 @@
   overrides_provisional: false
   reopens: [ss-appreciation-b5]
 
-- id: dl-025
+- id: dl-028
   queue_entry: dq-031
   question: ss-appreciation-a4 is still returned after 2 rework rounds - drop, rework or accept?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: rework
   basis: 'One more round. Guidance for the rework packet: name whose work is meant, and keep the item distinct from ss-appreciation-b5 and from i-566254ab85b2 (the reconcilers'' remarks in dq-031).'
@@ -286,11 +319,11 @@
   overrides_provisional: false
   reopens: [ss-appreciation-a4]
 
-- id: dl-026
+- id: dl-029
   queue_entry: dq-032
   question: ss-appreciation-a5 is still returned after 2 rework rounds - drop, rework or accept?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: rework
   basis: 'One more round. Guidance for the rework packet: say whether the item means work in general or one piece of work, and keep it distinct from i-a9faeff3070e (the reconciler''s remark in dq-032).'
@@ -298,22 +331,22 @@
   overrides_provisional: false
   reopens: [ss-appreciation-a5]
 
-- id: dl-027
+- id: dl-030
   queue_entry: dq-035
   question: How should the gate keep the two phase-4-service commits its driver tests read?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: tag
   basis: The coordinating session chose a tag on each of 492a402 and db56b9b, so the commits stay reachable whatever the merge method.
   overrides_provisional: false
   reopens: []
 
-- id: dl-028
+- id: dl-031
   queue_entry: dq-037
   question: How are the pilot acceptance criteria and the estimator fixed?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: panel-proposes
   basis: The methodologist panel proposes criteria and an estimator; the proposal must include an answer to dq-040.
@@ -321,24 +354,68 @@
   overrides_provisional: false
   reopens: []
 
-- id: dl-029
+- id: dl-032
   queue_entry: dq-041
   question: Where do the role and tenure questions go?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: routing-first
   basis: Screening and routing questions come first; role and tenure count as routing.
   overrides_provisional: false
   reopens: [bundle-assembly]
 
-- id: dl-030
+- id: dl-033
   queue_entry: dq-042
   question: Must a pilot or client bundle use published catalog entries?
-  decided_by: coordinating agent session under dl-006 (owner's delegation)
-  delegated_under: dl-006
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
   decided_at: 2026-11-26
   option: published-for-pilot-and-client
   basis: The coordinating session chose the recommendation; a version that reaches people is immutable, and publishing it first is the owner's act.
   overrides_provisional: false
   reopens: [services/bundle/]
+
+- id: dl-034
+  queue_entry: dq-013
+  question: Approve ADR-001 (JSON pipeline files with an envelope, schemas in schemas/, a dependency-free Node coordinator that refuses person transitions)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: approve
+  basis: 'The owner wrote: "одобряю ADR-001, 002 и 003" (I approve ADR-001, 002 and 003). Relayed to the phase-5 worker session by the coordinating session as the owner''s own decision, not a delegated one.'
+  scope_not_covered: The record as it stood on 2026-11-26; later amendments are new records.
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-035
+  queue_entry: dq-023
+  question: Approve ADR-002 (the driver, rework, question units, panel adjudication of translations, the E9 interface with a gate)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: approve
+  basis: 'The owner wrote: "одобряю ADR-001, 002 и 003" (I approve ADR-001, 002 and 003). Relayed by the coordinating session as the owner''s own decision.'
+  scope_not_covered: The record as it stood; ADR-004 (the dq-027 build, applying people's decisions) is new and goes to the queue as proposed (dq-046).
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-036
+  queue_entry: dq-036
+  question: Approve ADR-003 (the pilot analysis, the catalog, the bundle assembler)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: approve
+  basis: 'The owner wrote: "одобряю ADR-001, 002 и 003" (I approve ADR-001, 002 and 003). Relayed by the coordinating session as the owner''s own decision.'
+  scope_not_covered: The record as it stood; the estimator and the criteria stay dq-037.
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-037
+  queue_entry: null
+  question: May the phase branches be merged into main directly?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: Yes; the coordinating session merges directly into main on the owner's word. It merged claude/phase-5-data-aaef82 at 8fe2156 (5c30c8a) and phase-4-service at 5734301, making main 0b2cba4; later merges (42b93ca, e0b9f4b) were made the same way.
+  basis: 'The owner wrote: "сливай напрямую в мэин" (merge directly into main). Relayed to the phase-5 worker session by the coordinating session as the owner''s own decision.'
+  scope_not_covered: Each later merge into main stays the coordinating session's on the owner's word; worker sessions do not push to main.
+  overrides_provisional: false
+  reopens: []

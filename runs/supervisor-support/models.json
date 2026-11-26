@@ -1,5 +1,5 @@
 {
-  "note": "Model per role for the supervisor-support run (dq-009, provisional; chosen from the models the Claude Code client offers to subagents). The driver writes the model into each order and refuses an assignment that breaks `distinct`. Phase 2/3 assignments are kept; writer-q (the questions) and the panel's translation ratings are new in phase 4.",
+  "note": "Model per role for the supervisor-support run (dq-009, provisional; chosen from the models the Claude Code client offers to subagents). The driver writes the model into each order and refuses an assignment that breaks `distinct`. Phase 2/3 assignments are kept; writer-q (the questions) and the panel's translation ratings are new in phase 4. Effort per role is new (dq-044, confirmed by the owner as dl-008): the driver writes it into each order next to the model, and refuses a level the client does not offer or an `effort_not_below` pair whose first role runs at lower effort than the second. Pairs added after the code review: each panelist not below the reconciler, whose reconciliation it rates, and the analyst not below the writers its specification feeds. Persona at medium below the writers whose rework its flags feed is an open conflict with the kit rule (dq-045).",
   "queue_entry": "dq-009",
   "roles": {
     "analyst": "claude-opus-5-5",
@@ -30,5 +30,42 @@
     ["persona", "translator-b"],
     ["persona", "writer-a"],
     ["persona", "writer-b"]
+  ],
+  "effort_decision": "dl-008",
+  "effort": {
+    "analyst": "high",
+    "panel-psychometrician": "high",
+    "panel-subject-expert": "high",
+    "panel-cross-cultural": "high",
+    "writer-a": "high",
+    "writer-b": "high",
+    "writer-q": "high",
+    "reviewer": "high",
+    "translator-a": "high",
+    "translator-b": "high",
+    "reconciler": "high",
+    "persona": "medium"
+  },
+  "effort_not_below": [
+    ["reviewer", "writer-a"],
+    ["reviewer", "writer-b"],
+    ["reviewer", "writer-q"],
+    ["reconciler", "translator-a"],
+    ["reconciler", "translator-b"],
+    ["panel-psychometrician", "analyst"],
+    ["panel-psychometrician", "translator-a"],
+    ["panel-psychometrician", "translator-b"],
+    ["panel-subject-expert", "analyst"],
+    ["panel-subject-expert", "translator-a"],
+    ["panel-subject-expert", "translator-b"],
+    ["panel-cross-cultural", "analyst"],
+    ["panel-cross-cultural", "translator-a"],
+    ["panel-cross-cultural", "translator-b"],
+    ["panel-psychometrician", "reconciler"],
+    ["panel-subject-expert", "reconciler"],
+    ["panel-cross-cultural", "reconciler"],
+    ["analyst", "writer-a"],
+    ["analyst", "writer-b"],
+    ["analyst", "writer-q"]
   ]
 }
