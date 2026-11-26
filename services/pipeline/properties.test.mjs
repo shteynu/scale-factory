@@ -336,8 +336,8 @@ const SAMPLES = {
   }, R('coordinator')),
   'translation-choice@1': () => env('choice-qa', 'translation-choice@1', 'done', [], {
     decision: FILE_REF, packet: FILE_REF, reconciliation: FILE_REF, language: 'he', queue_entry: 'dq-1',
-    basis: { kind: 'provisional', queue_entry: 'dq-1', provisional_choice: 'proposed', provisional_basis: null },
-    units: [{ unit: 'u-1', choice: 'proposed', final: { '*/*': 'x' }, depends_on: ['dq-1'] }], left: [],
+    basis: { kind: 'provisional', queue_entry: 'dq-1', provisional_choice: 'proposed', provisional_basis: null, authority: 'dl-1' },
+    units: [{ unit: 'u-1', choice: 'proposed', final: { '*/*': 'x' }, depends_on: ['dq-1'], panel_otherwise: [{ panelist: 'cross-cultural', choice: 'alternative' }] }], left: [],
   }, R('coordinator')),
   'question-rework-packet@1': () => env('qrework-qa', 'question-rework-packet@1', 'ready', [], {
     construct_spec: specRef, set: FILE_REF, writer: 'writer-q',
@@ -354,7 +354,7 @@ const OFF_SCHEMA = {
   'translation-decision@2': { missing: ['content.ratings', 'content.split', 'content.queue_entry', 'content.units.0.final', 'content.units.0.reasons.cross-cultural'], wrong: [['content.units', 'x'], ['content.split', {}], ['content.ratings', 3], ['content.units.0.choices', 'a'], ['content.queue_entry', 5]] },
   'translation-packet@2': { missing: ['content.units', 'content.construct_spec', 'content.units.0.kind', 'content.units.1.text_en'], wrong: [['content.units', 'x'], ['content.units.0.text_en', 1], ['content.units.1.of', 7], ['content.construct_spec', 'spec']] },
   'rework-packet@2': { missing: ['content.writer', 'content.items.0.remarks', 'content.items.0.person_decision.delegated_under', 'content.items.0.remarks.0.text'], wrong: [['content.items', 'not a list'], ['content.items.0.person_decision.id', 5], ['content.items.0.remarks.0.from', 'owner'], ['content.items.0.person_decision', 'dl-1']] },
-  'translation-choice@1': { missing: ['content.basis', 'content.units', 'content.queue_entry', 'content.units.0.final', 'content.basis.kind'], wrong: [['content.units', 'x'], ['content.basis.kind', 'majority'], ['content.units.0.choice', 'none'], ['content.left', 'none']] },
+  'translation-choice@1': { missing: ['content.basis', 'content.units', 'content.queue_entry', 'content.units.0.final', 'content.basis.kind', 'content.units.0.panel_otherwise'], wrong: [['content.units', 'x'], ['content.basis.kind', 'majority'], ['content.units.0.choice', 'none'], ['content.left', 'none'], ['content.basis.authority', 7], ['content.units.0.panel_otherwise', 'x']] },
   'question-rework-packet@1': { missing: ['content.set', 'content.questions', 'content.questions.0.remarks', 'content.questions.0.remarks.0.from'], wrong: [['content.questions', 'x'], ['content.questions.0.remarks.0.from', 'review'], ['content.questions.0.version', '1'], ['content.writer', 3]] },
 };
 

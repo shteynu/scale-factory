@@ -13,8 +13,10 @@ import { loadSchemas } from './schemas.mjs';
 const ROLE = (name) => ({ kind: 'role', name });
 const CODE = { kind: 'code', name: 'coordinator' };
 const OWNER = { kind: 'person', name: 'owner' };
-/** A person's choice of a translation (binding: the bilingual experts confirm or choose; the owner, also by delegation). */
-export const TRANSLATION_CHOOSERS = { kind: 'person', name: 'bilingual experts', names: ['bilingual experts', 'owner'] };
+/** The owner's own decision; a delegated answer does not perform it (a rights clearance: binding, rights questions, owner). */
+const OWNER_OWN = { ...OWNER, delegable: false };
+/** A person's choice of a translation (binding: the bilingual experts confirm or choose; the owner); never a delegated answer. */
+export const TRANSLATION_CHOOSERS = { kind: 'person', name: 'bilingual experts', names: ['bilingual experts', 'owner'], delegable: false };
 /** The rework packets the item writers read: @2 adds a person's decision per item (ADR-004). */
 export const REWORK_PACKETS = [{ schema: 'rework-packet@1', status: 'ready' }, { schema: 'rework-packet@2', status: 'ready' }];
 
@@ -177,15 +179,18 @@ const translatedGuard = (unit, { evidence, read }) => decidedIn(unit.id, [unit.i
  * translation-choice@1 file whose basis is of the given kind
  * (`decision`: a person's decided answer; `any`: also a provisional one),
  * at least one key by a choice, each with the packet's current English
- * text as `decidedIn` checks.
+ * text as `decidedIn` checks. A person's transition (`decision` given) needs
+ * a used choice that rests on the decision it cites.
  */
 export function choiceGuard(kind, keysOf, textsOf) {
   const usable = (f) => f.schema === CHOICE_SCHEMA && (kind === 'any' || f.content.basis.kind === kind);
-  return (unit, { evidence, read }) => {
+  return (unit, { evidence, read, decision }) => {
     const keys = keysOf(unit);
     const choices = evidence.filter(usable);
-    const used = choices.some((c) => keys.some((k) => c.content.units.some((u) => u.unit === blindId(c.content.packet.id, k))));
-    if (!used) return `${unit.id}: no ${kind === 'decision' ? 'decided ' : ''}translation choice in the evidence holds it`;
+    const holdsUnit = (c) => keys.some((k) => c.content.units.some((u) => u.unit === blindId(c.content.packet.id, k)));
+    const used = choices.filter(holdsUnit);
+    if (!used.length) return `${unit.id}: no ${kind === 'decision' ? 'decided ' : ''}translation choice in the evidence holds it`;
+    if (kind === 'decision' && decision && !used.some((c) => c.content.basis.decision?.id === decision)) return `${unit.id}: no translation choice it uses rests on ${decision}`;
     return decidedIn(unit.id, keys, evidence, { read, texts: textsOf(unit), holds: (f) => DECISION_SCHEMAS.includes(f.schema) || usable(f) });
   };
 }
@@ -225,7 +230,7 @@ export const itemPipeline = {
     // provisional choice of a translation is allowed); a rights question decided `independent` by the owner.
     { from: 'reviewed', to: 'translated', by: TRANSLATION_CHOOSERS, guard: choiceGuard('decision', itemKeys, itemTexts) },
     { from: 'reviewed', to: 'translated', by: CODE, provisional: true, guard: choiceGuard('any', itemKeys, itemTexts) },
-    { from: 'draft', to: 'reviewed', by: OWNER, guard: rightsDecidedGuard },
+    { from: 'draft', to: 'reviewed', by: OWNER_OWN, guard: rightsDecidedGuard },
     { from: 'translated', to: 'interviewed', by: OWNER },
     { from: 'interviewed', to: 'in_pilot', by: OWNER },
     { from: 'in_pilot', to: 'verified', by: OWNER },

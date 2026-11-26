@@ -54,27 +54,53 @@ Option 1.
 ### Accepting a decision (`services/pipeline/decisions.mjs`)
 
 - The log reader also reads `delegated_under`, `delegates_to`, `basis`,
-  `reopens` (a flow list) and `unit_choices` (a flow map: split unit's
-  blind id -> `proposed`, `alternative`, `a` or `b`). Single-line values,
-  plain or quoted; anything else is refused. The queue reader returns each
-  entry's top-level fields.
+  `decided_at`, `supersedes`, `provisional`, `audit`, `reopens` (a flow
+  list) and `unit_choices` (a flow map: split unit's blind id ->
+  `proposed`, `alternative`, `a` or `b`). Single-line values, plain or
+  quoted; a folded or block value, or a read field left empty with its
+  value below, is refused. The queue reader returns each entry's top-level
+  fields.
 - A queue entry's answer is **accepted** when the entry is `status:
   decided` with `decided_in: dl-N`, dl-N is in the log with `queue_entry`
-  that entry, and either dl-N is decided by a role the entry's `owner`
-  names, or dl-N is **delegated**: its `delegated_under` names a log entry
-  decided by the owner that has `delegates_to`, and the entry's owner
-  includes `owner`. Anything else is refused and held with its reason
+  that entry, and either:
+  - dl-N names no delegation and is decided by a role the entry's `owner`
+    names (compared exactly); or
+  - dl-N is **delegated** (`delegated_under`, which always makes it
+    delegated, whatever `decided_by` says), and: the delegation is a log
+    entry decided by the owner with `delegates_to`; dl-N is decided by that
+    delegate (`decided_by` starts with `delegates_to` and names the
+    delegation); dl-N is not dated before it; and the entry is in the
+    delegation's **scope**.
+  Anything else is refused and held with its reason
   (`decision_not_accepted`).
+- **Scope** (one function, `delegationScope`, after the coordinating
+  session's ruling on the review of dq-027): the entry's owner is the
+  owner alone, or the owner with the human methodologist as the only
+  co-owner (`owner; human methodologist`, `... at audit`: the methodologist
+  acts only at calibration and the audit at the end). Any other co-owner
+  (the bilingual experts, for example) leaves the entry waiting: "waiting:
+  delegated answer on a co-owned entry; needs the owner's own answer or a
+  scope ruling". On an entry the methodologist co-owns, the applied
+  decision stays **provisional**, marked "methodologist's confirmation at
+  audit: not yet" (`provisional`, `audit`) in every file and report line
+  made from it; so does a log entry that says `audit: not yet`.
+- A log entry that `supersedes` another is the same decision for what was
+  already carried (`lineage`): a rework round or a reopen carried under the
+  old entry is not sent again under the new one; a superseded entry
+  reopens nothing.
 - A delegated answer is accepted as such and marked everywhere it is used:
-  files record `{ id, queue_entry, option, decided_by, delegated_under }`;
-  report lines (`report.decisions`) carry `delegated_under`; a transition
-  is performed in the delegate's name (`by.name` is `decided_by`), cites the
-  log id, and its remarks say "Delegated decision ... not the owner's own
-  judgement".
+  files record `{ id, queue_entry, option, decided_by, delegated_under }`
+  (plus `provisional`, `audit`); report lines (`report.decisions`) carry
+  `delegated_under`; a transition is performed in the delegate's name
+  (`by.name` is `decided_by`), cites the log id, and its remarks say
+  "Delegated decision ... not the owner's own judgement".
 - **Provisional choices** are applied only where the binding allows one:
   a translation choice (token `proposed` on a translation-decision entry,
-  the only token built). A provisional token on a rights or rework-cap
-  entry is refused and held (`provisional_not_allowed`).
+  the only token built), on an entry that is `waiting`, and only when its
+  `provisional_basis` names a log entry that is the owner's delegation, or
+  the driver wrote the choice itself (`provisionalAuthority`); else it is
+  held (`provisional_without_authority`). A provisional token on a rights
+  or rework-cap entry is refused and held (`provisional_not_allowed`).
 
 ### The coordinator
 
@@ -83,18 +109,28 @@ Option 1.
   perform it (`names`, default `[name]`).
 - A person's transition needs a log entry decided by one of the rule's
   persons, or a delegated one (as above) where the rule's persons include
-  `owner`; when the coordinator is given the queue, the entry must be
-  decided in that log entry, and a delegated decision always needs it.
+  `owner` and the rule takes delegated answers; when the coordinator is
+  given the queue, the entry must be decided in that log entry, and a
+  delegated decision always needs it, within the delegation's scope. Two
+  rules take no delegated answer (`by.delegable: false`): the owner's
+  rights clearance `draft -> reviewed` and the translation choosers'
+  `reviewed -> translated`. A transition on a decision that waits for the
+  audit is provisional and its remarks say so.
 
 ### Person transitions and what each answer does
 
 - **Rework cap** (`<item>|rework-cap`, then `|rework-cap|2`, ...):
-  `rework` raises the item's cap by one round; the item goes to its writer
+  `rework` gives the item one more round; the item goes to its writer
   in a `rework-packet@2` whose item carries `person_decision` (log id,
   delegation, `basis`, which holds the guidance) with its open remarks.
-  Remarks still open after the extra round get the next entry in the
-  chain. `drop`: the item stays where it is, is not reworked, reviewed or
-  translated, and is reported with the decision (like a rejected item).
+  The round counts as given once a packet carried the decision (or one it
+  supersedes), whatever the writer answers (a `keep` on a translated item
+  adds no rework note); while that packet is unanswered nothing more goes
+  to the writer. Remarks still open after it get the next entry in the
+  chain. `drop`: the item stays where it is and is never reworked,
+  reviewed, packeted for translation or moved again (not by the panel's
+  decision, nor by a choice), and is reported with the decision (like a
+  rejected item).
   `accept` on a `reviewed` or `translated` item: it stays, its open remarks
   are not sent; on a `draft` item: **not built** (no person transition
   overrides a content review return), reported as such.
@@ -103,18 +139,32 @@ Option 1.
   `rework`) sends the item to its writer as a rewrite (a remark `from:
   rights` with the rights reason and the decision's basis), once per
   decision; a revision drops the old resemblance flag (the writer sets it
-  again if the new text still resembles one); then review and the rights
-  check run again on the new version. `independent` (or `keep`): the new
-  person transition `draft -> reviewed` by the owner (also by delegation),
-  whose guard needs an accepting content review and a rights check in the
-  evidence. `drop`: as for a rework cap.
+  again if the new text still resembles one) and records `rights_history`
+  with the mark "rewritten after the rights question ... the new text
+  passed only the automated check, not the owner"; the mark is in the
+  report and the catalog entry (`rights_marks`), and the catalog keeps the
+  rights entry among its open decisions. Then review and the rights check
+  run again on the new version. `independent` (or `keep`): the new person
+  transition `draft -> reviewed`, by the owner's own decision only
+  (`decided_by: owner`); a delegated `independent` is held
+  (`delegated_rights_clearance`). A delegated answer may only keep the item
+  out (`paraphrase`, `rework`, `drop`). Every applied rights decision has a
+  report line on every run, built from the store. `drop`: as for a rework
+  cap.
 - **Translation choice for split units** (ADR-002 open questions 3 and 4):
   the person's `unit_choices`, else the entry's provisional `proposed` (the
   reconciliation's proposed forms), become a stored `translation-choice@1`
   per language and packet: per unit the token, the forms and `depends_on`
-  plus the queue entry; the basis (the decision record, or the queue
-  entry with its `provisional_basis`); `provisional: true` when
-  provisional. The split units' items and questions then move
+  plus the queue entry, and `panel_otherwise`, the panelists whose own
+  choice names other forms (the reconciler's version can stand over the
+  cross-cultural panelist; the file and the report line say who chose
+  otherwise); the basis (the decision record, or the queue entry with its
+  `provisional_basis` and `authority`); `provisional: true` when
+  provisional. A delegated answer is never applied here (the entries are
+  the bilingual experts'): it is held (`decision_not_accepted`, or
+  `delegated_not_allowed` on an entry the owner holds alone). A unit whose
+  source an unanswered rework packet holds waits for the answer. The split
+  units' items and questions then move
   `reviewed -> translated` as agreed units do, with the same check that the
   packet holds their current English text: by the new person rule
   (`bilingual experts`, or `owner`) citing the decision, or, when any
@@ -124,7 +174,9 @@ Option 1.
   translation stage on a question or an option (reconcilers' source
   feedback, persona flags to the writer), and accepted decisions whose
   `reopens` names a question, go to `writer-q` in a
-  `question-rework-packet@1` once the set's review has settled; step
+  `question-rework-packet@1` once the set's review has settled (a
+  decision whose queue entry waits, for example with only a provisional
+  choice named, reopens nothing and is noted, not routed); step
   `rework-questions` answers with a new version of the set, which is
   reviewed as before. Capped like items (`MAX_REWORK_ROUNDS` packets per
   question, then `<question>|question-rework-cap`). Remarks no packet has
@@ -159,9 +211,16 @@ Option 1.
 - Choices are not probed by the personas (only the panel's decision@2 is).
 - Decisions on question-rework caps, spec caps and question-round caps are
   not applied; they wait.
-- It never decides whether a delegation covers a question: it checks the
-  shape (delegated by the owner, entry owned by the owner among others),
-  not the delegation's scope text.
+- It never decides whether a delegation covers a question beyond the
+  scope rule above (`delegationScope`); a wider or narrower scope is a
+  ruling that changes that one function.
+- A person's `unit_choices` that covers only some split units leaves the
+  rest `left` in the choice file; a later answer for them is held
+  (`not_built`), like any later answer over a stored choice.
+- One transition cites one decision: when the two languages of a unit are
+  chosen in two log entries, the transition cites the first and names the
+  other in its remarks; a choice in one language and a provisional one in
+  the other move the unit by the provisional code rule.
 
 ## Consequences
 
@@ -175,14 +234,14 @@ Option 1.
 
 ## Open questions
 
-1. The delegation's text says it covers questions "whose owner is the
-   project owner alone", while this code (as the build decision describes)
-   accepts a delegated answer on any entry whose owner includes the owner
-   (for example `owner; human methodologist`, `owner, with the bilingual
-   experts`). Which reading holds is the owner's.
-2. Rights questions are the owner's with no provisional choice; a
-   delegated answer to one is accepted here as a decided answer. Whether
-   rights questions are within the delegation is the owner's.
+1. The scope of the delegation over co-owned entries is now a ruling of
+   the coordinating session (owner alone, or with the human methodologist,
+   provisional until the audit); whether the owner confirms that ruling is
+   the owner's.
+2. Rights questions take a delegated answer only in the direction that
+   keeps an item out (`paraphrase`, `drop`); a rewrite stays marked until
+   the owner looks at it. Whether the owner wants to confirm such rewrites
+   one by one is the owner's.
 3. Should a person's later choice replace a provisional choice on units
    already translated (a `translated -> translated` correction, or a return
    to `reviewed`)?
@@ -190,3 +249,7 @@ Option 1.
    `draft -> reviewed` that overrides a content review?
 5. Should a unit's `depends_on` name the queue entry of its choice (a
    change to the translation, item and question schemas)?
+6. Should the provisional `proposed` stand on units where the
+   cross-cultural panelist chose otherwise (methodologist-panel: "Split:
+   no decision")? It is applied, shown per unit (`panel_otherwise`), and
+   waits for the bilingual experts.

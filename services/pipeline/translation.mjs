@@ -56,12 +56,36 @@ export function formsCheck(file) {
   return out;
 }
 
+/**
+ * Content check for translation-choice@1 beyond its schema: the basis has
+ * the parts its kind needs and names the file's queue entry, and the
+ * envelope's `provisional` follows the basis (a provisional choice, or a
+ * decision that waits for an audit, is provisional).
+ */
+export function choiceCheck(file) {
+  const out = formsCheck(file);
+  const { basis, queue_entry: queueEntry } = file.content ?? {};
+  if (!basis) return out;
+  if (basis.kind === 'decision') {
+    if (!basis.decision) out.push('basis: a decision basis names its decision');
+    else if (basis.decision.queue_entry !== queueEntry) out.push(`basis: the decision answers ${basis.decision.queue_entry}, the choice is for ${queueEntry}`);
+    for (const k of ['queue_entry', 'provisional_choice', 'provisional_basis', 'authority']) if (k in basis) out.push(`basis: a decision basis has no ${k}`);
+  } else {
+    for (const k of ['queue_entry', 'provisional_choice', 'authority']) if (!(k in basis)) out.push(`basis: a provisional basis names its ${k}`);
+    if ('decision' in basis) out.push('basis: a provisional basis has no decision');
+    if (basis.queue_entry && basis.queue_entry !== queueEntry) out.push(`basis: it names ${basis.queue_entry}, the choice is for ${queueEntry}`);
+  }
+  const provisional = basis.kind === 'provisional' || Boolean(basis.decision?.provisional);
+  if (Boolean(file.provisional) !== provisional) out.push(`provisional is ${file.provisional}, but its basis is ${provisional ? '' : 'not '}provisional`);
+  return out;
+}
+
 export const translationChecks = {
   'translation@1': formsCheck,
   'reconciliation@1': formsCheck,
   'translation-decision@1': formsCheck,
   'translation-decision@2': formsCheck,
-  'translation-choice@1': formsCheck,
+  'translation-choice@1': choiceCheck,
 };
 
 /** Units of a translation-side file that do not match the packet's units exactly. */

@@ -130,14 +130,19 @@ function textsOf(latest) {
   return { en, he: lang('he'), ru: lang('ru') };
 }
 
-/** Queue entries that name the unit, a blind id of it, or a decision file of its trail; plus its translations' depends_on. */
-function openDecisions(queue, unitId, trail, texts, run) {
+/**
+ * Queue entries that name the unit, a blind id of it, or a decision file of its trail; plus its translations'
+ * depends_on; plus a rights question answered by a rewrite (`rights_history`), which stays open until the owner
+ * has looked at the new text (ADR-004; review of dq-027, I6).
+ */
+function openDecisions(queue, unitId, trail, texts, run, latest) {
   const tokens = [unitId];
   for (const p of trail.files.translation_packets) tokens.push(blindId(p.split('@')[0], unitId));
   for (const p of run.usedBy(unitId).filter((f) => f.schema === 'review-packet@1')) tokens.push(blindId(p.id, unitId));
   for (const d of trail.files.decisions) tokens.push(d.split('@')[0]);
   const ids = new Set(queue.filter((e) => tokens.some((t) => mentions(e.text, t))).map((e) => e.id));
   for (const l of ['he', 'ru']) for (const d of texts[l].depends_on ?? []) ids.add(d);
+  for (const h of latest?.content.rights_history ?? []) ids.add(h.queue_entry);
   ids.add('dq-038');
   return [...ids].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
 }
@@ -161,7 +166,8 @@ export function itemEntryContent(run, queue, latest, runLabel) {
     status_history: latest.transitions.map((t) => ({ from: t.from, to: t.to, by: `${t.by.kind} ${t.by.name}`, at: t.at, ...(t.provisional ? { provisional: true } : {}), ...(t.to === 'rejected' && t.remarks ? { reason: t.remarks } : {}) })),
     texts,
     trail,
-    open_decisions: openDecisions(queue, latest.id, trail, texts, run),
+    open_decisions: openDecisions(queue, latest.id, trail, texts, run, latest),
+    ...(c.rights_history?.length ? { rights_marks: c.rights_history.map((h) => h.mark) } : {}),
     licence: LICENCE,
   };
 }

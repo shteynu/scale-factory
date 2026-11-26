@@ -1,3 +1,4 @@
+import { decisionMark } from './decisions.mjs';
 import { blindId } from './item-pipeline.mjs';
 
 /**
@@ -155,7 +156,8 @@ export function sourceRemarks(store, unitId, { index = remarkIndex(store) } = {}
  * delegated_under, basis }, remarks? }` (a rework cap decided `rework`, a
  * rights question decided `paraphrase`). Such an item is carried with its
  * open remarks and the decision's remarks, once per decision, in a
- * rework-packet@2.
+ * rework-packet@2; `lineage` (the decision and the log entries it
+ * supersedes) counts a superseded decision already carried as carried.
  */
 export function buildReworkPackets(coordinator, { construct, at, skip = new Set(), person = new Map() }) {
   const store = coordinator.store;
@@ -167,11 +169,11 @@ export function buildReworkPackets(coordinator, { construct, at, skip = new Set(
     const unit = store.latest(id);
     if (unit?.schema !== 'item@1' || unit.content.construct !== construct || skip.has(id)) continue;
     const p = person.get(id);
-    const decision = p && !decided.has(`${p.decision.id}|${id}`) ? p.decision : null;
+    const decision = p && !(p.lineage ?? [p.decision.id]).some((dl) => decided.has(`${dl}|${id}`)) ? p.decision : null;
     const open = openRemarks(store, id, { index, done });
     const extra = decision ? (p.remarks ?? []) : [];
     const remarks = [...open, ...extra];
-    if (decision && remarks.length === 0) remarks.push({ from: 'decision', decision: decision.id, text: `${decision.queue_entry} decided ${decision.option} in ${decision.id}${decision.delegated_under ? ` (delegated under ${decision.delegated_under}; not the owner's own judgement)` : ''}: ${decision.basis ?? '(no basis given)'}` });
+    if (decision && remarks.length === 0) remarks.push({ from: 'decision', decision: decision.id, text: `${decision.queue_entry} decided ${decision.option} in ${decisionMark(decision)}: ${decision.basis ?? '(no basis given)'}` });
     if (remarks.length === 0) continue;
     if (!byWriter.has(unit.content.writer)) byWriter.set(unit.content.writer, []);
     byWriter.get(unit.content.writer).push({ unit, remarks, decision });
@@ -196,7 +198,7 @@ export function buildReworkPackets(coordinator, { construct, at, skip = new Set(
       inputs,
       produced_at: at,
       status: 'ready',
-      provisional: entries.some((e) => e.unit.provisional),
+      provisional: entries.some((e) => e.unit.provisional || e.decision?.provisional),
       content: {
         construct_spec: spec,
         writer,
@@ -244,8 +246,15 @@ export function applyRework(coordinator, reworkRef) {
     // writer flags the new one again if it still resembles a published item.
     const rightsRewrite = entry.action === 'revise' && listed.person_decision && listed.remarks.some((r) => r.from === 'rights');
     const { close_to_existing: oldFlag, ...rest } = base;
+    // The rewrite answers a rights question no person has looked at in the new text: marked until the owner confirms.
+    const d = listed.person_decision;
+    const rightsHistory = rightsRewrite ? [...(rest.rights_history ?? []), {
+      queue_entry: d.queue_entry, decision: d.id, option: d.option, decided_by: d.decided_by, delegated_under: d.delegated_under,
+      previous_version: unit.version, previous_text_en: unit.content.text_en, mark: rightsMark(d),
+    }] : rest.rights_history;
     const content = {
       ...rest,
+      ...(rightsHistory ? { rights_history: rightsHistory } : {}),
       ...(oldFlag && !rightsRewrite ? { close_to_existing: oldFlag } : {}),
       ...(entry.action === 'revise' ? { text_en: entry.text_en, rationale: entry.rationale, keying: entry.keying ?? unit.content.keying } : {}),
       ...(entry.close_to_existing ? { close_to_existing: entry.close_to_existing } : {}),
@@ -262,6 +271,32 @@ export function applyRework(coordinator, reworkRef) {
   }
   return { returned, kept, refused, stale };
 }
+
+/** The mark on a version rewritten after a rights question (review of dq-027, I6). */
+export function rightsMark(d) {
+  return `Rewritten after the rights question ${d.queue_entry} was answered by a rewrite under ${decisionMark(d)}; the new text passed only the automated check, not the owner.`;
+}
+
+/**
+ * Content checks for the rework packets beyond their schemas (ADR-004): a
+ * remark from a file names the file (and, for a blind source, its unit), a
+ * remark from a decision names the decision, and a rework-packet@2 carries a
+ * person's decision on at least one item.
+ */
+function remarkProblems(where, r, { unitFrom }) {
+  const out = [];
+  if (r.from === 'decision' && !r.decision) out.push(`${where}: a remark from a decision names its decision`);
+  if (r.from !== 'decision' && !r.file) out.push(`${where}: a remark from ${r.from} names its file`);
+  if (unitFrom.includes(r.from) && !r.unit) out.push(`${where}: a remark from ${r.from} names its unit`);
+  return out;
+}
+export const packetChecks = {
+  'rework-packet@2': (file) => [
+    ...file.content.items.flatMap((i) => i.remarks.flatMap((r, n) => remarkProblems(`${i.id} remark ${n + 1}`, r, { unitFrom: ['review', 'reconciliation', 'persona'] }))),
+    ...(file.content.items.some((i) => i.person_decision) ? [] : ['a rework-packet@2 carries a person\'s decision on at least one item (else it is a rework-packet@1)']),
+  ],
+  'question-rework-packet@1': (file) => file.content.questions.flatMap((q) => q.remarks.flatMap((r, n) => remarkProblems(`${q.id} remark ${n + 1}`, r, { unitFrom: ['reconciliation', 'persona'] }))),
+};
 
 /** Item versions in a review packet: items @1 for a packet built from pools, else its item inputs. */
 export function reviewedVersions(store, packet) {

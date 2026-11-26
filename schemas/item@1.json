@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "item@1",
   "title": "Item record (the unit of work)",
-  "description": "Written only by the coordinator. Status and transitions follow scale-domain-foundations, Item statuses. `rework_notes` records each rework by the writer (item-writing, Rework), newest last; a revised item drops its old `translations`.",
+  "description": "Written only by the coordinator. Status and transitions follow scale-domain-foundations, Item statuses. `rework_notes` records each rework by the writer (item-writing, Rework), newest last; a revised item drops its old `translations`. `rights_history` records each rewrite after a rights question (ADR-004): the decision, the text it replaced, and the mark that the new text passed only the automated check, not the owner.",
   "allOf": [
     {
       "$ref": "envelope@1"
@@ -156,6 +156,60 @@
                     "minLength": 1
                   },
                   "previous_text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "rights_history": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "queue_entry",
+                  "decision",
+                  "option",
+                  "decided_by",
+                  "delegated_under",
+                  "previous_version",
+                  "previous_text_en",
+                  "mark"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "queue_entry": {
+                    "type": "string",
+                    "pattern": "^dq-[0-9]+$"
+                  },
+                  "decision": {
+                    "type": "string",
+                    "pattern": "^dl-[0-9]+$"
+                  },
+                  "option": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "decided_by": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "delegated_under": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^dl-[0-9]+$"
+                  },
+                  "previous_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "previous_text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mark": {
                     "type": "string",
                     "minLength": 1
                   }

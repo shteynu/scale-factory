@@ -27,7 +27,9 @@ round, and its `basis` holds the guidance for it: follow it. After a
 rights question, a decision `paraphrase` (a remark `from: rights`) means the
 text is too close to a published item: write new wording of the same
 content that does not follow that item, and set `close_to_existing` again
-if the new text still reminds you of one.
+if the new text still reminds you of one. A decision marked `provisional`
+with an `audit` note is applied as given; the methodologist confirms it
+later, and you do nothing different for it.
 
 For each item choose:
 - `revise`: write a new `text_en` (and a new `rationale`; `keying` only if it

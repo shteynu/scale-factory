@@ -6,7 +6,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createCoordinator } from './coordinator.mjs';
-import { acceptDecision, loadDecisionLog, loadQueue, ownerRoles } from './decisions.mjs';
+import { acceptDecision, AUDIT_MARK, delegationScope, lineage, loadDecisionLog, loadQueue, ownerRoles, provisionalAuthority } from './decisions.mjs';
+import { itemEntryContent, readQueue, readRunStore } from '../catalog/catalog.mjs';
 import { fixedClock, runDryRun } from './dry-run.mjs';
 import { blindId, itemPipeline } from './item-pipeline.mjs';
 import { questionPipeline } from './questions.mjs';
@@ -35,10 +36,10 @@ const DELEGATE = "coordinating agent session under dl-900 (owner's delegation)";
 // ----------------------------------------------------------------------
 
 /** A decision-log entry in the log's own format. */
-function logEntry({ id, queue = null, by = DELEGATE, option, basis = 'Fixture basis.', delegated = by === DELEGATE ? 'dl-900' : null, reopens = [], unitChoices = null, extra = [] }) {
+function logEntry({ id, queue = null, by = DELEGATE, option, basis = 'Fixture basis.', delegated = by === DELEGATE ? 'dl-900' : null, reopens = [], unitChoices = null, extra = [], at = '2026-11-26' }) {
   return [
     `- id: ${id}`, `  queue_entry: ${queue ?? 'null'}`, '  question: A fixture question?', `  decided_by: ${by}`,
-    ...(delegated ? [`  delegated_under: ${delegated}`] : []), '  decided_at: 2026-11-26', `  option: ${option}`, `  basis: '${basis.replace(/'/g, "''")}'`,
+    ...(delegated ? [`  delegated_under: ${delegated}`] : []), `  decided_at: ${at}`, `  option: ${option}`, `  basis: '${basis.replace(/'/g, "''")}'`,
     ...(unitChoices ? [`  unit_choices: {${Object.entries(unitChoices).map(([k, v]) => `${k}: ${v}`).join(', ')}}`] : []),
     ...extra, '  overrides_provisional: false', `  reopens: [${reopens.join(', ')}]`, '',
   ].join('\n');
@@ -105,6 +106,11 @@ function answer(fx, orderName, content) {
 }
 
 const queueText = (fx) => fs.readFileSync(fx.queueFile, 'utf8');
+/** Appends log entries to a fixture's log. */
+const addLog = (fx, ...entries) => fs.appendFileSync(path.join(fx.base, 'decisions/log.yaml'), `\n${entries.join('\n')}`);
+/** A provisional basis that cites the fixture's delegation (decisions.mjs, provisionalAuthority). */
+const UNDER_DELEGATION = "'Under the owner''s delegation (dl-900): the reconciler''s version, provisional.'";
+const choiceFile = (fx, name) => (fs.existsSync(path.join(fx.runDir, `store/files/${name}@1.json`)) ? fx.storeFile(name, 1) : null);
 const entryByKey = (fx, k) => [...loadQueue(fx.queueFile).values()].find((e) => e.driver_key === k);
 /** Rework packets the driver made in this fixture (not in the snapshot). */
 const newPackets = (fx) => fs.readdirSync(path.join(fx.runDir, 'store/files')).filter((f) => f.startsWith('rework-supervisor-support-') && !f.includes('answer') && !fx.initial.has(f))
@@ -127,6 +133,16 @@ test('the log reader reads delegated_under, basis, reopens and unit_choices; exi
   assert.deepEqual(d.unit_choices, { 'i-1': 'proposed', 'i-2': 'a' });
   assert.match(d.text, /^- id: dl-901/);
   assert.deepEqual(loadDecisionLog(path.join(dir, 'none.yaml')), new Map(), 'no log file is an empty log');
+  // supersedes, provisional, audit and decided_at; a quoted option is unquoted.
+  fs.writeFileSync(file, [DELEGATION, logEntry({ id: 'dl-901', queue: 'dq-001', option: 'rework' }), logEntry({ id: 'dl-902', queue: 'dq-001', option: '"rework"', extra: ['  supersedes: dl-901', '  provisional: true', '  audit: not yet'] })].join('\n'));
+  const l2 = loadDecisionLog(file);
+  assert.deepEqual([l2.get('dl-902').option, l2.get('dl-902').supersedes, l2.get('dl-902').provisional, l2.get('dl-902').audit, l2.get('dl-902').decided_at], ['rework', 'dl-901', true, 'not yet', '2026-11-26']);
+  assert.deepEqual(lineage(l2, 'dl-902'), ['dl-902', 'dl-901']);
+  // A folded or block value is refused, not read as its first token or as empty.
+  for (const bad of [["  basis: >-", "    folded text"], ['  reopens:', '    - ss-q-gender']]) {
+    fs.writeFileSync(file, `${DELEGATION}\n- id: dl-903\n  queue_entry: dq-1\n  decided_by: owner\n  option: x\n${bad.join('\n')}\n`);
+    assert.throws(() => loadDecisionLog(file), /not a single-line value/, bad[0]);
+  }
   // The real log reads (shape only; its ids are not assumed).
   const real = loadDecisionLog(path.join(root, 'decisions/log.yaml'));
   assert.ok([...real.values()].some((e) => e.delegates_to && e.decided_by === 'owner'), 'the real log holds the owner\'s delegation');
@@ -138,9 +154,23 @@ test('owner fields name their roles', () => {
   assert.deepEqual(ownerRoles('owner; human methodologist'), ['owner', 'human methodologist']);
   assert.deepEqual(ownerRoles('bilingual experts (Hebrew, Russian); owner'), ['bilingual experts', 'owner']);
   assert.deepEqual(ownerRoles('owner, with the bilingual experts'), ['owner', 'bilingual experts']);
+  assert.deepEqual(ownerRoles('owner; human methodologist at audit'), ['owner', 'human methodologist at audit']);
 });
 
-test('a decision is accepted when its entry is decided in it and it is by an owner the entry names, or delegated by the owner on an entry the owner owns', () => {
+test('the scope of the owner\'s delegation: the owner alone, or with the human methodologist (provisional until the audit); any other co-owner waits', () => {
+  const e = (owner) => ({ id: 'dq-1', owner });
+  assert.deepEqual(delegationScope(e('owner')), { ok: true, audit: false });
+  assert.deepEqual(delegationScope(e('owner; human methodologist')), { ok: true, audit: true });
+  assert.deepEqual(delegationScope(e('owner; human methodologist at audit')), { ok: true, audit: true });
+  for (const owner of ['owner, with the bilingual experts', 'bilingual experts; owner', 'owner; responsible researcher', 'owner; human methodologist; bilingual experts']) {
+    const r = delegationScope(e(owner));
+    assert.equal(r.ok, false, owner);
+    assert.match(r.reason, /^waiting: delegated answer on a co-owned entry; needs the owner's own answer or a scope ruling/);
+  }
+  assert.equal(delegationScope(e('bilingual experts')).ok, false);
+});
+
+test('a decision is accepted when its entry is decided in it and it is by an owner the entry names, or delegated by the owner, by its delegate, on an entry in the delegation\'s scope', () => {
   const dir = tmp();
   const file = path.join(dir, 'log.yaml');
   fs.writeFileSync(file, [
@@ -151,18 +181,21 @@ test('a decision is accepted when its entry is decided in it and it is by an own
     logEntry({ id: 'dl-904', by: 'human methodologist', option: 'x' }),
     logEntry({ id: 'dl-905', queue: 'dq-5', option: 'rework', delegated: 'dl-904' }),
     logEntry({ id: 'dl-906', queue: 'dq-6', by: 'owner', option: 'y' }),
-    logEntry({ id: 'dl-907', queue: 'dq-7', option: 'rework', delegated: 'dl-906' }),
+    logEntry({ id: 'dl-907', queue: 'dq-7', by: "coordinating agent session under dl-906 (owner's delegation)", option: 'rework', delegated: 'dl-906' }),
     logEntry({ id: 'dl-908', queue: 'dq-8', by: 'someone', option: 'z' }),
+    logEntry({ id: 'dl-909', queue: 'dq-9', by: 'writer-b', option: 'independent', delegated: 'dl-900' }),
+    logEntry({ id: 'dl-910', queue: 'dq-10', by: 'owner', option: 'rework', delegated: 'dl-900' }),
+    logEntry({ id: 'dl-911', queue: 'dq-11', option: 'rework', at: '2026-11-25' }),
+    logEntry({ id: 'dl-912', queue: 'dq-12', by: 'Owner', option: 'rework' }),
   ].join('\n'));
   const log = loadDecisionLog(file);
   const entry = (id, owner, decidedIn, status = 'decided') => ({ id, owner, status, decided_in: decidedIn });
-  const ok = acceptDecision(entry('dq-1', 'owner; human methodologist', 'dl-901'), log);
-  assert.equal(ok.ok, true);
-  assert.equal(ok.delegated_under, 'dl-900', 'a delegated decision is accepted as such, and marked');
-  assert.equal(ok.decided_by, DELEGATE);
+  const alone = acceptDecision(entry('dq-1', 'owner', 'dl-901'), log);
+  assert.deepEqual([alone.ok, alone.delegated_under, alone.decided_by, alone.provisional, alone.audit], [true, 'dl-900', DELEGATE, false, null], 'a delegated decision is accepted as such, and marked');
+  const audited = acceptDecision(entry('dq-1', 'owner; human methodologist', 'dl-901'), log);
+  assert.deepEqual([audited.ok, audited.provisional, audited.audit], [true, true, AUDIT_MARK], 'beside the methodologist: provisional until the audit');
   const direct = acceptDecision(entry('dq-2', 'bilingual experts; owner', 'dl-902'), log);
-  assert.equal(direct.ok, true);
-  assert.equal(direct.delegated_under, null);
+  assert.deepEqual([direct.ok, direct.delegated_under, direct.audit], [true, null, null]);
   const refusals = [
     [entry('dq-1', 'owner', 'dl-901', 'waiting'), /waiting/],
     [entry('dq-1', 'owner', null), /names no decided_in/],
@@ -172,12 +205,25 @@ test('a decision is accepted when its entry is decided in it and it is by an own
     [entry('dq-5', 'owner', 'dl-905'), /decided by human methodologist, not the owner/],
     [entry('dq-7', 'owner', 'dl-907'), /delegates nothing/],
     [entry('dq-1', 'bilingual experts', 'dl-901'), /not the owner/],
+    [entry('dq-1', 'owner, with the bilingual experts', 'dl-901'), /waiting: delegated answer on a co-owned entry/],
+    [entry('dq-1', 'bilingual experts; owner', 'dl-901'), /waiting: delegated answer on a co-owned entry/],
     [entry('dq-8', 'owner', 'dl-908'), /decided by someone/],
+    [entry('dq-9', 'owner', 'dl-909'), /decided by writer-b, not by the delegate dl-900 names/],
+    [entry('dq-10', 'owner', 'dl-910'), /decided by owner, not by the delegate/],
+    [entry('dq-11', 'owner', 'dl-911'), /before its delegation/],
+    [entry('dq-12', 'owner', 'dl-912'), /decided by Owner/],
   ];
   for (const [e, why] of refusals) {
     const r = acceptDecision(e, log);
     assert.equal(r.ok, false, `${e.id} ${e.decided_in}`);
     assert.match(r.reason, why);
+  }
+  // A provisional choice stands on the owner's delegation its basis cites, or on the driver's own recommendation.
+  const pa = (fields) => provisionalAuthority({ id: 'dq-1', provisional_choice: 'proposed', ...fields }, log);
+  assert.deepEqual(pa({ provisional_basis: 'Under dl-900.' }), { ok: true, by: 'dl-900' });
+  assert.deepEqual(pa({ recommendation: '{option: proposed, by: "pipeline driver (code)", rationale: "r"}' }), { ok: true, by: 'driver' });
+  for (const fields of [{}, { provisional_basis: 'Under dl-901.' }, { provisional_basis: 'Under dl-904.' }, { recommendation: '{option: proposed, by: some session, rationale: r}' }, { recommendation: '{option: a, by: "pipeline driver (code)", rationale: r}' }]) {
+    assert.equal(pa(fields).ok, false, JSON.stringify(fields));
   }
 });
 
@@ -210,6 +256,15 @@ test('a delegated decision performs a person\'s transition in the delegate\'s na
   assert.match(noQueue.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /needs its queue entry/);
   const notOwners = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'bilingual experts', status: 'decided', decided_in: 'dl-901' }]]));
   assert.match(notOwners.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /belongs to bilingual experts, not the owner/);
+  const coOwned = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner, with the bilingual experts', status: 'decided', decided_in: 'dl-901' }]]));
+  assert.match(coOwned.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /waiting: delegated answer on a co-owned entry/);
+  // Beside the methodologist: performed, provisional, and marked as waiting for the audit.
+  const audited = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner; human methodologist', status: 'decided', decided_in: 'dl-901' }]]));
+  const a = audited.transition(id, 'interviewed', delegate, { decision: 'dl-901' });
+  assert.equal(a.ok, true, a.refusal?.detail);
+  assert.equal(a.unit.transitions.at(-1).provisional, true);
+  assert.equal(a.unit.provisional, true);
+  assert.match(a.unit.transitions.at(-1).remarks, new RegExp(`Provisional: ${AUDIT_MARK}\\.`));
   const notDecided = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner', status: 'waiting' }]]));
   assert.match(notDecided.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /not decided in dl-901/);
   const done = c.transition(id, 'interviewed', delegate, { decision: 'dl-901', remarks: 'Fixture.' });
@@ -244,6 +299,12 @@ test('on a pair a person shares with code or a role, the actor\'s kind selects t
   // reviewed -> translated by a person needs a choice in the evidence; the panel's role and code keep their own rules.
   const t = c.transition(flagged, 'translated', { kind: 'person', name: 'owner' }, { decision: 'dl-901' });
   assert.match(t.refusal.detail, /no decided translation choice/);
+  // A rights clearance is the owner's own: a delegated answer, valid in itself, does not perform it.
+  fs.appendFileSync(file, `\n${logEntry({ id: 'dl-902', queue: 'dq-2', option: 'independent' })}`);
+  const d = await dryCoordinator(loadDecisionLog(file), new Map([['dq-2', { id: 'dq-2', owner: 'owner', status: 'decided', decided_in: 'dl-902' }]]));
+  const r = d.transition(flagged, 'reviewed', { kind: 'person', name: DELEGATE }, { evidence, decision: 'dl-902' });
+  assert.equal(r.ok, false);
+  assert.match(r.refusal.detail, /takes no delegated answer/);
 });
 
 // ----------------------------------------------------------------------
@@ -262,20 +323,29 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.equal(fs.existsSync(path.join(fx.runDir, 'store/files/translation-choice-tpacket-supervisor-support-r2-ru@1.json')), false);
   });
 
-  test('a rework cap decided rework (delegated): one more round, the packet quotes the basis and names the log id and delegation; then a second cap entry', async () => {
+  test('a rework cap decided rework (delegated, beside the methodologist): one more round, provisional until the audit; counted by the rounds given; a superseding entry is not carried again; then a second cap entry', async () => {
     const basis = 'Guidance: use a verb that carries recognition.';
-    const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-025', option: 'rework', basis })], queue: { 'dq-025': { status: 'decided', decided_in: 'dl-901' } } });
+    const fx = fixture({
+      entries: [logEntry({ id: 'dl-901', queue: 'dq-025', option: 'rework', basis }), logEntry({ id: 'dl-902', queue: 'dq-031', option: 'rework', basis: 'Once more.' })],
+      queue: { 'dq-025': { status: 'decided', decided_in: 'dl-901' }, 'dq-031': { status: 'decided', decided_in: 'dl-902' } },
+    });
     const queueBefore = queueText(fx);
     let report = await drive('supervisor-support', fx.options);
-    const [packet] = newPackets(fx);
+    const packets = newPackets(fx);
+    const packet = packets.find((p) => p.content.writer === 'writer-b');
+    const packetA = packets.find((p) => p.content.writer === 'writer-a');
+    assert.equal(packets.length, 2);
     assert.equal(packet.schema, 'rework-packet@2');
     assert.deepEqual(validateFile(packet, schemas), []);
     assert.deepEqual(packet.content.items.map((i) => i.id), ['ss-appreciation-b3'], 'only the decided item; the others stay capped');
+    assert.deepEqual(packetA.content.items.map((i) => i.id), ['ss-appreciation-a4']);
     const item = packet.content.items[0];
-    assert.deepEqual(item.person_decision, { id: 'dl-901', queue_entry: 'dq-025', option: 'rework', decided_by: DELEGATE, delegated_under: 'dl-900', basis });
+    assert.deepEqual(item.person_decision, { id: 'dl-901', queue_entry: 'dq-025', option: 'rework', decided_by: DELEGATE, delegated_under: 'dl-900', provisional: true, audit: AUDIT_MARK, basis });
+    assert.equal(packet.provisional, true);
     assert.ok(item.remarks.some((r) => r.from === 'review'), 'the open remarks go too');
     const line = report.decisions.find((d) => d.queue === 'dq-025');
-    assert.deepEqual([line.decision, line.delegated_under, line.option], ['dl-901', 'dl-900', 'rework']);
+    assert.deepEqual([line.decision, line.delegated_under, line.option, line.provisional, line.audit], ['dl-901', 'dl-900', 'rework', true, AUDIT_MARK]);
+    assert.match(line.applied, /waiting for the writer's answer/);
     assert.ok(!report.waiting.some((w) => w.queue === 'dq-025'));
     assert.ok(report.waiting.some((w) => w.queue === 'dq-028'), 'an undecided cap still waits');
     const brief = fs.readFileSync(path.join(fx.runDir, 'orders', `${packet.id}-answer.md`), 'utf8');
@@ -284,10 +354,15 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     const again = await drive('supervisor-support', fx.options);
     assert.deepEqual(again.done, []);
     assert.equal(queueText(fx), queueBefore);
-    assert.equal(newPackets(fx).length, 1);
-    // The writer keeps the text; it is reviewed again and returned again: the run budget, raised by one round, is spent.
+    assert.equal(newPackets(fx).length, 2);
+    // ss-appreciation-a4 is translated: its writer keeps it, which adds no rework note; the round is still used up.
+    answer(fx, `${packetA.id}-answer`, { packet: { id: packetA.id, version: 1 }, writer: 'writer-a', items: [{ id: 'ss-appreciation-a4', action: 'keep', note: 'The fixture keeps it.' }] });
+    // The writer keeps b3's text; it is reviewed again and returned again: the run budget, raised by one round, is spent.
     answer(fx, `${packet.id}-answer`, { packet: { id: packet.id, version: 1 }, writer: 'writer-b', items: [{ id: 'ss-appreciation-b3', action: 'keep', note: 'The fixture keeps it.' }] });
     report = await drive('supervisor-support', fx.options);
+    assert.equal(fx.latest('ss-appreciation-a4').content.rework_notes.length, 2, 'a keep on a translated item adds no note');
+    assert.match(report.decisions.find((d) => d.queue === 'dq-031').applied, /in rework-supervisor-support-writer-a-r\d+@1; answered by its writer/);
+    assert.ok(!report.decisions.some((d) => d.queue === 'dq-031' && /packet quotes/.test(d.applied)), 'the round is not reported as given again');
     const reviewOrder = report.orders.find((o) => o.step === 'review-items');
     assert.ok(reviewOrder, 'the kept draft is reviewed again');
     const order = JSON.parse(fs.readFileSync(path.join(fx.runDir, 'orders', `${reviewOrder.order}.json`), 'utf8'));
@@ -300,25 +375,43 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.ok(second, 'a second cap entry, under its own key');
     assert.match(second.question, /after 3 rework rounds/);
     assert.ok(report.waiting.some((w) => w.what.startsWith('ss-appreciation-b3:') && w.queue === second.id));
-    assert.equal(newPackets(fx).length, 1, 'no further round without a decision');
+    assert.equal(newPackets(fx).length, 2, 'no further round without a decision');
     const settled = queueText(fx);
     assert.deepEqual((await drive('supervisor-support', fx.options)).done, []);
     assert.equal(queueText(fx), settled, 'the second entry is found again, not added twice');
+    // A log entry that supersedes dl-901 is the same decision: its round was given, nothing is sent again.
+    addLog(fx, logEntry({ id: 'dl-903', queue: 'dq-025', option: 'rework', basis, extra: ['  supersedes: dl-901', '  provisional: true', '  audit: not yet'] }));
+    setEntry(fx.queueFile, 'dq-025', { decided_in: 'dl-903' });
+    const superseded = await drive('supervisor-support', fx.options);
+    assert.deepEqual(superseded.done, []);
+    assert.equal(newPackets(fx).length, 2);
+    assert.match(superseded.decisions.find((d) => d.queue === 'dq-025').applied, /answered by its writer/);
   });
 
-  test('a rework cap decided drop leaves the item where it is, unreworked; accept on a translated item overrides its remarks; accept on a draft item is reported as not built', async () => {
+  test('a rework cap decided drop leaves the item where it is: never reworked, moved or translated, even when it sits in a packet; accept on a translated item overrides its remarks; accept on a draft item is reported as not built', async () => {
     const fx = fixture({
-      entries: [logEntry({ id: 'dl-901', queue: 'dq-028', option: 'drop' }), logEntry({ id: 'dl-902', queue: 'dq-031', option: 'accept' }), logEntry({ id: 'dl-903', queue: 'dq-025', option: 'accept' })],
-      queue: { 'dq-028': { status: 'decided', decided_in: 'dl-901' }, 'dq-031': { status: 'decided', decided_in: 'dl-902' }, 'dq-025': { status: 'decided', decided_in: 'dl-903' } },
+      entries: [logEntry({ id: 'dl-901', queue: 'dq-028', option: 'drop' }), logEntry({ id: 'dl-902', queue: 'dq-031', option: 'accept' }), logEntry({ id: 'dl-903', queue: 'dq-025', option: 'accept' }), logEntry({ id: 'dl-904', queue: 'dq-032', option: 'drop' })],
+      queue: {
+        'dq-028': { status: 'decided', decided_in: 'dl-901' }, 'dq-031': { status: 'decided', decided_in: 'dl-902' }, 'dq-025': { status: 'decided', decided_in: 'dl-903' }, 'dq-032': { status: 'decided', decided_in: 'dl-904' },
+        'dq-033': { provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION },
+      },
     });
+    const a5Before = fx.latest('ss-appreciation-a5');
     const report = await drive('supervisor-support', fx.options);
-    assert.deepEqual(newPackets(fx), [], 'none of the three goes to its writer');
+    assert.deepEqual(newPackets(fx), [], 'none of them goes to its writer');
     const line = (q) => report.decisions.find((d) => d.queue === q);
     assert.match(line('dq-028').applied, /ss-appreciation-b5: dropped; it stays translated/);
+    assert.equal(line('dq-028').audit, AUDIT_MARK, 'a delegated answer beside the methodologist waits for the audit');
     assert.match(line('dq-031').applied, /ss-appreciation-a4: accepted as it stands; it stays translated/);
     assert.match(line('dq-025').applied, /accept is not built for a draft item/);
     assert.equal(line('dq-025').not_built, true);
-    for (const id of ['ss-appreciation-b5', 'ss-appreciation-a4', 'ss-appreciation-b3']) assert.ok(!report.waiting.some((w) => w.what.startsWith(`${id}:`)), `${id} is not reported as waiting`);
+    // ss-appreciation-a5 is reviewed and a split unit of the r3 Hebrew packet, whose provisional choice is applied: dropped, it stays.
+    assert.match(line('dq-032').applied, /ss-appreciation-a5: dropped; it stays reviewed/);
+    const a5 = fx.latest('ss-appreciation-a5');
+    assert.equal(a5.status, 'reviewed');
+    assert.equal(a5.version, a5Before.version, 'no new version: not moved by the choice');
+    assert.ok(choiceFile(fx, 'translation-choice-tpacket-supervisor-support-r3-he'), 'the choice itself is stored');
+    for (const id of ['ss-appreciation-b5', 'ss-appreciation-a4', 'ss-appreciation-b3', 'ss-appreciation-a5']) assert.ok(!report.waiting.some((w) => w.what.startsWith(`${id}:`)), `${id} is not reported as waiting`);
     assert.ok(!report.held.some((h) => h.unit?.startsWith('ss-appreciation-b3@')), 'nor held as an unexplained draft');
     assert.equal(fx.latest('ss-appreciation-b3').status, 'draft');
     // Drop on a draft item: it stays in draft, skipped like a rejected item.
@@ -329,7 +422,7 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.ok(!r2.waiting.some((w) => w.what.startsWith('ss-appreciation-b3:')));
   });
 
-  test('a rights question decided paraphrase (delegated) sends each item to its writer as a rewrite; the revision drops the old resemblance flag and is reviewed again', async () => {
+  test('a rights question decided paraphrase (delegated) sends each item to its writer as a rewrite; the revision drops the old flag, carries the mark that only the automated check passed it, and keeps the entry open in the catalog', async () => {
     const basis = 'Each is rewritten through its writer.';
     const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-018', option: 'paraphrase', basis })], queue: { 'dq-018': { status: 'decided', decided_in: 'dl-901' } } });
     const report = await drive('supervisor-support', fx.options);
@@ -340,37 +433,60 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     for (const i of packet.content.items) {
       assert.equal(i.person_decision.id, 'dl-901');
       assert.equal(i.person_decision.delegated_under, 'dl-900');
+      assert.equal(i.person_decision.audit, undefined, 'the owner alone: no audit');
       const [r] = i.remarks;
       assert.equal(r.from, 'rights');
       assert.match(r.text, /dq-018 decided paraphrase in dl-901 \(delegated under dl-900; not the owner's own judgement\): Each is rewritten/);
       assert.equal(fx.storeFile(r.file.id, r.file.version).schema, 'rights-check@1');
     }
     assert.ok(!report.waiting.some((w) => w.queue === 'dq-018'), 'dq-018 is no longer reported as waiting');
+    assert.equal(report.decisions.filter((d) => d.queue === 'dq-018').length, 3);
     answer(fx, `${packet.id}-answer`, { packet: { id: packet.id, version: 1 }, writer: 'writer-b', items: ids.map((id) => ({ id, action: 'revise', text_en: `New wording for ${id} (fixture).`, rationale: 'Rewritten after the rights decision.', note: 'Rewritten.' })) });
     const after = await drive('supervisor-support', fx.options);
+    const run = readRunStore(path.join(fx.runDir, 'store'));
     for (const id of ids) {
       const u = fx.latest(id);
       assert.equal(u.status, 'draft');
       assert.equal(u.content.text_en, `New wording for ${id} (fixture).`);
       assert.equal(u.content.close_to_existing, undefined, `${id}: the old flag was about the old text`);
+      const [h] = u.content.rights_history;
+      assert.deepEqual([h.queue_entry, h.decision, h.delegated_under, h.option], ['dq-018', 'dl-901', 'dl-900', 'paraphrase']);
+      assert.match(h.mark, /answered by a rewrite under dl-901 \(delegated under dl-900.*passed only the automated check, not the owner/);
+      const line = after.decisions.find((d) => d.queue === 'dq-018' && d.applied.startsWith(`${id}:`));
+      assert.equal(line.rights_mark, h.mark, `${id}: the mark is in the report`);
+      const entry = itemEntryContent(run, readQueue(fx.queueFile), u, 'fixture');
+      assert.ok(entry.open_decisions.includes('dq-018'), `${id}: the catalog keeps the rights entry open`);
+      assert.deepEqual(entry.rights_marks, [h.mark]);
     }
     assert.ok(after.orders.some((o) => o.step === 'review-items'), 'the rewrites are reviewed again (and rights-checked)');
     assert.equal(newPackets(fx).length, 1, 'the decision is carried once');
   });
 
-  test('a rights question decided independent moves the items to reviewed in the deciding person\'s name, with the decision; a delegated one is marked', async () => {
-    const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-018', option: 'independent', basis: 'Independent wording.' })], queue: { 'dq-018': { status: 'decided', decided_in: 'dl-901' } } });
+  test('a rights question decided independent by the owner moves the items to reviewed in the owner\'s name, with a report line for each on every run; a delegated rights drop keeps them out', async () => {
+    const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-018', by: 'owner', option: 'independent', basis: 'Independent wording.' })], queue: { 'dq-018': { status: 'decided', decided_in: 'dl-901' } } });
     const report = await drive('supervisor-support', fx.options);
-    for (const id of ['ss-appreciation-b2', 'ss-emotional-b1', 'ss-instrumental-b1']) {
+    const ids = ['ss-appreciation-b2', 'ss-emotional-b1', 'ss-instrumental-b1'];
+    for (const id of ids) {
       const reviewed = fx.storeFile(id, 2);
       assert.equal(reviewed.status, 'reviewed');
       const event = reviewed.transitions.at(-1);
-      assert.deepEqual(event.by, { kind: 'person', name: DELEGATE });
+      assert.deepEqual(event.by, { kind: 'person', name: 'owner' });
       assert.equal(event.decision, 'dl-901');
-      assert.match(event.remarks, /^Delegated decision dl-901 under dl-900/);
     }
-    assert.ok(report.decisions.filter((d) => d.queue === 'dq-018').every((d) => d.delegated_under === 'dl-900'));
+    for (const r of [report, await drive('supervisor-support', fx.options)]) {
+      const lines = r.decisions.filter((d) => d.queue === 'dq-018');
+      assert.equal(lines.length, 3);
+      assert.ok(lines.every((d) => d.decision === 'dl-901' && d.delegated_under === null && /moved to reviewed by owner/.test(d.applied)));
+    }
     assert.deepEqual(newPackets(fx), []);
+    const fx2 = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-018', option: 'drop' })], queue: { 'dq-018': { status: 'decided', decided_in: 'dl-901' } } });
+    const r2 = await drive('supervisor-support', fx2.options);
+    for (const id of ids) {
+      assert.equal(fx2.latest(id).status, 'draft');
+      assert.ok(!r2.waiting.some((w) => w.what.startsWith(`${id}:`)));
+      assert.ok(r2.decisions.some((d) => d.queue === 'dq-018' && d.delegated_under === 'dl-900' && d.applied.startsWith(`${id}: dropped`)));
+    }
+    assert.deepEqual(newPackets(fx2), []);
   });
 
   test('a provisional token on a rights or a rework-cap entry is refused; a decided answer with a broken delegation is refused; nothing moves', async () => {
@@ -387,18 +503,59 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.equal(fx.latest('ss-emotional-b1').status, 'draft');
   });
 
-  test('the provisional choice `proposed` on a split: a stored choice, provisional, depends_on naming the entry; the split units move to translated by code, provisionally; idempotent', async () => {
-    const fx = fixture({ queue: { 'dq-029': { provisional_choice: 'proposed' }, 'dq-030': { provisional_choice: 'proposed' } } });
+  test('refused and held: a delegated rights clearance, a wrong delegate, a delegated answer on an entry the bilingual experts share, a provisional choice on a decided entry, and one with no authority', async () => {
+    const fx = fixture({
+      entries: [
+        logEntry({ id: 'dl-901', queue: 'dq-018', option: 'independent' }),
+        logEntry({ id: 'dl-902', queue: 'dq-025', by: 'writer-b', delegated: 'dl-900', option: 'rework' }),
+        logEntry({ id: 'dl-903', queue: 'dq-028', by: 'owner', delegated: 'dl-900', option: 'rework' }),
+        logEntry({ id: 'dl-904', queue: 'dq-029', option: 'choose', unitChoices: { 'i-021e7817d52a': 'a' } }),
+        logEntry({ id: 'dl-905', queue: 'dq-024', option: 'respondent-picks', reopens: ['ss-q-gender'] }),
+      ],
+      queue: {
+        'dq-018': { status: 'decided', decided_in: 'dl-901' }, 'dq-025': { status: 'decided', decided_in: 'dl-902' }, 'dq-028': { status: 'decided', decided_in: 'dl-903' },
+        'dq-029': { status: 'decided', decided_in: 'dl-904', provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION },
+        'dq-033': { provisional_choice: 'proposed' }, 'dq-024': { status: 'decided', decided_in: 'dl-905' },
+      },
+    });
+    const report = await drive('supervisor-support', fx.options);
+    const held = (q, failure, cause) => report.held.some((h) => h.queue === q && h.failure === failure && cause.test(h.cause));
+    assert.ok(held('dq-018', 'delegated_rights_clearance', /only the owner's own decision/));
+    assert.ok(['ss-emotional-b1', 'ss-instrumental-b1', 'ss-appreciation-b2'].every((id) => fx.latest(id).status === 'draft' && report.waiting.some((w) => w.what.startsWith(`${id}:`) && w.queue === 'dq-018')));
+    assert.ok(held('dq-025', 'decision_not_accepted', /decided by writer-b, not by the delegate/));
+    assert.ok(held('dq-028', 'decision_not_accepted', /decided by owner, not by the delegate/), 'decided_by owner with a delegation is not the owner\'s own');
+    assert.ok(held('dq-029', 'decision_not_accepted', /waiting: delegated answer on a co-owned entry/));
+    assert.equal(choiceFile(fx, 'translation-choice-tpacket-supervisor-support-r2-ru'), null, 'a decided entry\'s provisional choice is not applied');
+    assert.ok(held('dq-033', 'provisional_without_authority', /names no owner's delegation/));
+    assert.equal(choiceFile(fx, 'translation-choice-tpacket-supervisor-support-r3-he'), null);
+    assert.ok(report.held.some((h) => h.step === 'reopen' && h.decision === 'dl-905' && /co-owned/.test(h.cause)));
+    const q = choiceFile(fx, 'qrework-supervisor-support-r1');
+    assert.ok(q && !q.content.questions.some((x) => x.remarks.some((r) => r.from === 'decision')), 'the refused reopen is not routed');
+    assert.deepEqual(report.decisions, []);
+    assert.deepEqual(newPackets(fx), []);
+  });
+
+  test('the provisional choice `proposed` on a split, under the owner\'s delegation: stored provisional, with its authority and the panelists who chose otherwise; the split units move to translated by code, provisionally, unless their English text changed; idempotent', async () => {
+    const fx = fixture({ queue: { 'dq-029': { provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION }, 'dq-030': { provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION } } });
+    // ss-emotional-b4's English text changes after its packet (a split unit in Russian): its choice is about the old text.
+    const b4 = fx.latest('ss-emotional-b4');
+    fs.writeFileSync(path.join(fx.runDir, 'store/files', `ss-emotional-b4@${b4.version}.json`), JSON.stringify({ ...b4, content: { ...b4.content, text_en: `${b4.content.text_en} (changed)` } }, null, 2));
     const report = await drive('supervisor-support', fx.options);
     const ru = fx.storeFile('translation-choice-tpacket-supervisor-support-r2-ru', 1);
     assert.deepEqual(validateFile(ru, schemas), []);
     assert.equal(ru.provisional, true);
-    assert.deepEqual(ru.content.basis, { kind: 'provisional', queue_entry: 'dq-029', provisional_choice: 'proposed', provisional_basis: null });
+    assert.deepEqual(ru.content.basis, { kind: 'provisional', queue_entry: 'dq-029', provisional_choice: 'proposed', provisional_basis: "Under the owner's delegation (dl-900): the reconciler's version, provisional.", authority: 'dl-900' });
     assert.equal(ru.content.units.length, 7);
     assert.ok(ru.content.units.every((u) => u.choice === 'proposed' && u.depends_on.includes('dq-029')));
     const rec = fx.storeFile('reconciliation-ru-tpacket-supervisor-support-r2', 1);
-    for (const u of ru.content.units) assert.deepEqual(u.final, rec.content.units.find((x) => x.unit === u.unit).proposed, 'the reconciliation\'s proposed forms');
-    for (const id of ['ss-emotional-b3', 'ss-emotional-b4', 'ss-q-gender', 'ss-q-role']) {
+    const panel = fx.storeFile('translation-decision-tpacket-supervisor-support-r2-ru', 1);
+    for (const u of ru.content.units) {
+      assert.deepEqual(u.final, rec.content.units.find((x) => x.unit === u.unit).proposed, 'the reconciliation\'s proposed forms');
+      const choices = panel.content.split.find((x) => x.unit === u.unit).choices;
+      assert.deepEqual(u.panel_otherwise.map((o) => o.panelist).sort(), Object.keys(choices).filter((p) => choices[p] !== 'proposed').sort(), `${u.unit}: the panelists who chose otherwise`);
+    }
+    assert.ok(ru.content.units.some((u) => u.panel_otherwise.some((o) => o.panelist === 'cross-cultural')));
+    for (const id of ['ss-emotional-b3', 'ss-q-gender', 'ss-q-role']) {
       const u = fx.latest(id);
       assert.equal(u.status, 'translated', id);
       const event = u.transitions.at(-1);
@@ -407,19 +564,23 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
       assert.match(event.remarks, /Provisional choice for split units/);
       assert.equal(u.content.translations.ru.decision.id, 'translation-choice-tpacket-supervisor-support-r2-ru');
     }
-    assert.ok(report.decisions.some((d) => d.queue === 'dq-029' && d.provisional && d.decision === null));
-    assert.ok(!report.waiting.some((w) => w.queue === 'dq-029' || w.queue === 'dq-030'));
+    assert.equal(fx.latest('ss-emotional-b4').status, 'reviewed', 'a unit revised after its packet is not moved by a choice');
+    assert.ok(report.done.some((d) => d.code === 'apply-translation-choices' && d.result.held.some((h) => /^ss-emotional-b4: .*other English text/.test(h))));
+    const line = report.decisions.find((d) => d.queue === 'dq-029');
+    assert.deepEqual([line.provisional, line.decision, line.authority], [true, null, 'dl-900']);
+    assert.ok(line.panel_otherwise.some((x) => /cross-cultural chose alternative/.test(x)), 'the report names the panelists who chose otherwise');
+    assert.ok(!report.waiting.some((w) => w.queue === 'dq-029' && !w.what.startsWith('ss-emotional-b4:')));
     const again = await drive('supervisor-support', fx.options);
     assert.ok(!again.done.some((d) => /translation-choice/.test(d.code)), 'a second run makes no new choice');
     assert.equal(fs.existsSync(path.join(fx.runDir, 'store/files/translation-choice-tpacket-supervisor-support-r2-ru@2.json')), false);
   });
 
-  test('a person\'s choice (unit_choices) on a split moves the unit in that person\'s name with the decision; a token that names no version is refused', async () => {
+  test('a person\'s choice (unit_choices) on a split moves the unit in that person\'s name with the decision; a token that names no version, and a unit that is not split, are refused', async () => {
     const fx = fixture({
-      entries: [logEntry({ id: 'dl-901', queue: 'dq-033', by: 'bilingual experts', option: 'choose', unitChoices: { 'i-aaabf87cd08c': 'b' } })],
+      entries: [logEntry({ id: 'dl-901', queue: 'dq-033', by: 'bilingual experts', option: 'choose', unitChoices: { 'i-aaabf87cd08c': 'b', 'i-000000000000': 'a' } })],
       queue: { 'dq-033': { status: 'decided', decided_in: 'dl-901' } },
     });
-    await drive('supervisor-support', fx.options);
+    const report = await drive('supervisor-support', fx.options);
     const choice = fx.storeFile('translation-choice-tpacket-supervisor-support-r3-he', 1);
     assert.equal(choice.provisional, false);
     assert.deepEqual(choice.content.basis, { kind: 'decision', decision: { id: 'dl-901', queue_entry: 'dq-033', option: 'choose', decided_by: 'bilingual experts', delegated_under: null } });
@@ -431,6 +592,7 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.deepEqual(a5.transitions.at(-1).by, { kind: 'person', name: 'bilingual experts' });
     assert.equal(a5.transitions.at(-1).decision, 'dl-901');
     assert.deepEqual(a5.content.translations.he.forms, b.forms);
+    assert.ok(report.held.some((h) => h.step === 'translation-choice' && /i-000000000000 is not a split unit/.test(h.cause)));
     const fx2 = fixture({
       entries: [logEntry({ id: 'dl-901', queue: 'dq-033', by: 'bilingual experts', option: 'choose', unitChoices: { 'i-aaabf87cd08c': 'none' } })],
       queue: { 'dq-033': { status: 'decided', decided_in: 'dl-901' } },
@@ -440,8 +602,58 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.equal(fx2.latest('ss-appreciation-a5').status, 'reviewed');
   });
 
-  test('remarks from the translation stage on a question, and a decision that reopens one, go to the question writer as a rework; the new set is reviewed', async () => {
-    const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-024', option: 'respondent-picks', basis: 'Ask which form.', reopens: ['ss-q-gender'] })], queue: { 'dq-024': { status: 'decided', decided_in: 'dl-901' } } });
+  test('a later answer over a stored provisional choice is held as not built; a delegated choice is never applied, even on an entry the owner holds alone', async () => {
+    const fx = fixture({
+      entries: [logEntry({ id: 'dl-901', queue: 'dq-033', by: 'bilingual experts', option: 'choose', unitChoices: { 'i-aaabf87cd08c': 'b' } })],
+      queue: { 'dq-033': { provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION } },
+    });
+    await drive('supervisor-support', fx.options);
+    assert.equal(fx.latest('ss-appreciation-a5').status, 'translated');
+    setEntry(fx.queueFile, 'dq-033', { status: 'decided', decided_in: 'dl-901' });
+    const later = await drive('supervisor-support', fx.options);
+    assert.ok(later.held.some((h) => h.queue === 'dq-033' && h.failure === 'not_built' && /rests on another basis/.test(h.cause)));
+    assert.equal(choiceFile(fx, 'translation-choice-tpacket-supervisor-support-r3-he').content.basis.kind, 'provisional');
+    // An owner-alone entry with a delegated unit_choices: refused, nothing stored, the unit waits.
+    const fx2 = fixture({
+      entries: [logEntry({ id: 'dl-901', queue: 'dq-033', option: 'choose', unitChoices: { 'i-aaabf87cd08c': 'b' } })],
+      queue: { 'dq-033': { status: 'decided', decided_in: 'dl-901', owner: 'owner' } },
+    });
+    const r2 = await drive('supervisor-support', fx2.options);
+    assert.ok(r2.held.some((h) => h.queue === 'dq-033' && h.failure === 'delegated_not_allowed'));
+    assert.equal(choiceFile(fx2, 'translation-choice-tpacket-supervisor-support-r3-he'), null);
+    assert.equal(fx2.latest('ss-appreciation-a5').status, 'reviewed');
+  });
+
+  test('one language chosen by a person and the other provisional: the unit split in both moves by code, provisionally, each language from its own choice', async () => {
+    const fx = fixture({
+      entries: [logEntry({ id: 'dl-901', queue: 'dq-030', by: 'bilingual experts', option: 'choose', unitChoices: { 'i-d162915d56d5': 'proposed', 'i-e55f03db9688': 'a' } })],
+      queue: { 'dq-030': { status: 'decided', decided_in: 'dl-901' }, 'dq-029': { provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION } },
+    });
+    await drive('supervisor-support', fx.options);
+    const he = fx.storeFile('translation-choice-tpacket-supervisor-support-r2-he', 1);
+    assert.deepEqual([he.provisional, he.content.basis.kind], [false, 'decision']);
+    const role = fx.latest('ss-q-role');
+    assert.equal(role.status, 'translated');
+    assert.deepEqual(role.transitions.at(-1).by, { kind: 'code', name: 'coordinator' });
+    assert.equal(role.transitions.at(-1).provisional, true);
+    assert.equal(role.content.translations.he.decision.id, he.id);
+    assert.equal(role.content.translations.ru.decision.id, 'translation-choice-tpacket-supervisor-support-r2-ru');
+  });
+
+  test('a decision that reopens a question while its entry waits (a provisional choice named, not applied) is not routed; remarks from the translation stage still go to the question writer', async () => {
+    const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-024', option: 'respondent-picks', reopens: ['ss-q-gender'] })], queue: { 'dq-024': { provisional_choice: 'respondent-picks' } } });
+    const report = await drive('supervisor-support', fx.options);
+    const packet = fx.storeFile('qrework-supervisor-support-r1', 1);
+    const gender = packet.content.questions.find((q) => q.id === 'ss-q-gender');
+    assert.ok(gender.remarks.some((r) => r.from === 'reconciliation'));
+    assert.ok(!gender.remarks.some((r) => r.from === 'decision'), 'the reopen waits with its entry');
+    assert.ok(report.notes.some((n) => /dl-901 reopens ss-q-gender, but dq-024 is waiting \(provisional choice respondent-picks, not applied\): not routed/.test(n)));
+    assert.ok(!report.held.some((h) => h.step === 'reopen'));
+    assert.ok(!report.decisions.some((d) => d.queue === 'dq-024'));
+  });
+
+  test('remarks from the translation stage on a question, and the owner\'s decision that reopens one, go to the question writer as a rework; the new set is reviewed', async () => {
+    const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-024', by: 'owner', option: 'respondent-picks', basis: 'Ask which form.', reopens: ['ss-q-gender'] })], queue: { 'dq-024': { status: 'decided', decided_in: 'dl-901' } } });
     const report = await drive('supervisor-support', fx.options);
     const packet = fx.storeFile('qrework-supervisor-support-r1', 1);
     assert.deepEqual(validateFile(packet, schemas), []);
@@ -449,8 +661,9 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.deepEqual(Object.keys(byId).sort(), ['ss-q-gender', 'ss-q-role']);
     assert.ok(byId['ss-q-gender'].remarks.some((r) => r.from === 'reconciliation'));
     const reopen = byId['ss-q-gender'].remarks.find((r) => r.from === 'decision');
-    assert.deepEqual(reopen.decision, { id: 'dl-901', queue_entry: 'dq-024', option: 'respondent-picks', decided_by: DELEGATE, delegated_under: 'dl-900', basis: 'Ask which form.' });
-    assert.match(reopen.text, /respondent-picks in dl-901 \(delegated under dl-900; not the owner's own judgement\)/);
+    assert.deepEqual(reopen.decision, { id: 'dl-901', queue_entry: 'dq-024', option: 'respondent-picks', decided_by: 'owner', delegated_under: null, basis: 'Ask which form.' });
+    assert.match(reopen.text, /respondent-picks in dl-901 \(owner\)/);
+    assert.ok(report.decisions.some((d) => d.queue === 'dq-024' && d.decision === 'dl-901'));
     assert.ok(byId['ss-q-role'].remarks.some((r) => r.from === 'persona' && r.option === 'principal'));
     const order = report.orders.find((o) => o.step === 'rework-questions');
     assert.equal(order.role, 'writer-q');

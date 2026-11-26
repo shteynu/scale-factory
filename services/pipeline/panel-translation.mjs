@@ -107,7 +107,10 @@ export const CHOICE_TOKENS = ['proposed', 'alternative', 'a', 'b'];
  * delegated_under } }`) or the queue entry's provisional choice
  * (`{ kind: 'provisional', queue_entry, provisional_choice,
  * provisional_basis }`). Each chosen unit gets the forms the token names
- * and the depends_on of that version plus the queue entry. A token that
+ * and the depends_on of that version plus the queue entry, and
+ * `panel_otherwise`: the panelists whose own choice names other forms (or
+ * none), so that a choice over a panelist stays visible (review of dq-027,
+ * I2: the reconciler's version over the cross-cultural panelist). A token that
  * names no version, or a unit that is not split, is refused (returned,
  * not stored); units with no choice are listed as left. Returns
  * `{ ref, refused, left }`; `ref` is null when no unit is chosen.
@@ -128,7 +131,12 @@ export function recordTranslationChoice(coordinator, decisionRef, { choices, bas
     if (!choice) continue;
     const resolved = CHOICE_TOKENS.includes(choice) ? resolveChoice(choice, unit, { reconciliation, translations }) : null;
     if (!resolved) { refused.push({ unit, reason: `${choice} names no version of ${unit} in ${recRef.id}` }); continue; }
-    units.push({ unit, choice, final: resolved.forms, depends_on: [...new Set([...resolved.depends_on, queueEntry])].sort() });
+    const panel = d.content.split.find((x) => x.unit === unit).choices;
+    const otherwise = TRANSLATION_PANELISTS.filter((p) => {
+      const theirs = resolveChoice(panel[p], unit, { reconciliation, translations });
+      return !theirs || canonical(theirs.forms) !== canonical(resolved.forms);
+    }).map((p) => ({ panelist: p, choice: panel[p] }));
+    units.push({ unit, choice, final: resolved.forms, depends_on: [...new Set([...resolved.depends_on, queueEntry])].sort(), panel_otherwise: otherwise });
   }
   const left = splitIds.filter((u) => !units.some((x) => x.unit === u) && !refused.some((x) => x.unit === u));
   if (units.length === 0) return { ref: null, refused, left };
@@ -140,7 +148,7 @@ export function recordTranslationChoice(coordinator, decisionRef, { choices, bas
     inputs: [decisionRef, recRef, ref_(translations.a), ref_(translations.b), d.content.packet],
     produced_at: at,
     status: 'done',
-    provisional: basis.kind === 'provisional',
+    provisional: basis.kind === 'provisional' || Boolean(basis.decision?.provisional),
     content: { decision: decisionRef, packet: d.content.packet, reconciliation: recRef, language: d.content.language, queue_entry: queueEntry, basis, units, left },
   });
   return { ref, refused, left };

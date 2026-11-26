@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { connectRetrieval } from '../retrieval/interface.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
-import { acceptDecision, decisionMark, decisionRecord, loadDecisionLog, loadQueue } from './decisions.mjs';
+import { acceptDecision, AUDIT_MARK, decisionMark, decisionRecord, loadDecisionLog, loadQueue, provisionalAuthority } from './decisions.mjs';
 import { fileRole } from './file-roles.mjs';
 import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, reviewVerdicts, TRANSLATION_PANELISTS, whyNotReviewed } from './item-pipeline.mjs';
 import { combineTranslationRatings, recordTranslationChoice, recordTranslationDecision } from './panel-translation.mjs';
 import { advanceQuestionsReviewed, applyQuestionTranslations, buildQuestionReworkPacket, carriedQuestionRemarks, createQuestions, optionKey, QUESTION_WRITER, questionPipeline, questionReworkRounds } from './questions.mjs';
-import { applyRework, buildReworkPackets, buildRoundReviewPacket, carriedDecisions, itemsNeedingReview, openRemarks, remarkIndex, reviewedVersions, sourceRemarks } from './rework.mjs';
+import { applyRework, buildReworkPackets, buildRoundReviewPacket, carriedDecisions, itemsNeedingReview, openRemarks, packetChecks, remarkIndex, reviewedVersions, sourceRemarks } from './rework.mjs';
 import { rightsGuardRole } from './rights-guard.mjs';
 import { combineRatings, MAX_SPEC_ROUNDS, PANELISTS, recordPanelDecision, specPipeline } from './spec-pipeline.mjs';
 import { applyTranslations, buildRoundTranslationPacket, LANGUAGES, TRANSLATORS, translationChecks } from './translation.mjs';
@@ -37,7 +37,8 @@ import { applyTranslations, buildRoundTranslationPacket, LANGUAGES, TRANSLATORS,
  *
  * Steps are recognized by the content of stored files, not by command
  * history, so the phase-2 and phase-3 files count as done. The driver never
- * performs a person's transition and never fills in an agent's output.
+ * fills in an agent's output, and performs a person's transition only on that
+ * person's decided answer in the log, in that person's name (ADR-004).
  */
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -143,7 +144,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   const modelProblems = checkModels(models);
   if (modelProblems.length) throw new Error(modelProblems.join('; '));
   const personas = JSON.parse(fs.readFileSync(path.join(runDir, 'briefs', 'personas.json'), 'utf8')).personas;
-  const contentChecks = { 'construct-spec@1': citationCheck(retrieval), ...translationChecks };
+  const contentChecks = { 'construct-spec@1': citationCheck(retrieval), ...translationChecks, ...packetChecks };
   // The decision log and queue (ADR-004): a person's decided answer, or a provisional choice the binding allows, is applied.
   const log = loadDecisionLog(logFile);
   const queueMap = () => loadQueue(queueFile);
@@ -161,7 +162,10 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   const hold = (entry) => { if (!report.held.some((h) => JSON.stringify(h) === JSON.stringify(entry))) report.held.push(entry); };
   /** A person's decision the driver applied this run, with its log id and delegation (never shown as the owner's own). */
   const decide = (d, applied, extra = {}) => {
-    const line = { queue: d.queue, decision: d.id, decided_by: d.decided_by, delegated_under: d.delegated_under, option: d.option, ...extra, applied };
+    const line = {
+      queue: d.queue, decision: d.id, decided_by: d.decided_by, delegated_under: d.delegated_under ?? null, option: d.option,
+      ...(d.provisional ? { provisional: true } : {}), ...(d.audit ? { audit: d.audit } : {}), ...extra, applied,
+    };
     if (!report.decisions.some((x) => JSON.stringify(x) === JSON.stringify(line))) report.decisions.push(line);
   };
   const entryByKey = (k) => [...queueMap().values()].find((e) => e.driver_key === k);
@@ -170,8 +174,10 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     if (entry.provisional_choice) hold({ step: 'person-decision', queue: entry.id, failure: 'provisional_not_allowed', cause: `${entry.id} names the provisional choice ${entry.provisional_choice}; ${what} (binding, Decisions and owners): only a decided answer is applied` });
     if (entry.status === 'decided') hold({ step: 'person-decision', queue: entry.id, failure: 'decision_not_accepted', cause: acc.reason });
   };
-  // Items a person's decision takes out of rework and translation (ADR-004: a rework cap decided drop or accept, a rights drop).
+  // Items a person's decision takes out of rework (ADR-004: a rework cap decided drop or accept, a rights drop); the
+  // dropped ones also out of translation: a dropped item is never moved or packeted again.
   const settled = new Set();
+  const dropped = new Set();
   const files = () => store.ids().map((id) => store.latest(id)).filter(Boolean);
   const all = (schema) => files().filter((f) => f.schema === schema);
   const codeDone = (name, k) => store.read('attempts').some((a) => a.step === `code:${name}` && a.key === k && a.ok);
@@ -288,9 +294,13 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   }
 
   const queueText = () => fs.readFileSync(queueFile, 'utf8');
+  /** An item a rework packet carries to its writer, with no answer stored yet: its rework order is pending. */
+  const withWriter = (u) => [...all('rework-packet@1'), ...all('rework-packet@2')].some((p) => p.content.items.some((i) => i.id === u.id && i.version === u.version)
+    && !all('item-rework@1').some((r) => sameRef(r.content.packet, ref(p))));
   const named = (text, id) => new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`).test(text);
-  const rightsEntryNaming = (id) => queueText().split(/^(?=- id: )/m)
-    .find((b) => /^- id: dq-/.test(b) && /rights/i.test(b.match(/^ {2}question: (.*)$/m)?.[1] ?? '') && named(b, id))?.match(/^- id: (dq-\d+)/)?.[1];
+  /** The queue entry about an item's rights: a rights question whose `affects` lists the item (else none). */
+  const rightsEntryNaming = (id) => [...queueMap().values()]
+    .find((e) => /rights question/i.test(e.question ?? '') && String(e.affects ?? '').replace(/^\[|\]$/g, '').split(',').map((x) => x.trim()).includes(id))?.id;
 
   /** Why a draft item's current version did not move to reviewed, from the packets that reviewed it (null when none says). */
   function draftReason(u, now = files()) {
@@ -318,10 +328,15 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       if (!entry) return { next: keyOf(k) };
       const acc = acceptDecision(entry, log);
       if (!acc.ok) { notApplied(entry, acc, 'rights questions are the owner\'s, with no provisional choice'); return { waiting: entry.id }; }
+      // A delegated answer may only keep the item out (review of dq-027, B2): clearing it is the owner's own decision.
+      if (INDEPENDENT.includes(acc.option) && acc.delegated_under) {
+        hold({ step: 'person-decision', queue: entry.id, failure: 'delegated_rights_clearance', cause: `${decisionMark(acc)} decides ${acc.option} on a rights question; only the owner's own decision (decided_by: owner) clears an item, a delegated answer may only rewrite or drop it` });
+        return { waiting: entry.id };
+      }
       if (INDEPENDENT.includes(acc.option)) return { independent: acc };
       if (acc.option === 'drop') return { drop: acc };
       if (!REWRITE.includes(acc.option)) { hold({ step: 'person-decision', queue: entry.id, failure: 'unknown_option', cause: `${acc.id} decides ${acc.option}; no transition applies it to a rights question` }); return { waiting: entry.id }; }
-      const c = carried.get(`${acc.id}|${u.id}`);
+      const c = acc.lineage.map((dl) => carried.get(`${dl}|${u.id}`)).find(Boolean);
       if (!c) return { rewrite: acc };
       if (c.version === u.version) return { pending: acc };
     }
@@ -330,21 +345,28 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
 
   /**
    * The rework cap of an item, along its chain of queue entries (ADR-004): `<id>|rework-cap`, then
-   * `<id>|rework-cap|2`, ... Each accepted `rework` raises the cap by one round; `drop` and `accept` end it.
+   * `<id>|rework-cap|2`, ... Each accepted `rework` gives one more round, counted by the rounds actually given: a
+   * rework packet that carried the decision (or one it supersedes), answered or not (review of dq-027, I5).
+   * `drop` and `accept` end it.
    */
   const capKey = (id, k) => (k === 1 ? `${id}|rework-cap` : `${id}|rework-cap|${k}`);
   function reworkCapState(id) {
-    let extra = 0;
-    let rework = null;
+    const carried = carriedDecisions(store);
+    const answers = all('item-rework@1');
+    const reworks = [];
     for (let k = 1; k < 100; k++) {
       const entry = entryByKey(capKey(id, k));
-      if (!entry) return { extra, rework, next: capKey(id, k) };
+      if (!entry) return { reworks, next: capKey(id, k) };
       const acc = acceptDecision(entry, log);
-      if (!acc.ok) { notApplied(entry, acc, 'a rework cap is the owner\'s'); return { extra, rework, waiting: entry.id }; }
-      if (acc.option === 'rework') { extra++; rework = acc; continue; }
-      if (['drop', 'accept'].includes(acc.option)) return { extra, rework, final: acc };
+      if (!acc.ok) { notApplied(entry, acc, 'a rework cap is the owner\'s'); return { reworks, waiting: entry.id }; }
+      if (acc.option === 'rework') {
+        const packet = acc.lineage.map((dl) => carried.get(`${dl}|${id}`)).find(Boolean)?.packet ?? null;
+        reworks.push({ d: acc, packet, answered: Boolean(packet && answers.some((r) => sameRef(r.content.packet, packet))) });
+        continue;
+      }
+      if (['drop', 'accept'].includes(acc.option)) return { reworks, final: acc };
       hold({ step: 'person-decision', queue: entry.id, failure: 'unknown_option', cause: `${acc.id} decides ${acc.option}; a rework cap takes drop, rework or accept` });
-      return { extra, rework, waiting: entry.id };
+      return { reworks, waiting: entry.id };
     }
     throw new Error(`${id}: rework-cap entries do not end`);
   }
@@ -463,59 +485,72 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       if (state.independent) {
         const d = state.independent;
         const evidenceRefs = why.evidence.map(ref);
+        // Its report line is built from the stored step below, so that every later run shows it too.
         codeStep('apply-rights-decision', `${key(u)}|${d.id}`, () => {
           const { moved, held } = advanceReviewed(items, [u.id], evidenceRefs, { decision: d });
-          return { moved, held: held.map((h) => `${h.id}: ${h.reason}`) };
+          return { decision: decisionRecord(d), item: key(u), moved, held: held.map((h) => `${h.id}: ${h.reason}`) };
         });
-        decide(d, store.latest(u.id).status === 'reviewed' ? `${u.id} moved to reviewed by ${d.decided_by} (rights question decided ${d.option})` : `${u.id} not moved: see held (advance-reviewed)`);
       } else if (state.rewrite || state.pending) {
         const d = state.rewrite ?? state.pending;
         const packet = why.packets.at(-1);
         const rights = why.evidence.find((f) => f.schema === 'rights-check@1' && sameRef(f.content.packet, ref(packet)));
         person.set(u.id, {
-          decision: { ...decisionRecord(d), basis: d.basis },
+          decision: { ...decisionRecord(d), basis: d.basis }, lineage: d.lineage,
           remarks: [{ from: 'rights', file: ref(rights), unit: blindId(packet.id, u.id), text: `${why.reason}. ${d.queue} decided ${d.option} in ${decisionMark(d)}: ${d.basis ?? '(no basis given)'}` }],
         });
         decide(d, `${u.id}: sent to ${u.content.writer} for a rewrite, then review and the rights check again`);
       } else if (state.drop) {
         settled.add(u.id);
+        dropped.add(u.id);
         decide(state.drop, `${u.id}: dropped; it stays in draft and is not reworked, reviewed again or translated`);
       }
     }
 
     // Rework: open remarks go back to their writer, at most MAX_REWORK_ROUNDS times per item, one more per accepted
     // `rework` decision on its cap entries (ADR-004).
+    const roundPending = new Set();
     for (const id of store.ids()) {
       const u = store.latest(id);
       if (u?.schema !== 'item@1' || u.content.construct !== construct) continue;
       const cap = reworkCapState(id);
       const rounds = u.content.rework_notes?.length ?? 0;
+      cap.reworks.forEach((r, n) => {
+        if (r.packet) decide(r.d, `${id}: one more rework round (${n + 1} of ${cap.reworks.length} given by decision) in ${key(r.packet)}; ${r.answered ? 'answered by its writer' : 'waiting for the writer\'s answer'}`);
+      });
       if (cap.final) {
         settled.add(id);
         const d = cap.final;
-        if (d.option === 'drop') decide(d, `${id}: dropped; it stays ${u.status} and is not reworked, reviewed again or translated`);
+        if (d.option === 'drop') { dropped.add(id); decide(d, `${id}: dropped; it stays ${u.status} and is not reworked, reviewed again or translated`); }
         else if (u.status === 'draft') decide(d, `${id}: accept is not built for a draft item (no person transition overrides a content review return; ADR-004, open questions); it stays in draft and is not reworked`, { not_built: true });
         else decide(d, `${id}: accepted as it stands; it stays ${u.status} and its open remarks are not sent to its writer`);
         continue;
       }
-      const limit = MAX_REWORK_ROUNDS + cap.extra;
-      if (cap.rework && rounds < limit) {
-        person.set(id, { decision: { ...decisionRecord(cap.rework), basis: cap.rework.basis } });
-        decide(cap.rework, `${id}: one more rework round (${rounds + 1} of ${limit}); the packet quotes the decision's basis`);
+      const unused = cap.reworks.findIndex((r) => !r.packet);
+      if (unused >= 0) {
+        const { d } = cap.reworks[unused];
+        if (person.has(id)) decide(d, `${id}: one more rework round (${unused + 1} of ${cap.reworks.length} given by decision) waits until the rights rewrite is carried`);
+        else {
+          person.set(id, { decision: { ...decisionRecord(d), basis: d.basis }, lineage: d.lineage });
+          decide(d, `${id}: one more rework round (${unused + 1} of ${cap.reworks.length} given by decision); the packet quotes the decision's basis`);
+        }
+        continue;
       }
-      const open = rounds >= limit ? openRemarks(store, id) : [];
+      // A round given by decision and not yet answered: nothing more goes to the writer until it is.
+      if (cap.reworks.some((r) => !r.answered)) { roundPending.add(id); continue; }
+      const given = Math.max(rounds, cap.reworks.length ? MAX_REWORK_ROUNDS + cap.reworks.length : 0);
+      const open = given >= MAX_REWORK_ROUNDS ? openRemarks(store, id) : [];
       if (open.length) {
         const queue = cap.waiting ?? ensureQueue(cap.next, {
           kind: 'choose', owner: 'owner; human methodologist',
-          question: `${key(u)} ("${u.content.text_en}") is still returned after ${rounds} rework rounds (run budget): ${open.map((r) => r.text).join(' / ')}. Drop it, ask its writer once more, or accept it as it stands?`,
+          question: `${key(u)} ("${u.content.text_en}") is still returned after ${given} rework rounds (run budget): ${open.map((r) => r.text).join(' / ')}. Drop it, ask its writer once more, or accept it as it stands?`,
           options: [{ id: 'drop', summary: 'Drop the item', consequence: 'Its facet keeps the other items' }, { id: 'rework', summary: 'One more rework round', consequence: 'The run budget is raised for it' }, { id: 'accept', summary: 'Accept it as it stands', consequence: 'A person overrides the review' }],
           evidence: [storePath(ref(u)), ...open.map((r) => storePath(r.file))], rationale: 'The run budget is spent; the next step is a person\'s.', affects: [id],
         });
         // The entry is one per item and keeps the text of the day it was written; the line names what is open now.
-        report.waiting.push({ on: 'person', queue, what: `${id}: open remarks after ${rounds} rework rounds; the writer is not asked again (run budget). Open now on ${key(u)}: ${open.map((r) => storePath(r.file)).join(', ')}` });
+        report.waiting.push({ on: 'person', queue, what: `${id}: open remarks after ${given} rework rounds; the writer is not asked again (run budget). Open now on ${key(u)}: ${open.map((r) => storePath(r.file)).join(', ')}` });
       }
     }
-    const capped = new Set([...report.waiting.map((w) => w.what.split(':')[0]), ...settled]);
+    const capped = new Set([...report.waiting.map((w) => w.what.split(':')[0]), ...settled, ...roundPending]);
     const made = buildReworkPackets(items, { construct, at: clock(), skip: capped, person });
     for (const r of made) report.done.push({ code: 'rework-packet', key: key(r) });
     for (const packet of [...all('rework-packet@1'), ...all('rework-packet@2')].filter((p) => p.id.startsWith(`rework-${construct}-`))) {
@@ -575,9 +610,13 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   /**
    * A choice for the split units of a packet (ADR-004): per language whose decision@2 is split, the person's
    * decided answer in the log (`unit_choices`), else the queue entry's provisional choice (`proposed`, the
-   * reconciliation's proposed forms: the binding allows a provisional choice of a translation). Stored as
-   * translation-choice@1; then the split units' items and questions move to translated, by the person, or by
-   * code provisionally, as the agreed units do (the packet must hold their current English text).
+   * reconciliation's proposed forms: the binding allows a provisional choice of a translation), applied only
+   * when the entry's provisional_basis cites the owner's delegation or the driver wrote it (decisions.mjs,
+   * provisionalAuthority). A delegated answer is never applied here: a translation entry is the bilingual
+   * experts' (review of dq-027, B1). Stored as translation-choice@1, with the panelists who chose otherwise; then
+   * the split units' items and questions move to translated, by the person, or by code provisionally, as the
+   * agreed units do (the packet must hold their current English text). Units whose source is with its writer
+   * (an unanswered rework packet lists it) wait until it is answered.
    */
   function applyChoices(packet, decisions, unitIds) {
     const pRef = ref(packet);
@@ -590,21 +629,28 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       const acc = acceptDecision(entry, log);
       let choices;
       let basis;
-      if (acc.ok) {
+      if (acc.ok && acc.delegated_under) {
+        hold({ step: 'translation-choice', queue: entry.id, failure: 'delegated_not_allowed', cause: `${decisionMark(acc)} is a delegated answer; a translation choice is the bilingual experts' (${entry.owner}), so it waits for their own answer` });
+        continue;
+      } else if (acc.ok) {
         if (!acc.unit_choices) { hold({ step: 'translation-choice', queue: entry.id, failure: 'no_unit_choices', cause: `${acc.id} decides ${entry.id} but names no unit_choices; nothing is applied` }); continue; }
         choices = acc.unit_choices;
         basis = { kind: 'decision', decision: decisionRecord(acc) };
       } else if (entry.status === 'waiting' && entry.provisional_choice) {
         if (entry.provisional_choice !== 'proposed') { hold({ step: 'translation-choice', queue: entry.id, failure: 'unknown_token', cause: `provisional_choice ${entry.provisional_choice} is not a token the driver applies (proposed)` }); continue; }
+        const authority = provisionalAuthority(entry, log);
+        if (!authority.ok) { hold({ step: 'translation-choice', queue: entry.id, failure: 'provisional_without_authority', cause: authority.reason }); continue; }
         choices = Object.fromEntries(d.content.split.map((x) => [x.unit, 'proposed']));
-        basis = { kind: 'provisional', queue_entry: entry.id, provisional_choice: 'proposed', provisional_basis: entry.provisional_basis ?? null };
+        basis = { kind: 'provisional', queue_entry: entry.id, provisional_choice: 'proposed', provisional_basis: entry.provisional_basis ?? null, authority: authority.by };
       } else {
         if (entry.status === 'decided') hold({ step: 'translation-choice', queue: entry.id, failure: 'decision_not_accepted', cause: acc.reason });
         continue;
       }
       const choiceId = `translation-choice-${packet.id}-${d.content.language}`;
       const stored = store.latest(choiceId);
-      if (stored && JSON.stringify(stored.content.basis) !== JSON.stringify(basis)) {
+      // Compared by kind and authority, not by wording: an edited provisional_basis is the same basis.
+      const basisKey = (b) => (b.kind === 'decision' ? `decision:${b.decision.id}` : `provisional:${b.queue_entry}:${b.provisional_choice}`);
+      if (stored && basisKey(stored.content.basis) !== basisKey(basis)) {
         hold({ step: 'translation-choice', queue: entry.id, failure: 'not_built', cause: `${key(ref(stored))} rests on another basis (${stored.content.basis.kind}); applying a later answer over a stored choice is not built (ADR-004, open questions)` });
         choiceRefs.push(ref(stored));
         continue;
@@ -617,10 +663,14 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       });
       if (!cRef) continue;
       choiceRefs.push(cRef);
-      const n = items.file(cRef).content.units.length;
-      if (acc.ok) decide(acc, `${key(cRef)}: the person's choice for ${n} split unit(s) of ${packet.id} (${d.content.language})`);
+      const chosen = items.file(cRef).content.units;
+      const n = chosen.length;
+      // Per unit, the panelists whose own choice names other forms (review of dq-027, I2).
+      const otherwise = chosen.filter((u) => u.panel_otherwise?.length).map((u) => `${u.unit}: ${u.panel_otherwise.map((o) => `${o.panelist} chose ${o.choice}`).join(', ')}`);
+      const over = otherwise.length ? { panel_otherwise: otherwise } : {};
+      if (acc.ok) decide(acc, `${key(cRef)}: the person's choice for ${n} split unit(s) of ${packet.id} (${d.content.language})`, over);
       else {
-        const line = { queue: entry.id, decision: null, provisional: true, option: 'proposed', applied: `${key(cRef)}: provisional choice for ${n} split unit(s) of ${packet.id} (${d.content.language}); the entry waits for ${entry.owner}` };
+        const line = { queue: entry.id, decision: null, provisional: true, authority: items.file(cRef).content.basis.authority ?? null, option: 'proposed', ...over, applied: `${key(cRef)}: provisional choice for ${n} split unit(s) of ${packet.id} (${d.content.language}); the entry waits for ${entry.owner}` };
         if (!report.decisions.some((x) => JSON.stringify(x) === JSON.stringify(line))) report.decisions.push(line);
       }
     }
@@ -630,10 +680,12 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     const provisional = choiceFiles.some((c) => c.content.basis.kind === 'provisional');
     const personal = choiceFiles.find((c) => c.content.basis.kind === 'decision')?.content.basis.decision;
     const holds = (id, keys) => choiceFiles.some((c) => keys.some((k) => c.content.units.some((u) => u.unit === blindId(c.content.packet.id, k))));
-    codeStep('apply-translation-choices', `${key(pRef)}|${evidence.map(key).join(',')}`, () => {
-      const reviewed = (id, schema) => store.latest(id).schema === schema && store.latest(id).status === 'reviewed';
-      const itemIds = unitIds.filter((id) => reviewed(id, 'item@1') && holds(id, [id]));
-      const questionIds = unitIds.filter((id) => reviewed(id, 'question@1') && holds(id, [id, ...store.latest(id).content.options.map((o) => optionKey(id, o.id))]));
+    const reviewed = (id, schema) => store.latest(id).schema === schema && store.latest(id).status === 'reviewed';
+    const itemIds = unitIds.filter((id) => reviewed(id, 'item@1') && holds(id, [id]) && !withWriter(store.latest(id)));
+    const questionIds = unitIds.filter((id) => reviewed(id, 'question@1') && holds(id, [id, ...store.latest(id).content.options.map((o) => optionKey(id, o.id))]));
+    if (!itemIds.length && !questionIds.length) return;
+    // Keyed by the units it moves too: a unit held back while its source was with its writer is tried again later.
+    codeStep('apply-translation-choices', `${key(pRef)}|${evidence.map(key).join(',')}|${[...itemIds, ...questionIds].join(',')}`, () => {
       const who = choiceFiles.map((c) => (c.content.basis.kind === 'provisional'
         ? `${key(ref(c))}: provisional choice of ${c.content.basis.queue_entry} (proposed: the reconciliation's proposed forms); ${c.content.basis.provisional_basis ?? ''}`
         : `${key(ref(c))}: ${c.content.basis.decision.queue_entry} decided in ${decisionMark({ ...c.content.basis.decision })}`)).join(' | ');
@@ -646,14 +698,24 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     });
   }
 
-  /** Accepted log entries that reopen `unitId` (`reopens`), with their queue entry decided in them (ADR-004). */
+  /**
+   * Accepted log entries that reopen `unitId` (`reopens`), with their queue entry decided in them (ADR-004). An
+   * entry whose queue entry waits (its decision withdrawn, or only a provisional choice named) reopens nothing, and
+   * neither does a log entry another supersedes.
+   */
   function reopening(unitId) {
     const queue = queueMap();
+    const superseded = new Set([...log.values()].map((e) => e.supersedes).filter(Boolean));
     const out = [];
     for (const [id, logged] of log) {
-      if (!logged.reopens.includes(unitId)) continue;
-      const acc = logged.queue_entry ? acceptDecision(queue.get(logged.queue_entry), log)
-        : (logged.decided_by === 'owner' ? { ok: true, id, queue: null, option: logged.option, basis: logged.basis, decided_by: logged.decided_by, delegated_under: null } : { ok: false, reason: `${id} has no queue entry and is not the owner's` });
+      if (!logged.reopens.includes(unitId) || superseded.has(id)) continue;
+      const entry = logged.queue_entry ? queue.get(logged.queue_entry) : null;
+      if (entry && entry.status !== 'decided') {
+        report.notes.push(`${id} reopens ${unitId}, but ${entry.id} is ${entry.status}${entry.provisional_choice ? ` (provisional choice ${entry.provisional_choice}, not applied)` : ''}: not routed`);
+        continue;
+      }
+      const acc = logged.queue_entry ? acceptDecision(entry, log)
+        : (logged.decided_by === 'owner' && !logged.delegated_under ? { ok: true, id, queue: null, option: logged.option, basis: logged.basis, decided_by: logged.decided_by, delegated_under: null, lineage: [id] } : { ok: false, reason: `${id} has no queue entry and is not the owner's own` });
       if (acc.ok && acc.id === id) out.push(acc);
       else if (!acc.ok) hold({ step: 'reopen', unit: unitId, decision: id, failure: 'decision_not_accepted', cause: acc.reason });
     }
@@ -686,7 +748,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
           list.push({ from: r.from, file: r.file, unit: r.unit, ...(o ? { option: o.id } : {}), text: r.text });
         }
       }
-      for (const d of reopening(q.id).filter((x) => !done.has(`decision:${x.id}|${q.id}`))) {
+      for (const d of reopening(q.id).filter((x) => !x.lineage.some((dl) => done.has(`decision:${dl}|${q.id}`)))) {
         list.push({ from: 'decision', decision: { ...decisionRecord(d), basis: d.basis }, text: `${d.queue ?? 'The owner'} decided ${d.option} in ${decisionMark(d)}; it reopens ${q.id}: ${d.basis ?? '(no basis given)'}` });
       }
       if (!list.length) continue;
@@ -725,7 +787,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     const tpacketId = `tpacket-${construct}`;
     const tpackets = all('translation-packet@1').concat(all('translation-packet@2')).filter((p) => p.id === tpacketId || p.id.startsWith(`${tpacketId}-r`));
     const inPacket = new Set(tpackets.flatMap((p) => p.inputs.map(key)));
-    const waitingUnits = files().filter((u) => (u.schema === 'item@1' || u.schema === 'question@1') && u.content.construct === construct && u.status === 'reviewed' && !inPacket.has(key(u)) && !settled.has(u.id));
+    const waitingUnits = files().filter((u) => (u.schema === 'item@1' || u.schema === 'question@1') && u.content.construct === construct && u.status === 'reviewed' && !inPacket.has(key(u)) && !dropped.has(u.id));
     if (waitingUnits.length && !upstreamPending) {
       const round = tpackets.filter((p) => p.id.startsWith(`${tpacketId}-r`)).length + 2;
       const r = buildRoundTranslationPacket(items, {
@@ -786,7 +848,8 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
         decisions.push(decision);
       }
       if (decisions.length < LANGUAGES.length) continue;
-      const unitIds = packet.inputs.map((r) => r.id);
+      // A dropped item is not moved on (ADR-004): not by the panel's decision, nor by a choice.
+      const unitIds = packet.inputs.map((r) => r.id).filter((id) => !dropped.has(id));
       codeStep('apply-translations', `${key(pRef)}|${decisions.map(key).join(',')}`, () => {
         const itemIds = unitIds.filter((id) => store.latest(id).schema === 'item@1' && store.latest(id).status === 'reviewed');
         const questionIds = unitIds.filter((id) => store.latest(id).schema === 'question@1' && store.latest(id).status === 'reviewed');
@@ -824,6 +887,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     const before = report.done.length;
     Object.assign(report, { orders: [], waiting: [], notes: [], decisions: [] });
     settled.clear();
+    dropped.clear();
     const specRef = await specPhase();
     if (specRef) {
       const itemsPending = await itemPhase(specRef);
@@ -839,6 +903,26 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   for (const a of store.read('attempts').filter((x) => x.step === 'code:translation-choice' && x.ok && x.result)) {
     for (const e of a.result.refused ?? []) hold({ step: 'translation-choice', decision: a.key, failure: 'refused', cause: e.reason });
   }
+  // Units a stored choice did not move (its English text changed, for example), while they are still reviewed.
+  for (const a of store.read('attempts').filter((x) => x.step === 'code:apply-translation-choices' && x.ok && x.result)) {
+    for (const h of a.result.held ?? []) {
+      const id = h.split(':')[0];
+      if (store.latest(id)?.status === 'reviewed') hold({ step: 'apply-translation-choices', unit: id, failure: 'not_moved', cause: h });
+    }
+  }
+  // Decisions applied in earlier runs, from the store, so that every run shows them (review of dq-027, I4, I6): a
+  // rights question decided independent (and a refusal of its move), and a rewrite after a rights question.
+  for (const a of store.read('attempts').filter((x) => x.step === 'code:apply-rights-decision' && x.ok && x.result?.decision)) {
+    const d = { ...a.result.decision, queue: a.result.decision.queue_entry };
+    const [itemId] = a.result.item.split('@');
+    decide(d, a.result.moved.includes(itemId) ? `${a.result.item} moved to reviewed by ${d.decided_by} (rights question decided ${d.option})` : `${a.result.item} not moved: see held (apply-rights-decision)`);
+    for (const h of a.result.held) hold({ step: 'apply-rights-decision', decision: d.id, failure: 'refused', cause: h });
+  }
+  for (const u of files().filter((f) => f.schema === 'item@1' && f.content.construct === construct)) {
+    for (const h of u.content.rights_history ?? []) {
+      decide({ queue: h.queue_entry, id: h.decision, decided_by: h.decided_by, delegated_under: h.delegated_under, option: h.option }, `${u.id}: rewritten after the rights question (was @${h.previous_version}); now ${key(ref(u))}, ${u.status}`, { rights_mark: h.mark });
+    }
+  }
   for (const a of store.read('attempts').filter((x) => x.step === 'code:apply-rework' && x.ok && x.result)) {
     for (const e of [...(a.result.stale ?? []), ...(a.result.refused ?? [])]) hold({ step: 'apply-rework', rework: a.key, failure: 'not_applied', cause: e.reason });
   }
@@ -851,9 +935,6 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   // Items that stay in draft after their review: each with its reason and its queue entry, never silently.
   // A rights question goes under a queue entry about rights that names the item as a whole id, else one of its own.
   const needing = new Set(itemsNeedingReview(store, construct));
-  // An item a rework packet carries to its writer, with no answer stored yet: its rework order is pending.
-  const withWriter = (u) => [...all('rework-packet@1'), ...all('rework-packet@2')].some((p) => p.content.items.some((i) => i.id === u.id && i.version === u.version)
-    && !all('item-rework@1').some((r) => sameRef(r.content.packet, ref(p))));
   const nowFiles = files();
   for (const u of nowFiles.filter((f) => f.schema === 'item@1' && f.content.construct === construct && f.status === 'draft')) {
     if (settled.has(u.id) || needing.has(u.id) || openRemarks(store, u.id).length || withWriter(u) || report.waiting.some((w) => w.what.startsWith(`${u.id}:`))) continue;

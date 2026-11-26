@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "rework-packet@2",
   "title": "Rework packet for one writer, with a person's decision",
-  "description": "Written by the coordinator for item-writing (role 2), Rework: as rework-packet@1, and an item may carry the person's decision that sends it back (ADR-004): one more round after the run budget (a rework cap decided `rework`, its basis holding the guidance) or a rewrite after a rights question decided `paraphrase` (a remark from `rights`). A delegated decision names its delegation. Replaces rework-packet@1 for packets that carry a decision; @1 files stay valid.",
+  "description": "Written by the coordinator for item-writing (role 2), Rework: as rework-packet@1, and an item may carry the person's decision that sends it back (ADR-004): one more round after the run budget (a rework cap decided `rework`, its basis holding the guidance) or a rewrite after a rights question decided `paraphrase` (a remark from `rights`). A delegated decision names its delegation. Replaces rework-packet@1 for packets that carry a decision; @1 files stay valid. A decision that waits for the methodologist's audit says so (`provisional`, `audit`). The code check (rework.mjs, packetChecks) requires a remark's file where its source is a file, a decision remark's decision, and a person's decision on at least one item.",
   "allOf": [
     {
       "$ref": "envelope@1"
@@ -164,6 +164,13 @@
                           "string",
                           "null"
                         ]
+                      },
+                      "provisional": {
+                        "const": true
+                      },
+                      "audit": {
+                        "type": "string",
+                        "minLength": 1
                       }
                     }
                   }

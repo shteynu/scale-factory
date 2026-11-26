@@ -196,6 +196,14 @@
               },
               "uniqueItems": true
             },
+            "rights_marks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Marks of rewrites after a rights question (ADR-004): the new text passed only the automated check, not the owner."
+            },
             "licence": {
               "type": "string",
               "minLength": 1
