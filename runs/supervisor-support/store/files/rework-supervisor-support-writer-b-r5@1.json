@@ -1,0 +1,65 @@
+{
+  "id": "rework-supervisor-support-writer-b-r5",
+  "version": 1,
+  "schema": "rework-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-emotional-b1",
+      "version": 3
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:16:54Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-b",
+    "items": [
+      {
+        "id": "ss-emotional-b1",
+        "version": 3,
+        "status": "reviewed",
+        "facet": "emotional",
+        "text_en": "When I needed to talk about a difficulty at work, my supervisor gave me their attention.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Covers the 'listens to the employee's problems at work' part of the definition as the attention the supervisor gave when the respondent needed to talk about a work difficulty; the need condition is in the item.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-he-tpacket-supervisor-support-r4",
+              "version": 1
+            },
+            "unit": "i-29d65556ce8c",
+            "text": "he reconciler: Both translators flagged 'gave me their attention' as open (listening, giving time, or full attention) and both had to keep it apart from the round-1 item whose Hebrew final is כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי. Both settled on the same Hebrew, so this is not a translation problem; the writer may check whether the two emotional items differ enough in English (the round-1 English was not read here; translator-b reports it says 'wanted to talk', and its Hebrew final has 'found time for me')."
+          },
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+              "version": 1
+            },
+            "unit": "i-29d65556ce8c",
+            "text": "ru reconciler: Both translators noted that 'gave me their attention' is open in English: translator a between paying some attention and giving full attention or listening, translator b between attention to the respondent and attention to the difficulty; translator a also notes that 'at work' can attach to 'a difficulty' or to 'talk'. Both kept the breadth in «уделял мне внимание … о трудности на работе». The writer may want to state which reading is meant, since the emotional facet is defined as showing concern and listening."
+          }
+        ]
+      }
+    ]
+  }
+}

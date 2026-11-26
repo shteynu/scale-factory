@@ -1,0 +1,220 @@
+{
+  "id": "reconciliation-he-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:15:11Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "he",
+    "translations": {
+      "a": {
+        "id": "translation-he-a-tpacket-supervisor-support-r4",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-he-b-tpacket-supervisor-support-r4",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "'spoke well of': a has דיבר טובות על (said good things about), b has דיבר יפה על. Both mean that the supervisor spoke favourably of the contribution. Everything else (בפני אנשים אחרים at the start, הממונה שלי, התרומה שלי, the */m and */f verbs) is identical."
+          },
+          {
+            "kind": "register",
+            "description": "דיבר יפה על is more colloquial; דיבר טובות על is standard written Hebrew, slightly more formal, and not literary in the way דיבר בשבח would be. Inference, not checked by a native speaker: דיבר יפה can also be heard as 'spoke nicely / politely', a reading about manner rather than content that דיבר טובות does not have."
+          }
+        ],
+        "proposed": {
+          "*/m": "בפני אנשים אחרים, הממונה שלי דיבר טובות על התרומה שלי.",
+          "*/f": "בפני אנשים אחרים, הממונה שלי דיברה טובות על התרומה שלי."
+        },
+        "proposed_from": "a",
+        "reason": "Both versions keep the source meaning, the opening position of 'in front of other people' and the round-1 terms (בפני אנשים אחרים, הממונה שלי, התרומה שלי). a's דיבר טובות על says only that the content was favourable, which is what the appreciation facet asks; b's דיבר יפה על may carry a second reading about manner (inference). a also keeps this item distinct from the round-1 final i-566254ab85b2 (הממונה שלי הזכיר את התרומה שלי בפני אנשים אחרים): 'mentioned' there, 'spoke well of' here, as in English. Gender handling follows dq-007 as in round 1: two supervisor forms by the past verb, nothing agrees with the respondent.",
+        "alternative": {
+          "*/m": "בפני אנשים אחרים, הממונה שלי דיבר יפה על התרומה שלי.",
+          "*/f": "בפני אנשים אחרים, הממונה שלי דיברה יפה על התרומה שלי."
+        },
+        "open_points": [
+          "Whether דיבר טובות על reads as natural everyday Hebrew in a workplace questionnaire or as slightly elevated, and whether דיבר יפה על is in fact heard as 'spoke politely'.",
+          "Whether the two appreciation items with בפני אנשים אחרים (this one and round-1 i-566254ab85b2) read as different enough in Hebrew, or as near-duplicates."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-168200303e07",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "'worked on it with me': a has עבד יחד איתי על המשימה (repeats the noun, adds יחד 'together'), b has עבד איתי עליה (pronoun referring back to המשימה). Same meaning: joint work on the task. The clause כשנזקקתי לעזרה במשימה and the */m, */f verbs (עבד / עבדה) are identical."
+          }
+        ],
+        "proposed": {
+          "*/m": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד יחד איתי על המשימה.",
+          "*/f": "כשנזקקתי לעזרה במשימה, הממונה שלי עבדה יחד איתי על המשימה."
+        },
+        "proposed_from": "a",
+        "reason": "Both keep the source meaning and the round-1 terms (נזקקתי ל..., משימה, הממונה שלי). a avoids עבד ... עליה, which translator-a notes can be heard for a moment as the slang 'fooled her' (עבד על); with איתי between verb and pronoun the risk in b is small but not nil, and a removes it at the cost of repeating המשימה, a repetition the round-1 final i-1da599e66fb9 also makes (זמן נוסף ... זמן נוסף). יחד איתי makes the joint reading explicit without adding to the English 'with me'. b is shorter and keeps the English pronoun; it is the main alternative.",
+        "alternative": {
+          "*/m": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד איתי עליה.",
+          "*/f": "כשנזקקתי לעזרה במשימה, הממונה שלי עבדה איתי עליה."
+        },
+        "open_points": [
+          "Whether the repetition במשימה ... על המשימה reads heavy, and whether the 'fooled' reading of עבד/עבדה ... עליה is a real risk for readers.",
+          "Whether עזרה (both versions) is the right register for 'assistance', against the more official סיוע that translator-a mentions."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "differences": [],
+        "proposed": {
+          "*/m": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדיש לי תשומת לב.",
+          "*/f": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדישה לי תשומת לב."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical. כשהיה לי צורך follows the round-1 pattern (כשהיה לי צורך לדעת) and does not agree with the respondent; קושי בעבודה is the round-1 term; 'needed' is kept apart from the round-1 final i-9d8cfdc76037 (כשרציתי לדבר על קושי בעבודה), as in English. The supervisor's gender shows only in the verb (הקדיש / הקדישה), as dq-007 requires.",
+        "open_points": [
+          "Whether הקדיש לי תשומת לב is as strong as 'gave me their attention' (both translators read the English as open between listening, giving time and full attention), or weaker.",
+          "Whether this item and round-1 i-9d8cfdc76037 (כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי) read as different enough in Hebrew."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-96715348e54d",
+        "differences": [],
+        "proposed": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שאני עושה חשובה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שאני עושה חשובה."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical. שאני עושה keeps the source's present tense and is written the same for a male and a female respondent without vowel points, the device of round-1 i-37a00a8d9dc7 (אני עושה משימה נכון); חשובה agrees with העבודה. Two supervisor forms by the past verb (dq-007).",
+        "open_points": [
+          "Both translators note that עושה is pronounced differently by men and women; if the items are ever read aloud or vowel-pointed, this unit would need respondent forms."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b74474997367",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "Question word: a has מה, b has מהו. Same meaning; מהו is marginally more formal and both are usual in forms. The rest (המגדר של הממונה שלך) is identical."
+          }
+        ],
+        "proposed": {
+          "*/*": "מה המגדר של הממונה שלך?"
+        },
+        "proposed_from": "a",
+        "reason": "Both keep the source and both have one form with no word agreeing with the supervisor or the respondent, which a question that collects the supervisor's gender needs. a's מה matches the plain register of the round-1 instruction; the difference is minor and either serves. Both translators chose מגדר over מין and left out הישיר/הישירה of the round-1 instruction, because it would show a gender and the English question has no 'immediate'. depends_on is empty as in both translations, though the unit exists only under dq-007's provisional choice; the routing for 'Another gender' and 'I prefer not to say' waits on dq-024 and is not part of the text.",
+        "alternative": {
+          "*/*": "מהו המגדר של הממונה שלך?"
+        },
+        "open_points": [
+          "Translator-a's point: a reader may pronounce the unvocalized ממונה as masculine by habit, so the question may be heard as presupposing a male supervisor; whether that matters, given that dq-007 rejects slash forms and normal text has no vowel points.",
+          "Whether מגדר (gender) is understood by all respondents, including school support staff, or whether מין is the more familiar word in Israeli forms; the options would change with it.",
+          "Without הישיר the question relies on its placement next to the instruction that defines the immediate supervisor; the placement is not part of this packet."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "differences": [],
+        "proposed": {
+          "*/*": "גבר"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical. Both chose גבר over זכר, which belongs with a question about מין (sex) and reads as clinical about a person; the choice goes with מגדר in the question.",
+        "open_points": [
+          "גבר / אישה versus זכר / נקבה, decided together with the question's term."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "differences": [],
+        "proposed": {
+          "*/*": "אישה"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical: אישה, the standard unvocalized spelling, paired with גבר.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "differences": [],
+        "proposed": {
+          "*/*": "מגדר אחר"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical: מגדר אחר repeats the question's term, as the English repeats 'gender', and has no word that agrees with a person.",
+        "open_points": [
+          "Whether מגדר אחר is the wording Israeli respondents expect for this option."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-335bbea015db",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "Verb: a has אעדיף שלא לומר ('say'), b has אעדיף שלא לציין ('state'). Same meaning: declining to give the answer. Both use the first-person future אעדיף, which does not agree with the respondent."
+          }
+        ],
+        "proposed": {
+          "*/*": "אעדיף שלא לומר"
+        },
+        "proposed_from": "a",
+        "reason": "Both keep the source and both solve the respondent-gender problem the same way: the usual מעדיף/ה would need a slash form (rejected by dq-007) or respondent versions, so both use אעדיף, which keeps one form and the first person of the source and of the round-1 not-needed option (לא נזקקתי לכך). a's לומר is the closer match to 'say'; b's לציין is also common in Israeli forms. The difference is minor.",
+        "alternative": {
+          "*/*": "אעדיף שלא לציין"
+        },
+        "open_points": [
+          "לומר or לציין: which one Israeli respondents expect in this option.",
+          "Whether the future אעדיף reads as natural or stiff here (both translators call it slightly more formal or tentative than 'I prefer'); the other way is two respondent forms (אני מעדיף / אני מעדיפה שלא לומר), which would make this the only unit needing the respondent's gender."
+        ],
+        "depends_on": []
+      }
+    ],
+    "source_feedback": [
+      {
+        "unit": "i-29d65556ce8c",
+        "note": "Both translators flagged 'gave me their attention' as open (listening, giving time, or full attention) and both had to keep it apart from the round-1 item whose Hebrew final is כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי. Both settled on the same Hebrew, so this is not a translation problem; the writer may check whether the two emotional items differ enough in English (the round-1 English was not read here; translator-b reports it says 'wanted to talk', and its Hebrew final has 'found time for me')."
+      }
+    ],
+    "escalations": []
+  }
+}

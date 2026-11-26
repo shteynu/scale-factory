@@ -1,0 +1,85 @@
+{
+  "id": "qrework-supervisor-support-r2",
+  "version": 1,
+  "schema": "question-rework-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 4
+    },
+    {
+      "id": "ss-q-gender",
+      "version": 7
+    },
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:16:55Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-q",
+    "questions": [
+      {
+        "id": "ss-q-gender",
+        "version": 7,
+        "status": "translated",
+        "kind": "referent-gender",
+        "text_en": "What is your supervisor's gender?",
+        "options": [
+          {
+            "id": "male",
+            "text_en": "Male"
+          },
+          {
+            "id": "female",
+            "text_en": "Female"
+          },
+          {
+            "id": "other",
+            "text_en": "Another gender"
+          },
+          {
+            "id": "nosay",
+            "text_en": "I prefer not to say"
+          }
+        ],
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+              "version": 1
+            },
+            "unit": "i-b74474997367",
+            "text": "ru reconciler: Both translators worked around the same feature of the English question 'What is your supervisor's gender?': it names only 'your supervisor', while in Hebrew and Russian it must come before the instruction that defines the immediate supervisor, because that instruction already has male and female forms (translator a). Translator b added «непосредственный» for that reason; translator a kept the plain wording and flagged the position for the assembler. Both also had to use a generic masculine noun, since the question is asked before the gender is known. Proposed for the item's writer: decide whether the English question says 'your immediate supervisor' (in all three languages), and record where the question stands relative to the screening question and the instruction."
+          },
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+              "version": 1
+            },
+            "unit": "i-eadce80c1b6e",
+            "option": "other",
+            "text": "ru reconciler: Both translators flagged that 'Another gender' does not sit easily under the word Russian forms use for gender («пол», commonly read as one of two), and neither found a Russian wording that is both familiar and as specific as the English ('Другого пола' and 'Другой' are both noted as possibly unexpected; «гендер» is a marked loanword). The English option set is the cause, not either translation; the writer and the owner should know the option may not carry as written (see the escalation)."
+          }
+        ]
+      }
+    ]
+  }
+}
