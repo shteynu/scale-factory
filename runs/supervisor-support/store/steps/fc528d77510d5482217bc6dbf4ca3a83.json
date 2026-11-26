@@ -1,0 +1,16 @@
+{
+  "step": "rate-spec-cross-cultural",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 2
+    }
+  ],
+  "outputs": [
+    {
+      "id": "panel-rating-spec-supervisor-support-v2-cross-cultural",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T10:16:01Z"
+}

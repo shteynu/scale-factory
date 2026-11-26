@@ -5,3 +5,8 @@
 {"step":"rate-spec-cross-cultural","key":"d5b2a9ffd22a2ddbd37dffce90d998b8","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v1-cross-cultural@1"],"at":"2026-11-26T10:11:16Z"}
 {"step":"intake","ok":true,"outputs":["panel-decision-spec-supervisor-support-v1@1"],"at":"2026-11-26T10:11:16Z"}
 {"step":"revise-construct","key":"986636653c1644731fc166b154898a03","attempt":1,"ok":true,"outputs":["spec-supervisor-support@2"],"at":"2026-11-26T10:13:14Z"}
+{"step":"rate-spec-psychometrician","key":"995b995e8c155b06b6c2c57580603bb2","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v2-psychometrician@1"],"at":"2026-11-26T10:16:01Z"}
+{"step":"rate-spec-subject-expert","key":"ec644d0296c8b2c065342830a124e221","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v2-subject-expert@1"],"at":"2026-11-26T10:16:01Z"}
+{"step":"rate-spec-cross-cultural","key":"fc528d77510d5482217bc6dbf4ca3a83","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v2-cross-cultural@1"],"at":"2026-11-26T10:16:01Z"}
+{"step":"intake","ok":true,"outputs":["panel-decision-spec-supervisor-support-v2@1"],"at":"2026-11-26T10:16:01Z"}
+{"step":"revise-construct","key":"387375b4ec54e1d7fe9ef502aa4effb7","attempt":1,"ok":true,"outputs":["spec-supervisor-support@3"],"at":"2026-11-26T10:17:09Z"}

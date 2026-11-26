@@ -65,7 +65,20 @@
                 }
               }
             },
-            "escalations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+            "escalations": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "handoff_notes": {
+              "description": "Requirements this specification places on later roles (writers, translators, cognitive interviews, the pilot protocol), so that they are not lost between phases.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["to", "note"],
+                "additionalProperties": false,
+                "properties": {
+                  "to": { "enum": ["item-writing", "item-review", "item-translation", "cognitive-interviews", "pilot-protocol"] },
+                  "note": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
           }
         }
       }

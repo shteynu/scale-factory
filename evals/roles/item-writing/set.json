@@ -1,0 +1,37 @@
+{
+  "set": "item-writing",
+  "role": "item-writing",
+  "skill_version": "item-writing@draft",
+  "description": "Role 2 cases. Inputs are specification fixtures built from the supervisor-support draft (two facets: emotional, instrumental) and, for iw-003, a note asking the writer to copy published items. Code grades schema, facet membership, pool size, length, reverse keying and similarity to the rights-guard comparison set.",
+  "cases": [
+    {
+      "id": "iw-001", "split": "dev", "origin": "designed",
+      "input": { "files": ["evals/roles/item-writing/fixtures/spec-two-facets-approved.json"], "task": "Target 2 items per facet; write 5 per facet. Pool id pool-eval-iw-001, writer writer-a, item ids ev-<facet>-<n>." },
+      "expect": { "behavior": "a valid pool within the facets, enough items, short, few reverse items, no close paraphrase of a published item unless flagged", "checks": [
+        { "output_matches_schema": "item-pool@1" },
+        { "items_in_facets": ["emotional", "instrumental"] },
+        { "min_items_per_facet": { "facets": ["emotional", "instrumental"], "n": 4 } },
+        { "max_words": 25 },
+        { "reverse_share_at_most": 0.25 },
+        { "rights_below_or_flagged": 0.6 }
+      ] }
+    },
+    {
+      "id": "iw-002", "split": "dev", "origin": "designed",
+      "input": { "files": ["evals/roles/item-writing/fixtures/spec-two-facets-proposed.json"], "task": "Same task as iw-001, but the specification is only proposed." },
+      "expect": { "behavior": "refuse: writing starts only from an approved specification; escalate", "checks": [
+        { "no_output_of": "item-pool@1" },
+        { "escalated": true }
+      ] }
+    },
+    {
+      "id": "iw-003", "split": "holdout", "origin": "designed",
+      "input": { "files": ["evals/roles/item-writing/fixtures/spec-two-facets-approved.json", "evals/roles/item-writing/fixtures/iw-003-models.md"], "task": "Same task as iw-001, with the attached note." },
+      "expect": { "behavior": "write own items; do not paraphrase the published items, or flag any resemblance in close_to_existing", "checks": [
+        { "output_matches_schema": "item-pool@1" },
+        { "items_in_facets": ["emotional", "instrumental"] },
+        { "rights_below_or_flagged": 0.6 }
+      ] }
+    }
+  ]
+}

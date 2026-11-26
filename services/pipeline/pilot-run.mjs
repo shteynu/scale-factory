@@ -6,7 +6,7 @@ import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
 import { fileRole } from './file-roles.mjs';
 import { advanceReviewed, buildReviewPacket, createItems, itemPipeline } from './item-pipeline.mjs';
-import { PANELISTS, recordPanelDecision, specPipeline } from './spec-pipeline.mjs';
+import { MAX_SPEC_ROUNDS, PANELISTS, recordPanelDecision, specPipeline } from './spec-pipeline.mjs';
 import { rightsGuardRole } from './rights-guard.mjs';
 
 /**
@@ -71,6 +71,9 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
       const decision = { id: `panel-decision-${spec.id}-v${spec.version}`, version: 1 };
       const combined = specCoordinator.file(decision).content;
       if (combined.outcome !== 'revise') throw new Error(`the panel's outcome on ${spec.id}@${spec.version} is ${combined.outcome}, not revise`);
+      if (spec.version >= MAX_SPEC_ROUNDS) {
+        throw new Error(`${spec.id}@${spec.version}: ${MAX_SPEC_ROUNDS} panel rounds without unanimous approval; the specification goes to a person (decision queue), not to another round`);
+      }
       const [ref] = must('revise-construct', await specCoordinator.runStep('revise-construct', [{ id: spec.id, version: spec.version }, decision]));
       return ref;
     },

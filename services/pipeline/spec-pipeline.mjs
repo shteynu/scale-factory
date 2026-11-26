@@ -13,6 +13,14 @@
 
 export const PANELISTS = ['psychometrician', 'subject-expert', 'cross-cultural'];
 
+/**
+ * Panel rounds before the loop stops: after this many versions without a
+ * unanimous approval, the specification goes to a person through the
+ * decision queue instead of another revision (agent-foundations,
+ * Escalation). A run-budget rule of this coordinator, not of the panel skill.
+ */
+export const MAX_SPEC_ROUNDS = 3;
+
 const ref = (file) => ({ id: file.id, version: file.version });
 const sameRef = (a, b) => a.id === b.id && a.version === b.version;
 

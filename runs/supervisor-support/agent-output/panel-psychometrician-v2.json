@@ -1,0 +1,99 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v2-psychometrician",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T10:16:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 2
+    },
+    "panelist": "psychometrician",
+    "verdict": "approve_with_changes",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Round-1 changes addressed: the need condition is out of the definition and the total score is stated to stand for the global perception, with the inference flag kept. The Kurtessis quote supports the first sentence. The second sentence (frequency of four kinds of received behaviour stands for a global perception) is the analyst's measurement model, not a sourced claim: the Kossek quote supports three types, not four, and says nothing about a total. It is correctly flagged as inference and is testable in the pilot (one-factor model against four correlated facets). Acceptable."
+      },
+      {
+        "section": "facets",
+        "assessment": "Round-1 changes mostly addressed: facets are declared content categories with no facet score before pilot evidence; the HSE citation is gone from instrumental; informational is flagged as inference and has a rule separating help-giving feedback from appreciation and from formal evaluation; at least 4 items per facet enter the pilot (stated under oq-structure). Remaining problem: informational still holds two contents, work information and help-giving feedback, which is the most likely place for a facet to split or for feedback items to load with appreciation. The rule is workable for writers, but the pool should tag each informational item as information or feedback so the pilot can see it. The emotional quotes (Kossek; COPSOQ item label SSX2) and the instrumental quote support their definitions. The appreciation quotes support that valuing contributions is part of the definition, not that it is a separate facet; that is handled as oq-appreciation. The minimum of 4 per facet into the pilot leaves no margin if the 3-answered-items rule and item removal both apply; I accept it as a minimum, not as a target."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "Round-1 changes addressed: the abuse and task-leadership boundaries are flagged as inference; other managers and formal evaluation are excluded; the invariance boundary is added. I read the cited passages: the QICWD passage shows a weaker relation of task-focused leadership with POS, which supports the boundary only as an inference, as marked. The Burr invariance quote supports that a multinational instrument did not test invariance; 'cannot be assumed' is a fair inference. Missing: the same limit for comparing schools with businesses, which here also differ in time frame (see time_frame)."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "Differences are stated so that an item writer can keep items apart, and the claims that go beyond the quotes (LMX as two-way, consideration as style, abuse not the low end) are flagged as inference. The rho = .60 quote supports 'strongly related' to POS. The marker measures for discriminant evidence (POS, and LMX or leader consideration) are named in the escalations for the pilot criteria, which addresses my round-1 change. With rho = .60 at the meta-analytic level and a behavioural frequency format, a high correlation with POS and with consideration is expected; the pilot protocol needs a pre-set bound, which is the owner's to fix."
+      },
+      {
+        "section": "population",
+        "assessment": "Round-1 changes addressed in part: one referent per respondent, its role recorded once, several supervisors handled, language version stated. Not addressed: a respondent with no immediate supervisor (a principal, an owner, some self-directed staff); the item-quality rule that every item applies to everyone in the population needs a stated routing for them. The chosen language must be recorded per response; language groups are self-selected, so language differences in the pilot are differences between groups as well as between versions. 'Items must allow for little contact' is carried only by the need condition and the not-needed option; that is acceptable for three facets and leaves appreciation items as the place where low contact reads as low support, which should be said."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "Correctly marked as the analyst's proposal with the searches listed; no source exists in the corpus. The rule for short tenure with the supervisor is now present. Two measurement problems remain. First, the window differs by sector (three months in businesses; since the start of term in schools, which at six weeks into a term is half as long), so the recall period is confounded with sector, and within schools it varies with the collection date. Relative frequency anchors soften this but do not remove it. Second, there is no minimum exposure: a respondent two weeks under a new supervisor answers the same items; the tenure is recorded but no rule says what the analysis does with it."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Round-1 changes addressed: 5 points all labelled and identical; not-needed marked as the analyst's proposal, scored as missing, rate reported per item and language; minimum answered items set; appreciation format resolved and named as a method difference. The two COPSOQ quotes support need-conditioned wording, as claimed. Remaining problems. (1) The format difference is perfectly confounded with the appreciation facet: every unconditioned item is an appreciation item. A method factor and an appreciation factor are then the same factor, so the pilot as described cannot test the method effect, and cannot tell whether appreciation separates from emotional support for content or for format. This needs a design element. (2) Not-needed answers are missing by design and not at random (they depend on need, which relates to workload and tenure), and they fall only on three facets. The scoring rule gives thresholds but not the scoring function; with a mean of answered items the total of a low-need respondent is weighted toward appreciation. (3) It is not stated whether the not-needed option is shown on appreciation items; if not, the response format is not identical for all items, contrary to the first sentence. (4) The facet-score rule sits beside the statement that no facet score is reported before pilot evidence; it should be marked as applying only if facet scores are later admitted."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "Round-1 change addressed: scales are referred to by card id. I compared the entries with the cards: spos (36 items, short forms 17, 16, 10, 8, 7 points) and hse-ms-it (Managerial support 5 items, items 1-23 frequency, last six months) match. The statement that the copsoq-iii card has no row for the supervisor support scale is a fair statement of a gap rather than a filled value. No supervisor-support instrument with its own card exists; the supervisor adaptations of the SPOS are stated as not in the corpus. Acceptable."
+      },
+      {
+        "section": "citations",
+        "assessment": "I opened the cited passages in Burr 2019, Kossek 2011, Kurtessis 2017, the HSE support standard and the QICWD summary. Each quote supports its claim at the strength the specification states, and the claims that go beyond their quotes carry the inference flag. Weakest support: informational support from a supervisor rests on an HSE standard that names colleagues and superiors together and on a COPSOQ item label; the facet is flagged as inference and a supervisor-specific source is requested from the owner. The definition still rests on a secondary source (Kurtessis 2017) because Eisenberger et al. 2002 is not in the corpus; this is escalated, not hidden. The time frame has no citation and says so."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Writing by facet makes coverage checkable while the total carries the global perception, and fixing both competing models before data collection keeps the choice of structure from being made after seeing the data. I add that a bifactor or second-order model should be among the pre-set models, since a total score over four correlated facets is justified by a strong general factor, not by the fit of either listed model alone; this is for the pilot protocol, not a reason to change the proposal."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Valuing contributions is half of the cited definition, so dropping it into emotional support before data would lose content the definition requires. The merge rule if it does not separate is sound. My condition is the response_type change below: as specified, separation in the pilot could be produced by the unconditioned format alone, so the test the proposal relies on is not yet valid."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "Frequency of received behaviour fits the item-quality rule (frequency for behaviours) and the need condition removes the known confound of low support with no need, as the COPSOQ III revision documents. Agreement on 7 points would bring acquiescence and tie the scale to the SPOS wording tradition. The cost is missing-by-design data, which the changes below ask to be handled explicitly."
+      }
+    ],
+    "changes": [
+      "Response type: add a design element that separates the format from the appreciation facet, as the analyst's proposal for the pilot protocol: for example, at least two unconditioned items in the emotional facet, or a randomised split in which half of respondents get the emotional items without the need condition. Without it, state plainly that the method effect and the appreciation facet cannot be told apart in the pilot.",
+      "Response type: state the scoring function (proposed: the mean of answered items, total computed over all items) and state that not-needed answers are missing by design and not at random, so the pilot protocol must fix in advance how they are treated in the factor models and compare total scores with and without the need-conditioned missingness.",
+      "Response type: state whether the not-needed option is shown on appreciation items, and correct 'identical for all items' to say what is identical (the five labelled points) and what differs (the need condition and the extra option).",
+      "Response type: mark the minimum of 3 answered items for a facet score as applying only if facet scores are admitted after the pilot, so it does not contradict the definition.",
+      "Population: add the rule for a respondent with no immediate supervisor (proposed: a screening question; the scale is skipped and the case is counted, not scored).",
+      "Population: require the language version each respondent chose to be recorded with the response.",
+      "Time frame: state that the recall window differs between schools and businesses and within schools by collection date, require the number of weeks covered to be recorded per collection, and add to the boundaries that school and business scores are not compared until invariance across sector is tested.",
+      "Time frame: add a minimum exposure to the current supervisor as the analyst's proposal (proposed: four weeks), below which the response is collected and flagged, and the pilot protocol says whether it enters the analysis.",
+      "Facets, informational: require each informational item to be tagged in the item record as information or feedback, with at least two of each in the pilot, so the pilot can show whether feedback items go with appreciation.",
+      "Open question oq-structure: add a model with a general factor (bifactor or second-order) to the models to be fixed in the pilot protocol, since the total score depends on it."
+    ],
+    "escalations": [
+      "Pilot acceptance criteria are the owner's to fix (binding): the treatment of not-needed answers in the factor models, the set of competing models including one with a general factor, the bound for discriminant correlations with POS and with LMX or leader consideration, and invariance across language and across sector. I propose; I do not decide.",
+      "The definition rests on a secondary source because Eisenberger et al. (2002) is not in the corpus, and informational support from a supervisor has no supervisor-specific source; both are requested from the owner and remain open.",
+      "The handling of missing-by-design data and of a format confounded with a facet is a judgment the human methodologist should see at calibration; this rating is provisional."
+    ]
+  }
+}

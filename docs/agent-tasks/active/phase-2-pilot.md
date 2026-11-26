@@ -192,10 +192,13 @@ None yet.
 
 ## Next concrete step
 
-Panel round 2 on `spec-supervisor-support@2` (brief
-`runs/supervisor-support/briefs/panel-spec-v2.md`, same three models), then
-`node services/pipeline/pilot-run.mjs supervisor-support panel dq-017`.
-Round 1 (v1): all three approve_with_changes, 30 changes, outcome revise
-(`panel-decision-spec-supervisor-support-v1`); v2 built from
-`analysis/spec-draft-v2.json` (32 claims, 38 citations, all verified) and
-stored through the new `revise-construct` step.
+Panel round 3 (last, MAX_SPEC_ROUNDS = 3) on `spec-supervisor-support@3`
+(brief `runs/supervisor-support/briefs/panel-spec-v3.md`), then
+`pilot-run.mjs supervisor-support panel dq-017`. Round 1 (v1) and round 2
+(v2): all three approve_with_changes (30, then 28 changes), outcome revise.
+v3 adds `handoff_notes` (new optional spec field) for writers, translators,
+interviews and the pilot protocol. The round-3 brief adds that refinements
+that are not defects go under escalations and do not block approve; this
+brief change is recorded here because it can move the verdict.
+If round 3 is not unanimous approve: queue entry for a person (dq-017),
+item writing waits; E5 work for roles 1, 3, 4 continues.
