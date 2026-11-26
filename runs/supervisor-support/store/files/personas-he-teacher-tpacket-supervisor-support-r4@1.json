@@ -1,0 +1,96 @@
+{
+  "id": "personas-he-teacher-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:21:09Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "teacher",
+      "description": "An experienced teacher in an Israeli public school, reading in Hebrew. Knows the school hierarchy (principal, coordinators, the Ministry's inspector); skeptical of forms that come from management; fills the form in a short break between lessons. Their immediate supervisor is a subject coordinator, a woman, whom they see about once a week.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "i-168200303e07",
+        "restatement": "When I needed help with a task, my supervisor (she) worked on the task together with me.",
+        "answer": "Would answer on the basis of occasional help from the subject coordinator with a lesson plan or a school task; the item asks about a single occasion of hands-on help, so it reads as a real behaviour, not a general opinion.",
+        "unsure": "במשימה",
+        "time_frame": "Makes sense; 'when I needed' has no fixed period, which fits an occasional behaviour.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "restatement": "When I needed to talk about a difficulty at work, my supervisor (she) gave me her attention.",
+        "answer": "Would answer on the basis of the coordinator's response the last time I raised a difficulty with her; the item is about being listened to, which I can judge.",
+        "unsure": "",
+        "time_frame": "Makes sense; it refers to the moment of need and needs no period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-96715348e54d",
+        "restatement": "My supervisor (she) told me that the work I do is important.",
+        "answer": "Would answer that this happens rarely; I would think of a coordinator thanking staff in a meeting. Read as a plain report of one thing said, not as praise in general.",
+        "unsure": "",
+        "time_frame": "Makes sense; 'the work I do' is in the present and fits an ongoing role.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b74474997367",
+        "restatement": "What is the gender of your supervisor?",
+        "answer": "Would tick the female option, since my immediate supervisor is a woman (simulated answer for the persona).",
+        "unsure": "הממונה שלך",
+        "time_frame": "Not applicable; the question asks for a fact about the supervisor and has no time frame, which is correct.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "restatement": "Man.",
+        "answer": "Would not tick this for my supervisor; it is clear as an answer category.",
+        "unsure": "",
+        "time_frame": "Not applicable; it is an answer category.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "restatement": "Woman.",
+        "answer": "Would tick this for my supervisor, who is a woman.",
+        "unsure": "",
+        "time_frame": "Not applicable; it is an answer category.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "restatement": "A gender other than man or woman.",
+        "answer": "Would not tick this for my supervisor; it reads as a third category and is clear enough.",
+        "unsure": "",
+        "time_frame": "Not applicable; it is an answer category.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

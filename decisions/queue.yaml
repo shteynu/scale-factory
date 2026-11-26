@@ -738,3 +738,19 @@
   opened_at: 2026-11-26
   status: waiting
   driver_key: "translation-decision-tpacket-supervisor-support-r4-ru"
+
+- id: dq-051
+  kind: approve
+  question: "Rights question on ss-emotional-b1@4 (\"When I needed to talk about a difficulty at work, my supervisor listened to me.\"): ss-emotional-b1: the writer flagged a resemblance (COPSOQ III, Social Support from Supervisor: its item on how often the immediate superior is willing to listen to the respondent's problems at work, if needed. Recalled from memory, not checked against the source (the scale's item texts are not among my inputs); the specification's existing_scales entry names this scale as three items with an if-needed condition. The resemblance is in content (listening, problems at work, need condition); this item is a statement about listening received, not a question about willingness.); rights question for the owner. Keep it, or rewrite or drop it? (binding, Decisions and owners: rights questions, owner, no provisional)"
+  options:
+    - {id: keep, summary: "Keep it", consequence: "It is reviewed and translated"}
+    - {id: rework, summary: "Have its writer rewrite it", consequence: "A new version, reviewed and checked again"}
+    - {id: drop, summary: "Drop it", consequence: "Its facet keeps the other items"}
+  evidence: [runs/supervisor-support/store/files/ss-emotional-b1@4.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r6-v1@1.json, runs/supervisor-support/store/files/rights-packet-supervisor-support-r6@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice: rights are the owner's."}
+  provisional_choice: null
+  affects: [ss-emotional-b1]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-emotional-b1|rights|2"

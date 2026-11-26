@@ -1,0 +1,40 @@
+{
+  "id": "review-packet-supervisor-support-r6-v1",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r6",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:21:14Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support-r6",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "item": "i-27b6eec3be19",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Matches the emotional facet definition (the supervisor listens to the employee's problems at work) as a received behaviour toward the respondent; need-conditioned as response_type requires for emotional items; one idea, no absolutes or negation, 15 words, first person, names only the supervisor, plain and translatable."
+      }
+    ],
+    "patterns": []
+  }
+}

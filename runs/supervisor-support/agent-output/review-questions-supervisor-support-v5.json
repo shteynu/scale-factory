@@ -1,0 +1,88 @@
+{
+  "id": "review-questions-supervisor-support-v5",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 5
+    }
+  ],
+  "produced_at": "2026-11-26T23:21:32Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "questions-supervisor-support",
+      "version": 5
+    },
+    "ratings": [
+      {
+        "item": "ss-q-instruction",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Sets the referent with the specification's definition (kept under dq-022, provisional choice keep), states the time frame once (\"the past three months\"), and the short-tenure sentence now counts time as supervisor, matching spec-supervisor-support@4 time_frame and the tenure question. \"assigns and oversees\" is a two-part definition of one person taken from the specification, not two things to rate, so it is not counted as double-barreled."
+      },
+      {
+        "item": "ss-q-screening",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Text and options unchanged; yes/no is exhaustive and the no branch skips the scale and counts the respondent, as the specification's population requires. The yes branch names the gender question first; in English that question is not asked (its own routing says so), so the yes branch there goes straight to the role question. This is consistent when the two routings are read together; implementers should apply the gender question's language condition."
+      },
+      {
+        "item": "ss-q-role",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Covers the specification's school roles (principal, coordinator, teacher, other) and adds business roles; Other (please specify) makes the list exhaustive, and \"best describes\" settles cases that fit two options (a coordinator who also teaches). Placed after the gender question so Hebrew role nouns can agree (dq-007, provisional). The form of the Hebrew options for the Another gender and I prefer not to say answers waits on dq-024, a decision not made by an agent."
+      },
+      {
+        "item": "ss-q-tenure",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Now asks the time in the supervisor relation, matching the instruction and the specification's short-tenure rule and under-four-weeks flag. Options are exhaustive and do not overlap (exactly 4 weeks and exactly 3 months both fall in the middle option); routing is given for every answer."
+      },
+      {
+        "item": "ss-q-gender",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Gives the supervisor-gender answer dq-007's provisional choice needs, now names \"your immediate supervisor\" and is placed after the screening question that defines the term; it has an option not to answer and an inclusive option. Not a writer defect, but a gap in the design: for the Another gender and I prefer not to say answers, the routing has no form to show in Hebrew or Russian until dq-024 is decided (no provisional choice), so those two branches of the Hebrew and Russian versions cannot be fielded yet. Escalated to the owner; dq-024 itself was not in this order's reading list and was not read."
+      }
+    ],
+    "patterns": []
+  }
+}

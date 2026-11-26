@@ -1,0 +1,105 @@
+{
+  "id": "personas-he-newcomer-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:21:32Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "Two months into a job in a logistics company, reading Hebrew as a first language. Has little history with the supervisor to report on; unsure whether the shift lead or the department manager is meant; the shift lead is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-168200303e07",
+        "restatement": "When I needed help with a task, my supervisor worked on the task together with me.",
+        "answer": "Probably rarely so far, since I have been in the job only two months; I would pick the not-needed option or a low frequency. I was thinking of the shift lead, who is the one who shows me the tasks.",
+        "unsure": "הממונה שלי: I am not sure whether it means the shift lead or the department manager.",
+        "time_frame": "Makes sense; when I needed covers the two months I have been in the job.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "restatement": "When I needed to talk about a difficulty at work, my supervisor gave me attention.",
+        "answer": "I have not had a difficulty to talk about yet, so I would use the not-needed option. If I had, I would think of the shift lead, who I see every shift.",
+        "unsure": "הממונה שלי: I am not sure whether it means the shift lead or the department manager.",
+        "time_frame": "Makes sense; the wording does not fix a period, so it fits my first two months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-96715348e54d",
+        "restatement": "My supervisor told me that the work I do is important.",
+        "answer": "I cannot recall this happening in my two months, so I would answer low. I was thinking of the shift lead's comments at the start of a shift.",
+        "unsure": "הממונה שלי: I am not sure whether it means the shift lead or the department manager.",
+        "time_frame": "Makes sense; the present tense the work I do fits someone who is new in the job.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-b74474997367",
+        "restatement": "What is the gender of your supervisor?",
+        "answer": "Male. The shift lead is a man. If the question means the department manager, I would have to stop and check, because I do not know that person's gender from my work.",
+        "unsure": "הממונה שלך: does it mean the shift lead or the department manager? I answer for the shift lead only.",
+        "time_frame": "Not applicable; it asks for a fact, so no time frame is needed. The question makes sense.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "restatement": "Man: my supervisor is a man.",
+        "answer": "Man. The shift lead is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable; this is an answer option with no time frame. It makes sense.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "restatement": "Woman: my supervisor is a woman.",
+        "answer": "I would not pick this, because the shift lead is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable; this is an answer option with no time frame. It makes sense.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "restatement": "Another gender: my supervisor's gender is neither man nor woman.",
+        "answer": "I would not pick this for my supervisor.",
+        "unsure": "",
+        "time_frame": "Not applicable; this is an answer option with no time frame. It makes sense.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-b74474997367",
+        "reason": "The Hebrew term הממונה שלך does not say whether the shift lead or the department manager is meant. The persona can answer only for the shift lead and has to stop and check for the department manager. The same word also makes units i-168200303e07, i-29d65556ce8c and i-96715348e54d uncertain for this newcomer; these are not flagged separately because their restatements match the text.",
+        "return_to": "writer",
+        "quote": "What is the gender of your supervisor?"
+      }
+    ],
+    "escalations": [
+      "Escalation: Role: respondent-personas; Unit of work: personas-he-newcomer-tpacket-supervisor-support-r4 (units i-168200303e07, i-29d65556ce8c, i-96715348e54d, i-b74474997367); What stopped me: a newcomer persona cannot tell which supervisor the unvocalized Hebrew term הממונה refers to, which may mean the construct differs for newcomers with no history with the supervisor (a single persona, so not systematic on this evidence); Evidence: the probes above, with the unsure fields; Options I see: writer names the intended supervisor in the item or instruction, or the set is checked with another newcomer persona before any change; Needed from: writer (source wording). This is a probe, not a decision, and nothing is verified."
+    ]
+  }
+}
