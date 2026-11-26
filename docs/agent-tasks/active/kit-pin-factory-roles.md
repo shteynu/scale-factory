@@ -5,7 +5,7 @@
 - Branch: kit-pin-factory-roles
 - Base branch: phase-4-service (phases are not yet merged to main)
 - Base commit: cead672
-- Status: done, waiting for the owner's merge
+- Status: done, merged into phase-4-service (241cc4b)
 - Last updated: 2026-11-26
 
 ## Objective
@@ -35,6 +35,14 @@ new product role `product-spec`, E12) and bind the roles for this project.
   conservative reading holds. Not added to `decisions/queue.yaml`, which
   the phase-4 worker is editing.
 
+## Decided
+
+- 2026-11-26: the owner merged shteynu/agent-skills#4 (4ade577) and
+  shteynu/scale-factory#4 (241cc4b); the branches and the pin worktree
+  are removed.
+
 ## Next concrete step
 
-The owner merges this branch into phase-4-service.
+None on this branch. The two owner decisions under `Open` stay open; the
+first real feature or bug line run through the factory is the roles'
+second consumer.
