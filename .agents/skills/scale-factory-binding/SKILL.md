@@ -104,8 +104,12 @@ Writer and reviewer run on different models so their errors do not
 coincide; the three panelists on different models where available. The
 concrete assignment is `open` (dq-009); a run's provisional assignment is
 `runs/<construct>/models.json`, whose `distinct` pairs the driver enforces.
-Effort for the pipeline roles is not set: they run at the session's own
-effort.
+Effort for the pipeline roles is set in the same file (`effort`, provisional,
+dq-044); the driver writes it into each order next to the model and refuses a
+level the client does not offer, or an `effort_not_below` pair in which the
+first role (one that judges or feeds the second's work) runs at lower effort.
+A run whose file sets no effort has its orders say `inherited`: the handing
+session's own effort.
 
 Development roles (`Autonomous operation`) take their model and effort from
 this table; development-factory `Where each role runs` and

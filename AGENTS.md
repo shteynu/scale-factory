@@ -70,7 +70,7 @@ Routing by task:
 - Running the pipeline for a construct → `node services/pipeline/run.mjs <construct>`
   (ADR-002): it runs code steps, stores agent outputs, and writes an order
   per agent step to `runs/<construct>/orders/`; hand each order to a
-  subagent on the order's model, then run it again.
+  subagent on the order's model and effort, then run it again.
 - Organising any substantial task: whether it needs more sessions,
   subagents, parallel lines or new skills, and which development roles
   (product, architect, implementer, reviewer, QA, evals) each line needs →

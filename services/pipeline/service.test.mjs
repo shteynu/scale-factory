@@ -11,7 +11,7 @@ import { blindId, itemPipeline, reworkCoverage } from './item-pipeline.mjs';
 import { combineTranslationRatings } from './panel-translation.mjs';
 import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, optionKey, questionPipeline, setProblems } from './questions.mjs';
 import { applyRework, buildReworkPackets, buildRoundReviewPacket, itemsNeedingReview, openRemarks } from './rework.mjs';
-import { BLIND_SCHEMAS, blindView, checkModels, checkOrder, drive, orderBinding, render } from './run.mjs';
+import { BLIND_SCHEMAS, blindView, checkModels, checkOrder, drive, effortOf, orderBinding, render } from './run.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
 import { buildRoundTranslationPacket, translationChecks } from './translation.mjs';
 import { openRetrieval } from '../retrieval/interface.mjs';
@@ -247,6 +247,22 @@ test('a brief placeholder left unfilled is an error; two independent roles on on
   assert.deepEqual(checkModels(JSON.parse(fs.readFileSync(path.join(root, 'runs/supervisor-support/models.json'), 'utf8'))), []);
 });
 
+test('effort: every role at a level the client offers, judging work not below the work it judges, inherited when unset', () => {
+  const roles = { 'writer-a': 'm1', reviewer: 'm2' };
+  const pair = [['reviewer', 'writer-a']];
+  assert.deepEqual(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'high' }, effort_not_below: pair }), []);
+  assert.deepEqual(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'xhigh' }, effort_not_below: pair }), [], 'higher is allowed');
+  assert.match(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'medium' }, effort_not_below: pair }).join(), /reviewer runs at medium, below writer-a at high/);
+  assert.match(checkModels({ roles, effort: { 'writer-a': 'high' } }).join(), /reviewer has no effort/);
+  assert.match(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'hard' } }).join(), /reviewer has effort "hard", not one of low, medium, high, xhigh, max/);
+  assert.match(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'high', ghost: 'low' } }).join(), /effort names ghost, which has no model/);
+  assert.match(checkModels({ roles, effort: { 'writer-a': 'high', reviewer: 'high' }, effort_not_below: [['reviewer', 'ghost']] }).join(), /effort_not_below names ghost/);
+  assert.match(checkModels({ roles, effort_not_below: pair }).join(), /effort_not_below is set but effort is not/);
+  assert.deepEqual(checkModels({ roles }), [], 'a file without effort stays valid');
+  assert.equal(effortOf({ roles }, 'reviewer'), 'inherited');
+  assert.equal(effortOf({ roles, effort: { reviewer: 'high' } }, 'reviewer'), 'high');
+});
+
 test('a blind view of a packet keeps its ref and content and withholds its provenance', () => {
   const packet = env('packet-x-r2', 'review-packet@1', 'ready', [{ id: 'x-writer-a-item', version: 2 }], { construct_spec: { id: 's', version: 1 }, items: [] });
   const view = blindView(packet);
@@ -286,6 +302,7 @@ test('the driver resumes the run from its store: orders only for missing agent f
   const first = await drive('supervisor-support', options);
   assert.deepEqual(first.orders.map((o) => o.step).sort(), ['translate-he-a', 'translate-ru-a'], 'at the snapshot only the two a translations of round 2 are missing');
   assert.ok(first.orders.every((o) => o.model && o.brief));
+  assert.ok(first.orders.every((o) => o.effort === 'inherited'), 'the snapshot\'s models.json sets no effort');
   const second = await drive('supervisor-support', options);
   assert.deepEqual(second.done, [], 'a second run finds nothing new to do');
   assert.equal(second.passes, 1, 'and converges at once (no step that repeats every pass)');
@@ -525,7 +542,10 @@ test('the analyst\'s order asks for the specification under the id the pipeline 
   fs.writeFileSync(queueFile, '');
   const report = await drive('fresh', { retrieval: openRetrieval({ dir: path.join(root, 'corpus') }), runsDir, queueFile, clock: fixedClock() });
   assert.deepEqual(report.orders.map((o) => o.step), ['specify-construct']);
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(runDir, 'orders', `${report.orders[0].order}.json`), 'utf8')).file, { id: 'spec-fresh', version: 1 });
+  const order = JSON.parse(fs.readFileSync(path.join(runDir, 'orders', `${report.orders[0].order}.json`), 'utf8'));
+  assert.deepEqual(order.file, { id: 'spec-fresh', version: 1 });
+  const models = JSON.parse(fs.readFileSync(path.join(runDir, 'models.json'), 'utf8'));
+  assert.deepEqual([order.model, order.effort, report.orders[0].effort], [models.roles.analyst, models.effort.analyst, models.effort.analyst], 'the order carries the role\'s model and effort');
 });
 
 test('an order binds its output to one file with the order\'s id, version and model; a non-file is left to the step contract', () => {
