@@ -1,0 +1,96 @@
+{
+  "id": "ss-q-instruction",
+  "version": 4,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-instruction",
+      "version": 3
+    },
+    {
+      "id": "review-questions-supervisor-support-v3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:50:41Z",
+  "status": "reviewed",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:12Z",
+      "evidence": [
+        "questions-supervisor-support@2"
+      ]
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:48:02Z",
+      "evidence": [
+        "questions-supervisor-support@3"
+      ]
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:50:41Z",
+      "evidence": [
+        "review-questions-supervisor-support-v3@1"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "instruction",
+    "text_en": "The questions below are about your immediate supervisor: the one person who assigns and oversees most of your daily work. Thinking about the past three months, how often did your supervisor do each of the following? If this person has been your supervisor for less than three months, think about the time since they became your supervisor.",
+    "options": [],
+    "rationale": "Changed as the review returned: the short-tenure sentence now counts time as your supervisor, not time worked together, matching the specification's time_frame and the tenure question's wording; the supervisor definition is kept unchanged because dq-022 provisionally keeps one definition (the simulated teacher's remark waits for the cognitive interviews).",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 3
+    },
+    "writer": "writer-q",
+    "evidence": [
+      {
+        "id": "questions-supervisor-support",
+        "version": 2
+      },
+      {
+        "id": "questions-supervisor-support",
+        "version": 3
+      },
+      {
+        "id": "review-questions-supervisor-support-v3",
+        "version": 1
+      }
+    ]
+  }
+}

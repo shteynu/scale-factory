@@ -1,0 +1,17 @@
+{
+  "pipeline": "item",
+  "step": "translate-ru-b",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/translation-ru-b-tpacket-supervisor-support-r2.json",
+  "file": {
+    "id": "translation-ru-b-tpacket-supervisor-support-r2",
+    "version": 1
+  },
+  "model": "claude-sonnet-5-5",
+  "role": "translator-b"
+}

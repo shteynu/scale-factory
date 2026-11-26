@@ -1,0 +1,298 @@
+{
+  "id": "tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "translation-packet@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a1",
+      "version": 3
+    },
+    {
+      "id": "ss-appreciation-a4",
+      "version": 3
+    },
+    {
+      "id": "ss-appreciation-a5",
+      "version": 5
+    },
+    {
+      "id": "ss-appreciation-b5",
+      "version": 4
+    },
+    {
+      "id": "ss-emotional-a2",
+      "version": 5
+    },
+    {
+      "id": "ss-emotional-b3",
+      "version": 4
+    },
+    {
+      "id": "ss-emotional-b4",
+      "version": 3
+    },
+    {
+      "id": "ss-informational-a2",
+      "version": 5
+    },
+    {
+      "id": "ss-informational-a5",
+      "version": 3
+    },
+    {
+      "id": "ss-instrumental-a4",
+      "version": 5
+    },
+    {
+      "id": "ss-instrumental-a5",
+      "version": 3
+    },
+    {
+      "id": "ss-instrumental-b2",
+      "version": 6
+    },
+    {
+      "id": "ss-q-gender",
+      "version": 3
+    },
+    {
+      "id": "ss-q-instruction",
+      "version": 4
+    },
+    {
+      "id": "ss-q-role",
+      "version": 3
+    },
+    {
+      "id": "ss-q-screening",
+      "version": 4
+    },
+    {
+      "id": "ss-q-tenure",
+      "version": 3
+    }
+  ],
+  "produced_at": "2026-11-26T11:50:41Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "units": [
+      {
+        "id": "i-00debaa9690e",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When something stopped me from doing my work, my supervisor helped to remove the obstacle.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-021e7817d52a",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me whether anything at work was troubling me.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-1169bca27700",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my contribution was valuable for our work.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-19a80f7d7db2",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I had time for, my supervisor took on part of it.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-2872910d5278",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged my own contribution at work.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-28b12cafb097",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor worked together with me on a task.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-51d95b8e6459",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me whether my work was causing me stress.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-8125756890b5",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me which parts of my work were going well.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-8bfe9fabf3c5",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "My supervisor showed concern for my well-being at work.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-a60a2e8ddb71",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor let me know that they valued my work.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-b65e9a057ae7",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When changes to my work were coming, my supervisor told me early enough for me to prepare.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-f1cf847050cd",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor said that my work on a task was useful.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-598a36a68d38",
+        "kind": "question",
+        "question_kind": "referent-gender",
+        "text_en": "What is your supervisor's gender?",
+        "note": "Routing: Asked only in the language versions whose items vary by the supervisor's gender: Hebrew (dq-007, provisional choice). Not asked in English, whose items do not change. Russian: dq-007 names only Hebrew, so whether the Russian version asks it and has supervisor-gender forms is not decided here and is raised in dq-024. male: the male-supervisor form of the Hebrew items. female: the female-supervisor form. other or nosay: the form to show is queue entry dq-024 (owner, with the bilingual experts); there is no provisional choice, so these two answers wait on that decision. Continue to the role question on any answer."
+      },
+      {
+        "id": "i-ddd7447ffbe1",
+        "kind": "option",
+        "of": "i-598a36a68d38",
+        "text_en": "Male"
+      },
+      {
+        "id": "i-a2e4c257d294",
+        "kind": "option",
+        "of": "i-598a36a68d38",
+        "text_en": "Female"
+      },
+      {
+        "id": "i-b1bdda852cbb",
+        "kind": "option",
+        "of": "i-598a36a68d38",
+        "text_en": "Another gender"
+      },
+      {
+        "id": "i-070560b8ab0d",
+        "kind": "option",
+        "of": "i-598a36a68d38",
+        "text_en": "I prefer not to say"
+      },
+      {
+        "id": "i-6dd0ec1dde1c",
+        "kind": "instruction",
+        "question_kind": "instruction",
+        "text_en": "The questions below are about your immediate supervisor: the one person who assigns and oversees most of your daily work. Thinking about the past three months, how often did your supervisor do each of the following? If this person has been your supervisor for less than three months, think about the time since they became your supervisor."
+      },
+      {
+        "id": "i-de5a519e869f",
+        "kind": "question",
+        "question_kind": "referent-role",
+        "text_en": "Which of these best describes your supervisor's role?",
+        "note": "Routing: Reached after the gender question, so the Hebrew role options can follow the supervisor form chosen there. Any answer: continue to the tenure question. The role, and the text of an Other answer, are recorded with the response. If the gender answer was Another gender or I prefer not to say, the form of the Hebrew options is the one decided in dq-024."
+      },
+      {
+        "id": "i-e9aa7aa23128",
+        "kind": "option",
+        "of": "i-de5a519e869f",
+        "text_en": "School principal or deputy principal"
+      },
+      {
+        "id": "i-d7c6a344a85d",
+        "kind": "option",
+        "of": "i-de5a519e869f",
+        "text_en": "Coordinator"
+      },
+      {
+        "id": "i-846c4aa1c1c5",
+        "kind": "option",
+        "of": "i-de5a519e869f",
+        "text_en": "Teacher"
+      },
+      {
+        "id": "i-d162915d56d5",
+        "kind": "option",
+        "of": "i-de5a519e869f",
+        "text_en": "Manager or team leader"
+      },
+      {
+        "id": "i-e55f03db9688",
+        "kind": "option",
+        "of": "i-de5a519e869f",
+        "text_en": "Business owner or senior executive"
+      },
+      {
+        "id": "i-22a85e22af31",
+        "kind": "option",
+        "of": "i-de5a519e869f",
+        "text_en": "Other (please specify)"
+      },
+      {
+        "id": "i-620af6e7fb45",
+        "kind": "question",
+        "question_kind": "screening",
+        "text_en": "Do you have an immediate supervisor, that is, one person who assigns and oversees most of your daily work?",
+        "note": "Routing: yes: continue to the gender question, then the role question, then the tenure question, then the instruction and the supervisor-support items. no: skip the gender question, the role question, the tenure question, the instruction and all supervisor-support items; the respondent is counted as having no supervisor and is not scored."
+      },
+      {
+        "id": "i-d293e8a28225",
+        "kind": "option",
+        "of": "i-620af6e7fb45",
+        "text_en": "Yes"
+      },
+      {
+        "id": "i-fabb7aa6b8d9",
+        "kind": "option",
+        "of": "i-620af6e7fb45",
+        "text_en": "No"
+      },
+      {
+        "id": "i-d31926100d22",
+        "kind": "question",
+        "question_kind": "referent-tenure",
+        "text_en": "How long has this person been your supervisor?",
+        "note": "Routing: Asked after the role question and before the instruction, on any role answer. under4w: the response is flagged as under four weeks as supervisor; the instruction's time-since-they-became-your-supervisor wording applies. 4w3m: not flagged; the same wording applies. over3m: not flagged; the three-month window applies. Continue to the instruction on any answer. The answer is recorded with the response."
+      },
+      {
+        "id": "i-a91e98c34d9e",
+        "kind": "option",
+        "of": "i-d31926100d22",
+        "text_en": "Less than 4 weeks"
+      },
+      {
+        "id": "i-f344ae6b10de",
+        "kind": "option",
+        "of": "i-d31926100d22",
+        "text_en": "4 weeks to 3 months"
+      },
+      {
+        "id": "i-6a07da1f0682",
+        "kind": "option",
+        "of": "i-d31926100d22",
+        "text_en": "More than 3 months"
+      }
+    ]
+  }
+}

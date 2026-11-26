@@ -67,3 +67,6 @@
 {"step":"code:advance-questions-reviewed","key":"review-questions-supervisor-support-v2@1","ok":true,"at":"2026-11-26T11:39:01Z"}
 {"step":"revise-questions","key":"1484199a83e817a0f65fc90a1930c391","attempt":1,"ok":true,"outputs":["questions-supervisor-support@3"],"at":"2026-11-26T11:48:01Z"}
 {"step":"code:create-questions","key":"questions-supervisor-support@3","ok":true,"result":{"changed":["ss-q-instruction","ss-q-tenure"]},"at":"2026-11-26T11:48:02Z"}
+{"step":"review-questions","key":"ca10dfc6aef927c61be8c3e3f69913fb","attempt":1,"ok":true,"outputs":["review-questions-supervisor-support-v3@1"],"at":"2026-11-26T11:50:41Z"}
+{"step":"code:advance-questions-reviewed","key":"review-questions-supervisor-support-v3@1","ok":true,"result":{"moved":["ss-q-instruction","ss-q-tenure"],"held":[]},"at":"2026-11-26T11:50:41Z"}
+{"step":"intake","ok":true,"outputs":["tpacket-supervisor-support-r2@1"],"at":"2026-11-26T11:50:41Z"}
