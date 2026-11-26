@@ -87,6 +87,9 @@ function findings(evidence, schema, itemId, list) {
 /** Why an item cannot move to `reviewed` on these evidence files (null when it can). */
 export const whyNotReviewed = (unit, evidence) => reviewedGuard(unit, { evidence });
 
+/** The content reviews' verdicts on an item in the evidence files (accept, return, reject). */
+export const reviewVerdicts = (unit, evidence) => findings(evidence, 'review@1', unit.id, 'ratings').map((r) => r.verdict);
+
 function reviewedGuard(unit, { evidence }) {
   const reviews = findings(evidence, 'review@1', unit.id, 'ratings');
   const rights = findings(evidence, 'rights-check@1', unit.id, 'results');

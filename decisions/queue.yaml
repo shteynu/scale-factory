@@ -189,6 +189,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+  driver_key: "rejected-items"
 
 - id: dq-015
   kind: approve
@@ -475,6 +476,18 @@
   opened_at: 2026-11-26
   status: waiting
   driver_key: "translation-decision-tpacket-supervisor-support-r3-ru"
+
+- id: dq-035
+  kind: choose
+  question: "The gate's driver tests read the run as of two commits of phase-4-service (492a402 and db56b9b) through git archive, so they do not change as the run moves on (code review 3, minor). A clone without those commits fails the gate: a shallow clone, a squash or rebase merge of phase-4-service followed by deleting the branch, or a tree without Git. How should the gate keep them?"
+  options:
+    - {id: merge-commit, summary: "Merge phase-4-service (and branches cut from it) by merge commits, as PRs 1 to 4 were", consequence: "Nothing changes; the commits stay reachable from main; a shallow clone still fails"}
+    - {id: tag, summary: "Push a tag on each of the two commits", consequence: "Reachable whatever the merge method; two refs on the remote"}
+    - {id: fixture, summary: "Commit the two snapshots as test fixtures", consequence: "No Git needed by the tests; about two copies of the run in the repository"}
+  evidence: [services/pipeline/service.test.mjs, docs/reviews/phase-4-code-review-3.md]
+  recommendation: {option: merge-commit, by: phase-4 worker session, rationale: "It is how the owner has merged so far and costs nothing; a tag is the fallback if a squash merge is wanted."}
+  provisional_choice: null
+  affects: [services/pipeline/service.test.mjs, phase-4-service]
 
 - id: dq-036
   kind: approve
