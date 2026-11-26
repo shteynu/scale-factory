@@ -1,0 +1,280 @@
+{
+  "id": "personas-he-teacher-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:43:10Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "teacher",
+      "description": "An experienced teacher in an Israeli public school, reading in Hebrew. Knows the school hierarchy (principal, coordinators, the Ministry's inspector); skeptical of forms that come from management; fills the form in a short break between lessons. Their immediate supervisor is a subject coordinator, a woman, whom they see about once a week.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "i-00debaa9690e",
+        "restatement": "When something prevented me from doing my work, my supervisor (a woman) helped remove the obstacle.",
+        "answer": "A frequency answer. I would think of a recent case where a blocker stopped my work and she helped clear it.",
+        "unsure": "",
+        "time_frame": "Makes sense: the instruction's three-month window applies and the situation is a recurring one.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "restatement": "My supervisor (a woman) asked me whether anything at work was bothering me.",
+        "answer": "A frequency answer. I would think of whether she has checked in with me personally in the last few months.",
+        "unsure": "מטריד",
+        "time_frame": "Makes sense: the instruction's three-month window applies.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-1169bca27700",
+        "restatement": "My supervisor (a woman) told me that my contribution is valuable for our work.",
+        "answer": "A frequency answer. I would think of her comments on my work in staff meetings or in passing.",
+        "unsure": "",
+        "time_frame": "Makes sense: the three-month window applies; the present tense reads as a general statement about my contribution.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "restatement": "When I had more work than the time I had to do it, my supervisor (a woman) took on part of it.",
+        "answer": "A frequency answer. I would think of times in the last few months when she took some of my load herself.",
+        "unsure": "",
+        "time_frame": "Makes sense: the three-month window applies and the situation recurs.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-2872910d5278",
+        "restatement": "My supervisor (a woman) acknowledged my own personal contribution at work.",
+        "answer": "A frequency answer. I would think of whether she has credited me by name for my work, as distinct from the team's.",
+        "unsure": "האישית",
+        "time_frame": "Makes sense: the three-month window applies.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "restatement": "When I needed it, my supervisor (a woman) worked together with me on a task.",
+        "answer": "A frequency answer. I would think of times she sat with me to do a task, for example a timetable or a report.",
+        "unsure": "",
+        "time_frame": "Makes sense: the three-month window applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "restatement": "My supervisor (a woman) asked me whether my work was causing me stress.",
+        "answer": "A frequency answer. I would think of whether she has asked how I am coping with the workload.",
+        "unsure": "",
+        "time_frame": "Makes sense: the three-month window applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8125756890b5",
+        "restatement": "When I needed it, my supervisor (a woman) told me which parts of my work are going well.",
+        "answer": "A frequency answer. I would think of her feedback on specific lessons or tasks.",
+        "unsure": "",
+        "time_frame": "Makes sense: the three-month window applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "restatement": "My supervisor (a woman) showed concern for my well-being at work.",
+        "answer": "A frequency answer. I would think of whether she has asked how I am doing, as a person and not only as a teacher.",
+        "unsure": "רווחה",
+        "time_frame": "Makes sense: the three-month window applies. The word may also suggest a welfare service, which I would read in context.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "restatement": "My supervisor (a woman) let me know that she appreciates my work.",
+        "answer": "A frequency answer. I would think of whether she has expressed appreciation to me directly, or whether I only sense it.",
+        "unsure": "מעריכה",
+        "time_frame": "Makes sense: the three-month window applies. Coming from management, the word could also sound like an evaluation, which I would read with some suspicion.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "restatement": "When changes in my work were expected, my supervisor (a woman) told me about them early enough for me to prepare.",
+        "answer": "A frequency answer. I would think of times she warned me in advance about a change to my schedule or duties.",
+        "unsure": "",
+        "time_frame": "Makes sense: the three-month window applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "restatement": "My supervisor (a woman) said that my work on a task was useful.",
+        "answer": "A frequency answer. I would think of her remarks on a specific piece of work I did.",
+        "unsure": "על משימה",
+        "time_frame": "Makes sense: the three-month window applies. The phrase on a task is vague about which task, but the item is about one occasion or more.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "restatement": "What is the gender of your supervisor?",
+        "answer": "I would select Female, since my supervisor is a woman.",
+        "unsure": "",
+        "time_frame": "Not applicable: a background question with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "restatement": "Man (the option Male).",
+        "answer": "I would not select this option; my supervisor is a woman.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "restatement": "Woman (the option Female).",
+        "answer": "I would select this option, since my supervisor is a woman.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "restatement": "A gender other than man or woman (the option Another gender).",
+        "answer": "I would not select this option; it does not describe my supervisor.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "restatement": "I would rather not say (the option I prefer not to say).",
+        "answer": "I would not select this option for my supervisor; I would answer Female.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "restatement": "The questions below are about my direct supervisor, the one person who assigns and oversees most of my daily work. Thinking about the past three months, how often did she do each of the following? If she has been my supervisor for less than three months, think about the time since she became my supervisor.",
+        "answer": "I would read this as the frame for all the frequency items and answer each one about her, over the last three months.",
+        "unsure": "",
+        "time_frame": "Makes sense: the three-month window is explicit, and the fallback for a shorter tenure is clear.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "restatement": "Which of the following options best describes your supervisor's role?",
+        "answer": "I would select Coordinator (רכזת), since she is a subject coordinator.",
+        "unsure": "",
+        "time_frame": "Not applicable: a role classification with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "restatement": "School principal or deputy principal.",
+        "answer": "I would not select this option; my supervisor is a coordinator, not in the principal's office.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "restatement": "Coordinator (רכזת).",
+        "answer": "I would select this option; it is her role.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "restatement": "Teacher (מורה).",
+        "answer": "I would not select this option; a teacher is a colleague, not my supervisor.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "restatement": "Another role; please write it in.",
+        "answer": "I would not select this option, since the role is clear from the other options.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "restatement": "Do you have a direct supervisor, that is, one person who assigns you most of your daily work and oversees it?",
+        "answer": "Yes, I would select Yes; the coordinator fits this description.",
+        "unsure": "",
+        "time_frame": "Not applicable: a screening question with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "restatement": "Yes.",
+        "answer": "I would select Yes.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "restatement": "No.",
+        "answer": "I would not select No.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option with no time period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d31926100d22",
+        "restatement": "How long has this person been your supervisor?",
+        "answer": "I would select More than 3 months; nothing in my situation suggests a recent change of coordinator.",
+        "unsure": "",
+        "time_frame": "Makes sense: it asks for the length of time in the role, which is the purpose of the question.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "restatement": "Less than 4 weeks.",
+        "answer": "I would not select this option for my situation.",
+        "unsure": "",
+        "time_frame": "Makes sense: a short period, stated plainly.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "restatement": "Between 4 weeks and 3 months.",
+        "answer": "I would not select this option for my situation.",
+        "unsure": "",
+        "time_frame": "Makes sense: the range is clear and does not overlap with the other two options.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "restatement": "More than 3 months.",
+        "answer": "I would select this option for my situation.",
+        "unsure": "",
+        "time_frame": "Makes sense: it matches the three-month window of the instruction.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

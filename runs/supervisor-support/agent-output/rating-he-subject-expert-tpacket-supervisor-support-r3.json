@@ -1,0 +1,62 @@
+{
+  "id": "rating-he-subject-expert-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:42:47Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "choice": "proposed",
+        "reason": "Translations a and b are identical, so the proposed version is the same text. It keeps the round-1 terms (הממונה שלי, הכיר ב as in i-ac0b2c03251e, התרומה שלי) and the dq-007 gender handling (only the supervisor's past verb varies). הכיר בתרומה is a natural workplace phrase for a supervisor acknowledging someone's contribution, and לעבודה keeps open whether 'the work' is the team's or the respondent's own job, as the English does. Whether הכיר ב is read as expressed rather than inward is open, as in round 1."
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "choice": "alternative",
+        "reason": "The alternative is b's past שהעבודה שלי הייתה מועילה. The English is a past report, and in a three-month frequency scale about what the supervisor did, 'told me my work was useful' is feedback on work already done, which is what a supervisor says in practice. The present מועילה reads as a standing evaluation of the respondent's work in general, which is a different and more global statement, and it is not the natural wording of workplace feedback. The past also stays consistent with the round-1 final of i-a9faeff3070e (past מועיל), and it keeps the same terms as the proposed version (אמר לי, מועילה agreeing with עבודה, analytic possessive, dq-007 gender). The closeness to i-a9faeff3070e is the writer's issue (source_feedback), not a reason to change the meaning here."
+      }
+    ],
+    "open_for_expert": [
+      "i-190335a44786: confirm that הכיר ב reads as an expressed acknowledgement (said or shown to the employee), as 'acknowledged' implies, and not as inward awareness only; one verdict should cover both this item and i-ac0b2c03251e.",
+      "i-190335a44786: confirm that תרומה שלי לעבודה reads naturally, and that לעבודה is not heard as only the respondent's own job or only the team's work.",
+      "i-aaabf87cd08c: confirm that a native reader hears שהעבודה שלי הייתה מועילה as feedback on work done, and that it differs enough from i-a9faeff3070e (שמשהו שעשיתי היה מועיל) not to read as a duplicate.",
+      "i-aaabf87cd08c: confirm that the past and the present really are heard as different readings after a past אמר לי; if they are not, the choice is wording only.",
+      "Both units: not read aloud by a native speaker or pretested; this is the subject-expert's provisional choice, not verified."
+    ]
+  }
+}

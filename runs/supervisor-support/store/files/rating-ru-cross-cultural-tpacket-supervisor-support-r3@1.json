@@ -1,0 +1,62 @@
+{
+  "id": "rating-ru-cross-cultural-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-cross-cultural",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:42:43Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "cross-cultural",
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "choice": "proposed",
+        "reason": "Source: \"My supervisor acknowledged my contribution to the work.\" The proposed forms (identical to translators a and b) keep \"acknowledged\" as noticing and saying so (отмечал), keep \"the work\" open as in the source (в работу, which covers both the shared work and the respondent's own job), and add no word the source lacks. The alternative (в общую работу) fixes one reading the source leaves open, so it would add a claim. Both forms keep the appreciation meaning of the English and do not drift into the facet label."
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "choice": "proposed",
+        "reason": "Source: \"My supervisor told me that my work was useful.\" Russian reported speech does not shift tense, so the present полезна is the direct rendering of what the supervisor said when the English backshifted \"was\" reports a present-tense praise; it is also the wider reading, since a respondent whose supervisor praised one finished task can still endorse it. The alternative (была полезной) fixes the narrower past reading, which the source does not settle, so it would add a claim. Translators a and b agree on the same wording, and the proposed forms keep \"told me\" (говорил мне) and the root of the round-1 item i-a9faeff3070e."
+      }
+    ],
+    "open_for_expert": [
+      "Both units, */f forms: full agreement \"моя руководительница\" with a feminine verb, the provisional choice under dq-007 applied in these items and in the round-1 Russian decision. Confirm it reads naturally and that \"руководительница\" is not colloquial or diminishing in a workplace survey.",
+      "i-190335a44786: confirm that \"отмечал\" carries \"acknowledged\" (noticing and saying so) for Russian speakers in Israel, and that \"в работу\" keeps the same two readings of \"the work\" that the English keeps; the writer is asked to say which reading is meant (source feedback to the writer, reconciliation r3).",
+      "i-190335a44786: confirm the item is distinct from round-1 items i-566254ab85b2 (упоминал о моём вкладе в присутствии других людей) and i-ac0b2c03251e (отмечал приложенные мной дополнительные усилия), since the same verb and noun recur.",
+      "i-aaabf87cd08c: confirm that the present полезна does not exclude a respondent whose supervisor praised one finished task, and that \"моя работа\" reads as the respondent's work in general; \"была полезной\" is the alternative if the expert reads the English past as the intended reading.",
+      "i-aaabf87cd08c: confirm that полезна is not read as close to round-1 item i-a9faeff3070e (называл полезным что-то из сделанного мной); the two items differ in scope (something I did against my work as a whole)."
+    ]
+  }
+}

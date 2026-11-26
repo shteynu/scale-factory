@@ -1,0 +1,293 @@
+{
+  "id": "personas-he-newcomer-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:43:24Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "Two months into a job in a logistics company, reading Hebrew as a first language. Has little history with the supervisor to report on; unsure whether the shift lead or the department manager is meant; the shift lead is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-00debaa9690e",
+        "restatement": "When something stopped me from doing my work, my supervisor helped to remove the obstacle.",
+        "answer": "Rarely. I have been here two months and cannot recall a clear case; the shift lead has helped with small problems. I was thinking of a delayed delivery he helped sort out.",
+        "unsure": "",
+        "time_frame": "Makes sense. It asks about the past three months, which for me is my whole time in the job.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "restatement": "My supervisor asked me whether anything at work is bothering me.",
+        "answer": "Rarely. He has not asked me that yet; maybe once.",
+        "unsure": "מטריד",
+        "time_frame": "Makes sense; it asks how often in the past three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-1169bca27700",
+        "restatement": "My supervisor told me that my contribution is valuable to our work.",
+        "answer": "Sometimes, if I count a short comment on a shift. I was thinking of the team, not the whole company.",
+        "unsure": "לעבודה שלנו",
+        "time_frame": "Makes sense; the three-month window applies and the item does not say when.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "restatement": "When I had more work than time to do it, my supervisor took on part of it.",
+        "answer": "Sometimes. I was thinking of a short-staffed shift last week when he took a few of my tasks.",
+        "unsure": "",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-2872910d5278",
+        "restatement": "My supervisor acknowledged my own personal contribution at work.",
+        "answer": "Sometimes. I was thinking of a thank-you after I finished a task on my own.",
+        "unsure": "האישית",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "restatement": "When I needed it, my supervisor worked together with me on a task.",
+        "answer": "Sometimes. He has sat with me on a task when I asked for help.",
+        "unsure": "",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "restatement": "My supervisor asked me whether my work is causing me pressure.",
+        "answer": "Rarely. He has not asked this; I was thinking of the rush at the start of a shift, which is pressure of time rather than stress.",
+        "unsure": "לחץ",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-8125756890b5",
+        "restatement": "When I needed it, my supervisor told me which parts of my work are going well.",
+        "answer": "Sometimes. He told me on my first weeks which parts of the work I was doing well.",
+        "unsure": "",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "restatement": "My supervisor showed concern for my welfare at work.",
+        "answer": "Rarely. I was thinking of whether he asked how I am doing, but I first read the word as welfare services and was not sure what it covers.",
+        "unsure": "רווחה",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "restatement": "My supervisor let me know that he values my work.",
+        "answer": "Sometimes. I was thinking of a short comment that my work was good.",
+        "unsure": "מעריך",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "restatement": "When changes to my work were coming, my supervisor told me early enough for me to prepare.",
+        "answer": "Rarely. I have not had a change in my two months, so I have no case to think of.",
+        "unsure": "",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "restatement": "My supervisor said that my work on a task was useful.",
+        "answer": "Sometimes. I was thinking of a report I handed in last month.",
+        "unsure": "על משימה",
+        "time_frame": "Makes sense; it asks about the past three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "restatement": "What is the gender of your supervisor?",
+        "answer": "Man.",
+        "unsure": "",
+        "time_frame": "Not applicable; this question has no time frame and makes sense as asked.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "restatement": "Man.",
+        "answer": "Would choose this option; my shift lead is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "restatement": "Woman.",
+        "answer": "Would not choose this option; my shift lead is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "restatement": "Another gender.",
+        "answer": "Would not choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "restatement": "I prefer not to say.",
+        "answer": "Would not choose this option; the answer is man.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "restatement": "The questions below are about your direct supervisor: the one person who assigns you most of your daily work and oversees it. Thinking about the last three months, how often did your supervisor do each of the following? If this person has been your supervisor for less than three months, think about the time since he became your supervisor.",
+        "answer": "Not an answer; this is an instruction. I understand it to mean the shift lead who sets my daily tasks.",
+        "unsure": "",
+        "time_frame": "Makes sense; I have been here two months, so the time since he became my supervisor covers my whole time in the job.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "restatement": "Which of the following best describes your supervisor's role?",
+        "answer": "The option that fits a shift lead who assigns daily work; I would pick the manager or team leader option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed-choice question.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "restatement": "School principal or deputy principal.",
+        "answer": "Would not choose this option; I work in a logistics company.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "restatement": "Coordinator.",
+        "answer": "Would not choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "restatement": "Teacher.",
+        "answer": "Would not choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "restatement": "Other role (please specify).",
+        "answer": "Would choose this only if no other option fits; the manager or team leader option is closer.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "restatement": "Do you have someone who is your direct supervisor, meaning one person who assigns most of your daily work to you and oversees it?",
+        "answer": "Yes.",
+        "unsure": "ממונה עליך ישירות",
+        "time_frame": "Not applicable; this question has no time frame.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "restatement": "Yes.",
+        "answer": "Would choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "restatement": "No.",
+        "answer": "Would not choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d31926100d22",
+        "restatement": "How long has this person been supervising you?",
+        "answer": "Four weeks to three months. I started two months ago and I am not sure how long he has been my shift lead.",
+        "unsure": "האדם הזה",
+        "time_frame": "Makes sense; it asks a duration, not a time window.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "restatement": "Less than 4 weeks.",
+        "answer": "Would not choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "restatement": "Between 4 weeks and 3 months.",
+        "answer": "Would choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "restatement": "More than 3 months.",
+        "answer": "Would not choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable; a fixed answer option.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "reason": "The restatement should be well-being, but the persona first reads the Hebrew term for the stem as welfare services, so the item's meaning shifts toward social services and away from the well-being facet. Translation problem.",
+        "return_to": "reconciler",
+        "quote": "My supervisor showed concern for my welfare at work."
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "reason": "The restatement reads the stem as pressure of time (workload rush), not the stress the emotional facet asks about. Translation problem.",
+        "return_to": "reconciler",
+        "quote": "My supervisor asked me whether my work is causing me pressure."
+      }
+    ],
+    "escalations": []
+  }
+}

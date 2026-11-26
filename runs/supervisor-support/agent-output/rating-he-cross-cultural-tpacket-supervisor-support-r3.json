@@ -1,0 +1,63 @@
+{
+  "id": "rating-he-cross-cultural-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-cross-cultural",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:42:49Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "cross-cultural",
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "choice": "proposed",
+        "reason": "The reconciler's proposed text is identical to translator a's and to translator b's in both forms (*/m and */f), so the choice is the only text on offer that keeps the source. It keeps 'acknowledged' as הכיר ב (the round-1 term of i-ac0b2c03251e), 'contribution' as תרומה with the analytic possessive (as in round-1 i-566254ab85b2), and leaves 'the work' open as לעבודה, as the English does. The two forms differ only in the supervisor's past verb (dq-007); nothing agrees with the respondent. No need condition and no not-needed option, as the specification requires for appreciation items. The open reading of הכיר ב (shown or inward) is the same question the English 'acknowledged' raises; it is put to the expert, not settled here."
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "choice": "alternative",
+        "reason": "The English source is 'told me that my work was useful', with the past 'was' on the surface. Hebrew reported speech keeps the tense of the original statement, so the rendering that keeps the source's own form is translator b's past הייתה מועילה (the reconciler's alternative). The proposed present מועילה would turn the written past into a present, that is, choose one reading ('your work is useful') that the source does not state. The two versions differ only in this tense, and neither is harder to read, so the past keeps the source meaning at the same difficulty and directness. The English is ambiguous between a general and a finished-piece reading; the past keeps that as the source does, and the writer's intended reading is still open. Choice made by reading, not checked with a native speaker, and provisional on dq-007 for the supervisor's gender forms."
+      }
+    ],
+    "open_for_expert": [
+      "Status: this is one panelist's provisional choice (cross-cultural, claude-haiku-5-5), not verified. Nothing has been read aloud by a native speaker or pretested. Both units depend on dq-007 (supervisor-gender forms); the */m and */f forms are not checked for natural reading.",
+      "i-190335a44786: does הכיר ב read as an acknowledgement that was shown or said to the employee, as the English 'acknowledged' implies, or as inward awareness only? If inward, the reconciler's candidate ציין את התרומה שלי לעבודה moves toward 'mentioned' (round-1 הזכיר, item i-566254ab85b2), so the two items would overlap.",
+      "i-190335a44786: does לעבודה (definite, no possessive) read naturally in 'my contribution to the work', and is the ambiguity of 'the work' (the team's or the respondent's own job) meant to stay open? The writer has been asked to say which is meant.",
+      "i-aaabf87cd08c: does a native reader hear a difference between אמר לי שהעבודה שלי מועילה and אמר לי שהעבודה שלי הייתה מועילה after a past verb, or read both loosely as the same report? If the writer intends a particular piece of work, the past is the better fit, and the item must be checked against i-a9faeff3070e (אמר שמשהו שעשיתי היה מועיל) as a near-duplicate.",
+      "i-aaabf87cd08c: is מועילה acceptable without a beneficiary (useful to the supervisor, the team or in general), as the English is?",
+      "Both units: confirm that the supervisor's past verb is the only gendered form in each item (הכיר/הכירה in i-190335a44786; אמר לי/אמרה לי in i-aaabf87cd08c), and that מועילה agrees with the feminine noun עבודה in both genders' forms."
+    ]
+  }
+}

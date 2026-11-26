@@ -1,0 +1,21 @@
+{
+  "pipeline": "item",
+  "step": "probe-ru-newcomer",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r3-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/personas-ru-newcomer-tpacket-supervisor-support-r3.json",
+  "file": {
+    "id": "personas-ru-newcomer-tpacket-supervisor-support-r3",
+    "version": 1
+  },
+  "model": "claude-haiku-5-5",
+  "role": "persona"
+}

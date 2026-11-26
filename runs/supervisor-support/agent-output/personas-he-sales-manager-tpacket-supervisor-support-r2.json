@@ -1,0 +1,282 @@
+{
+  "id": "personas-he-sales-manager-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:42:36Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "sales-manager",
+      "description": "A sales manager in a mid-size Israeli company, reading in Hebrew. Thinks in targets and quarterly numbers; reads quickly on a phone; may read 'support' as budget or resources. Reports to a regional director, a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-00debaa9690e",
+        "restatement": "When something stopped me from doing my work, my supervisor (a man) helped remove the obstacle.",
+        "answer": "Sometimes. When a blocker needed the boss to clear it, he stepped in. I was thinking of a delayed approval from the regional office.",
+        "unsure": "",
+        "time_frame": "Makes sense; the three-month window in the instruction applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "restatement": "My supervisor asked me whether anything at work was bothering me.",
+        "answer": "Not often. I would answer no; I took it as a general check-in.",
+        "unsure": "",
+        "time_frame": "The item has no time frame of its own; the instruction's three-month window applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1169bca27700",
+        "restatement": "My supervisor told me that my contribution is valuable to our work.",
+        "answer": "Yes, in quarterly reviews. I was thinking of the numbers and the targets we hit.",
+        "unsure": "",
+        "time_frame": "Makes sense; the present tense reads as a general statement.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "restatement": "When I had more work than time to do it, my supervisor took part of it on himself.",
+        "answer": "Rarely, only in the end-of-quarter rush. I was thinking of a deal push.",
+        "unsure": "",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-2872910d5278",
+        "restatement": "My supervisor acknowledged my own contribution at work.",
+        "answer": "Sometimes, in meetings. I was thinking of a closed deal he mentioned.",
+        "unsure": "האישית",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "restatement": "When I needed it, my supervisor worked together with me on a task.",
+        "answer": "Rarely. He works through the regional director, not on my tasks. I was thinking of one joint client visit.",
+        "unsure": "",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "restatement": "My supervisor asked me whether my work was causing me stress.",
+        "answer": "A bit. Quarter targets are pressure, but I was not sure whether pressure from targets is what the question means.",
+        "unsure": "לחץ",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-8125756890b5",
+        "restatement": "When I needed it, my supervisor told me which parts of my work were going well.",
+        "answer": "Sometimes, mainly about the numbers. I was thinking of the monthly sales figures.",
+        "unsure": "",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "restatement": "My supervisor showed concern for my well-being at work.",
+        "answer": "Rarely. I would answer no; he asks about the numbers more than about me. I was thinking of his focus on targets.",
+        "unsure": "רווחה",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "restatement": "My supervisor let me know that he values my work.",
+        "answer": "Yes, sometimes, in a short comment after a good month. I was thinking of a recent message from him.",
+        "unsure": "מעריך",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "restatement": "When changes to my work were coming, my supervisor told me early enough for me to prepare.",
+        "answer": "Mostly yes. When targets change he tells me in time. I was thinking of a quarterly target reset.",
+        "unsure": "",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "restatement": "My supervisor said that my work on a task was useful.",
+        "answer": "Yes, sometimes. I was thinking of a presentation I did for a client.",
+        "unsure": "",
+        "time_frame": "Makes sense within the three-month window.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "restatement": "What is your supervisor's gender?",
+        "answer": "Male. My regional director is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable: the question has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "restatement": "Male (a man).",
+        "answer": "This is my case for my supervisor.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "restatement": "Female (a woman).",
+        "answer": "Not my case; my supervisor is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "restatement": "Another gender.",
+        "answer": "Not my case.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "restatement": "I would prefer not to say.",
+        "answer": "Not my choice; I would pick Male.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "restatement": "The questions are about your immediate supervisor, the one person who assigns and oversees most of your daily work. Thinking of the last three months, how often did he do each of the following? If he has been your supervisor for less than three months, think of the time since he became your supervisor.",
+        "answer": "I would read on and answer each item, thinking of my regional director.",
+        "unsure": "",
+        "time_frame": "Clear: the last three months, or the time since he became my supervisor.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "restatement": "Which of these best describes your supervisor's role?",
+        "answer": "Manager or team leader.",
+        "unsure": "",
+        "time_frame": "Not applicable: the question has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "restatement": "School principal or deputy principal.",
+        "answer": "Not for me. I work in a business, so this option does not apply to my supervisor; I would not pick it.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "restatement": "Coordinator.",
+        "answer": "Not my supervisor; I would not pick it.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "restatement": "Teacher.",
+        "answer": "Not for me; my supervisor is not a teacher.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "restatement": "Other role, please specify.",
+        "answer": "Only if none of the above fits; I would write regional director.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "restatement": "Do you have someone who is your direct supervisor, that is, one person who assigns most of your daily work and oversees it?",
+        "answer": "Yes.",
+        "unsure": "",
+        "time_frame": "Not applicable: the question has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "restatement": "Yes.",
+        "answer": "Yes.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "restatement": "No.",
+        "answer": "Not my case.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d31926100d22",
+        "restatement": "How long has this person been your supervisor?",
+        "answer": "More than 3 months. My regional director has been over me for over a year.",
+        "unsure": "",
+        "time_frame": "Makes sense; the question asks for the total length of the relationship.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "restatement": "Less than 4 weeks.",
+        "answer": "Not my case.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "restatement": "Between 4 weeks and 3 months.",
+        "answer": "Not my case.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "restatement": "More than 3 months.",
+        "answer": "My case; I would tick this option.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": [
+      "Simulated persona note, not a flag: the school role options (i-e9aa7aa23128 principal or deputy principal, i-846c4aa1c1c5 teacher) do not apply to a business respondent. Expected for a school and business instrument; for the methodologist to confirm that business readers have a suitable role option."
+    ]
+  }
+}
