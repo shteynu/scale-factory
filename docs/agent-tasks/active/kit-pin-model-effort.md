@@ -5,7 +5,7 @@
 - Branch: kit-pin-model-effort
 - Base branch: phase-4-service (phases are not yet merged to main)
 - Base commit: 8f500a2
-- Status: PR open into phase-4-service, waiting for the owner's merge
+- Status: done, merged into phase-4-service (a285961)
 - Last updated: 2026-11-26
 
 ## Objective
@@ -39,8 +39,13 @@ the binding its table of models and efforts.
 
 - 2026-11-26: the owner told this session to merge shteynu/agent-skills#5
   («мерджи»); merged as 841b5da.
+- 2026-11-26: the owner told this session to merge shteynu/scale-factory#5
+  («Восстанови и мерджи»); merged as a285961. The PR had closed twice when
+  its branch was deleted before the merge; the branch was pushed again
+  from the local commit 4883373 each time. The pin worktree is removed.
 
 ## Next concrete step
 
-The owner merges this branch's PR into phase-4-service; then the owner
-removes the worktree and the two remote branches (kit-change flow).
+None on this branch. The owner deletes the remote branches
+kit-pin-model-effort (scale-factory) and factory-model-effort
+(agent-skills); dq-043 stays open for the owner.
