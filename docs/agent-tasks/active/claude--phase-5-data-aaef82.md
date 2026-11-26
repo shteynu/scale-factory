@@ -178,7 +178,17 @@ if a new folder pattern), `decisions/queue.yaml`.
 
 ## In progress
 
-- Nothing running.
+- Delegated decisions (coordinating session, 2026-11-26): the owner's
+  delegation relayed as dl-006; dl-007 to dl-030 decided under it
+  (fb20785); provisional reconciler versions on dq-029, dq-030, dq-033
+  (645b4fd); tags `gate/phase-4-round2-snapshot` (492a402) and
+  `gate/phase-4-first-pass-snapshot` (db56b9b) pushed (dq-035).
+  This session did not see the owner's delegation itself; every entry says
+  so and none is recorded as the owner's own judgment.
+- dq-027 build (person decisions in the driver, ADR-004 proposed): an
+  implementer subagent (claude-opus-5-5) builds it; a review by
+  claude-fable-5-2 follows; then the driver applies the decisions and the
+  run goes on (rework, rights rewrites, reviews, translation, personas).
 
 ## Remaining
 
