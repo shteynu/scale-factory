@@ -1,0 +1,56 @@
+{
+  "id": "personas-ru-newcomer-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r3-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:45:11Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r3-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "A recent immigrant three months into a job as a teaching assistant in a school, reading in Russian. Unsure who the immediate supervisor is: the class teacher they work with daily, or the principal. The class teacher is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-190335a44786",
+        "restatement": "My supervisor (the man I am asked to think of as my supervisor) has noticed and said that what I put into the work is valuable to them. I am asked how often this has happened.",
+        "answer": "Sometimes. My class teacher has thanked me once or twice, so I would say sometimes rather than often.",
+        "unsure": "вклад в работу",
+        "time_frame": "Partly. The past imperfective does not say over which period, so I read it as since I started, which is three months. That is workable.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "restatement": "My supervisor told me that my work is useful. I am asked how often this has happened.",
+        "answer": "Sometimes. My class teacher has said the classes go well with my help, so I would say sometimes.",
+        "unsure": "",
+        "time_frame": "Makes sense. The present-tense predicate with the past reported speech verb reads as praise given over time, which fits a three-month job.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

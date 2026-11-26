@@ -1,0 +1,56 @@
+{
+  "id": "personas-ru-immigrant-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r3-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:45:18Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r3-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "immigrant",
+      "description": "A Russian-speaking immigrant who has worked in Israel for eight years as a laboratory technician in a hospital, reading in Russian; Hebrew is a second language. Reads carefully and literally; workplace terms come from another system ('начальник', 'заведующая'). The supervisor is a woman.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "i-190335a44786",
+        "restatement": "My female supervisor used to notice my contribution to the work and say so.",
+        "answer": "I would answer by how often my supervisor noticed and said that my contribution to the work was there. I was thinking of the period I have worked under her, and of times she spoke about what I did.",
+        "unsure": "в работу",
+        "time_frame": "Makes sense. The past imperfective 'отмечала' covers the time I have worked under her; no specific period is named, so I take it as a general past period.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "restatement": "My female supervisor told me that my work is useful.",
+        "answer": "I would answer by how often she told me my work was useful. I was thinking of what she actually said to me in conversations about my tasks in the laboratory.",
+        "unsure": "",
+        "time_frame": "Makes sense. The present 'полезна' reads as a general judgement of my work now, not one occasion, so the time frame fits my situation.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

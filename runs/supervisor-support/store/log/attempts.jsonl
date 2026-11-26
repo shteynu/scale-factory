@@ -113,3 +113,8 @@
 {"step":"rate-translation-ru-cross-cultural","key":"6e4af724dd241e52718afe843f8452b2","attempt":1,"ok":true,"outputs":["rating-ru-cross-cultural-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:44:14Z"}
 {"step":"intake","ok":true,"outputs":["translation-decision-tpacket-supervisor-support-r3-ru@1"],"at":"2026-11-26T12:44:14Z"}
 {"step":"code:apply-translations","key":"tpacket-supervisor-support-r3@1|translation-decision-tpacket-supervisor-support-r3-he@1,translation-decision-tpacket-supervisor-support-r3-ru@1","ok":true,"result":{"moved":["ss-appreciation-a4"],"held":["ss-appreciation-a5: ss-appreciation-a5: the he decision is split on this unit; a person decides"]},"at":"2026-11-26T12:44:14Z"}
+{"step":"probe-he-newcomer","key":"6d1945193a2dbfc1929af28318ca556d","attempt":1,"ok":true,"outputs":["personas-he-newcomer-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}
+{"step":"probe-he-sales-manager","key":"938f289c88d81709658ddc25360fae3a","attempt":1,"ok":true,"outputs":["personas-he-sales-manager-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}
+{"step":"probe-he-teacher","key":"b42969b01b97232d4962a0ca4270aed1","attempt":1,"ok":true,"outputs":["personas-he-teacher-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}
+{"step":"probe-ru-immigrant","key":"6aeae5308e3a6d00e646df1bed3c2840","attempt":1,"ok":true,"outputs":["personas-ru-immigrant-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}
+{"step":"probe-ru-newcomer","key":"3c0d6ac2e43c92a594ede957f4b08182","attempt":1,"ok":true,"outputs":["personas-ru-newcomer-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}

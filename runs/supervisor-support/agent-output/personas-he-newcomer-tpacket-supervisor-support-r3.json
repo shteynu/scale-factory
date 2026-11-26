@@ -1,0 +1,48 @@
+{
+  "id": "personas-he-newcomer-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:45:23Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "Two months into a job in a logistics company, reading Hebrew as a first language. Has little history with the supervisor to report on; unsure whether the shift lead or the department manager is meant; the shift lead is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-190335a44786",
+        "restatement": "My supervisor, meaning the man in charge of my shift, recognised what I contributed to the work. The item asks whether he has done this for me.",
+        "answer": "Rarely. I have been here only two months and have not had much feedback yet, so I would pick a low frequency, not never. I was thinking of the shift lead and of one or two times he said something good about a task.",
+        "unsure": "הממונה שלי",
+        "time_frame": "Makes sense. The item has no period of its own, and the frequency scale covers the time I have been in the job, which is two months, so I can answer for all of it.",
+        "severity": "uncertain"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}
