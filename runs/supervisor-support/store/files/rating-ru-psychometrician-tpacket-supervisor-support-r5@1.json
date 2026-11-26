@@ -1,0 +1,78 @@
+{
+  "id": "rating-ru-psychometrician-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:30:01Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "psychometrician",
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "choice": "proposed",
+        "reason": "«Каков пол вашего непосредственного руководителя?» (the reconciliation's proposed form, identical to b). Both versions ask the same single question with the round-1 term «непосредственный руководитель» and lower-case formal вы (dq-008), so neither changes the meaning. I choose this one as a set with the nominative options, because of what the answer is used for: it routes each respondent to the male-supervisor or female-supervisor form of every item, so a wrong or skipped answer affects the whole scale, not one item. The nominative labels «Мужской / Женский» are the ones Russian readers meet after «Пол:» on almost every form and can be read without the question, which lowers the chance of a wrong click and keeps the coded values unambiguous in the data file and in reports; a's genitive labels make sense only next to the question. The referent in the genitive matches the round-1 instruction («касаются вашего непосредственного руководителя»). One */* form is right: nothing agrees with the respondent, and the supervisor's gender is not known yet. The cost, passed to the experts: «Каков пол …» is more bookish than the neutral English question and than a's «Какого пола …». I judge it understandable to adult readers and no harder to answer, but that is my reading, not a native-speaker check."
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "choice": "proposed",
+        "reason": "«Мужской» (proposed, identical to b). It follows the chosen question: nominative agreeing with «пол», grammatical only with «Каков пол …?», and the standard self-explanatory label on Russian forms. Same meaning as the source «Male»; it describes the supervisor, so it has one form. Chosen as part of the set with the question unit i-f82e9e1dc5d9; with a's question it would have to be «Мужского»."
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "choice": "proposed",
+        "reason": "«Женский» (proposed, identical to b). Parallel to «Мужской», agrees with «пол» in the chosen question, same meaning as «Female», one form. Chosen as part of the set with the question unit i-f82e9e1dc5d9."
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "choice": "proposed",
+        "reason": "«Другой» (proposed, identical to b). It agrees with «пол» in the chosen question and keeps the three adjective options parallel, so the option set stays uniform as in the source. It is no more specific and no more neutral than «Another gender», and it adds no second term (гендер) that the question does not use. a's «Другого» has the same meaning but belongs to a's question frame and is hard to read as a label on its own. Both versions share one weakness, which I do not treat as a reason for none because it comes from «пол» and not from either translator's wording: next to «пол» the option reads as 'another sex', which may look odd to some readers. That is a point for the experts. The answer cannot route to an item form until dq-024 is decided; the option text does not depend on that."
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "choice": "proposed",
+        "reason": "«Предпочитаю не отвечать» (a and b are identical, and the reconciliation proposes it). It keeps the source meaning of declining to answer, in the usual Russian survey wording; first-person present, so it does not agree with the respondent's gender and fits either question frame. Like the English, it does not separate 'do not want to tell' from 'do not know', so the translation adds no category the source lacks."
+      }
+    ],
+    "open_for_expert": [
+      "Register of the question: is «Каков пол вашего непосредственного руководителя?» too stiff or bookish for the readers the specification names (including Russian-speaking staff in Israel), so that «Какого пола ваш непосредственный руководитель?» with genitive options (Мужского, Женского, Другого) would be read more easily? The question and the options must stay one set; mixing the two frames is ungrammatical.",
+      "«Пол» for 'gender': Russian readers take it mostly as sex (as on documents). Confirm that this shift is acceptable for a question whose purpose is to pick the grammatical form of the items, and that it does not lead respondents to skip the question.",
+      "«Другой» reads as 'another sex' next to «пол». Confirm how readers receive it and whether it is likely to be skipped, objected to or chosen as a protest answer; neither translator offered another wording.",
+      "Generic «руководитель» in the question, before the gender is known: confirm that a respondent whose supervisor is a woman reads it as neutral and is not pushed toward «Мужской».",
+      "«Предпочитаю не отвечать»: confirm it is read as declining to answer and not as 'I do not know'; like the English option, it does not separate the two.",
+      "All five choices are one agent panelist's reading without a native-speaker check and stay provisional. Which item form is shown after «Другой» and «Предпочитаю не отвечать» is dq-024, outside this packet."
+    ]
+  }
+}

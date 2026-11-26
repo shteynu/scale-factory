@@ -181,3 +181,12 @@
 {"step":"translate-ru-b","key":"da60a6386f76a3dc06253ac4f8b9cfc9","attempt":1,"ok":true,"outputs":["translation-ru-b-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}
 {"step":"reconcile-he","key":"0da418bc5bd775d7a831060d16385367","attempt":1,"ok":true,"outputs":["reconciliation-he-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:28:19Z"}
 {"step":"reconcile-ru","key":"1367ac715a46d4a600273fc738cf5dec","attempt":1,"ok":true,"outputs":["reconciliation-ru-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:28:20Z"}
+{"step":"rate-translation-he-psychometrician","key":"7ccbdc5babc49895e0c48d809d634f06","attempt":1,"ok":true,"outputs":["rating-he-psychometrician-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:30:47Z"}
+{"step":"rate-translation-he-subject-expert","key":"e729aa9a812ee501e79b9438f286fbca","attempt":1,"ok":true,"outputs":["rating-he-subject-expert-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:30:47Z"}
+{"step":"rate-translation-he-cross-cultural","key":"06618562445461aa5396dd5132d60d07","attempt":1,"ok":true,"outputs":["rating-he-cross-cultural-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:30:47Z"}
+{"step":"intake","ok":true,"outputs":["translation-decision-tpacket-supervisor-support-r5-he@1"],"at":"2026-11-26T23:30:47Z"}
+{"step":"rate-translation-ru-psychometrician","key":"450ba2fab9fdecc84c46ed6af85e3068","attempt":1,"ok":true,"outputs":["rating-ru-psychometrician-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:30:48Z"}
+{"step":"rate-translation-ru-subject-expert","key":"b227ed268cd7fb6f2367c73d78b4a532","attempt":1,"ok":true,"outputs":["rating-ru-subject-expert-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:30:48Z"}
+{"step":"rate-translation-ru-cross-cultural","key":"d35e3f253e3f23f7ef0dad4a9609b912","attempt":1,"ok":true,"outputs":["rating-ru-cross-cultural-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:30:48Z"}
+{"step":"intake","ok":true,"outputs":["translation-decision-tpacket-supervisor-support-r5-ru@1"],"at":"2026-11-26T23:30:48Z"}
+{"step":"code:apply-translations","key":"tpacket-supervisor-support-r5@1|translation-decision-tpacket-supervisor-support-r5-he@1,translation-decision-tpacket-supervisor-support-r5-ru@1","ok":true,"result":{"moved":["ss-q-gender"],"held":[]},"at":"2026-11-26T23:30:48Z"}

@@ -1,0 +1,76 @@
+{
+  "id": "rating-ru-subject-expert-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:29:30Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "choice": "proposed",
+        "reason": "«Каков пол вашего непосредственного руководителя?» is the register of a form field on a staff questionnaire in schools and businesses, neutral and formal вы in lower case (dq-008), the same difficulty and directness as the English question. It keeps the round-1 term «непосредственный руководитель» in the genitive, as in the round-1 instruction. It lets the options stand as the usual nominative labels (Мужской, Женский, Другой), which respondents meet on workplace forms and which stay readable alone in a data export or a report. Alternative «Какого пола ваш непосредственный руководитель?» is equally correct and a little more spoken, but forces the genitive labels, which only make sense next to the question. One */* form is right: the supervisor's gender is not yet known."
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "choice": "proposed",
+        "reason": "«Мужской» agrees with «пол» in the chosen question and is the standard label on Russian forms. Chosen as a set with the question and the other options; the genitive «Мужского» would be ungrammatical under «Каков пол …?»."
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "choice": "proposed",
+        "reason": "«Женский» agrees with «пол» in the chosen question and is parallel to «Мужской»; the standard label on Russian forms. Same set as the question."
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "choice": "proposed",
+        "reason": "«Другой» keeps the three adjective options parallel and agrees with «пол» in the chosen question, as «другой пол». It is neither more specific nor more neutral than the English «Another gender». The wording is acceptable but the sex reading of «пол» makes it the unit most in need of a native check (see open_for_expert); «Другое» was considered and not chosen because it does not agree with the question frame."
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "choice": "proposed",
+        "reason": "Both versions are identical. «Предпочитаю не отвечать» is the common wording on Russian-language surveys for declining a question; first-person present, so it carries no gender and fits either question frame. It keeps the English meaning without adding «не знаю»."
+      }
+    ],
+    "open_for_expert": [
+      "Whether «Каков пол вашего непосредственного руководителя?» reads as too stiff for staff in Israeli schools and businesses compared with «Какого пола ваш непосредственный руководитель?»; if the genitive question is preferred, all four options must switch to the genitive set (Мужского, Женского, Другого) together.",
+      "«Пол» for 'gender': Russian readers mostly take it as sex (as on documents), so «Другой» reads as «другой пол». A native speaker from the Russian-speaking population in Israel should judge whether this is received as odd or as a sensitive wording, and whether another wording is better.",
+      "Whether the generic «руководитель» in the question reads as neutral to a respondent whose supervisor is a woman, here before the gender is answered; the translators and the reconciler both took it as standard generic usage, and it is the round-1 term.",
+      "The answers «Другой» and «Предпочитаю не отвечать» cannot route to an item form until dq-024 is decided (owner with the bilingual experts); this is outside the wording choice and does not change it."
+    ]
+  }
+}

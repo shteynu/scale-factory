@@ -1,0 +1,22 @@
+{
+  "pipeline": "item",
+  "step": "probe-he-sales-manager",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/personas-he-sales-manager-tpacket-supervisor-support-r5.json",
+  "file": {
+    "id": "personas-he-sales-manager-tpacket-supervisor-support-r5",
+    "version": 1
+  },
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "role": "persona"
+}
