@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createCoordinator } from './coordinator.mjs';
 import { fixedClock, runDryRun } from './dry-run.mjs';
@@ -288,14 +289,24 @@ test('a blind view of a packet keeps its ref and content and withholds its prove
 });
 
 // The driver through round 2 of the run, with fabricated agent outputs on a temp copy (never the real run).
+// The copy is the run as of a pinned commit, not the live run, so later progress of the run cannot break
+// the test: at ROUND2_SNAPSHOT both b translations of round 2 are stored and neither a translation is.
+// Needs that commit in the clone (not a shallow clone that lacks it).
+
+const ROUND2_SNAPSHOT = '492a40214d7389edf11d88e525bf35d51ed629c4';
+
+const snapshot = (commit, paths, dest) => {
+  const tar = execFileSync('git', ['-C', root, 'archive', '--format=tar', commit, ...paths], { maxBuffer: 1 << 28 });
+  execFileSync('tar', ['-x', '-C', dest], { input: tar });
+};
 
 test('the driver takes round 2 to translated from agent files alone: orders bind files, every decision is queued once, a split waits', async () => {
-  const runsDir = tmp();
+  const base = tmp();
+  snapshot(ROUND2_SNAPSHOT, ['runs/supervisor-support', 'decisions/queue.yaml'], base);
+  const runsDir = path.join(base, 'runs');
   const runDir = path.join(runsDir, 'supervisor-support');
-  fs.cpSync(path.join(root, 'runs/supervisor-support'), runDir, { recursive: true });
   for (const sub of ['agent-output', 'agent-output-held', 'orders']) fs.rmSync(path.join(runDir, sub), { recursive: true, force: true });
-  const queueFile = path.join(runsDir, 'queue.yaml');
-  fs.copyFileSync(path.join(root, 'decisions/queue.yaml'), queueFile);
+  const queueFile = path.join(base, 'decisions/queue.yaml');
   const options = { retrieval: openRetrieval({ dir: path.join(root, 'corpus') }), runsDir, queueFile, clock: fixedClock() };
   const entries = () => (fs.readFileSync(queueFile, 'utf8').match(/^- id: dq-/gm) ?? []).length;
   const storeFile = (id) => {
