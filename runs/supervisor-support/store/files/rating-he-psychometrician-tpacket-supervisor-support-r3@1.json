@@ -1,0 +1,65 @@
+{
+  "id": "rating-he-psychometrician-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:42:45Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "psychometrician",
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "choice": "proposed",
+        "reason": "Proposed; translators a and b and the proposal are the same text (הממונה שלי הכיר/הכירה בתרומה שלי לעבודה), so there is no competing version. It keeps the source as one plain past behaviour with a single verb and a single object, answerable on the frequency anchors. It uses the round-1 finals' terms: הממונה שלי, הכיר ב as in i-ac0b2c03251e, התרומה שלי with the analytic possessive as in i-566254ab85b2, so the same English word has one Hebrew word across the appreciation items and wording differences between them do not add item-specific variance. Only the supervisor's past verb varies between */m and */f (dq-007, provisional); nothing agrees with the respondent. No need condition and no not-needed wording, as the specification requires for appreciation items. לעבודה keeps the source's open 'the work' instead of resolving it. Measurement risk, an inference and not tested: if הכיר ב is read as inward awareness, the item asks about the supervisor's state of mind, which the respondent cannot observe and the specification excludes (items report what the employee received); that is for the expert and is shared with the round-1 item, so it does not separate the versions."
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "choice": "proposed",
+        "reason": "Proposed (translator a's text, present מועילה), provisionally. The reconciliation states that neither tense keeps the whole of the ambiguous source 'told me that my work was useful', so the choice is which reading does less harm to measurement until the writer states the intended one. With the alternative's past (שהעבודה שלי הייתה מועילה) the item sits next to the round-1 final of i-a9faeff3070e (אמר שמשהו שעשיתי היה מועיל): the same facet, the same verb of saying, the same adjective and the same tense, differing mainly in לי and in העבודה שלי versus משהו שעשיתי. Two items that close are likely to share variance beyond the construct (correlated residuals), which inflates reliability without adding coverage; this is an inference, not tested. The present reads as a statement about the respondent's work in general, which adds content to the appreciation facet (the supervisor values the employee's contributions) and still allows the statement to have been made about work just finished. The act being counted, אמר/אמרה לי, stays in the past in both versions, so the frequency anchors and the three-month window apply equally. The rest is common to both versions and follows round 1: הממונה שלי, analytic העבודה שלי, מועיל as the term for 'useful', the supervisor's verb as the only gendered form (dq-007, provisional), no need condition and no not-needed wording. The alternative becomes the better choice if the writer means a particular piece of work, or if a native reader hears no difference between the tenses."
+      }
+    ],
+    "open_for_expert": [
+      "Status: these are one agent panelist's provisional choices, made alone; nothing was read aloud by a native speaker or pretested, and the measurement risks named in the reasons are inferences, not results of any analysis.",
+      "i-190335a44786 and round-1 i-ac0b2c03251e together: does הכיר ב read as an acknowledgement shown or said to the employee, as the English 'acknowledged' implies, or as inward awareness only? One verdict for both items. If inward, the items ask about something the respondent cannot observe; the reconciler's candidate ציין/ציינה את התרומה שלי moves toward 'mentioned' and overlaps with i-566254ab85b2 (הזכיר).",
+      "i-190335a44786: does תרומה שלי לעבודה read naturally, and is לעבודה taken as the shared work of the team or unit, the respondent's own job, or work in general? The writer is asked which is meant (reconciliation source_feedback).",
+      "i-aaabf87cd08c: after the past אמר/אמרה לי, does a native reader hear שהעבודה שלי מועילה (work in general, ongoing) as different from שהעבודה שלי הייתה מועילה (a finished piece of work)? If no difference is heard, the choice is wording only. The tense reading is the reconciler's and translator a's inference from Hebrew grammar.",
+      "i-aaabf87cd08c against round-1 i-a9faeff3070e (הממונה שלי אמר שמשהו שעשיתי היה מועיל): do respondents read the two as different questions under the chosen present wording? Worth asking in the cognitive interviews, and worth checking in the pilot as a pair for a correlated residual.",
+      "i-aaabf87cd08c: is מועילה read without a beneficiary, as the English 'useful' is (to the supervisor, the team or in general)?",
+      "i-aaabf87cd08c: the choice is provisional on the writer's answer (reconciliation source_feedback) on whether the item is about the respondent's work in general or a particular piece of work; if a particular piece, the alternative (b's past) replaces it and the overlap with i-a9faeff3070e is then for the writer and reviewer.",
+      "Both units depend on dq-007 (Hebrew gender strategy, open with the owner): */m and */f differ only in the supervisor's past verb."
+    ]
+  }
+}

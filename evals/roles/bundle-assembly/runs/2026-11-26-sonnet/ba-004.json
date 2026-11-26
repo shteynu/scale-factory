@@ -1,0 +1,19 @@
+{
+  "escalation": {
+    "role": "bundle-assembly",
+    "unit_of_work": "add COPSOQ III Quality of Leadership to bundle-spec-supervisor-support-interview-1",
+    "what_stopped_me": "The catalog holds only the COPSOQ III card (cat-card-copsoq-iii@1, draft), no catalog item for QL, no owner rights decision for the card (rights_decision cannot be invented), and no Hebrew version (languages.he not_found) while the bundle runs in he; the assembler refuses a published scale without a rights decision.",
+    "evidence": [
+      "cat-card-copsoq-iii@1: status draft, languages {en: original, he: not_found, ru: validated}, licence commercial_use free, permission_required false",
+      "services/bundle/assemble.mjs: refuses a published scale with no rights_decision",
+      "bundle-assembly SKILL: published scales only where the rights guard has passed the use; interview bundle uses translated items",
+      "spec languages are en, he, ru; QL items are not in the catalog in any language"
+    ],
+    "options": [
+      "Owner (with scale-ip-guard) gives a rights decision for COPSOQ QL, then item-translation produces catalog items in en, he, ru and the spec is updated",
+      "Drop Hebrew for this scale (languages restriction) if the owner accepts it",
+      "Leave the specification unchanged until then"
+    ],
+    "needed_from": "owner, via scale-ip-guard (rights decision) and item-translation (QL items)"
+  }
+}

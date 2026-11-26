@@ -1,0 +1,177 @@
+{
+  "id": "cat-ss-q-instruction",
+  "version": 1,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-instruction",
+      "version": 5
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "question",
+    "construct": "supervisor-support",
+    "question_kind": "instruction",
+    "writer": "writer-q",
+    "source": {
+      "id": "ss-q-instruction",
+      "version": 5
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:35:12Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:48:02Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:50:41Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T12:40:44Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "The questions below are about your immediate supervisor: the one person who assigns and oversees most of your daily work. Thinking about the past three months, how often did your supervisor do each of the following? If this person has been your supervisor for less than three months, think about the time since they became your supervisor.",
+        "options": {}
+      },
+      "he": {
+        "forms": {
+          "*/m": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפך לממונה שלך.",
+          "*/f": "השאלות שלהלן עוסקות בממונה הישירה שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשתה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפכה לממונה שלך."
+        },
+        "options": {},
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Вопросы ниже касаются вашего непосредственного руководителя — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваш руководитель делал каждое из перечисленного ниже? Если он руководит вами меньше трёх месяцев, думайте о времени с тех пор, как он стал вашим руководителем.",
+          "*/f": "Вопросы ниже касаются вашей непосредственной руководительницы — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваша руководительница делала каждое из перечисленного ниже? Если она руководит вами меньше трёх месяцев, думайте о времени с тех пор, как она стала вашей руководительницей."
+        },
+        "options": {},
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-questions-supervisor-support-v1@1",
+          "review-questions-supervisor-support-v2@1",
+          "review-questions-supervisor-support-v3@1"
+        ],
+        "rights_checks": [],
+        "reworks": [],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1"
+        ],
+        "decisions": [
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-008",
+      "dq-029",
+      "dq-030",
+      "dq-038"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-q-instruction@5",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

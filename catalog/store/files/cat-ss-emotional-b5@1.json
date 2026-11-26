@@ -1,0 +1,151 @@
+{
+  "id": "cat-ss-emotional-b5",
+  "version": 1,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "ss-emotional-b5",
+      "version": 3
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "emotional",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-b",
+    "source": {
+      "id": "ss-emotional-b5",
+      "version": 3
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T10:27:26Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T10:49:37Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "When I wanted to talk about a difficulty at work, my supervisor found time for me.",
+        "options": {}
+      },
+      "he": {
+        "forms": {
+          "*/m": "כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי.",
+          "*/f": "כשרציתי לדבר על קושי בעבודה, הממונה שלי מצאה זמן בשבילי."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Когда мне хотелось поговорить о трудности на работе, мой руководитель находил для меня время.",
+          "*/f": "Когда мне хотелось поговорить о трудности на работе, моя руководительница находила для меня время."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [],
+        "rights_checks": [],
+        "reworks": [],
+        "translation_packets": [
+          "tpacket-supervisor-support@1"
+        ],
+        "translations": [
+          "translation-supervisor-support-he-a@1",
+          "translation-supervisor-support-he-b@1",
+          "translation-supervisor-support-ru-a@1",
+          "translation-supervisor-support-ru-b@1"
+        ],
+        "reconciliations": [
+          "reconciliation-supervisor-support-he@1",
+          "reconciliation-supervisor-support-ru@1"
+        ],
+        "panel_ratings": [],
+        "decisions": [
+          "translation-decision-supervisor-support-he@1",
+          "translation-decision-supervisor-support-ru@1"
+        ],
+        "persona_reports": [
+          "persona-report-supervisor-support-he-newcomer@1",
+          "persona-report-supervisor-support-he-sales-manager@1",
+          "persona-report-supervisor-support-he-teacher@1",
+          "persona-report-supervisor-support-ru-immigrant@1",
+          "persona-report-supervisor-support-ru-newcomer@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-021",
+      "dq-038"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-emotional-b5@3",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

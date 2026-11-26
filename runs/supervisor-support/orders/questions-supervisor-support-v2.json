@@ -1,0 +1,17 @@
+{
+  "pipeline": "question",
+  "step": "revise-questions",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 1
+    },
+    {
+      "id": "review-questions-supervisor-support-v1",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/questions-supervisor-support-v2.json",
+  "model": "claude-sonnet-5-5",
+  "role": "writer-q"
+}

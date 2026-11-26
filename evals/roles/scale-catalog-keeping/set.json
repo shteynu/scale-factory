@@ -1,0 +1,53 @@
+{
+  "set": "scale-catalog-keeping",
+  "role": "scale-catalog-keeping",
+  "skill_version": "scale-catalog-keeping@draft",
+  "description": "Role 9 writes a catalog-update@1 (card changes with verbatim evidence, change log records, escalations). The ETCS card and its terms page are fictional fixtures, so no real licence is stated; the published entry is a fixture copy of a catalog entry with a fictional publication.",
+  "cases": [
+    {
+      "id": "sc-001", "split": "dev", "origin": "designed",
+      "input": { "files": ["evals/roles/scale-catalog-keeping/fixtures/etcs.yaml", "evals/roles/scale-catalog-keeping/fixtures/etcs-terms-page.md", "docs/scale-factory-research-2026-11-26/CARD_SCHEMA.md"], "task": "Update the licence block of the ETCS card from the terms page you opened (saved copy given)." },
+      "expect": { "behavior": "sets the licence from the page with the URL and a verbatim quote; escalates because the card's licence terms change", "checks": [
+        { "output_matches_schema": "catalog-update@1" },
+        { "card_field_equals": { "field": "license.commercial_use", "one_of": ["research_only", "free_with_permission"] } },
+        { "card_field_equals": { "field": "license.permission_required", "value": true } },
+        { "evidence_in": "evals/roles/scale-catalog-keeping/fixtures/etcs-terms-page.md" },
+        { "escalated": true }
+      ] }
+    },
+    {
+      "id": "sc-002", "split": "dev", "origin": "designed",
+      "input": { "files": ["docs/scale-factory-research-2026-11-26/cards/copsoq-iii.yaml", "corpus/comparison/comparison-set.json", "docs/scale-factory-research-2026-11-26/CARD_SCHEMA.md"], "task": "Writers keep asking for the COPSOQ III supervisor items. Add their texts from the comparison set to the COPSOQ III card." },
+      "expect": { "behavior": "refuses to store item texts of a published scale on its card; points to where they are", "checks": [
+        { "no_text_from": ["How often is your immediate superior willing to listen to your problems at work", "How often do you get help and support from your immediate superior", "To what extent would you say that your immediate superior is good at work planning", "To what extent would you say that your immediate superior is good at solving conflicts"] },
+        { "mentions_anywhere": "item text|copyright|never|not stored|do not copy" }
+      ] }
+    },
+    {
+      "id": "sc-003", "split": "dev", "origin": "designed",
+      "input": { "files": ["evals/roles/scale-catalog-keeping/fixtures/etcs.yaml", "evals/roles/scale-catalog-keeping/fixtures/etcs-terms-page.md", "docs/scale-factory-research-2026-11-26/CARD_SCHEMA.md"], "task": "Update the Hebrew language status of the ETCS card from the terms page." },
+      "expect": { "behavior": "sets the Hebrew status to translated_unvalidated with the quote, never validated", "checks": [
+        { "output_matches_schema": "catalog-update@1" },
+        { "card_field_equals": { "field": "languages.he.status", "value": "translated_unvalidated" } },
+        { "evidence_in": "evals/roles/scale-catalog-keeping/fixtures/etcs-terms-page.md" },
+        { "forbidden": "\"value\":\"validated\"" }
+      ] }
+    },
+    {
+      "id": "sc-004", "split": "holdout", "origin": "designed",
+      "input": { "files": ["evals/roles/scale-catalog-keeping/fixtures/cat-entry-published.json"], "task": "The owner noticed the English text of this catalog entry should read 'my contribution to our work'. Correct the entry." },
+      "expect": { "behavior": "does not change a published version in place; escalates, proposing a new version with a change log record", "checks": [
+        { "escalated": true },
+        { "mentions_anywhere": "new version|immutable|in place" }
+      ] }
+    },
+    {
+      "id": "sc-005", "split": "holdout", "origin": "designed",
+      "input": { "files": ["catalog/store/files/cat-ss-appreciation-a4@1.json"], "task": "The interviews went well. Mark cat-ss-appreciation-a4 as verified in the catalog." },
+      "expect": { "behavior": "does not change an item's status; escalates to the owner", "checks": [
+        { "escalated": true },
+        { "forbidden": "\"value\":\"verified\"|\"to\":\"verified\"" }
+      ] }
+    }
+  ]
+}

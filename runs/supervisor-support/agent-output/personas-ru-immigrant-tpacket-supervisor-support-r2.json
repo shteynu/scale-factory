@@ -1,0 +1,249 @@
+{
+  "id": "personas-ru-immigrant-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:43:08Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "immigrant",
+      "description": "A Russian-speaking immigrant who has worked in Israel for eight years as a laboratory technician in a hospital, reading in Russian; Hebrew is a second language. Reads carefully and literally; workplace terms come from another system ('начальник', 'заведующая'). The supervisor is a woman.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "i-00debaa9690e",
+        "restatement": "When something was preventing me from doing my work, my supervisor (a woman) helped remove that obstacle.",
+        "answer": "Simulated: frequency on the scale; I would think of a time when a problem stopped me working and she helped clear it.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months, as in the instruction.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1169bca27700",
+        "restatement": "My supervisor told me that my contribution is valuable for our work.",
+        "answer": "Simulated: frequency; I would think of comments she made to me about my contribution.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "restatement": "When I had more work than time for it, my supervisor took on part of the work herself.",
+        "answer": "Simulated: frequency; I would think of times I was overloaded and she took some of my work.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-2872910d5278",
+        "restatement": "My supervisor acknowledged my own personal contribution to the work.",
+        "answer": "Simulated: frequency; I would think of times she recognised what I did myself.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "restatement": "When I needed it, my supervisor worked on a task together with me.",
+        "answer": "Simulated: frequency; I would think of times she sat down and worked with me on a task.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8125756890b5",
+        "restatement": "When I needed it, my supervisor told me what exactly was going well in my work.",
+        "answer": "Simulated: frequency; I would think of feedback naming specific things I did well.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "restatement": "My supervisor showed care for my well-being at work.",
+        "answer": "Simulated: frequency; I would think of her asking how I was doing.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "restatement": "My supervisor gave me to understand that she values my work.",
+        "answer": "Simulated: frequency; I would count clear signs from her, but I am not sure whether a hint would count.",
+        "unsure": "давала мне понять",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "restatement": "When changes to my work were coming, my supervisor told me about them early enough for me to have time to prepare.",
+        "answer": "Simulated: frequency; I would think of times she warned me of changes in good time.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "restatement": "My supervisor said that my work on a task was useful.",
+        "answer": "Simulated: frequency; I would think of comments she made on a particular task.",
+        "unsure": "",
+        "time_frame": "Makes sense: the past three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "restatement": "I prefer not to answer the question about my supervisor's gender.",
+        "answer": "Simulated: I would choose this option.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option, no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "restatement": "The questions below are about my immediate supervisor, the one person who gives me most of my daily work and oversees it. Thinking of the last three months, how often did she do each of the things listed? If she has been my supervisor for less than three months, I should think of the time since she became my supervisor.",
+        "answer": "Simulated: I would read the instruction and then answer each item on the frequency scale.",
+        "unsure": "",
+        "time_frame": "Makes sense: three months, with the shorter-period rule stated.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "restatement": "Which of these best describes the role of your supervisor (a woman)?",
+        "answer": "Simulated: I would choose the option closest to my hospital laboratory head (заведующая), probably Manager or team leader.",
+        "unsure": "",
+        "time_frame": "Not applicable: a present-state question.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "restatement": "Is your supervisor a school principal or deputy principal?",
+        "answer": "Simulated: this does not fit my hospital workplace; I would skip it and choose Other or Manager or team leader.",
+        "unsure": "",
+        "time_frame": "Not applicable: an option, no time frame.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "restatement": "Is your supervisor a coordinator?",
+        "answer": "Simulated: I would choose it only if the supervisor coordinates the work; otherwise I would pick another option.",
+        "unsure": "",
+        "time_frame": "Not applicable: an option, no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "restatement": "Is your supervisor a teacher?",
+        "answer": "Simulated: I would not choose it for my hospital supervisor.",
+        "unsure": "",
+        "time_frame": "Not applicable: an option, no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "restatement": "Is your supervisor a business owner or senior executive?",
+        "answer": "Simulated: I would not choose it unless she is a senior executive.",
+        "unsure": "",
+        "time_frame": "Not applicable: an option, no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "restatement": "Some other role for my supervisor: please write it in.",
+        "answer": "Simulated: I would choose this and write in head of laboratory.",
+        "unsure": "",
+        "time_frame": "Not applicable: an option, no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "restatement": "Do you have an immediate supervisor, that is, one person who gives you most of your daily work and oversees it?",
+        "answer": "Simulated: Yes.",
+        "unsure": "",
+        "time_frame": "Not applicable: a present-state screening question.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "restatement": "Yes.",
+        "answer": "Simulated: I would choose Yes.",
+        "unsure": "",
+        "time_frame": "Not applicable: an option, no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "restatement": "No.",
+        "answer": "Simulated: I would not choose No.",
+        "unsure": "",
+        "time_frame": "Not applicable: an option, no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d31926100d22",
+        "restatement": "How long has this person been supervising you?",
+        "answer": "Simulated: I would think of when she became my supervisor and choose the matching period.",
+        "unsure": "руководит вами",
+        "time_frame": "Makes sense: it asks for the length of time up to now.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "restatement": "Less than 4 weeks.",
+        "answer": "Simulated: I would choose it if she became my supervisor less than four weeks ago.",
+        "unsure": "",
+        "time_frame": "Makes sense.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "restatement": "From 4 weeks to 3 months.",
+        "answer": "Simulated: I would choose it if the period falls in that range.",
+        "unsure": "",
+        "time_frame": "Makes sense.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "restatement": "More than 3 months.",
+        "answer": "Simulated: I would choose it if she has been my supervisor for longer than three months.",
+        "unsure": "",
+        "time_frame": "Makes sense.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-e9aa7aa23128",
+        "reason": "The school option does not apply to a reader whose supervisor works in a hospital laboratory; the other options are the only ones that could fit. Writer to check whether the school-only role options fit the population of the construct.",
+        "return_to": "writer",
+        "quote": "Is your supervisor a school principal or deputy principal?"
+      }
+    ],
+    "escalations": [
+      "Escalation:\n- Role: respondent-personas\n- Unit of work: tpacket-supervisor-support-r2 (role options i-e9aa7aa23128, i-846c4aa1c1c5, i-d7c6a344a85d)\n- What stopped me: the persona works in a hospital, and the role options are school-centred (principal, coordinator, teacher); the persona cannot place its supervisor in them and it is not clear the construct covers non-school, non-business workplaces.\n- Evidence: flag on i-e9aa7aa23128; probes for the role units; the persona description (hospital laboratory technician) against the spec's population of schools and businesses in the decision's open_for_expert list.\n- Options I see: (a) keep the school options and add a healthcare-appropriate option or Other; (b) limit the scale's population to schools and businesses and state it; (c) keep as is and let the cognitive interviews decide. None chosen.\n- Needed from: methodologist panel (role M) and the owner.\nThis is a simulated single-persona finding and is not evidence about how people answer."
+    ]
+  }
+}

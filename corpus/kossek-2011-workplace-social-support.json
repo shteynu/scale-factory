@@ -1,0 +1,31 @@
+{
+  "source_id": "kossek-2011-workplace-social-support",
+  "title": "Workplace social support and work-family conflict: A meta-analysis clarifying the influence of general and work-family-specific supervisor and organizational support",
+  "authors": [
+    "Kossek, E. E.",
+    "Pichler, S.",
+    "Bodner, T.",
+    "Hammer, L. B."
+  ],
+  "year": 2011,
+  "language": "en",
+  "access": "open_access",
+  "verification": "C",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3116443/",
+  "constructs": [
+    "supervisor-support",
+    "perceived-organizational-support",
+    "work-family-support"
+  ],
+  "citation": "Personnel Psychology, 64(2), 289-313. NIH author manuscript in PubMed Central (PMC3116443).",
+  "registry_ref": "sources-theory.md P7",
+  "licence": "NIH author manuscript in PMC; the page links the PMC copyright notice and states no open licence. Not checked further.",
+  "retrieved": {
+    "url_opened": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3116443/",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "text/html (PMC article page), section \"main-article-body\""
+  },
+  "processing": "Kept the article body (abstract to references); removed the link labels [DOI], [PubMed], [PMC free article], [Google Scholar] and the \"Open in a new tab\" figure links. Title and authors line added at the top.",
+  "contains_scale_items": false
+}

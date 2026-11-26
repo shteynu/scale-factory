@@ -1,0 +1,117 @@
+{
+  "id": "panel-rating-eval-pn-001",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T10:20:36Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 2
+    },
+    "panelist": "psychometrician",
+    "verdict": "approve_with_changes",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Sound as a working definition and correctly marked as an inference. The first sentence is the Kurtessis et al. (2017) wording (a C source; the primary source, Eisenberger et al. 2002, is not in the corpus, which the specification escalates itself). The measurement claim is the weak point: a sum of how often four kinds of behaviour were received is an index of received support, and the statement that 'the total score stands for the global perception' is an assumption no cited source supports. It has to be tested in the pilot against a short global marker of perceived supervisor support, not taken as given. The rule that no facet score is reported before pilot evidence is right."
+      },
+      {
+        "section": "facets: emotional, instrumental",
+        "assessment": "Emotional and instrumental are supported by the Kossek et al. (2011) passage on general supervisor support (I read it in corpus/kossek-2011-workplace-social-support.txt) and by a COPSOQ III item label. The distinct_from rules are usable by writers. Instrumental rests on one citation; acceptable for a content category."
+      },
+      {
+        "section": "facets: informational",
+        "assessment": "Weakest of the four in evidence, and marked as an inference, which is honest. The HSE quote speaks of information 'from their colleagues and superiors' at organisation level, and the COPSOQ label 'Supervisor talks about performance' is closer to feedback on performance than to information the work needs. The feedback rule in distinct_from (help-giving feedback is informational, recognition is appreciation, formal appraisal is out) is a good rule but will be hard to hold in items: expect cross-loadings between informational and appreciation, and between informational and instrumental. This needs an explicit check in item review and a planned test in the pilot."
+      },
+      {
+        "section": "facets: appreciation",
+        "assessment": "Supported as half of the definition. The measurement problem is the format: the three other facets carry the need condition and the not-needed option, appreciation does not. Facet and format are then fully confounded, so a separate appreciation factor in the pilot cannot be told from a method factor. The specification says the pilot 'tests' this as a method effect, but with the design as written it cannot. The design must break the confound (see changes)."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "Complete for item writing: organization, other managers, colleagues, work-family support, abusive supervision, task-focused leadership and formal evaluation are all excluded, each with a citation or an inference mark, and boundary 6 is marked as a proposal. Boundary 7 (no cross-language comparison before invariance is tested) is correct and necessary; it should be extended to the school and business groups, which get different time frames and different referents (principal or coordinator, manager)."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "The seven neighbors are the right ones and each difference yields a writing rule (name the supervisor, not the organization; no mutual trust; what the supervisor did for the respondent). POS is the closest neighbor: the cited meta-analytic relation of supervisor support to POS is strong (the specification quotes ρ = .60), so discriminant evidence against POS, and against LMX or consideration, is required in the pilot; the specification already asks for these markers."
+      },
+      {
+        "section": "population",
+        "assessment": "The single-referent rule (immediate supervisor, role recorded once, the one worked with most) is what a clean measurement needs. Two risks to plan for: teachers with little contact with the principal will pile up at 'never' and at the not-needed option (floor effect and missingness by design), and the recorded supervisor role is a grouping variable whose categories must be fixed before data collection. Respondent's free choice of language makes language groups self-selected, which limits what an invariance test across languages can show; this should be stated in the pilot protocol."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "Correctly marked as the analyst's proposal with the failed queries recorded; no source supports it. Psychometrically the two windows (three months in businesses, since the start of term in schools, shorter for new supervisors with tenure recorded) give respondents different exposure periods for a frequency scale, so raw frequencies are not comparable across sector or across tenure. Acceptable for a pilot provided sector comparison is ruled out until tested and tenure is recorded as a covariate. The exact window is the owner's decision."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Frequency with five fully labelled points and a need condition is a defensible choice and follows COPSOQ III (I read the cited passage). Concerns: (1) 'never' and 'always' as anchors under a need condition, plus a separate 'I did not need this', give two ways to say almost the same thing; the not-needed rate will differ by item, language and sector and the answers are missing not at random. Reporting the rate per item and per language is right; a ceiling on the acceptable rate belongs in the pilot criteria. (2) The scoring thresholds (3 answered items per facet, three quarters for the total) are stated as proposals without a source; they are pilot criteria that the owner fixes, and should be moved there and not read as part of the construct. (3) Translating 'I did not need this' so it cannot read as 'never' needs cognitive-interview evidence in each language."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "No card for a supervisor-support instrument exists; the SPOS supervisor adaptations are not in the corpus and the COPSOQ III card has no row for Social Support from Supervisor. This limits the choice of a convergent marker for the pilot and should be resolved before the pilot protocol, through the owner and the rights guard."
+      },
+      {
+        "section": "open_questions",
+        "assessment": "Each open question gives the positions with citations and a proposal labelled as the earlier panel's provisional choice; none is presented as verified. My choices are in open_questions."
+      },
+      {
+        "section": "escalations",
+        "assessment": "The specification's own escalations are accurate and should stand: missing primary source, no source for the time frame, no Hebrew or Russian source, discriminant markers and invariance for the pilot criteria, small-group identifiability (dq-006), acceptability of an agent panel for Israeli schools (dq-005)."
+      },
+      {
+        "section": "evidence",
+        "assessment": "I compared the cited quotes with the texts in corpus/ by a loose text match of my own (not the pipeline's quote check, which I did not run): every quote I looked for is in its named source. Most citations are check level C; the specification does not present them as V."
+      },
+      {
+        "section": "overall",
+        "assessment": "Fit to write items from once the listed changes are made. Nothing in it is presented as verified that is not; the rating is provisional like every panel rating, and the input is itself provisional."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Writing by facet with a total score, no facet scores before evidence, and competing models fixed before data collection is the right order of work. I add two conditions as changes: a general-factor model (bifactor or second-order) among the competing models, since the claim is that the total stands for one global perception, and at least 4 items per facet surviving to analysis, which means more than 4 per facet entering the pilot."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Valuing contributions is half of the cited definition, so dropping it would under-cover the construct; keeping it as a fourth content category with a stated merge rule is sound. The choice holds only if the format confound with the need condition is removed, otherwise the pilot cannot answer the question this proposal leaves to it."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "Frequency of received behaviour fits the definition as operationalised and the item-quality rule (frequency for behaviours and experiences); the need condition addresses a documented flaw in the older COPSOQ items. Agreement in the SPOS tradition would measure the global belief directly but would not fit behaviour items. The not-needed option and the scoring thresholds stay proposals until the pilot."
+      }
+    ],
+    "changes": [
+      "Definition: reword 'the total score stands for the global perception' as a hypothesis to be tested in the pilot (convergence of the total with a short global perceived-supervisor-support marker), not as a property of the score.",
+      "Appreciation and response_type: break the confound between facet and format. Either give every facet the same format, or include in the pilot some need-conditioned items without the not-needed option and some appreciation items in both forms, so that a method effect can be separated from an appreciation factor.",
+      "oq-structure: add a general-factor model (bifactor or second-order) to the competing models fixed before data collection, and plan more than 4 items per facet for the pilot so that at least 4 remain after item removal.",
+      "Informational facet: add to the handoff for item review an explicit check of each informational item against appreciation and instrumental, and name the expected cross-loadings as a pilot test. Mark the HSE citation as support for information in general, not for supervisor-specific informational support.",
+      "Boundary 7: extend the rule to schools versus businesses and to supervisor role (principal, coordinator, manager): no comparison of scores across these groups until invariance is tested, because time frame and referent differ.",
+      "response_type: move the scoring thresholds (3 answered items per facet, three quarters for the total) and a maximum acceptable not-needed rate per item to the proposed pilot acceptance criteria that the owner fixes; state that not-needed answers are missing not at random and how the analysis will treat them.",
+      "Population and time_frame: record supervisor tenure and frequency of contact as covariates, fix the categories of supervisor role before data collection, and state in the pilot protocol that language groups are self-selected.",
+      "Carry the requirements for later roles (item writing, item review, translation, cognitive interviews, pilot protocol) in handoff_notes; at present they sit inside claim texts and escalations and can be lost between phases."
+    ],
+    "escalations": [
+      "Owner: the time frame has no source in the corpus and differs between schools and businesses; choosing the window is the owner's decision, with cognitive-interview evidence. I can only state its measurement consequences.",
+      "Owner and rights guard: no supervisor-support instrument is available as a convergent marker (Eisenberger et al. 2002 and the SPOS supervisor adaptations are not in the corpus). Without one, the claim that the total stands for the global perception cannot be tested in the pilot.",
+      "Subject expert or a person who knows the school system: who counts as a teacher's 'immediate supervisor' (principal, coordinator, other) and how often contact occurs decide whether a frequency scale has usable variance for teachers. No knowledge of this setting is in my input."
+    ]
+  }
+}

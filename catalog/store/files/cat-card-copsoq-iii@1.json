@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-copsoq-iii",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "copsoq-iii",
+    "path": "docs/scale-factory-research-2026-11-26/cards/copsoq-iii.yaml",
+    "sha256": "f06cc5a38b148516720506a9efe418a4eb6eed64020baad2730403c886c93737",
+    "name": "Copenhagen Psychosocial Questionnaire, third version",
+    "abbreviation": "COPSOQ III",
+    "items_total": 148,
+    "licence": {
+      "commercial_use": "free",
+      "permission_required": "false",
+      "terms_url": "https://www.copsoq-network.org/licence-guidelines-and-questionnaire"
+    },
+    "languages": {
+      "en": "original",
+      "he": "not_found",
+      "ru": "validated"
+    },
+    "open_questions": 4,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

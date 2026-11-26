@@ -1,0 +1,127 @@
+{
+  "id": "rework-supervisor-support-writer-b-r3",
+  "version": 1,
+  "schema": "rework-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b3",
+      "version": 4
+    },
+    {
+      "id": "ss-appreciation-b5",
+      "version": 2
+    },
+    {
+      "id": "ss-emotional-b3",
+      "version": 2
+    },
+    {
+      "id": "ss-instrumental-b2",
+      "version": 4
+    },
+    {
+      "id": "review-packet-supervisor-support-r2-v1",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:31:13Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-b",
+    "items": [
+      {
+        "id": "ss-appreciation-b3",
+        "version": 4,
+        "status": "draft",
+        "facet": "appreciation",
+        "text_en": "My supervisor mentioned my contribution to other people when I was present.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Mention of the contribution to others in the respondent's presence shows it was noticed and gives the approval and esteem the definition refers to; the respondent reports only what they witnessed; no need condition.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support-r2-v1",
+              "version": 1
+            },
+            "unit": "i-1ab277239661",
+            "text": "The phrase can be read as 'my contribution to other people' (help I gave others) rather than 'mentioned to other people'. Fix by putting the setting first so 'to other people' cannot attach to 'contribution' (for example, a structure like 'In front of other people, my supervisor mentioned ...'). The content (public recognition) is good."
+          }
+        ]
+      },
+      {
+        "id": "ss-appreciation-b5",
+        "version": 2,
+        "status": "draft",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was important.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Being told that one's work is important is the supervisor expressing that the contribution is valued, which every employee can receive whatever they did; no need condition.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support-r2-v1",
+              "version": 1
+            },
+            "unit": "i-4e1310ea2ff4",
+            "text": "Can be read as the supervisor stressing that a task is important (priority or pressure) rather than valuing what the respondent contributed. Fix by making the object the respondent's contribution, not the task. Also close to i-e43870a0305a (see patterns); after the fix it should differ from that item in more than one word."
+          }
+        ]
+      },
+      {
+        "id": "ss-emotional-b3",
+        "version": 2,
+        "status": "draft",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me how I felt at work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: asking how the employee feels at work is an observable expression of concern for the employee as a person; no need condition, by the response_type design.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support-r2-v1",
+              "version": 1
+            },
+            "unit": "i-ebe9a43c3f46",
+            "text": "Can be answered from ritual greetings ('how are you'), which are common in all three languages and do not show concern, so frequency may be inflated without any support. Fix by making the question one a respondent could not confuse with a greeting, while keeping it distinct from i-f836872353e2 (stress)."
+          }
+        ]
+      },
+      {
+        "id": "ss-instrumental-b2",
+        "version": 4,
+        "status": "draft",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I had time for, my supervisor reduced my workload.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Reducing the load when the amount of work exceeds the time available is tangible help with the work that is within the supervisor's own reach; the need condition is in the item.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support-r2-v1",
+              "version": 1
+            },
+            "unit": "i-372ab3e5de1f",
+            "text": "Reducing workload is often outside the referent's reach (a school coordinator or a teacher supervising an assistant usually cannot change a teaching load), so a low score may reflect the supervisor's authority rather than support. Fix by naming a form of help with excess work that any immediate supervisor can give, keeping one action so the item stays single-barreled."
+          }
+        ]
+      }
+    ]
+  }
+}

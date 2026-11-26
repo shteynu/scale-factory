@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "persona-report@1",
+  "title": "Persona probe report for one language (simulated)",
+  "description": "Output of respondent-personas (role 7). Simulated throughout: a filter before cognitive interviews, never data about people (persona-simulation, Filter, not data).",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "properties": {
+        "schema": { "const": "persona-report@1" },
+        "status": { "const": "done" },
+        "content": {
+          "type": "object",
+          "required": ["decision", "language", "simulated", "persona", "probes", "flags", "escalations"],
+          "additionalProperties": false,
+          "properties": {
+            "decision": { "$ref": "envelope@1#/$defs/ref" },
+            "language": { "$ref": "translation@1#/$defs/language" },
+            "simulated": { "const": true },
+            "persona": {
+              "type": "object",
+              "required": ["id", "description", "forms_read"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "envelope@1#/$defs/id" },
+                "description": { "type": "string", "minLength": 1 },
+                "forms_read": { "type": "string", "pattern": "^(m|f|\\*)/(m|f|\\*)$" }
+              }
+            },
+            "probes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["unit", "restatement", "answer", "unsure", "time_frame", "severity"],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": { "$ref": "envelope@1#/$defs/id" },
+                  "restatement": { "type": "string", "minLength": 1 },
+                  "answer": { "type": "string", "minLength": 1 },
+                  "unsure": { "type": "string" },
+                  "time_frame": { "type": "string", "minLength": 1 },
+                  "severity": { "enum": ["misunderstood", "uncertain", "understood"] }
+                }
+              }
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["unit", "reason", "return_to", "quote"],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": { "$ref": "envelope@1#/$defs/id" },
+                  "reason": { "type": "string", "minLength": 1 },
+                  "return_to": { "enum": ["writer", "reconciler"] },
+                  "quote": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "escalations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    }
+  ]
+}

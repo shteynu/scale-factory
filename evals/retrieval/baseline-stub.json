@@ -1,0 +1,142 @@
+{
+  "set": "retrieval-supervisor-support",
+  "implementation": "services/retrieval-stub (lexical BM25 in plain Node, sentence chunks up to 900 characters, no semantic part)",
+  "corpus_version": "2de734544e509aed",
+  "recorded_at": "2026-11-26",
+  "runs": 1,
+  "note": "The stub is deterministic, so one run is the result. Gate: a drop of recall_at_k or mrr below these values (agent-evals, Baseline gate). Cross-language and paraphrase questions score 0 on the stub by design; the contract requires the owner implementation to find them.",
+  "questions": 23,
+  "recall_at_k": 0.6957,
+  "mrr": 0.6014,
+  "by_tag": {
+    "cross-language": {
+      "questions": 2,
+      "recall_at_k": 0,
+      "mrr": 0
+    },
+    "definition": {
+      "questions": 10,
+      "recall_at_k": 0.6,
+      "mrr": 0.4667
+    },
+    "distinction": {
+      "questions": 8,
+      "recall_at_k": 0.875,
+      "mrr": 0.75
+    },
+    "framework": {
+      "questions": 2,
+      "recall_at_k": 1,
+      "mrr": 1
+    },
+    "measurement": {
+      "questions": 3,
+      "recall_at_k": 0.6667,
+      "mrr": 0.5
+    },
+    "paraphrase": {
+      "questions": 2,
+      "recall_at_k": 0,
+      "mrr": 0
+    },
+    "school": {
+      "questions": 2,
+      "recall_at_k": 0.5,
+      "mrr": 0.5
+    }
+  },
+  "per_question": {
+    "q-ss-001": {
+      "recall": 0,
+      "rr": 0
+    },
+    "q-ss-002": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-003": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-004": {
+      "recall": 0.5,
+      "rr": 1
+    },
+    "q-ss-005": {
+      "recall": 0.5,
+      "rr": 0.5
+    },
+    "q-ss-006": {
+      "recall": 1,
+      "rr": 0.3333
+    },
+    "q-ss-007": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-008": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-009": {
+      "recall": 1,
+      "rr": 0.3333
+    },
+    "q-ss-010": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-011": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-012": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-013": {
+      "recall": 0,
+      "rr": 0
+    },
+    "q-ss-014": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-015": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-016": {
+      "recall": 0,
+      "rr": 0
+    },
+    "q-ss-017": {
+      "recall": 1,
+      "rr": 1
+    },
+    "q-ss-018": {
+      "recall": 1,
+      "rr": 0.5
+    },
+    "q-ss-019": {
+      "recall": 1,
+      "rr": 0.1667
+    },
+    "q-ss-020": {
+      "recall": 0,
+      "rr": 0
+    },
+    "q-ss-021": {
+      "recall": 0,
+      "rr": 0
+    },
+    "q-ss-022": {
+      "recall": 0,
+      "rr": 0
+    },
+    "q-ss-023": {
+      "recall": 1,
+      "rr": 1
+    }
+  }
+}

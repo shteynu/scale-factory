@@ -1,0 +1,88 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v3-subject-expert",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 3
+    }
+  ],
+  "produced_at": "2026-11-26T18:45:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 3
+    },
+    "panelist": "subject-expert",
+    "verdict": "approve",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Sound. The two-part definition is quoted from Kurtessis et al. and supports the claim. The sentence that the project measures received behaviour in four kinds, with a total for the global perception and no facet score before the pilot, is flagged as inference and states the limit honestly. The translator note on 'support' and 'well-being' is carried as a handoff to item-translation, which is the right place."
+      },
+      {
+        "section": "facets",
+        "assessment": "Round-2 changes addressed: instrumental is limited to help within the supervisor's own reach and 'resources' is gone; the appreciation text marks the esteem passage as about organizational support; informational states the school risk (observation and appraisal are excluded, so few school-valid items may remain) with a merge or drop rule if fewer than 4 survive the teacher interviews. The feedback / appreciation / formal appraisal rule is usable by writers. Quotes support their facets. Note, not a defect: 'Supervisor talks about performance' sits close to the excluded performance management, and the boundary on role expectations overlaps with 'information the work needs'; both are marked inference and the information/feedback tagging lets the pilot show it."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "Complete for both settings: organization, other managers, colleagues, work-family, abusive supervision, task-focused leadership and formal evaluation (lesson observation named explicitly for schools), received versus intended, and no cross-language or cross-sector comparison before invariance. The COPSOQ invariance quote supports the claim as an analogy and is marked inference. The HSE quote for the colleague exclusion is weak alone but is backed by COPSOQ's separate scales."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "Seven neighbors, each with a distinction item writers can apply (name the supervisor, not the organization; what was received, not mutual trust; what the supervisor did for me, not how people are treated). The quotes support the contrasts. Adequate for schools and businesses."
+      },
+      {
+        "section": "population",
+        "assessment": "Round-2 changes addressed: one referent rule covering matrix work and teaching assistants; a screening question with no-supervisor cases skipped and counted; supervisors answer about their own supervisor; role and chosen language recorded; the isolation claim attributed to one dissertation; the Hebrew SPOS statement limited to what was found. Residual risk, noted not blocking: 'assigns and oversees most of the respondent's daily work' may fit few teachers, who work with much autonomy under a principal or coordinator, so the screening question could remove many teachers from the school sample. The interviews are not currently asked to test the referent definition (see escalations)."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "Round-2 changes addressed: one three-month window in both settings, a school calendar rule (not before December, teaching weeks recorded), handling of respondents new to the supervisor with a flag under four weeks, and an honest statement that no source addresses it and a person who knows Israeli schools must check the calendar rule. Three months is long for recalling specific behaviours, so testing with shift and non-office workers is rightly required. It is marked as the analyst's proposal."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Addressed: what is identical (five labelled points) and what differs (need condition, extra option); 'no occasion' is added to the not-needed option so little contact is not read as no need; appreciation items are unconditioned and two emotional items are unconditioned to separate format from facet; scoring by mean of answered items with the minimum answered items stated as conditional; agreement kept as fallback. Handoffs require testing the wording with teachers and shift workers and reporting rates per item, role and setting. Sound for a pilot."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "Accurate and honest: SPOS measures organizational support, COPSOQ III's supervisor scale has no card row and is described from Burr et al., HSE Managerial support is organization-level. Each entry states what this project does differently. The missing supervisor-specific SPOS adaptations are escalated to the owner."
+      },
+      {
+        "section": "citations",
+        "assessment": "I judged support, not verbatim-ness. The quotes support their claims, with the weaker links noted above (COPSOQ 'talks about performance' for feedback; HSE for the colleague exclusion; the esteem passage, marked as inference). Inference and analyst-proposal flags are used consistently and absent sources are stated as not found with the queries run."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Items written by facet as concrete behaviours, a total for the global perception, no facet score before pilot evidence, and the competing models fixed in advance give coverage that can be checked now and a score that claims no more than the data can support."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Valuing contributions is half of the cited definition, and staff in both settings distinguish recognition from caring. Keeping it as a fourth facet and merging into emotional if the pilot and interviews do not separate it is safe and testable."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "Frequency of received behaviour with a need condition is concrete and observable and separates low support from no need, which matters where contact is limited, as in schools. Agreement stays as the fallback if the interviews show the wording fails."
+      }
+    ],
+    "changes": [],
+    "escalations": [
+      "Note, not blocking: the referent rule ('assigns and oversees most of the respondent's daily work') may not fit many teachers, whose principal or coordinator does not assign daily work. Suggest the cognitive-interview handoff also test the referent definition and screening question with teachers, and that the pilot report the no-supervisor screening rate by role and setting.",
+      "Note, not blocking: 'Supervisor talks about performance' (COPSOQ) as support for feedback sits close to the excluded performance management; use the information/feedback tagging in the item records to check this in the pilot.",
+      "Needs a person who knows Israeli schools: the calendar rule for the three-month window (not before December) and whether an agent panel and this survey are acceptable for Israeli schools (dq-005)."
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bundle-spec@1",
+  "title": "Bundle specification",
+  "description": "The input of the assembler (bundle-assembly, The bundle specification): purpose, languages, catalog entry versions of the forms and questions in order, modules, an optional client block, published scales, the consent block, the seed and the target completion time with per-unit estimates. The assembler refuses a specification that references a version the purpose does not allow.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "bundle-spec@1"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "purpose",
+            "languages",
+            "consent",
+            "questions",
+            "forms",
+            "modules",
+            "client_block",
+            "published_scales",
+            "seed",
+            "target_minutes",
+            "seconds_per_item",
+            "seconds_per_question"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "purpose": {
+              "enum": [
+                "interview",
+                "pilot",
+                "client"
+              ]
+            },
+            "languages": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "en",
+                  "he",
+                  "ru"
+                ]
+              }
+            },
+            "consent": {
+              "type": "object",
+              "required": [
+                "text",
+                "waiting"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "waiting": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^dq-[0-9]+$"
+                  }
+                }
+              }
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "entry"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "entry": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  },
+                  "languages": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "en",
+                        "he",
+                        "ru"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "forms": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "entry",
+                  "order"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "entry": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  },
+                  "order": {
+                    "enum": [
+                      "seeded",
+                      "catalog"
+                    ]
+                  },
+                  "instruction": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  }
+                }
+              }
+            },
+            "modules": {
+              "type": "object",
+              "required": [
+                "supervisor_gender_question"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "supervisor_gender_question": {
+                  "type": "object",
+                  "required": [
+                    "entry",
+                    "asked_in",
+                    "note"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "entry": {
+                      "$ref": "envelope@1#/$defs/ref"
+                    },
+                    "asked_in": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "en",
+                          "he",
+                          "ru"
+                        ]
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            },
+            "client_block": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "title",
+                "questions"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "questions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "text_en"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "$ref": "envelope@1#/$defs/id"
+                      },
+                      "text_en": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "published_scales": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "card",
+                  "rights_decision"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  },
+                  "rights_decision": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "seed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target_minutes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "seconds_per_item": {
+              "type": "number",
+              "minimum": 0
+            },
+            "seconds_per_question": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

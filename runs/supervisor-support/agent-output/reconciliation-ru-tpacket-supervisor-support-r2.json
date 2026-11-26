@@ -1,0 +1,724 @@
+{
+  "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:26:11Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "ru",
+    "translations": {
+      "a": {
+        "id": "translation-ru-a-tpacket-supervisor-support-r2",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-ru-b-tpacket-supervisor-support-r2",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "differences": [
+          {
+            "kind": "meaning",
+            "description": "«stopped me from doing my work»: a «не давало мне выполнять …» (prevented), b «мешало мне выполнять …» (hindered, got in the way). With the imperfective frame «мешало» reads as a weaker obstacle than «stopped».",
+            "keeps_source": "a"
+          },
+          {
+            "kind": "wording",
+            "description": "a «выполнять мою работу», b «выполнять работу». After the dative «мне» the possessive «мою» is a calque (Russian would use «свою» or nothing); the meaning is the same."
+          }
+        ],
+        "proposed": {
+          "*/m": "Когда что-то не давало мне выполнять работу, мой руководитель помогал устранить это препятствие.",
+          "*/f": "Когда что-то не давало мне выполнять работу, моя руководительница помогала устранить это препятствие."
+        },
+        "proposed_from": "combined",
+        "reason": "a's verb keeps the strength of «stopped»; b's object without the possessive reads naturally. «это препятствие» (both) keeps the English noun «the obstacle». Supervisor forms follow dq-007 as in round 1; no form varies by the respondent.",
+        "alternative": {
+          "*/m": "Когда что-то мешало мне выполнять работу, мой руководитель помогал устранить это препятствие.",
+          "*/f": "Когда что-то мешало мне выполнять работу, моя руководительница помогала устранить это препятствие."
+        },
+        "open_points": [
+          "Does «не давало мне выполнять работу» read as «stopped me», and «мешало» as noticeably weaker, to a native reader? Round 1's final for another item used «Когда что-то мешало мне работать»."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "differences": [
+          {
+            "kind": "register",
+            "description": "a «спрашивал меня, не беспокоит ли меня что-нибудь», b «спрашивал меня, беспокоит ли меня что-нибудь». The «не … ли» form is the usual, slightly softer way to report a caring inquiry; the negation carries no negative meaning. b's form is neutral and equally correct."
+          }
+        ],
+        "proposed": {
+          "*/m": "Мой руководитель спрашивал меня, не беспокоит ли меня что-нибудь на работе.",
+          "*/f": "Моя руководительница спрашивала меня, не беспокоит ли меня что-нибудь на работе."
+        },
+        "proposed_from": "a",
+        "reason": "The «не … ли» form is the idiomatic report of this kind of question; the same construction is proposed for i-51d95b8e6459 so the two «asked me whether» items are built alike. «беспокоит» (both) matches the strength of «troubling».",
+        "alternative": {
+          "*/m": "Мой руководитель спрашивал меня, беспокоит ли меня что-нибудь на работе.",
+          "*/f": "Моя руководительница спрашивала меня, беспокоит ли меня что-нибудь на работе."
+        },
+        "open_points": [
+          "Could the expletive negation in «не беспокоит ли» make some respondents read the item as negative? If so, b's form for both «asked whether» items."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1169bca27700",
+        "differences": [],
+        "proposed": {
+          "*/m": "Мой руководитель говорил мне, что мой вклад ценен для нашей работы.",
+          "*/f": "Моя руководительница говорила мне, что мой вклад ценен для нашей работы."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical. «вклад» is the round-1 term.",
+        "open_points": [
+          "«нашей работы» keeps the English ambiguity of «our work» (the team's, the organisation's, or the respondent's with the supervisor), as translator a notes; confirm it reads as open in Russian too."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Когда у меня было больше работы, чем времени на неё … брал часть этой работы на себя», b «Когда работы у меня было больше, чем времени на неё … брал часть работы на себя». Word order and «этой» only; same meaning."
+          }
+        ],
+        "proposed": {
+          "*/m": "Когда работы у меня было больше, чем времени на неё, мой руководитель брал часть работы на себя.",
+          "*/f": "Когда работы у меня было больше, чем времени на неё, моя руководительница брала часть работы на себя."
+        },
+        "proposed_from": "b",
+        "reason": "b's opening matches the round-1 final «Когда работы у меня было больше, чем мне было по силам» and is shorter; «часть работы» is clear without «этой». Both avoid a respondent-gendered verb.",
+        "alternative": {
+          "*/m": "Когда у меня было больше работы, чем времени на неё, мой руководитель брал часть этой работы на себя.",
+          "*/f": "Когда у меня было больше работы, чем времени на неё, моя руководительница брала часть этой работы на себя."
+        },
+        "open_points": [
+          "Translator a notes that «брал на себя» says the supervisor took the work on personally, which a reads as narrower than «took on»; translator b reads the English the same way as the Russian. Confirm that «брал часть работы на себя» is not read as redistributing the work to others."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-2872910d5278",
+        "differences": [],
+        "proposed": {
+          "*/m": "Мой руководитель признавал мой личный вклад в работу.",
+          "*/f": "Моя руководительница признавала мой личный вклад в работу."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical. «вклад» is the round-1 term; «личный» renders «own».",
+        "open_points": [
+          "Translator a notes two English ambiguities: «at work» attached to the contribution or to where it was acknowledged, and whether the acknowledgement was made to the respondent or to others. The Russian keeps the first reading («вклад в работу»); confirm this matches the item's intent."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «работал над задачей вместе со мной», b «работал вместе со мной над задачей». Word order only."
+          }
+        ],
+        "proposed": {
+          "*/m": "Когда мне это было нужно, мой руководитель работал над задачей вместе со мной.",
+          "*/f": "Когда мне это было нужно, моя руководительница работала над задачей вместе со мной."
+        },
+        "proposed_from": "a",
+        "reason": "Sentence-final position gives «вместе со мной» the focus, which is what the item asks about (working together). The need condition «Когда мне это было нужно» is the round-1 form in both.",
+        "alternative": {
+          "*/m": "Когда мне это было нужно, мой руководитель работал вместе со мной над задачей.",
+          "*/f": "Когда мне это было нужно, моя руководительница работала вместе со мной над задачей."
+        },
+        "open_points": [],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "differences": [
+          {
+            "kind": "register",
+            "description": "a «не вызывает ли моя работа у меня стресс», b «вызывает ли у меня стресс моя работа». Same «не … ли» difference as i-021e7817d52a, plus word order."
+          }
+        ],
+        "proposed": {
+          "*/m": "Мой руководитель спрашивал меня, не вызывает ли моя работа у меня стресс.",
+          "*/f": "Моя руководительница спрашивала меня, не вызывает ли моя работа у меня стресс."
+        },
+        "proposed_from": "a",
+        "reason": "Built like the proposal for i-021e7817d52a, so the two «asked whether» items use one construction. «стресс» (both) is the established Russian word; «моя работа» keeps the item about the respondent's own work.",
+        "alternative": {
+          "*/m": "Мой руководитель спрашивал меня, вызывает ли у меня стресс моя работа.",
+          "*/f": "Моя руководительница спрашивала меня, вызывает ли у меня стресс моя работа."
+        },
+        "open_points": [
+          "Decide the «не … ли» question together with i-021e7817d52a."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8125756890b5",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "«which parts of my work were going well»: a «что именно в моей работе получается хорошо», b «какие части моей работы получаются хорошо». b is literal; a renders «parts» through «именно» (the specific things). Both say the supervisor named what was going well."
+          }
+        ],
+        "proposed": {
+          "*/m": "Когда мне это было нужно, мой руководитель говорил мне, что именно в моей работе получается хорошо.",
+          "*/f": "Когда мне это было нужно, моя руководительница говорила мне, что именно в моей работе получается хорошо."
+        },
+        "proposed_from": "a",
+        "reason": "«какие части моей работы» reads as a calque; «что именно» keeps the point that the feedback named specific parts and sounds natural. Present tense in the reported clause is the Russian norm in both.",
+        "alternative": {
+          "*/m": "Когда мне это было нужно, мой руководитель говорил мне, какие части моей работы получаются хорошо.",
+          "*/f": "Когда мне это было нужно, моя руководительница говорила мне, какие части моей работы получаются хорошо."
+        },
+        "open_points": [
+          "Does «что именно» keep the sense of specific parts of the work, or could it be read as general praise?"
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "differences": [],
+        "proposed": {
+          "*/m": "Мой руководитель проявлял заботу о моём благополучии на работе.",
+          "*/f": "Моя руководительница проявляла заботу о моём благополучии на работе."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical. «благополучие» is the scale term for well-being in both; «проявлял заботу» follows the round-1 final «проявлял заботу обо мне».",
+        "open_points": [
+          "«на работе» can attach to «благополучии» or to where the concern was shown, as in English (translator a's note); confirm the ambiguity is harmless."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "differences": [
+          {
+            "kind": "meaning",
+            "description": "«let me know»: a «давал мне понять», b «давал мне знать». «давать понять» is the usual collocation for conveying an attitude and, like the English, covers words and other signals; «давать знать» leans to explicit notice of a fact and is less usual with an attitude («что ценит»).",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/m": "Мой руководитель давал мне понять, что ценит мою работу.",
+          "*/f": "Моя руководительница давала мне понять, что ценит мою работу."
+        },
+        "proposed_from": "a",
+        "reason": "a is the idiomatic collocation and keeps the English range (said or showed). Both drop the English «they» correctly: «ценит» does not agree in gender.",
+        "alternative": {
+          "*/m": "Мой руководитель давал мне знать, что ценит мою работу.",
+          "*/f": "Моя руководительница давала мне знать, что ценит мою работу."
+        },
+        "open_points": [
+          "Can «давал мне понять» be read as hinting only (indirect, unspoken)? If yes, the alternative or «показывал мне, что ценит мою работу» should be weighed."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «сообщал мне о них» (about the changes), b «сообщал мне об этом» (about it). Same meaning."
+          }
+        ],
+        "proposed": {
+          "*/m": "Когда в моей работе предстояли изменения, мой руководитель сообщал мне о них достаточно рано, чтобы у меня было время подготовиться.",
+          "*/f": "Когда в моей работе предстояли изменения, моя руководительница сообщала мне о них достаточно рано, чтобы у меня было время подготовиться."
+        },
+        "proposed_from": "a",
+        "reason": "«о них» points to the changes themselves, as «told me» does in English. Both use the round-1 ending «достаточно рано, чтобы у меня было время подготовиться», which avoids a respondent-gendered verb.",
+        "alternative": {
+          "*/m": "Когда в моей работе предстояли изменения, мой руководитель сообщал мне об этом достаточно рано, чтобы у меня было время подготовиться.",
+          "*/f": "Когда в моей работе предстояли изменения, моя руководительница сообщала мне об этом достаточно рано, чтобы у меня было время подготовиться."
+        },
+        "open_points": [],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "differences": [],
+        "proposed": {
+          "*/m": "Мой руководитель говорил, что моя работа над задачей была полезной.",
+          "*/f": "Моя руководительница говорила, что моя работа над задачей была полезной."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; neither adds «мне», keeping the English «said» without an addressee. «задача» is the round-1 term.",
+        "open_points": [
+          "«над задачей» without a determiner: both translators note it reads as either one particular task or any task, as «a task» does; confirm in Russian."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Какого пола ваш руководитель?», b «Какого пола человек, который является вашим руководителем?». b's paraphrase still uses the generic masculine «руководителем», so it does not avoid the noun it set out to avoid, and it is longer."
+          },
+          {
+            "kind": "format",
+            "description": "The question and its options must agree: a asks «Какого пола …?» and answers in the genitive («Мужского», «Женского», «Другого»); b asks «Какого пола …?» but answers in the nominative («Мужской», «Женский», «Другой»), which does not answer the question grammatically.",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "Какого пола ваш руководитель?"
+        },
+        "proposed_from": "a",
+        "reason": "Short, like the English, and coherent with genitive options. One form with the generic masculine noun, as in the screening question: the supervisor's gender is not known yet. Formal address (dq-008).",
+        "alternative": {
+          "*/*": "Пол вашего руководителя:"
+        },
+        "open_points": [
+          "Genitive options («Мужского», «Женского», «Другого») answer the question grammatically but may look unusual as stand-alone options; the alternative label form «Пол вашего руководителя:» takes the familiar nominative options («Мужской», «Женский», «Другой»). The choice must be made for the question and its four options together.",
+          "Whether the Russian version asks this question at all, and keeps supervisor-gender forms, is open in dq-024 per the packet note; both translators translated it on the assumption that the round-1 forms stay."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a «Мужского» (genitive, answers «Какого пола…?»), b «Мужской» (nominative, does not agree with b's own question).",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "Мужского"
+        },
+        "proposed_from": "a",
+        "reason": "Agrees with the proposed question.",
+        "alternative": {
+          "*/*": "Мужской"
+        },
+        "open_points": [
+          "Goes with the question's form: the alternative applies only with the label «Пол вашего руководителя:»."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a «Женского» (genitive), b «Женский» (nominative); same agreement issue as i-ddd7447ffbe1.",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "Женского"
+        },
+        "proposed_from": "a",
+        "reason": "Agrees with the proposed question.",
+        "alternative": {
+          "*/*": "Женский"
+        },
+        "open_points": [
+          "Goes with the question's form, as for i-ddd7447ffbe1."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a «Другого» (genitive), b «Другой» (nominative); same agreement issue as i-ddd7447ffbe1.",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "Другого"
+        },
+        "proposed_from": "a",
+        "reason": "Agrees with the proposed question; «пол» is understood from the question.",
+        "alternative": {
+          "*/*": "Другой"
+        },
+        "open_points": [
+          "Goes with the question's form. Does a stand-alone «Другого» / «Другой» read clearly as «another gender» to Russian-speaking respondents in Israel, or does it need «Другой пол» (which would then fit only the label form)?"
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "differences": [],
+        "proposed": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical: the usual survey formula, first person present, not gendered.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "First sentence: a uses the round-1 wording (em dash, «того одного человека», «вашей повседневной работы»); b uses a colon and drops «вашей»."
+          },
+          {
+            "kind": "meaning",
+            "description": "First sentence of */f: b «той одной, которая даёт вам …» drops «человека» and reads as an incomplete phrase; a keeps «того одного человека, который …», the round-1 */f wording, which keeps «the one person».",
+            "keeps_source": "a"
+          },
+          {
+            "kind": "wording",
+            "description": "Last sentence: a «Если он/она руководит вами меньше трёх месяцев», b «Если этот человек является вашим руководителем / эта женщина является вашей руководительницей меньше трёх месяцев». b's «является … меньше трёх месяцев» is heavy, and «эта женщина» in */f adds an emphasis on gender the English «this person» does not have."
+          }
+        ],
+        "proposed": {
+          "*/m": "Вопросы ниже касаются вашего непосредственного руководителя — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваш руководитель делал каждое из перечисленного ниже? Если он руководит вами меньше трёх месяцев, думайте о времени с тех пор, как он стал вашим руководителем.",
+          "*/f": "Вопросы ниже касаются вашей непосредственной руководительницы — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваша руководительница делала каждое из перечисленного ниже? Если она руководит вами меньше трёх месяцев, думайте о времени с тех пор, как она стала вашей руководительницей."
+        },
+        "proposed_from": "a",
+        "reason": "The first two sentences are the round-1 final forms word for word. The last sentence follows the round-2 English («since they became your supervisor»), which differs from the round-1 final («с тех пор, как вы начали с ним работать», since you started working with them); both translators follow the new source, so the round-1 sentence is not reused. a's pronoun forms agree with each supervisor form and read naturally. Imperatives «Вспомните», «думайте» are formal вы (dq-008) and not gendered.",
+        "alternative": {
+          "*/m": "Вопросы ниже касаются вашего непосредственного руководителя — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваш руководитель делал каждое из перечисленного ниже? Если этот человек руководит вами меньше трёх месяцев, думайте о времени с тех пор, как он стал вашим руководителем.",
+          "*/f": "Вопросы ниже касаются вашей непосредственной руководительницы — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваша руководительница делала каждое из перечисленного ниже? Если этот человек руководит вами меньше трёх месяцев, думайте о времени с тех пор, как она стала вашей руководительницей."
+        },
+        "open_points": [
+          "The last sentence changes from round 1 because the English changed; confirm with the panel that «с тех пор, как он стал вашим руководителем» (not «с тех пор, как вы начали с ним работать») is the intended window.",
+          "The alternative keeps «этот человек» from the English; does «этот человек … она стала» read acceptably in */f?"
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Что из перечисленного лучше всего описывает роль вашего руководителя?», b «Какая из перечисленных ролей лучше всего описывает вашего руководителя?». a keeps the English structure (what describes the role); b makes the role describe the person. Same question in effect."
+          }
+        ],
+        "proposed": {
+          "*/m": "Что из перечисленного лучше всего описывает роль вашего руководителя?",
+          "*/f": "Что из перечисленного лучше всего описывает роль вашей руководительницы?"
+        },
+        "proposed_from": "a",
+        "reason": "Closer to the English and grammatically fits the neuter «Другое (укажите)». «роль», not «должность», in both. Two forms because the question follows the gender question and names the supervisor, as the items do (dq-007).",
+        "alternative": {
+          "*/m": "Какая из перечисленных ролей лучше всего описывает вашего руководителя?",
+          "*/f": "Какая из перечисленных ролей лучше всего описывает вашу руководительницу?"
+        },
+        "open_points": [],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Директор школы или заместитель директора», b «Директор или заместитель директора школы». Order of «школы» only."
+          }
+        ],
+        "proposed": {
+          "*/*": "Директор школы или заместитель директора"
+        },
+        "proposed_from": "a",
+        "reason": "Follows the English order («School principal or deputy principal») and puts the setting first, where a business respondent can skip the option at a glance. Both use one form: «директор» is used for women and men.",
+        "alternative": {
+          "*/*": "Директор или заместитель директора школы"
+        },
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "differences": [],
+        "proposed": {
+          "*/*": "Координатор"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; one form for both genders in both.",
+        "open_points": [
+          "Is «Координатор» understood by Russian-speaking staff in Israeli schools as the school role (subject or grade coordinator)?"
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a gives one form «Учитель» (profession name in the generic masculine, like the other options); b gives supervisor-gender forms «Учитель» (*/m) / «Учительница» (*/f). Translator a names b's option as possible and leaves it to the reconciler.",
+            "keeps_source": "both"
+          }
+        ],
+        "proposed": {
+          "*/*": "Учитель"
+        },
+        "proposed_from": "a",
+        "reason": "Role options are a list of job titles, which Russian forms usually give in the generic masculine; «Директор», «Координатор», «Менеджер» and «руководитель высшего звена» have no common feminine anyway, so b's */f list mixes feminine and masculine titles. One form also keeps the role options out of dq-007 and out of the open question of which form other/nosay respondents see. This is a different case from the items, where the supervisor is the subject of a gendered verb.",
+        "alternative": {
+          "*/m": "Учитель",
+          "*/f": "Учительница"
+        },
+        "open_points": [
+          "Single generic-masculine titles (a) or supervisor-gender titles where Russian has them (b): decide once for all role options (i-846c4aa1c1c5, i-d162915d56d5, i-e55f03db9688). Does «Учитель» read oddly to a respondent who has just answered that the supervisor is a woman?"
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a one form; b supervisor-gender forms («руководитель» / «руководительница» команды). Same decision as i-846c4aa1c1c5.",
+            "keeps_source": "both"
+          },
+          {
+            "kind": "wording",
+            "description": "«team leader»: a «руководитель группы», b «руководитель команды». Both are used as titles."
+          }
+        ],
+        "proposed": {
+          "*/*": "Менеджер или руководитель группы"
+        },
+        "proposed_from": "a",
+        "reason": "One form, as for i-846c4aa1c1c5. «руководитель группы» is the established organisational title for a team leader; «руководительница команды» is rare as a title.",
+        "alternative": {
+          "*/m": "Менеджер или руководитель команды",
+          "*/f": "Менеджер или руководительница команды"
+        },
+        "open_points": [
+          "Decide the single-form question with i-846c4aa1c1c5.",
+          "«руководитель группы» or «руководитель команды»: in schools «группа» may suggest a class or kindergarten group; which reads as «team leader» to the respondents?"
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a one form; b supervisor-gender forms («Владелец» / «Владелица» бизнеса). Same decision as i-846c4aa1c1c5.",
+            "keeps_source": "both"
+          },
+          {
+            "kind": "register",
+            "description": "«senior executive»: a «руководитель высшего звена» (neutral, established), b «топ-менеджер» (loanword, more colloquial)."
+          }
+        ],
+        "proposed": {
+          "*/*": "Владелец бизнеса или руководитель высшего звена"
+        },
+        "proposed_from": "a",
+        "reason": "One form, as for i-846c4aa1c1c5. The language notes prefer the established Russian term over a loanword when readers know it, and «руководитель высшего звена» is that term.",
+        "alternative": {
+          "*/m": "Владелец бизнеса или топ-менеджер",
+          "*/f": "Владелица бизнеса или топ-менеджер"
+        },
+        "open_points": [
+          "Decide the single-form question with i-846c4aa1c1c5."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «Другое (укажите)», b «Другое (укажите, что именно)». Same request; b longer."
+          }
+        ],
+        "proposed": {
+          "*/*": "Другое (укажите)"
+        },
+        "proposed_from": "a",
+        "reason": "«укажите» alone is the usual survey formula and already polite in the вы form (dq-008); neuter «Другое» answers «Что из перечисленного…».",
+        "alternative": {
+          "*/*": "Другое (укажите, что именно)"
+        },
+        "open_points": [],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a «большую часть вашей повседневной работы», b «большую часть повседневной работы». a matches the round-1 instruction wording, which the instruction in this packet repeats."
+          }
+        ],
+        "proposed": {
+          "*/*": "Есть ли у вас непосредственный руководитель, то есть один человек, который даёт вам большую часть вашей повседневной работы и следит за её выполнением?"
+        },
+        "proposed_from": "a",
+        "reason": "The referent description is word for word the one in the instruction (round-1 final), so the respondent recognises the same person. One form with the generic masculine noun: the question comes before the gender question.",
+        "alternative": {
+          "*/*": "Есть ли у вас непосредственный руководитель, то есть один человек, который даёт вам большую часть повседневной работы и следит за её выполнением?"
+        },
+        "open_points": [],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "differences": [],
+        "proposed": {
+          "*/*": "Да"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "differences": [],
+        "proposed": {
+          "*/*": "Нет"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-d31926100d22",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a gives supervisor-gender forms, but they are not parallel: */m «Как давно этот человек является вашим руководителем?», */f «Как давно она является вашей руководительницей?» («this person» replaced by «она» only in */f). b gives one form with the generic masculine noun after the gender is known.",
+            "keeps_source": "neither"
+          },
+          {
+            "kind": "register",
+            "description": "Both use «является», which is bookish (translator a notes it)."
+          }
+        ],
+        "proposed": {
+          "*/*": "Как давно этот человек руководит вами?"
+        },
+        "proposed_from": "new",
+        "reason": "The present-tense verb «руководит» does not agree in gender, so one form serves both supervisor genders without the generic masculine noun and without a's asymmetry. It keeps «this person», drops the bookish «является», and matches the proposed instruction's «руководит вами», which uses the same idea for the same window. Avoiding a gendered form where natural Russian allows follows the dq-007 approach and keeps the unit out of the other/nosay question. Formal вы (dq-008).",
+        "alternative": {
+          "*/m": "Как давно этот человек является вашим руководителем?",
+          "*/f": "Как давно этот человек является вашей руководительницей?"
+        },
+        "open_points": [
+          "Does «руководит вами» carry «has been your supervisor» (the formal relation) as well as «является вашим руководителем»? The alternative keeps the noun with parallel forms; «этот человек … вашей руководительницей» is grammatical because the predicate noun agrees with the referent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "differences": [],
+        "proposed": {
+          "*/*": "Меньше 4 недель"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; it answers «Как давно…?» in the proposed or alternative question.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "differences": [],
+        "proposed": {
+          "*/*": "От 4 недель до 3 месяцев"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; cases after «от … до» are correct.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "differences": [],
+        "proposed": {
+          "*/*": "Больше 3 месяцев"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; parallel to «Меньше 4 недель».",
+        "open_points": [],
+        "depends_on": []
+      }
+    ],
+    "source_feedback": [
+      {
+        "unit": "i-598a36a68d38",
+        "note": "Both translators flagged the same point in this unit: the routing note says the gender question is asked only in Hebrew and leaves Russian to dq-024, while the round-1 Russian items (panel's final) and every round-2 Russian item have male- and female-supervisor forms. If those forms stay, the Russian version needs this question and its routing; the note should then name Russian, or the Russian forms be dropped. For the question writer, with dq-024."
+      }
+    ],
+    "escalations": []
+  }
+}

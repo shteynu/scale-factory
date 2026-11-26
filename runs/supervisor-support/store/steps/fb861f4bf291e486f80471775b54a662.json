@@ -1,0 +1,24 @@
+{
+  "step": "reconcile-ru",
+  "inputs": [
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T12:28:39Z"
+}

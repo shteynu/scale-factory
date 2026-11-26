@@ -1,0 +1,83 @@
+{
+  "id": "panel-decision-spec-supervisor-support-v3",
+  "version": 1,
+  "schema": "panel-decision@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@spec-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "panel-rating-spec-supervisor-support-v3-psychometrician",
+      "version": 1
+    },
+    {
+      "id": "panel-rating-spec-supervisor-support-v3-subject-expert",
+      "version": 1
+    },
+    {
+      "id": "panel-rating-spec-supervisor-support-v3-cross-cultural",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:20:42Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 3
+    },
+    "ratings": [
+      {
+        "id": "panel-rating-spec-supervisor-support-v3-psychometrician",
+        "version": 1
+      },
+      {
+        "id": "panel-rating-spec-supervisor-support-v3-subject-expert",
+        "version": 1
+      },
+      {
+        "id": "panel-rating-spec-supervisor-support-v3-cross-cultural",
+        "version": 1
+      }
+    ],
+    "verdicts": {
+      "psychometrician": "approve",
+      "subject-expert": "approve",
+      "cross-cultural": "approve"
+    },
+    "outcome": "approve",
+    "changes": [],
+    "open_questions": [
+      {
+        "id": "oq-appreciation",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      },
+      {
+        "id": "oq-response",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      },
+      {
+        "id": "oq-structure",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      }
+    ],
+    "queue_entry": "dq-017"
+  }
+}

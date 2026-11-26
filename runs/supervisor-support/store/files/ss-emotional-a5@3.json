@@ -1,0 +1,125 @@
+{
+  "id": "ss-emotional-a5",
+  "version": 3,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-emotional-a5",
+      "version": 2
+    },
+    {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    {
+      "id": "translation-decision-supervisor-support-ru",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:49:37Z",
+  "status": "translated",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T10:27:26Z",
+      "evidence": [
+        "review-packet-supervisor-support@1",
+        "rights-packet-supervisor-support@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T10:49:37Z",
+      "evidence": [
+        "translation-decision-supervisor-support-he@1",
+        "translation-decision-supervisor-support-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "emotional",
+    "text_en": "When I needed it, my supervisor took my work problems seriously.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Need condition carried in the item; covers concern for and attention to the employee's work problems.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": [
+      {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-ru",
+        "version": 1
+      }
+    ],
+    "translations": {
+      "he": {
+        "forms": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי התייחס ברצינות לבעיות שלי בעבודה.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי התייחסה ברצינות לבעיות שלי בעבודה."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Когда мне это было нужно, мой руководитель серьёзно относился к моим проблемам на работе.",
+          "*/f": "Когда мне это было нужно, моя руководительница серьёзно относилась к моим проблемам на работе."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    }
+  }
+}

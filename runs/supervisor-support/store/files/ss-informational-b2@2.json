@@ -1,0 +1,74 @@
+{
+  "id": "ss-informational-b2",
+  "version": 2,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-informational-b2",
+      "version": 1
+    },
+    {
+      "id": "review-packet-supervisor-support",
+      "version": 1
+    },
+    {
+      "id": "rights-packet-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:27:26Z",
+  "status": "reviewed",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T10:27:26Z",
+      "evidence": [
+        "review-packet-supervisor-support@1",
+        "rights-packet-supervisor-support@1"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "informational",
+    "text_en": "When I was unsure how to do a task, my supervisor explained it to me.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "information: an explanation of how to do a task is information the work needs, given to the employee; the need condition is in the item.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support",
+        "version": 1
+      }
+    ]
+  }
+}

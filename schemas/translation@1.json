@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation@1",
+  "title": "One translator's version of a translation packet in one language",
+  "description": "Output of item-translation (role 5). Forms are keyed respondent/supervisor gender: m, f or * (does not vary). A unit is one form (*/*), two (*/m and */f, or m/* and f/*) or four (m/m, m/f, f/m, f/f); the code check enforces the sets. depends_on names the open decisions a unit's wording rests on (dq-007 Hebrew gender strategy, dq-008 Russian address).",
+  "$defs": {
+    "forms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "*/*": {
+          "type": "string",
+          "minLength": 1
+        },
+        "*/m": {
+          "type": "string",
+          "minLength": 1
+        },
+        "*/f": {
+          "type": "string",
+          "minLength": 1
+        },
+        "m/*": {
+          "type": "string",
+          "minLength": 1
+        },
+        "f/*": {
+          "type": "string",
+          "minLength": 1
+        },
+        "m/m": {
+          "type": "string",
+          "minLength": 1
+        },
+        "m/f": {
+          "type": "string",
+          "minLength": 1
+        },
+        "f/m": {
+          "type": "string",
+          "minLength": 1
+        },
+        "f/f": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "depends_on": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "dq-007",
+          "dq-008"
+        ]
+      }
+    },
+    "language": {
+      "enum": [
+        "he",
+        "ru"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "packet",
+            "language",
+            "translator",
+            "strategy",
+            "terms",
+            "units",
+            "escalations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "language": {
+              "$ref": "#/$defs/language"
+            },
+            "translator": {
+              "type": "string",
+              "pattern": "^translator-[a-z]$"
+            },
+            "strategy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "terms": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "en",
+                  "target"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "forms",
+                  "notes",
+                  "depends_on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "forms": {
+                    "$ref": "#/$defs/forms"
+                  },
+                  "notes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "depends_on": {
+                    "$ref": "#/$defs/depends_on"
+                  }
+                }
+              }
+            },
+            "escalations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

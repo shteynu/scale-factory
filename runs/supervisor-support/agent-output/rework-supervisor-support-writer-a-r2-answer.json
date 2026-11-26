@@ -1,0 +1,42 @@
+{
+  "id": "rework-supervisor-support-writer-a-r2-answer",
+  "version": 1,
+  "schema": "item-rework@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-a-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:30:35Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "rework-supervisor-support-writer-a-r2",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "items": [
+      {
+        "id": "ss-appreciation-a4",
+        "action": "revise",
+        "text_en": "My supervisor acknowledged my contribution to the work.",
+        "rationale": "No need condition (appreciation); covers the supervisor's acknowledgement of what the employee contributes to the work, with no emphasis word that could be read as a contrast with the team.",
+        "note": "Answers the reconciler's remark that \"my own contribution\" was ambiguous (mere emphasis, or the respondent's share as distinct from the team's). Intended meaning: the respondent's contribution to the work, with no contrast with others; \"own\" is dropped, so the translators have one reading, and the item stays an appreciation item."
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "action": "revise",
+        "text_en": "My supervisor told me that my work was useful.",
+        "rationale": "No need condition (appreciation); covers a concrete spoken expression, addressed to the employee, that the employee's work is valued as useful.",
+        "note": "Answers the reconciler's remark that \"a task\" was ambiguous (one particular task or any task) and bare in Hebrew. Intended meaning: the respondent's work in general, over the time frame; the indefinite task reference is removed and \"told me\" makes the spoken, directed act explicit. Still a frequency item, one idea, no gender-agreeing first-person verb."
+      }
+    ]
+  }
+}

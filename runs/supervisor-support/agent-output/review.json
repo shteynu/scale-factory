@@ -1,0 +1,570 @@
+{
+  "id": "review-packet-supervisor-support",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T10:26:52Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support",
+      "version": 2
+    },
+    "ratings": [
+      {
+        "item": "i-0458a8086c3b",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "noticed"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: does not ask people to report on others' inner states (spec boundary: items report what the employee received, not the supervisor's intentions or feelings)",
+        "verdict": "return",
+        "remark": "'Noticed' is the supervisor's perception, which the respondent can only infer, and noticing someone's work can also be read as monitoring it (performance management, outside the construct). An observable sign that the work was recognised would fix it."
+      },
+      {
+        "item": "i-05e113bed570",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-5147227afff9."
+      },
+      {
+        "item": "i-05ecb842b3b1",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-47417cd5727d (help with a task when needed); i-47417cd5727d states what was needed, this one leaves 'it' to be resolved later in the sentence."
+      },
+      {
+        "item": "i-0a7104b562f8",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-0f913e8ef16f",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-0fe4f246c105",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-3da9c475c93a."
+      },
+      {
+        "item": "i-101f9c0b6219",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-516802913c01."
+      },
+      {
+        "item": "i-258124ecc9a0",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "took a task from me"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-a28c9bd28f1f (supervisor reduced the workload when it was too much). This wording is also weaker: being 'taken' a task can be read as losing responsibility rather than receiving help."
+      },
+      {
+        "item": "i-2d6a3d978800",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-36bb52b81751",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "noticed"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: does not ask people to report on others' inner states",
+        "verdict": "reject",
+        "remark": "Duplicate of i-abc5ad58f822 (extra effort recognised); i-abc5ad58f822 is the observable form ('acknowledged'), this one asks about the supervisor's noticing."
+      },
+      {
+        "item": "i-3da9c475c93a",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "work was hard for me"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-0fe4f246c105 (concern shown when the employee had a hard time at work); 'work was hard' can also be read as task difficulty, which points to instrumental help."
+      },
+      {
+        "item": "i-4266663e595b",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-d9c4473fb864."
+      },
+      {
+        "item": "i-47417cd5727d",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-05ecb842b3b1."
+      },
+      {
+        "item": "i-477f8a58375c",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "paid attention to",
+          "how my work was affecting me"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: does not ask people to report on others' inner states",
+        "verdict": "return",
+        "remark": "Attention is an inner state the respondent infers, and 'how my work was affecting me' does not say whether it is the person's well-being or their results. Naming an observable behaviour aimed at the person's well-being would fix it."
+      },
+      {
+        "item": "i-5147227afff9",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-05e113bed570 (supervisor helped remove an obstacle to the work)."
+      },
+      {
+        "item": "i-516802913c01",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-101f9c0b6219 (supervisor made time to talk about a difficulty at work)."
+      },
+      {
+        "item": "i-5e98779b0186",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: applies to everyone in the population",
+        "verdict": "return",
+        "remark": "Only respondents who made suggestions can answer; appreciation items carry no need condition and no not-needed option (spec response_type), so someone who made none is pushed to 'never'. Acting on a suggestion can also follow from reasons other than valuing the contribution. Recognition that does not depend on the respondent having made a suggestion would fix it."
+      },
+      {
+        "item": "i-5e9c1fe788da",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-6ac58bd93ad4",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-b040a98b5261."
+      },
+      {
+        "item": "i-70158ab2532e",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-7b3e095d4983 as the more concrete wording ('early enough for me to prepare')."
+      },
+      {
+        "item": "i-7b3e095d4983",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-70158ab2532e (told in good time about changes that affected the work)."
+      },
+      {
+        "item": "i-81652b057166",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-850a214e78d1",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-8918b4f8b802",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-ab7daf57b2e0."
+      },
+      {
+        "item": "i-8d8fe04c0139",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-df770a33ad58."
+      },
+      {
+        "item": "i-a0b31393f2b5",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-a28c9bd28f1f",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-258124ecc9a0."
+      },
+      {
+        "item": "i-a678b2cac38e",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-ab7daf57b2e0",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "was valued"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-8918b4f8b802 (supervisor conveyed that the work was valuable); the passive 'was valued' also leaves open who valued it (supervisor or organization)."
+      },
+      {
+        "item": "i-abc5ad58f822",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Kept over its near-duplicate i-36bb52b81751."
+      },
+      {
+        "item": "i-b040a98b5261",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "what I needed"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-6ac58bd93ad4 (supervisor got what was lacking for the work); 'what I needed' is also open to information as well as resources, and 'needed' appears twice."
+      },
+      {
+        "item": "i-b6296ca02abd",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "what to keep doing"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "The spec's rule places 'what to keep doing' feedback in informational, but as an item 'told me what to keep doing in my work' can be read as an instruction to continue a task (task direction, outside the construct) or as praise (appreciation). Making it explicit that the supervisor said which parts of the work went well enough to continue would fix it."
+      },
+      {
+        "item": "i-c9eb2e8b8fae",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-d00d0330a6c7",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "how I was doing at work"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "'How I was doing at work' can be a routine greeting or a check on performance as well as concern for the person, and the same ambiguity carries into Hebrew and Russian. Making clear that the question was about the employee's well-being would fix it."
+      },
+      {
+        "item": "i-d9c4473fb864",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-4266663e595b (supervisor listened to a problem at work)."
+      },
+      {
+        "item": "i-df770a33ad58",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-8d8fe04c0139 (supervisor gave the information needed for the work); 'needed' appears twice."
+      },
+      {
+        "item": "i-e0d8212d10aa",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "for a while"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "'For a while' is vague and has no single natural rendering in Hebrew and Russian; without it the item is close to i-47417cd5727d. If the point is hands-on joint work, saying that the supervisor worked on the task together with the respondent would fix it."
+      },
+      {
+        "item": "i-eb279a3f3cf1",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "what I added to our work"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: applies to everyone in the population",
+        "verdict": "return",
+        "remark": "'Our work' is unclear (the team's, or the supervisor's and the respondent's) and assumes shared work, which fits poorly for staff who work largely on their own (spec population: little contact). Naming the respondent's own contribution would fix it."
+      },
+      {
+        "item": "i-fb12c51d94f1",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      },
+      {
+        "item": "i-ff83eb6a93f7",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept"
+      }
+    ],
+    "patterns": [
+      {
+        "description": "Near-duplicate pairs: eleven pairs of items describe the same supportive behaviour in different words. One of each pair is kept and the other rejected as a duplicate (remarks name the pair). When pools are merged, the writers' coverage overlaps on the most obvious behaviour per facet.",
+        "items": [
+          "i-05ecb842b3b1",
+          "i-258124ecc9a0",
+          "i-36bb52b81751",
+          "i-3da9c475c93a",
+          "i-5147227afff9",
+          "i-516802913c01",
+          "i-7b3e095d4983",
+          "i-ab7daf57b2e0",
+          "i-b040a98b5261",
+          "i-d9c4473fb864",
+          "i-df770a33ad58"
+        ]
+      },
+      {
+        "description": "Inner-state verbs: 'noticed' and 'paid attention to' ask the respondent to judge the supervisor's perception, against the rule on others' inner states and the spec boundary that items report what was received. The facet definition of appreciation ('notices and values') invites this wording; the specification owner may want the definition to name observable recognition.",
+        "items": [
+          "i-0458a8086c3b",
+          "i-36bb52b81751",
+          "i-477f8a58375c"
+        ]
+      },
+      {
+        "description": "Need phrase repeated: 'When I needed it' followed by a second 'needed' in the same sentence, redundant and vague about what was needed.",
+        "items": [
+          "i-b040a98b5261",
+          "i-df770a33ad58"
+        ]
+      },
+      {
+        "description": "Conditions not everyone meets: the item assumes something only some respondents have (a suggestion made, shared 'our work'), in a facet that has no need condition and no not-needed option.",
+        "items": [
+          "i-5e98779b0186",
+          "i-eb279a3f3cf1"
+        ]
+      }
+    ]
+  }
+}

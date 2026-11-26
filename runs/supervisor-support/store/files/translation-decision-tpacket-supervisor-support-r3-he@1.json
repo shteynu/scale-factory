@@ -1,0 +1,118 @@
+{
+  "id": "translation-decision-tpacket-supervisor-support-r3-he",
+  "version": 1,
+  "schema": "translation-decision@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "rating-he-psychometrician-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "rating-he-subject-expert-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "rating-he-cross-cultural-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:44:13Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "he",
+    "ratings": [
+      {
+        "id": "rating-he-psychometrician-tpacket-supervisor-support-r3",
+        "version": 1
+      },
+      {
+        "id": "rating-he-subject-expert-tpacket-supervisor-support-r3",
+        "version": 1
+      },
+      {
+        "id": "rating-he-cross-cultural-tpacket-supervisor-support-r3",
+        "version": 1
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי הכיר בתרומה שלי לעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה שלי לעבודה."
+        },
+        "reasons": {
+          "psychometrician": "Proposed; translators a and b and the proposal are the same text (הממונה שלי הכיר/הכירה בתרומה שלי לעבודה), so there is no competing version. It keeps the source as one plain past behaviour with a single verb and a single object, answerable on the frequency anchors. It uses the round-1 finals' terms: הממונה שלי, הכיר ב as in i-ac0b2c03251e, התרומה שלי with the analytic possessive as in i-566254ab85b2, so the same English word has one Hebrew word across the appreciation items and wording differences between them do not add item-specific variance. Only the supervisor's past verb varies between */m and */f (dq-007, provisional); nothing agrees with the respondent. No need condition and no not-needed wording, as the specification requires for appreciation items. לעבודה keeps the source's open 'the work' instead of resolving it. Measurement risk, an inference and not tested: if הכיר ב is read as inward awareness, the item asks about the supervisor's state of mind, which the respondent cannot observe and the specification excludes (items report what the employee received); that is for the expert and is shared with the round-1 item, so it does not separate the versions.",
+          "subject-expert": "Translations a and b are identical, so the proposed version is the same text. It keeps the round-1 terms (הממונה שלי, הכיר ב as in i-ac0b2c03251e, התרומה שלי) and the dq-007 gender handling (only the supervisor's past verb varies). הכיר בתרומה is a natural workplace phrase for a supervisor acknowledging someone's contribution, and לעבודה keeps open whether 'the work' is the team's or the respondent's own job, as the English does. Whether הכיר ב is read as expressed rather than inward is open, as in round 1.",
+          "cross-cultural": "The reconciler's proposed text is identical to translator a's and to translator b's in both forms (*/m and */f), so the choice is the only text on offer that keeps the source. It keeps 'acknowledged' as הכיר ב (the round-1 term of i-ac0b2c03251e), 'contribution' as תרומה with the analytic possessive (as in round-1 i-566254ab85b2), and leaves 'the work' open as לעבודה, as the English does. The two forms differ only in the supervisor's past verb (dq-007); nothing agrees with the respondent. No need condition and no not-needed option, as the specification requires for appreciation items. The open reading of הכיר ב (shown or inward) is the same question the English 'acknowledged' raises; it is put to the expert, not settled here."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "split": [
+      {
+        "unit": "i-aaabf87cd08c",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "alternative"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (translator a's text, present מועילה), provisionally. The reconciliation states that neither tense keeps the whole of the ambiguous source 'told me that my work was useful', so the choice is which reading does less harm to measurement until the writer states the intended one. With the alternative's past (שהעבודה שלי הייתה מועילה) the item sits next to the round-1 final of i-a9faeff3070e (אמר שמשהו שעשיתי היה מועיל): the same facet, the same verb of saying, the same adjective and the same tense, differing mainly in לי and in העבודה שלי versus משהו שעשיתי. Two items that close are likely to share variance beyond the construct (correlated residuals), which inflates reliability without adding coverage; this is an inference, not tested. The present reads as a statement about the respondent's work in general, which adds content to the appreciation facet (the supervisor values the employee's contributions) and still allows the statement to have been made about work just finished. The act being counted, אמר/אמרה לי, stays in the past in both versions, so the frequency anchors and the three-month window apply equally. The rest is common to both versions and follows round 1: הממונה שלי, analytic העבודה שלי, מועיל as the term for 'useful', the supervisor's verb as the only gendered form (dq-007, provisional), no need condition and no not-needed wording. The alternative becomes the better choice if the writer means a particular piece of work, or if a native reader hears no difference between the tenses.",
+          "subject-expert": "The alternative is b's past שהעבודה שלי הייתה מועילה. The English is a past report, and in a three-month frequency scale about what the supervisor did, 'told me my work was useful' is feedback on work already done, which is what a supervisor says in practice. The present מועילה reads as a standing evaluation of the respondent's work in general, which is a different and more global statement, and it is not the natural wording of workplace feedback. The past also stays consistent with the round-1 final of i-a9faeff3070e (past מועיל), and it keeps the same terms as the proposed version (אמר לי, מועילה agreeing with עבודה, analytic possessive, dq-007 gender). The closeness to i-a9faeff3070e is the writer's issue (source_feedback), not a reason to change the meaning here.",
+          "cross-cultural": "The English source is 'told me that my work was useful', with the past 'was' on the surface. Hebrew reported speech keeps the tense of the original statement, so the rendering that keeps the source's own form is translator b's past הייתה מועילה (the reconciler's alternative). The proposed present מועילה would turn the written past into a present, that is, choose one reading ('your work is useful') that the source does not state. The two versions differ only in this tense, and neither is harder to read, so the past keeps the source meaning at the same difficulty and directness. The English is ambiguous between a general and a finished-piece reading; the past keeps that as the source does, and the writer's intended reading is still open. Choice made by reading, not checked with a native speaker, and provisional on dq-007 for the supervisor's gender forms."
+        }
+      }
+    ],
+    "open_for_expert": [
+      "psychometrician: Status: these are one agent panelist's provisional choices, made alone; nothing was read aloud by a native speaker or pretested, and the measurement risks named in the reasons are inferences, not results of any analysis.",
+      "psychometrician: i-190335a44786 and round-1 i-ac0b2c03251e together: does הכיר ב read as an acknowledgement shown or said to the employee, as the English 'acknowledged' implies, or as inward awareness only? One verdict for both items. If inward, the items ask about something the respondent cannot observe; the reconciler's candidate ציין/ציינה את התרומה שלי moves toward 'mentioned' and overlaps with i-566254ab85b2 (הזכיר).",
+      "psychometrician: i-190335a44786: does תרומה שלי לעבודה read naturally, and is לעבודה taken as the shared work of the team or unit, the respondent's own job, or work in general? The writer is asked which is meant (reconciliation source_feedback).",
+      "psychometrician: i-aaabf87cd08c: after the past אמר/אמרה לי, does a native reader hear שהעבודה שלי מועילה (work in general, ongoing) as different from שהעבודה שלי הייתה מועילה (a finished piece of work)? If no difference is heard, the choice is wording only. The tense reading is the reconciler's and translator a's inference from Hebrew grammar.",
+      "psychometrician: i-aaabf87cd08c against round-1 i-a9faeff3070e (הממונה שלי אמר שמשהו שעשיתי היה מועיל): do respondents read the two as different questions under the chosen present wording? Worth asking in the cognitive interviews, and worth checking in the pilot as a pair for a correlated residual.",
+      "psychometrician: i-aaabf87cd08c: is מועילה read without a beneficiary, as the English 'useful' is (to the supervisor, the team or in general)?",
+      "psychometrician: i-aaabf87cd08c: the choice is provisional on the writer's answer (reconciliation source_feedback) on whether the item is about the respondent's work in general or a particular piece of work; if a particular piece, the alternative (b's past) replaces it and the overlap with i-a9faeff3070e is then for the writer and reviewer.",
+      "psychometrician: Both units depend on dq-007 (Hebrew gender strategy, open with the owner): */m and */f differ only in the supervisor's past verb.",
+      "subject-expert: i-190335a44786: confirm that הכיר ב reads as an expressed acknowledgement (said or shown to the employee), as 'acknowledged' implies, and not as inward awareness only; one verdict should cover both this item and i-ac0b2c03251e.",
+      "subject-expert: i-190335a44786: confirm that תרומה שלי לעבודה reads naturally, and that לעבודה is not heard as only the respondent's own job or only the team's work.",
+      "subject-expert: i-aaabf87cd08c: confirm that a native reader hears שהעבודה שלי הייתה מועילה as feedback on work done, and that it differs enough from i-a9faeff3070e (שמשהו שעשיתי היה מועיל) not to read as a duplicate.",
+      "subject-expert: i-aaabf87cd08c: confirm that the past and the present really are heard as different readings after a past אמר לי; if they are not, the choice is wording only.",
+      "subject-expert: Both units: not read aloud by a native speaker or pretested; this is the subject-expert's provisional choice, not verified.",
+      "cross-cultural: Status: this is one panelist's provisional choice (cross-cultural, claude-haiku-5-5), not verified. Nothing has been read aloud by a native speaker or pretested. Both units depend on dq-007 (supervisor-gender forms); the */m and */f forms are not checked for natural reading.",
+      "cross-cultural: i-190335a44786: does הכיר ב read as an acknowledgement that was shown or said to the employee, as the English 'acknowledged' implies, or as inward awareness only? If inward, the reconciler's candidate ציין את התרומה שלי לעבודה moves toward 'mentioned' (round-1 הזכיר, item i-566254ab85b2), so the two items would overlap.",
+      "cross-cultural: i-190335a44786: does לעבודה (definite, no possessive) read naturally in 'my contribution to the work', and is the ambiguity of 'the work' (the team's or the respondent's own job) meant to stay open? The writer has been asked to say which is meant.",
+      "cross-cultural: i-aaabf87cd08c: does a native reader hear a difference between אמר לי שהעבודה שלי מועילה and אמר לי שהעבודה שלי הייתה מועילה after a past verb, or read both loosely as the same report? If the writer intends a particular piece of work, the past is the better fit, and the item must be checked against i-a9faeff3070e (אמר שמשהו שעשיתי היה מועיל) as a near-duplicate.",
+      "cross-cultural: i-aaabf87cd08c: is מועילה acceptable without a beneficiary (useful to the supervisor, the team or in general), as the English is?",
+      "cross-cultural: Both units: confirm that the supervisor's past verb is the only gendered form in each item (הכיר/הכירה in i-190335a44786; אמר לי/אמרה לי in i-aaabf87cd08c), and that מועילה agrees with the feminine noun עבודה in both genders' forms."
+    ],
+    "queue_entry": "dq-033"
+  }
+}

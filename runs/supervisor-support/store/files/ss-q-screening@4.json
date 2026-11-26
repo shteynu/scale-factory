@@ -1,0 +1,106 @@
+{
+  "id": "ss-q-screening",
+  "version": 4,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-screening",
+      "version": 3
+    },
+    {
+      "id": "review-questions-supervisor-support-v2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:39:01Z",
+  "status": "reviewed",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:31:14Z",
+      "evidence": [
+        "review-questions-supervisor-support-v1@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:12Z",
+      "evidence": [
+        "questions-supervisor-support@2"
+      ]
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:39:01Z",
+      "evidence": [
+        "review-questions-supervisor-support-v2@1"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "screening",
+    "text_en": "Do you have an immediate supervisor, that is, one person who assigns and oversees most of your daily work?",
+    "options": [
+      {
+        "id": "yes",
+        "text_en": "Yes"
+      },
+      {
+        "id": "no",
+        "text_en": "No"
+      }
+    ],
+    "routing": "yes: continue to the gender question, then the role question, then the tenure question, then the instruction and the supervisor-support items. no: skip the gender question, the role question, the tenure question, the instruction and all supervisor-support items; the respondent is counted as having no supervisor and is not scored.",
+    "rationale": "Text and options accepted by the review; only the routing names the new order of the two supervisor questions (gender before role), as the review returned for the role question.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 2
+    },
+    "writer": "writer-q",
+    "evidence": [
+      {
+        "id": "review-questions-supervisor-support-v1",
+        "version": 1
+      },
+      {
+        "id": "questions-supervisor-support",
+        "version": 2
+      },
+      {
+        "id": "review-questions-supervisor-support-v2",
+        "version": 1
+      }
+    ]
+  }
+}

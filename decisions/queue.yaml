@@ -92,6 +92,7 @@
     - {id: versions, summary: Separate versions by self-reported gender, consequence: Natural reading; two versions to translate, interview and test for invariance}
   evidence: [.agents/skills/shared/multilingual-equivalence/references/language-notes.md]
   recommendation: {option: versions, by: setup session, rationale: Each person reads natural Hebrew; the cost is extra translation and an invariance test. Not yet checked against Hebrew survey practice}
+  provisional_choice: 'versions, on two axes (phase-3 worker session, 2026-11-26). Respondent: separate forms by self-reported gender only where a form agrees with the reader; translators avoid such forms where natural Hebrew allows (first-person past verbs such as נזקקתי are not gendered; the instruction uses infinitive or impersonal forms), so most units need no respondent versions. Supervisor: every supervisor-support item has the supervisor as the subject of a past verb (הקשיב / הקשיבה), so each item has a form for a male and a female supervisor, chosen by one question about the supervisor in the instructions, next to the role question the specification already asks. Slash forms (/ה) were rejected because they would appear in nearly every item; a masculine default because it excludes. Every Hebrew unit with gendered forms names dq-007 in depends_on and stays provisional. Evidence: multilingual-equivalence language-notes (one strategy per product, mixing reads as an error); spec-supervisor-support@4 population (role asked once); the 19 reviewed items (all have the supervisor as subject). Not checked against Hebrew survey practice; the added supervisor-gender question and the invariance test by version are costs for the owner to weigh.'
   affects: [item-translation, item-quality-rules, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
@@ -117,6 +118,7 @@
   options: []
   evidence: [.agents/skills/scale-factory-binding/SKILL.md]
   recommendation: {option: null, by: setup session, rationale: Needs the owner's model access and budget; the only fixed rule is that writer and reviewer differ}
+  provisional_choice: 'For the phase-2 supervisor-support run only (phase-2 worker session, 2026-11-26): construct analyst claude-opus-5-5; panel psychometrician claude-fable-5-2, subject expert claude-sonnet-5-5, cross-cultural expert claude-haiku-5-5; writer-a claude-sonnet-5-5, writer-b claude-fable-5-2; reviewer claude-opus-5-5 (differs from both writers). Phase 3 (supervisor-support translation): translator-a claude-fable-5-2 and translator-b claude-sonnet-5-5 in both languages; reconciler claude-opus-5-5; adjudicator (panel, provisional) claude-opus-5-5 in a separate instance from the reconciler, since the two other models translated; personas claude-haiku-5-5 (differs from writers and translators). Phase 4 (supervisor-support, from the driver): the assignment moves to runs/supervisor-support/models.json, whose distinct pairs the driver enforces; the same models per role as above; writer-q (the questions) claude-sonnet-5-5 (differs from the reviewer); the panel rates translations with its spec-panel models (psychometrician claude-fable-5-2, subject expert claude-sonnet-5-5, cross-cultural claude-haiku-5-5), so two panelists share a model with a translator (fable with translator-a, sonnet with translator-b); the panelists see translator letters, not models. Chosen from the models the Claude Code client offers to subagents; not a recommendation for later runs.'
   affects: [scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
@@ -157,6 +159,430 @@
   evidence: []
   recommendation: {option: secret, by: setup session, rationale: Keeps the kit private}
   affects: [scripts/check-skills.mjs]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-013
+  kind: approve
+  question: Approve ADR-001 (JSON pipeline files with an envelope, schemas in schemas/, a dependency-free Node coordinator that refuses person transitions)?
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: Phase 1 code can be merged to main; phase 2 builds on it}
+    - {id: revise, summary: Change the format or technology first, consequence: Phase 1 code is redone; phase 2 waits on the new choice}
+  evidence: [docs/adr/adr-001-pipeline-files-and-coordinator.md, services/pipeline/pipeline.test.mjs]
+  recommendation: {option: approve, by: phase-1 session, rationale: Readable files, no dependencies, and the gate properties are proven by tests}
+  affects: [schemas/, services/pipeline/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-014
+  kind: choose
+  question: What status does an item get when the content reviewer rejects it (off the construct or a duplicate)? scale-domain-foundations has none.
+  options:
+    - {id: stay-draft, summary: It stays draft with the reject verdict recorded and is not reworked, consequence: No new status; selection code must skip items with a reject verdict}
+    - {id: dropped, summary: Add a terminal status dropped, performed by code on a reject verdict, consequence: Clearer catalog; D1 and item@1 change}
+  evidence: [.agents/skills/scale-domain-foundations/SKILL.md, .agents/skills/item-review/SKILL.md]
+  recommendation: {option: dropped, by: phase-1 session, rationale: A terminal status keeps rejected items out of every later step without extra checks}
+  provisional_choice: stay-draft
+  affects: [scale-domain-foundations, schemas/item@1.json, services/pipeline/item-pipeline.mjs]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "rejected-items"
+
+- id: dq-015
+  kind: approve
+  question: May the corpus store full texts that are open to read but carry no open licence (author-institution, PMC and repository copies), for internal retrieval while the repository is private?
+  options:
+    - {id: store-private, summary: Keep them in corpus/ while the repository stays private, consequence: Search and verify_quote work on them; making the repository public needs a rights review first}
+    - {id: licensed-only, summary: Keep only openly licensed texts (CC, OGL), consequence: The corpus drops 7 of 10 supervisor-support sources, including both meta-analyses}
+  evidence: [corpus/README.md]
+  recommendation: {option: store-private, by: phase-2 corpus session, rationale: The texts are legal copies used only internally to check quotes; nothing is republished}
+  provisional_choice: store-private
+  affects: [corpus, services/retrieval-stub]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-016
+  kind: choose
+  question: Rights-guard similarity threshold (binding Values, open). At or above it an item is flagged for the owner as a possible close paraphrase of a published item.
+  options:
+    - {id: t060, summary: 0.6 on the larger of content-word and trigram Dice, referent words unified, consequence: Catches referent-swapped adaptations (score 1.0) and close rewordings (COPSOQ SSX1 paraphrase 0.91); independent items in tests score 0.23-0.55}
+    - {id: t050, summary: 0.5, consequence: More flags for the owner to judge; fewer missed paraphrases}
+  evidence: [services/pipeline/rights-guard.mjs, services/pipeline/rights.test.mjs, corpus/comparison/comparison-set.json]
+  recommendation: {option: t060, by: phase-2 worker session, rationale: Separates the known paraphrases from independent items in the tests; not calibrated on a labeled set}
+  provisional_choice: t060
+  affects: [scale-ip-guard, services/pipeline/rights-guard.mjs, scale-factory-binding]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-017
+  kind: approve
+  question: Approve the construct specification for supervisor support (spec-supervisor-support)? Binding, Decisions and owners - the panel approves provisionally, the human methodologist confirms at audit.
+  options:
+    - {id: approve, summary: Confirm the panel's provisional approval at audit, consequence: Items written from it keep their status; only the provisional flag is lifted after calibration}
+    - {id: revise, summary: Send the specification back with changes, consequence: Pools written from it are reworked or rewritten}
+  evidence: [runs/supervisor-support/store/files/, runs/supervisor-support/analysis/]
+  recommendation: {option: approve, by: methodologist panel (agents; uncalibrated), rationale: 'Round 1 on version 1: all three approve_with_changes (30 changes), revise. Round 2 on version 2: approve_with_changes from all three, revise; version 3 addresses them. Round 3 on version 3: unanimous approve with no changes (panel-decision-spec-supervisor-support-v3); the round-3 brief told panelists that refinements go under escalations and do not block approval, which may have moved the verdict. Non-blocking escalations carried: the definition rests on a secondary source (Eisenberger et al. 2002 not in corpus); the December calendar rule for schools is unsourced and needs a person who knows Israeli schools; the referent rule may screen out many teachers.'}
+  provisional_choice: approve (spec-supervisor-support@4, status approved, provisional; panel of agents, uncalibrated)
+  affects: [spec-supervisor-support, item-writing]
+  owner: human methodologist at audit; owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-018
+  kind: approve
+  question: 'Rights questions on three supervisor-support items, each held in draft until answered (binding, Decisions and owners: rights questions, owner, no provisional). ss-emotional-b1 "When I had a problem at work, my supervisor listened to me." - code match 0.615 to COPSOQ III SSX1 and flagged by its writer (SSX2 label); ss-instrumental-b1 "When I needed help with a task, my supervisor helped me with it." - flagged by its writer (COPSOQ III supervisor help-if-needed item, from memory); ss-appreciation-b2 "My supervisor told me that my work was valuable." - flagged by its writer (SPOS "values my contribution", from memory). Is each one independent of the published item?'
+  options:
+    - {id: independent, summary: The item is independent wording; it may move on, consequence: The coordinator runs advanceReviewed again with this decision; the content review already accepted all three}
+    - {id: paraphrase, summary: The item is a close paraphrase; drop or rewrite it, consequence: The item stays out; a rewrite goes to its writer and through review and rights again}
+  evidence: [runs/supervisor-support/store/files/rights-packet-supervisor-support@1.json, runs/supervisor-support/store/files/review-packet-supervisor-support@1.json, corpus/comparison/comparison-set.json]
+  recommendation: {option: paraphrase, by: phase-2 worker session, rationale: 'ss-emotional-b1 is at 0.615 to SSX1 and its writer named SSX2; the reviewer kept it over its near-duplicate ss-emotional-a1 (rejected), so listening has no other reviewed item. For the two writer flags the code match is below 0.6, but the writer recalled specific published items. Without the three, emotional, instrumental and appreciation keep 4 reviewed items each, informational 7.'}
+  affects: [ss-emotional-b1, ss-instrumental-b1, ss-appreciation-b2]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-019
+  kind: choose
+  question: 'The appreciation facet of spec-supervisor-support@4 is defined as the supervisor "notices and values" contributions - inner states the respondent can only infer. Writer B wrote only observable expressions; the reviewer returned two items for inner-state verbs ("noticed", "paid attention") and names the definition as the cause. Reword the definition to observable recognition (a new specification version and a panel round), or keep version 4?'
+  options:
+    - {id: keep, summary: Keep version 4; writers and reviewer keep to observable wording, consequence: No new panel round; the definition and the items differ slightly in wording}
+    - {id: reword, summary: New version with observable recognition in the definition, consequence: One more panel round on the specification; items already reviewed stay unless the change moves them}
+  evidence: [runs/supervisor-support/store/files/spec-supervisor-support@4.json, runs/supervisor-support/agent-output/review.json, runs/supervisor-support/agent-output/pool-writer-b.json]
+  recommendation: {option: reword, by: phase-2 worker session, rationale: Writer and reviewer found it independently; the change is small and makes the definition match the boundary "what the employee received"}
+  provisional_choice: keep (the run budget MAX_SPEC_ROUNDS = 3 is spent; items are written observably)
+  affects: [spec-supervisor-support, item-writing, item-review]
+  owner: human methodologist at audit; owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-020
+  kind: approve
+  question: 'Panel calibration by the human methodologist, deferred to the end of the run (binding, Panel calibration; skills plan section 9, phase 2). Rate the code-drawn sample blind to the agents, then compare with the agents'' ratings. Redraw it at the end over all constructs: node services/pipeline/calibration.mjs runs/calibration/sample.json runs/*/store. The phase-2 draw (runs/calibration/sample-phase-2.json) holds 40 of the proposed 50 items - only that many were rated - and 2 of 3 decided specification versions. In phase 2 the agent item ratings are the reviewer''s (role 3); the panel rated specifications only.'
+  options:
+    - {id: calibrate, summary: Rate the sample at the end; the statistic and threshold are dq-010, consequence: Panel decisions that pass leave provisional status; the others are redone}
+  evidence: [services/pipeline/calibration.mjs, runs/calibration/sample-phase-2.json, .agents/skills/scale-factory-binding/SKILL.md]
+  recommendation: {option: calibrate, by: phase-2 worker session, rationale: Required by the binding before any panel decision leaves provisional status}
+  affects: [methodologist-panel, item-review, spec-supervisor-support]
+  owner: human methodologist; owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-021
+  kind: choose
+  question: 'Bilingual experts (Hebrew, Russian) confirm or change the provisional translations of the supervisor-support scale: 19 items, the instruction, five anchors and the not-needed option (binding, Decisions and owners: choose a translation - the panel provisionally, bilingual experts confirm). Skills plan section 9, phase 3: the bilingual experts'' assessment.'
+  options:
+    - {id: confirm, summary: Confirm each language's final versions as they are, consequence: The translations keep their wording; they stay provisional until the human methodologist's audit and the cognitive interviews}
+    - {id: change, summary: Change some units, consequence: The changed units get a new decision version; the coordinator moves those items back to reviewed and through translation again}
+  evidence: [runs/supervisor-support/store/files/translation-decision-supervisor-support-he@1.json, runs/supervisor-support/store/files/translation-decision-supervisor-support-ru@1.json, runs/supervisor-support/store/files/reconciliation-supervisor-support-he@1.json, runs/supervisor-support/store/files/reconciliation-supervisor-support-ru@1.json, runs/supervisor-support/agent-output/]
+  recommendation: {option: change, by: phase-3 worker session, rationale: 'The open_for_expert lists hold 13 Hebrew and 12 Russian points no agent can settle: anchor spacing and spelling, the not-needed wording, the Russian feminine referent (руководительница or руководитель with a feminine verb), the Hebrew referent ממונה and the verb מפקח, one reconciler-written Hebrew item (i-d6821d8cf612), the terms for well-being, leader consideration and LMX. Deviation: each language was adjudicated by one panel instance (claude-opus-5-5), not by the panel with the cross-cultural panelist as the binding names; the experts'' confirmation covers that too.'}
+  provisional_choice: 'the panel''s versions (translation-decision-*@1), all 26 units per language; every Hebrew and Russian item depends on dq-007, the Russian instruction on dq-008'
+  affects: [supervisor-support items, item-translation, translation-reconciliation]
+  owner: bilingual experts (Hebrew, Russian); owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-022
+  kind: choose
+  question: 'The immediate-supervisor definition ("the one person who assigns and oversees most of your daily work") may not fit teachers, whose daily work is set by the timetable and the principal. Raised by the subject expert in panel round 3 (non-blocking) and by the simulated teacher persona on the Hebrew instruction (flag, return to writer). Keep the generic definition, or add a school-staff variant of the referent rule?'
+  options:
+    - {id: keep, summary: Keep one definition for both settings, consequence: Cognitive interviews with teachers test it; the no-supervisor screening rate is reported by role}
+    - {id: school-variant, summary: A school-staff variant naming the role (coordinator or principal) the teacher answers about, consequence: A new specification version and a panel round; the instruction is retranslated}
+  evidence: [runs/supervisor-support/store/files/spec-supervisor-support@4.json, runs/supervisor-support/agent-output/panel-subject-expert-v3.json, runs/supervisor-support/agent-output/personas-he-teacher.json]
+  recommendation: {option: keep, by: phase-3 worker session, rationale: 'One simulated persona is a filter, not evidence about teachers; the specification already sends the referent to cognitive interviews and records the role. Decide after the interviews.'}
+  provisional_choice: keep
+  affects: [spec-supervisor-support, item-writing, item-translation]
+  owner: human methodologist at audit; owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-023
+  kind: approve
+  question: 'Approve ADR-002 (the driver services/pipeline/run.mjs that runs every ready step from the store and writes orders for agents; rework of returned items; the questions besides the items as question@1 units; translation adjudication by the three panelists combined by code; the E9 interface as the only access to the corpus, with a gate)?'
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: Phase 4 code can be merged with ADR-001 once dq-013 is decided}
+    - {id: revise, summary: Change the design first, consequence: The driver or the new schemas are redone; the supervisor-support run waits on the new choice}
+  evidence: [docs/adr/adr-002-service-driver-rework-panel.md, services/pipeline/service.test.mjs, services/retrieval/contract.test.mjs]
+  recommendation: {option: approve, by: phase-4 worker session, rationale: 'It removes the manual steps the phase-2/3 run needed, keeps agents outside the coordinator, and the gate properties are tested. Open questions in the record: keep on a translated item without a new version; the contract-test ingestion layout; no provisional choice on a split panel.'}
+  affects: [services/pipeline/, services/retrieval/, schemas/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-024
+  kind: choose
+  question: 'Under the dq-007 provisional choice, every Hebrew and Russian supervisor-support item has a male-supervisor and a female-supervisor form, chosen by the supervisor-gender question (ss-q-gender). Which form do respondents see when they answer "Another gender" or "I prefer not to say"? The question writer (writer-q, phase 4) could not choose without inventing a third form: dq-007 rejected both slash forms and a masculine default.'
+  options:
+    - {id: paired, summary: 'For these two answers only, a paired form with both endings (slash or both words)', consequence: 'The translators prepare a third form per unit; a small group reads a form dq-007 rejected for everyone'}
+    - {id: plural, summary: 'For these two answers, plural or impersonal wording of the supervisor', consequence: 'A third form per unit; it reads naturally but its equivalence needs testing'}
+    - {id: respondent-picks, summary: 'Ask which form the respondent prefers to read', consequence: 'One more question; no third form'}
+  evidence: [runs/supervisor-support/agent-output/questions-supervisor-support-v1.json, runs/supervisor-support/store/files/ss-q-gender@1.json]
+  recommendation: {option: respondent-picks, by: phase-4 worker session, rationale: 'It needs no third form and no rejected wording; not checked against Hebrew or Russian survey practice. The question writer also took ss-q-gender to apply to Russian (its supervisor past verbs are gendered); dq-007 names only Hebrew.'}
+  provisional_choice: null
+  affects: [item-translation, bundle-assembly, ss-q-gender]
+  owner: owner, with the bilingual experts
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-025
+  kind: choose
+  question: "ss-appreciation-b3@5 (\"In front of other people, my supervisor mentioned my contribution.\") is still returned after 2 rework rounds (run budget): 'Mentioned my contribution' does not say the contribution was valued: a supervisor can mention it neutrally or critically, and the plain Hebrew and Russian renderings of 'mention' are just as neutral, so the item may not measure appreciation. Fix: use a verb that carries recognition while staying factual (for example 'acknowledged' or 'spoke well of'), keeping the public setting.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-b3@5.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r3-v1@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-b3]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-b3|rework-cap"
+
+- id: dq-026
+  kind: approve
+  question: 'The content reviews of rounds 2 and 3 (review-packet-supervisor-support-r2-v1, -r3-v1) were made while the review packets listed the source item ids in their provenance, and the ids show the writer (ss-...-a2, ...-b3). Both reviewers (opus) say they did not use them. Let these reviews stand, or have the 17 items of those rounds reviewed again blind (the driver now gives reviewers blind views)?'
+  options:
+    - {id: stand, summary: Let them stand, consequence: 'The 12 items accepted there keep their review; the leak is recorded'}
+    - {id: redo, summary: Review the two rounds again blind, consequence: 'A new review of 17 items; the round-2 translation may need to wait for it'}
+  evidence: [runs/supervisor-support/store/files/packet-supervisor-support-r2@1.json, runs/supervisor-support/store/files/packet-supervisor-support-r3@1.json, docs/reviews/phase-4-code-review.md]
+  recommendation: {option: stand, by: phase-4 worker session, rationale: 'One writer per facet letter is visible, not the item text; reviews are provisional until the human audit anyway. Not checked independently.'}
+  provisional_choice: stand
+  affects: [review-packet-supervisor-support-r2-v1, review-packet-supervisor-support-r3-v1]
+  owner: owner; human methodologist at audit
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-027
+  kind: choose
+  question: 'Phase 4 check ("the coordinator carries an item from specification to translated with no manual steps except people''s decisions"): the driver queues every decision a person must make, but no code applies a person''s answer (a split translation choice, a rework-cap or rights answer, a specification outcome), and remarks from the translation stage on questions are shown, not routed (ADR-002, open questions 4 and 5). The second independent review holds that this fails the phase check. Is the phase check met when the main path needs no person, or must applying a person''s answer by code be built in phase 4?'
+  options:
+    - {id: met, summary: The check is met on the main path, consequence: 'Applying people''s answers is a later phase; until then a session applies them by hand, recorded'}
+    - {id: build, summary: Build it in phase 4, consequence: 'A decision-log format the driver reads, person transitions for the expert choice and the caps, and routing of question remarks; phase 4 continues'}
+  evidence: [docs/reviews/phase-4-code-review-2.md, docs/adr/adr-002-service-driver-rework-panel.md]
+  recommendation: {option: build, by: phase-4 worker session, rationale: 'The reviewer is right that dq-025 already needs a hand edit; the design needs the owner''s approval first (a person-side format in decisions/log.yaml).'}
+  provisional_choice: null
+  affects: [services/pipeline/, decisions/log.yaml, ADR-002]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-028
+  kind: choose
+  question: "ss-appreciation-b5@4 (\"My supervisor told me that my contribution was valuable for our work.\") is still returned after 2 rework rounds (run budget): he reconciler: Both translators flagged \"our work\" as ambiguous (the work of the respondent and the supervisor, or of the whole team) and kept the ambiguity in Hebrew; the item writer may want to say which is meant.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-b5@4.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r2@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-b5]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-b5|rework-cap"
+
+- id: dq-029
+  kind: choose
+  question: "The Russian panel (three agents, provisional) agreed on 25 unit(s) of tpacket-supervisor-support-r2 and split on 7 (i-021e7817d52a, i-51d95b8e6459, i-598a36a68d38, i-ddd7447ffbe1, i-a2e4c257d294, i-b1bdda852cbb, i-d162915d56d5). Confirm the agreed versions and choose a version for each split unit; the split units' items and questions wait in reviewed (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log; applying a person's choice to the store is not built yet (ADR-002, open questions)"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r2@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r2]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r2-ru"
+
+- id: dq-030
+  kind: choose
+  question: "The Hebrew panel (three agents, provisional) agreed on 30 unit(s) of tpacket-supervisor-support-r2 and split on 2 (i-d162915d56d5, i-e55f03db9688). Confirm the agreed versions and choose a version for each split unit; the split units' items and questions wait in reviewed (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log; applying a person's choice to the store is not built yet (ADR-002, open questions)"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r2@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r2]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r2-he"
+
+- id: dq-031
+  kind: choose
+  question: "ss-appreciation-a4@5 (\"My supervisor acknowledged my contribution to the work.\") is still returned after 2 rework rounds (run budget): he reconciler: Both translators independently flagged the same ambiguity in 'my contribution to the work': 'the work' can be the shared work of the team or unit, or the respondent's own job. Both kept it open in Hebrew (לעבודה, no possessive) rather than resolving it. The writer should say which is meant; if it is the respondent's own job, 'my contribution to my work' is odd in English too, and if it is the shared work, naming it (for example, the team's or the school's work) would remove the ambiguity in every language. / ru reconciler: Both translators flagged the same ambiguity in \"my contribution to the work\": \"the work\" can be the shared work of the team, unit or school, or the respondent's own job (a: «вклад в общую работу» would fix the first reading; b: «в работу» keeps both). Both kept it open in translation. For the writer: say which reading is meant (for example \"to our work\" or \"to the team's work\", or drop \"to the work\") so the three language versions do not settle it differently. Both also noted that \"acknowledged\" does not say how (aloud, privately or in front of others); a lesser point, since i-566254ab85b2 covers acknowledgement in front of others.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-a4@5.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r3@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-a4]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-a4|rework-cap"
+
+- id: dq-032
+  kind: choose
+  question: "ss-appreciation-a5@7 (\"My supervisor told me that my work was useful.\") is still returned after 2 rework rounds (run budget): he reconciler: Both translators flagged an ambiguity in 'told me that my work was useful' (a: the tense of the reported clause, ongoing 'is useful' versus a finished 'was useful'; b: useful to whom), and they resolved the tense in opposite directions (a present, b past), because Hebrew reported speech does not backshift. The writer should state whether the item is about the respondent's work in general or a particular piece of work, and how it differs from i-a9faeff3070e ('said that something I did was useful'); under the past reading the two items are close in Hebrew.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-a5@7.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r3@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-a5]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-a5|rework-cap"
+
+- id: dq-033
+  kind: choose
+  question: "The Hebrew panel (three agents, provisional) agreed on 1 unit(s) of tpacket-supervisor-support-r3 and split on 1 (i-aaabf87cd08c). Confirm the agreed versions and choose a version for each split unit; the split units' items and questions wait in reviewed (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log; applying a person's choice to the store is not built yet (ADR-002, open questions)"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r3@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r3]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r3-he"
+
+- id: dq-034
+  kind: approve
+  question: "The Russian panel (three agents, provisional) agreed on 2 unit(s) of tpacket-supervisor-support-r3. Confirm the agreed versions (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: confirm, summary: "Confirm the panel's versions", consequence: "The units stay translated and lose nothing; the decision is no longer provisional once logged"}
+    - {id: change, summary: "Change some versions", consequence: "The changed units are retranslated or replaced by the expert's version"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r3@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The agreed units are provisional until the bilingual experts confirm them."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r3]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r3-ru"
+
+- id: dq-035
+  kind: choose
+  question: "The gate's driver tests read the run as of two commits of phase-4-service (492a402 and db56b9b) through git archive, so they do not change as the run moves on (code review 3, minor). A clone without those commits fails the gate: a shallow clone, a squash or rebase merge of phase-4-service followed by deleting the branch, or a tree without Git. How should the gate keep them?"
+  options:
+    - {id: merge-commit, summary: "Merge phase-4-service (and branches cut from it) by merge commits, as PRs 1 to 4 were", consequence: "Nothing changes; the commits stay reachable from main; a shallow clone still fails"}
+    - {id: tag, summary: "Push a tag on each of the two commits", consequence: "Reachable whatever the merge method; two refs on the remote"}
+    - {id: fixture, summary: "Commit the two snapshots as test fixtures", consequence: "No Git needed by the tests; about two copies of the run in the repository"}
+  evidence: [services/pipeline/service.test.mjs, docs/reviews/phase-4-code-review-3.md]
+  recommendation: {option: merge-commit, by: phase-4 worker session, rationale: "It is how the owner has merged so far and costs nothing; a tag is the fallback if a squash merge is wanted."}
+  provisional_choice: null
+  affects: [services/pipeline/service.test.mjs, phase-4-service]
+
+- id: dq-036
+  kind: approve
+  question: 'Approve ADR-003 (the pilot analysis as dependency-free code tested on synthetic data with a known answer; the catalog as a coordinator store of entries with envelopes, versions and lineage; a deterministic bundle assembler with an added interview purpose)?'
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: 'Phase 5 code can be merged after ADR-001 and ADR-002 (dq-013, dq-023)'}
+    - {id: revise, summary: 'Change the design first (for example, run the analysis in R)', consequence: 'The analysis service or the catalog is redone; the phase-5 check is run again'}
+  evidence: [docs/adr/adr-003-analysis-catalog-bundle.md]
+  recommendation: {option: approve, by: phase-5 worker session, rationale: 'Runs in the existing gate with no dependencies, and the recovery test checks the analysis against a known answer. Its estimator (ML on 1-5 scores, listwise deletion) is weaker than WLSMV and FIML for the real pilot; that choice is dq-037.'}
+  affects: [services/analysis/, services/catalog/, services/bundle/, catalog/, schemas/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-037
+  kind: approve
+  question: 'Fix the pilot acceptance criteria and the estimator in the pilot protocol (binding, Decisions and owners: owner, on the panel''s proposal, no provisional). The phase-5 synthetic tests use thresholds of their own (services/analysis/criteria/test-only.json: corrected item-total r >= .30, standardized loading >= .40, omega >= .70, fit guides CFI/TLI >= .95, RMSEA <= .06, SRMR <= .08, invariance step change CFI <= .010 and RMSEA <= .015, item-level freeing p < .001, residual correlation <= .10, at least 200 per language group). They are conventional values taken as assumptions, not checked against a source in this repository, and they are not the protocol''s criteria.'
+  options:
+    - {id: panel-proposes, summary: 'Have the methodologist panel propose criteria and an estimator (ordinal WLSMV, FIML for not-needed answers), then fix them', consequence: 'The analysis code adds what the protocol asks for; the recovery test is rerun with the fixed criteria'}
+    - {id: adopt-test-values, summary: 'Adopt the test thresholds and the ML estimator as the protocol''s', consequence: 'No new code; ordinal answers are treated as continuous and not-needed answers are dropped listwise'}
+  evidence: [services/analysis/criteria/test-only.json, .agents/skills/psychometric-analysis/SKILL.md, docs/adr/adr-003-analysis-catalog-bundle.md]
+  recommendation: {option: panel-proposes, by: phase-5 worker session, rationale: 'The skill gives the proposal to the panel and the decision to the owner; the estimator matters for 5-point answers and the not-needed option.'}
+  provisional_choice: null
+  affects: [psychometric-analysis, services/analysis/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-038
+  kind: approve
+  question: 'Licence of the project''s own items and scales (scale-catalog-keeping: an item carries "its licence (the project''s own)"). No terms are set in the repository; the catalog writes "project''s own; terms not set (dq-038)" on every entry.'
+  options:
+    - {id: proprietary, summary: 'All rights reserved by the owner', consequence: 'Clients use the items under the owner''s contract'}
+    - {id: open, summary: 'An open licence (for example CC BY 4.0 or CC BY-NC 4.0)', consequence: 'Others may reuse the items under its terms'}
+  evidence: [.agents/skills/scale-catalog-keeping/SKILL.md, catalog/store/]
+  recommendation: {option: null, by: phase-5 worker session, rationale: 'A rights question is the owner''s (binding); no recommendation.'}
+  provisional_choice: null
+  affects: [catalog/, scale-catalog-keeping]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-039
+  kind: approve
+  question: 'Consent text and demographic questions for a bundle (bundle-assembly, Order: instructions and consent first; demographic questions the binding allows, at the end). No consent text exists, and the binding allows no demographic question. The phase-5 interview bundle carries a waiting consent block and no demographics.'
+  options:
+    - {id: write, summary: 'The owner supplies or approves a consent text (with the responsible researcher where required, dq-005) and lists the allowed demographics in the binding', consequence: 'The bundle can be completed; demographics follow personal-data-handling, Minimum'}
+    - {id: none, summary: 'No demographics; consent handled outside the questionnaire', consequence: 'The consent block is removed from the bundle specification'}
+  evidence: [.agents/skills/bundle-assembly/SKILL.md, .agents/skills/scale-factory-binding/SKILL.md]
+  recommendation: {option: write, by: phase-5 worker session, rationale: 'Cognitive interviews and the pilot involve real people; consent is not an agent''s text to write.'}
+  provisional_choice: null
+  affects: [bundle-assembly, services/bundle/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-040
+  kind: choose
+  question: 'When are scores comparable across languages after partial invariance? The analysis code calls scores comparable from metric invariance up, partial included, whatever share of parameters was freed (psychometric-analysis, Invariance across languages: "Without at least metric invariance, scores are not compared"). In the role-8 evaluation (pa-005) half the Russian loadings had to be freed; the psychometrician agent set scores_comparable to false against the code. Whether mean comparison needs scalar rather than metric invariance is also open (phase-5 code review, Not checked).'
+  options:
+    - {id: as-is, summary: 'Metric or partial metric is enough; no limit on freed parameters', consequence: 'The code stays; the agent reports a judgement apart'}
+    - {id: limit, summary: 'A limit on freed parameters per facet (for example at most half, with at least two invariant items per facet) in the criteria file', consequence: 'analysis-criteria@1 gains the limit; the code applies it'}
+    - {id: scalar-for-means, summary: 'Means are compared only from (partial) scalar invariance; metric allows correlations only', consequence: 'scores_comparable splits into two flags'}
+  evidence: [services/analysis/analyze.mjs, evals/roles/psychometric-analysis/runs/2026-11-26-fable/pa-005.json, docs/reviews/phase-5-code-review.md]
+  recommendation: {option: null, by: phase-5 worker session, rationale: 'A methods question for the human methodologist and the owner; part of the pilot criteria (dq-037).'}
+  provisional_choice: null
+  affects: [services/analysis/, psychometric-analysis]
+  owner: owner, with the human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-041
+  kind: choose
+  question: 'Where do the role and tenure questions go? bundle-assembly says demographic questions go at the end; the interview bundle asks screening, supervisor gender, role and tenure before the scale, because they route the items (the supervisor-gender versions, dq-007) and screen respondents. Are role and tenure demographics in this sense (phase-5 QA)?'
+  options:
+    - {id: routing-first, summary: 'Screening and routing questions first; role and tenure count as routing', consequence: 'The skill is worded to say so'}
+    - {id: demographics-last, summary: 'Only screening and supervisor gender first; role and tenure at the end', consequence: 'The bundle specification moves them'}
+  evidence: [catalog/bundle-specs/bundle-spec-supervisor-support-interview-1.json, docs/reviews/phase-5-qa.md, .agents/skills/bundle-assembly/SKILL.md]
+  recommendation: {option: null, by: phase-5 worker session, rationale: 'An order rule of the owner''s questionnaire design; either is defensible.'}
+  provisional_choice: null
+  affects: [bundle-assembly, catalog/bundle-specs/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-042
+  kind: choose
+  question: 'Must a pilot or client bundle use published catalog entries? The assembler admits units by their status in the run (interview translated, pilot in_pilot, client verified) and accepts draft catalog entries; publishing an entry is the owner''s (scale-catalog-keeping, Publishing a version). Statuses above the purpose''s are admitted too (a verified item may go to a pilot), which the skill does not state (phase-5 code review and QA).'
+  options:
+    - {id: published-for-pilot-and-client, summary: 'Pilot and client bundles need published entries; interview bundles may use drafts', consequence: 'The assembler refuses draft entries for those purposes; the owner publishes first'}
+    - {id: status-only, summary: 'The unit status is enough; publication follows use', consequence: 'Entries used in a bundle that reaches anyone are published afterwards'}
+  evidence: [services/bundle/assemble.mjs, docs/reviews/phase-5-code-review.md, docs/reviews/phase-5-qa.md]
+  recommendation: {option: published-for-pilot-and-client, by: phase-5 worker session, rationale: 'A version that reaches people is immutable (provenance-versioning); publishing it first makes that the owner''s act.'}
+  provisional_choice: null
+  affects: [services/bundle/, bundle-assembly, scale-catalog-keeping]
   owner: owner
   opened_at: 2026-11-26
   status: waiting

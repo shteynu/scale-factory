@@ -1,0 +1,41 @@
+{
+  "id": "rights-packet-supervisor-support-r4",
+  "version": 1,
+  "schema": "rights-check@1",
+  "produced_by": {
+    "role": "scale-ip-guard",
+    "skill": "scale-ip-guard@draft"
+  },
+  "model": "code: services/pipeline/rights-guard.mjs",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:32:40Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support-r4",
+      "version": 1
+    },
+    "comparison_set": [
+      "copsoq-iii: SSX1, SSX2, SCX1, SCX2, QLX1, QL3, QL4",
+      "spos: slides-1, slides-2, slides-3, slides-4, slides-5, slides-6, slides-7, slides-8, qicwd-example-1, qicwd-example-2, qicwd-example-3, worley-item-30, worley-item-36, holsblat-school-1, holsblat-school-2"
+    ],
+    "coverage": "Similarity (max of content-word and trigram Dice, referent words unified) against 22 published items quoted from the corpus; threshold 0.6, provisional (dq-016). Not covered: hse-ms-it: the Managerial support items (the Indicator Tool itself is not in the corpus); Kottke & Sharafinski (1988) perceived supervisory support measure (not in the corpus; library request); Eisenberger et al. (2002) perceived supervisor support items (registry P6; not in the corpus); spos: the full 36-item form (only the 8 items on the 2010 slides and quoted examples are held); Hebrew and Russian versions of any scale. A score below the threshold is not proof of independence.",
+    "results": [
+      {
+        "item": "i-5cf5eee6a772",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-b6488dc57684",
+        "outcome": "pass"
+      }
+    ],
+    "rights_questions": []
+  }
+}

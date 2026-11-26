@@ -1,0 +1,114 @@
+{
+  "id": "panel-decision-spec-supervisor-support-v1",
+  "version": 1,
+  "schema": "panel-decision@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@spec-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "panel-rating-spec-supervisor-support-v1-psychometrician",
+      "version": 1
+    },
+    {
+      "id": "panel-rating-spec-supervisor-support-v1-subject-expert",
+      "version": 1
+    },
+    {
+      "id": "panel-rating-spec-supervisor-support-v1-cross-cultural",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:11:16Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "id": "panel-rating-spec-supervisor-support-v1-psychometrician",
+        "version": 1
+      },
+      {
+        "id": "panel-rating-spec-supervisor-support-v1-subject-expert",
+        "version": 1
+      },
+      {
+        "id": "panel-rating-spec-supervisor-support-v1-cross-cultural",
+        "version": 1
+      }
+    ],
+    "verdicts": {
+      "psychometrician": "approve_with_changes",
+      "subject-expert": "approve_with_changes",
+      "cross-cultural": "approve_with_changes"
+    },
+    "outcome": "revise",
+    "changes": [
+      "psychometrician: Definition: remove 'when the employee needs it' from the definition, or limit it explicitly to the help-type facets; keep need-conditioning in response_type, where the COPSOQ III quote supports it.",
+      "psychometrician: Definition: state whether the total score is meant as a global perception or as the frequency of received supportive behaviour, and keep the inference flag.",
+      "psychometrician: Informational facet: split or narrow it to one idea (work-related information and guidance), and state a rule that separates performance feedback from appreciation and from the excluded performance management; mark the facet definition as an inference, since no cited passage defines informational support from a supervisor.",
+      "psychometrician: Instrumental facet: drop the HSE 'encouragement, sponsorship and resources' citation or mark it as supporting only that resources are a form of support, not that the supervisor is the source.",
+      "psychometrician: Facets: add a statement that facets are content categories until pilot evidence, that facet scores are not reported before it, and a minimum number of items per facet for the pool (proposed: enough for at least 4 per facet to enter the pilot).",
+      "psychometrician: Boundaries and neighbors: mark as inference the claims 'the absence of abuse is not support' / 'not the low end of support' and 'task-focused leadership is outside the construct'; the quotes show a definition and a weaker relation with POS, not these claims.",
+      "psychometrician: Neighbors: name the neighbour constructs that need a marker measure in the pilot for discriminant evidence (at least POS, and LMX or leader consideration).",
+      "psychometrician: Population: require the instructions to fix one supervisor referent per respondent and to record its type (for schools: principal, coordinator, other), and define handling of respondents with no supervisor or with the current supervisor for less than the time frame.",
+      "psychometrician: Response type: mark the separate 'not needed' option as the analyst's proposal; the cited COPSOQ III passages support need-conditioned wording only.",
+      "psychometrician: Response type: specify that 'not needed' is scored as missing and never as a scale point, set the minimum number of answered items for a facet and for a total score, and require its rate to be reported per item and per language.",
+      "psychometrician: Response type: resolve the format for the appreciation facet (need condition and 'not needed' option do not fit it) and state the resulting format difference as a method confound to be tested in the pilot.",
+      "psychometrician: Response type: fix the number of points and the label of every point, identical for all items.",
+      "psychometrician: Time frame: add the rule for respondents whose supervisor changed, or who joined, within the three months.",
+      "psychometrician: Existing scales: refer to scales by their card ids and take item counts and response formats from the cards.",
+      "subject-expert: Facets, instrumental: mark the HSE quote as not supervisor-specific; remove 'time' from the definition or mark it as inference; rely on the Kossek quote or request a supervisor-specific source.",
+      "subject-expert: Facets, informational: add to the definition or distinct_from that feedback means feedback given to help the employee, not formal appraisal or lesson-observation evaluation, so it does not collide with the performance-management boundary; mark the HSE feedback quote as lacking a named supervisor source.",
+      "subject-expert: Boundaries: add that support from other managers than the immediate supervisor, and formal evaluation or appraisal, are outside the construct.",
+      "subject-expert: Population: define immediate supervisor as the person the respondent reports to directly for daily work, require the respondent to name that role once in the client block, and mention non-teaching school staff and respondents with several supervisors.",
+      "subject-expert: Population or escalations: note that anonymity in small schools and teams affects answers, and that the deployment must secure it.",
+      "subject-expert: Time frame: give a school-specific wording or rule so the window does not fall in school holidays, and a rule for respondents who have been in the post less than the window; state that cognitive interviews with teachers must test the proposal.",
+      "subject-expert: Response type: state that not-needed is scored as missing, not zero, and that its rate per item is reported in the pilot.",
+      "cross-cultural: population: state which language version each respondent receives (English, Hebrew or Russian), and whether Russian-speaking staff in Israel are offered Russian, Hebrew or both.",
+      "cross-cultural: population: cite the Holsblat passage that the SPOS was translated to Hebrew, and state in the same sentence that it is an organisational measure whose Hebrew wording was not found, so it supports only the existence of a Hebrew translation.",
+      "cross-cultural: population: add a note that answers about one's own principal can be identified in small units, and link it to the binding's open minimum group size before any aggregate is reported.",
+      "cross-cultural: facets: keep the facet labels out of all respondent-facing text, and require each facet's translated items to be written from its behaviour definition, not from its label.",
+      "cross-cultural: facets or pilot criteria: add a requirement that measurement invariance across the English, Hebrew and Russian versions is tested in the pilot before any cross-language comparison, citing Burr (2019) for the gap.",
+      "cross-cultural: response_type: require that the not-needed option is worded in each language so that it cannot be read as 'never', and test that wording in the cognitive interviews.",
+      "cross-cultural: response_type: fix the exact five anchor labels in English, Hebrew and Russian in the specification, so that all three language versions share the same anchors.",
+      "cross-cultural: definition: name one agreed Russian term for 'well-being' and one Hebrew term, and record them in the specification so that translators do not choose separately.",
+      "cross-cultural: neighbors: add the Hebrew and Russian equivalents of 'leader consideration' and 'leader-member exchange' to the translator instructions, with the distinction the neighbour section states."
+    ],
+    "open_questions": [
+      {
+        "id": "oq-appreciation",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      },
+      {
+        "id": "oq-response",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      },
+      {
+        "id": "oq-structure",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      }
+    ],
+    "queue_entry": "dq-017"
+  }
+}

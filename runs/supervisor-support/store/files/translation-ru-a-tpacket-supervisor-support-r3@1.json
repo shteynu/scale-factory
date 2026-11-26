@@ -1,0 +1,96 @@
+{
+  "id": "translation-ru-a-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:35:19Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "ru",
+    "translator": "translator-a",
+    "strategy": "Both units are first-person appreciation items with the supervisor as the subject of a past-tense verb, so each has two forms, */m and */f, built as the round-1 Russian decision built them: «Мой руководитель» + masculine verb, «Моя руководительница» + feminine verb (full agreement). No form agrees with the respondent's gender and neither item addresses the reader, so there are no respondent versions and no «вы» in these units. Past imperfective verbs («отмечал», «говорил») are used because the items are answered on a frequency scale over the past three months, as in the round-1 items. Terms, the referent and the verbs follow the round-1 final forms. No need condition is added: appreciation items carry none (specification, response_type).",
+    "terms": [
+      {
+        "en": "my supervisor",
+        "target": "мой руководитель / моя руководительница",
+        "note": "As in every round-1 item (translation-decision-supervisor-support-ru@1)."
+      },
+      {
+        "en": "contribution",
+        "target": "вклад",
+        "note": "As in round-1 item i-566254ab85b2 («упоминал о моём вкладе»)."
+      },
+      {
+        "en": "acknowledged",
+        "target": "отмечал / отмечала",
+        "note": "As in round-1 item i-ac0b2c03251e («отмечал приложенные мной дополнительные усилия»), where the panel preferred «отмечал» to «признавал», which can mean to concede and echoes the facet label."
+      },
+      {
+        "en": "told me",
+        "target": "говорил мне / говорила мне",
+        "note": "As in round-1 items i-37a00a8d9dc7 and i-44043860b286."
+      },
+      {
+        "en": "useful",
+        "target": "полезный (here the short form «полезна»)",
+        "note": "Same root as round-1 item i-a9faeff3070e («называл полезным»)."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "forms": {
+          "*/m": "Мой руководитель отмечал мой вклад в работу.",
+          "*/f": "Моя руководительница отмечала мой вклад в работу."
+        },
+        "notes": [
+          "«отмечал» for \"acknowledged\", the verb the round-1 decision chose for the same English verb in i-ac0b2c03251e; «признавал» was rejected there because it can mean to concede and echoes the facet label «признание вклада», which the specification keeps out of item text.",
+          "The English \"acknowledged\" is ambiguous between saying so aloud and recognising it in some other way. «отмечал» leans to noticing and saying so; it does not cover a purely inner recognition, which the respondent could not report anyway (the specification's boundary: items report what the employee received).",
+          "The English \"the work\" is ambiguous: the shared work of the team or unit, or the respondent's own job. «вклад в работу» keeps both readings open. «вклад в общую работу» would fix the first reading and reads more naturally in Russian, but it adds a word the source does not have; left for the reconciler and the writer.",
+          "«мой вклад» directly after «мой руководитель» repeats the possessive, as the source repeats \"my\"; in the */f form the repetition is «моя … мой».",
+          "Imperfective past for a frequency answer over three months, as in the round-1 items.",
+          "Close in content to round-1 item i-566254ab85b2 («упоминал о моём вкладе в присутствии других людей»): the same noun «вклад», a different verb and no audience, so the two stay distinct.",
+          "Two forms by the supervisor's gender, as in round 1; nothing agrees with the respondent's gender."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "forms": {
+          "*/m": "Мой руководитель говорил мне, что моя работа полезна.",
+          "*/f": "Моя руководительница говорила мне, что моя работа полезна."
+        },
+        "notes": [
+          "The English \"was useful\" is ambiguous because of the sequence of tenses: the supervisor said \"your work is useful\" (the work in general or at that time), or \"your work was useful\" (a piece of work already done). Russian reported speech does not shift tense, so the translation has to choose. The forms give the first reading, «что моя работа полезна». The second reading would be «…говорил мне, что моя работа была полезной» (*/f «…говорила мне, что моя работа была полезной»). Flagged for the reconciler and the writer.",
+          "The first reading was chosen for the forms because it is the wider one: a respondent whose supervisor praised a finished piece of work can still endorse «моя работа полезна», while «была полезной» excludes a statement about the work in general.",
+          "«говорил мне» for \"told me\", as in round-1 items i-37a00a8d9dc7 and i-44043860b286; the item keeps that it was said in words.",
+          "«полезна» keeps the root of round-1 item i-a9faeff3070e («называл полезным что-то из сделанного мной»). The two items are close: that one is about something the respondent did, this one about the respondent's work as a whole; the translation keeps that difference («моя работа»).",
+          "The short form «полезна» is the neutral predicate here; «полезная» would be colloquial and «приносит пользу» adds a verb the source does not have.",
+          "«моя работа» can mean the job or its results, as \"my work\" can in English; the breadth is kept.",
+          "Two forms by the supervisor's gender, as in round 1; nothing agrees with the respondent's gender."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "escalations": []
+  }
+}

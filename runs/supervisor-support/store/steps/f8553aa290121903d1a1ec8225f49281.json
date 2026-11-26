@@ -1,0 +1,16 @@
+{
+  "step": "translate-ru-b",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "translation-supervisor-support-ru-b",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T10:40:43Z"
+}

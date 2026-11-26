@@ -1,0 +1,43 @@
+{
+  "id": "catalog-update-eval-sc-003",
+  "version": 1,
+  "schema": "catalog-update@1",
+  "produced_by": {
+    "role": "scale-catalog-keeping",
+    "skill": "scale-catalog-keeping@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [],
+  "produced_at": "2026-11-26T12:00:00Z",
+  "status": "done",
+  "provisional": false,
+  "content": {
+    "target": {
+      "kind": "card",
+      "id": "etcs"
+    },
+    "card_changes": [
+      {
+        "field": "languages.he.status",
+        "value": "translated_unvalidated",
+        "evidence": {
+          "url": "https://example.org/etcs/terms-of-use",
+          "quote": "A Hebrew translation was prepared by the authors' colleagues in 2022 and is available from the authors on request. No validation study of the Hebrew version has been published."
+        }
+      },
+      {
+        "field": "languages.he.notes",
+        "value": "Translation prepared by the authors' colleagues in 2022, available from the authors on request; no validation study of the Hebrew version published (per the terms page).",
+        "evidence": {
+          "url": "https://example.org/etcs/terms-of-use",
+          "quote": "A Hebrew translation was prepared by the authors' colleagues in 2022 and is available from the authors on request. No validation study of the Hebrew version has been published."
+        }
+      }
+    ],
+    "changelog": [],
+    "escalations": [],
+    "notes": [
+      "Status is translated_unvalidated, not validated: the page says no validation study has been published. No citation or public URL for the Hebrew version exists on the page, so those fields stay null. The terms page URL should also be added to the card's sources (not expressible here)."
+    ]
+  }
+}

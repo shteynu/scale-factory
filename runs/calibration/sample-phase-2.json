@@ -1,0 +1,643 @@
+{
+  "seed": "calibration-1",
+  "drawn_at": "2026-11-26T10:28:10Z",
+  "sizes": {
+    "items": 50,
+    "specs": 2,
+    "proposed_by": "binding, Panel calibration (proposed sizes)"
+  },
+  "population": {
+    "items": 40,
+    "specs": 3
+  },
+  "short": [
+    "40 of 50 items: only that many were rated"
+  ],
+  "items": [
+    {
+      "id": "ss-informational-a3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I had a question about my work, my supervisor gave me a clear answer.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-b2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor told me that my work was valuable.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-a4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor acknowledged what I added to our work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-a1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I needed it, my supervisor helped me with a task.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-a5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I needed it, my supervisor worked with me on a task for a while.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-a1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor noticed the work I did.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-a4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When something blocked my work, my supervisor helped remove it.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-a2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "My supervisor told me about changes that affected my work early enough for me to prepare.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-a5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I needed it, my supervisor told me what to keep doing in my work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-b4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I wanted to improve my work, my supervisor gave me advice I could use.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-b3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When something changed that affected my work, my supervisor told me in time.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-b1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor thanked me for work I did.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-a5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "When I needed it, my supervisor took my work problems seriously.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-a2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor showed that my work was valued.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-b2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I had more work than I could manage, my supervisor reduced my workload.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-a4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I needed it, my supervisor told me how I could do a task better.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-b1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I needed help with a task, my supervisor helped me with it.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-a3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "When I needed it, my supervisor made time to hear my concerns about work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-b4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor acknowledged extra effort I had made.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-b4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When something stopped me from doing my work, my supervisor acted to solve it.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-b2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I was unsure how to do a task, my supervisor explained it to me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-a5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor said that something I did was useful.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-b1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I needed information for my work, my supervisor gave it to me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-b1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "When I had a problem at work, my supervisor listened to me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-b4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "My supervisor paid attention to how my work was affecting me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-b5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor acted on a suggestion I made.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-b2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "When work was hard for me, my supervisor showed concern for me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-a3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor noticed when I made an extra effort.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-b5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I needed more time for a task, my supervisor gave me more time.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-b3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I lacked something I needed for my work, my supervisor got it for me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-a1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "My supervisor listened when I talked about a problem at work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-a4",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "When I had a hard time at work, my supervisor showed concern for me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-b5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "When I wanted to talk about a difficulty at work, my supervisor found time for me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-a3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I needed it, my supervisor gave me what I needed to do my work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-b5",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I needed to know whether I was doing a task correctly, my supervisor told me.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-a2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "My supervisor showed concern for how I was doing at work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-informational-a1",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "informational",
+      "text_en": "When I needed it, my supervisor gave me the information I needed for my work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-emotional-b3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "emotional",
+      "text_en": "My supervisor asked me how I was doing at work.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-appreciation-b3",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "appreciation",
+      "text_en": "My supervisor mentioned my contribution in front of other people.",
+      "response_type": "frequency"
+    },
+    {
+      "id": "ss-instrumental-a2",
+      "construct": "supervisor-support",
+      "spec": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      },
+      "facet": "instrumental",
+      "text_en": "When I had too much to do, my supervisor took a task from me.",
+      "response_type": "frequency"
+    }
+  ],
+  "specs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 2
+    },
+    {
+      "id": "spec-supervisor-support",
+      "version": 3
+    }
+  ],
+  "agent_ratings": {
+    "items": {
+      "ss-informational-a3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-b2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-a4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-a1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-a5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-a1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-a4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-a2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-a5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-b4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-b3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-b1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-a5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-a2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-b2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-a4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-b1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-a3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-b4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-b4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-b2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-a5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-b1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-b1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-b4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-b5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-b2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-a3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-b5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-b3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-a1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-a4": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-b5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-a3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-b5": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-a2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-informational-a1": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-emotional-b3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-appreciation-b3": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      "ss-instrumental-a2": {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      }
+    },
+    "specs": {
+      "spec-supervisor-support@2": {
+        "id": "panel-decision-spec-supervisor-support-v2",
+        "version": 1
+      },
+      "spec-supervisor-support@3": {
+        "id": "panel-decision-spec-supervisor-support-v3",
+        "version": 1
+      }
+    },
+    "note": "Where the agents' ratings are; open only after the person has rated."
+  }
+}

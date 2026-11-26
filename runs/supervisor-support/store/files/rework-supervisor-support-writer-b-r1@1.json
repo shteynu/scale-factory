@@ -1,0 +1,160 @@
+{
+  "id": "rework-supervisor-support-writer-b-r1",
+  "version": 1,
+  "schema": "rework-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b3",
+      "version": 3
+    },
+    {
+      "id": "ss-appreciation-b5",
+      "version": 1
+    },
+    {
+      "id": "ss-emotional-b3",
+      "version": 1
+    },
+    {
+      "id": "ss-emotional-b4",
+      "version": 1
+    },
+    {
+      "id": "ss-instrumental-b2",
+      "version": 3
+    },
+    {
+      "id": "persona-report-supervisor-support-he-newcomer",
+      "version": 1
+    },
+    {
+      "id": "review-packet-supervisor-support",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-supervisor-support-he",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:25:45Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-b",
+    "items": [
+      {
+        "id": "ss-appreciation-b3",
+        "version": 3,
+        "status": "translated",
+        "facet": "appreciation",
+        "text_en": "My supervisor mentioned my contribution in front of other people.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Public mention shows the contribution was noticed and gives the approval and esteem the definition refers to; no need condition.",
+        "remarks": [
+          {
+            "from": "persona",
+            "file": {
+              "id": "persona-report-supervisor-support-he-newcomer",
+              "version": 1
+            },
+            "unit": "i-566254ab85b2",
+            "text": "he persona newcomer (simulated): Simulated newcomer cannot observe what the supervisor says about them to others, and the item has no not-needed option, so no anchor fits a respondent with little history."
+          }
+        ]
+      },
+      {
+        "id": "ss-appreciation-b5",
+        "version": 1,
+        "status": "draft",
+        "facet": "appreciation",
+        "text_en": "My supervisor acted on a suggestion I made.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Using the employee's suggestion is a behavioural sign that the supervisor values the contribution, beyond words of thanks; no need condition.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-5e98779b0186",
+            "text": "Only respondents who made suggestions can answer; appreciation items carry no need condition and no not-needed option (spec response_type), so someone who made none is pushed to 'never'. Acting on a suggestion can also follow from reasons other than valuing the contribution. Recognition that does not depend on the respondent having made a suggestion would fix it."
+          }
+        ]
+      },
+      {
+        "id": "ss-emotional-b3",
+        "version": 1,
+        "status": "draft",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: asking how the employee is doing is an observable expression of concern for the employee; no need condition, by the response_type design.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-d00d0330a6c7",
+            "text": "'How I was doing at work' can be a routine greeting or a check on performance as well as concern for the person, and the same ambiguity carries into Hebrew and Russian. Making clear that the question was about the employee's well-being would fix it."
+          }
+        ]
+      },
+      {
+        "id": "ss-emotional-b4",
+        "version": 1,
+        "status": "draft",
+        "facet": "emotional",
+        "text_en": "My supervisor paid attention to how my work was affecting me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: attention to the effect of work on the person is concern for the employee rather than help or information; no need condition, by the response_type design.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-477f8a58375c",
+            "text": "Attention is an inner state the respondent infers, and 'how my work was affecting me' does not say whether it is the person's well-being or their results. Naming an observable behaviour aimed at the person's well-being would fix it."
+          }
+        ]
+      },
+      {
+        "id": "ss-instrumental-b2",
+        "version": 3,
+        "status": "translated",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I could manage, my supervisor reduced my workload.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Reducing the load is tangible help with the work that is within the supervisor's own reach; the need condition is in the item.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-supervisor-support-he",
+              "version": 1
+            },
+            "unit": "i-4df541bee3c7",
+            "text": "he reconciler: \"more work than I could manage\" is ambiguous between more than I could get done in the time and more than I could cope with. Translator a flagged it and chose the first (להספיק), translator b chose the second (לעמוד בה), so the Hebrew versions diverge in meaning. The writer should state the intended reading."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "rating-ru-psychometrician-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:42:41Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "psychometrician",
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "choice": "proposed",
+        "reason": "Proposed («Мой руководитель отмечал мой вклад в работу.» / «Моя руководительница отмечала мой вклад в работу.»), identical to a and b. It keeps the source at the same breadth: «вклад в работу» leaves open both readings of \"the work\" (shared work or the respondent's own), as the English does, so the Russian item is no easier or harder to endorse than the source. The alternative «вклад в общую работу» adds a word the source lacks and fixes one reading; if the other language versions do not fix the same one, the item would differ in content across languages, a risk for the invariance test the specification requires before any cross-language comparison. Consistent with round 1: «отмечал» as in i-ac0b2c03251e (where «признавал» was rejected), «вклад» as in i-566254ab85b2, imperfective past for a frequency answer, full agreement «моя руководительница» + feminine verb in */f. No need condition and no not-needed option, as the specification sets for appreciation items. No address to the reader (dq-008 not engaged); nothing agrees with the respondent's gender; depends on dq-007 through the supervisor forms. My judgment as an agent panelist, not checked with a native speaker."
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "choice": "proposed",
+        "reason": "Proposed («Мой руководитель говорил мне, что моя работа полезна.» / «Моя руководительница говорила мне, что моя работа полезна.»), identical to a and b. Russian reported speech does not shift tense, so present «полезна» is the regular rendering of \"told me that my work was useful\"; it is also the wider reading, which a respondent praised for one finished piece of work can still endorse. The alternative «была полезной» narrows the item to work already done and can suggest the work is no longer useful, which would lower endorsement relative to the English and shift the item's difficulty. «говорил мне» keeps that the praise was said in words to the respondent, as in round-1 items i-37a00a8d9dc7 and i-44043860b286; «полезна» is no stronger than \"useful\" (b: «ценна», «важна» would be). Round-1 */f strategy kept. No need condition and no not-needed option, as the specification sets for appreciation items. No address to the reader (dq-008 not engaged); nothing agrees with the respondent's gender; depends on dq-007 through the supervisor forms. My judgment as an agent panelist, not checked with a native speaker."
+      }
+    ],
+    "open_for_expert": [
+      "i-190335a44786, \"the work\": confirm that «вклад в работу» reads naturally and keeps both readings (shared work, the respondent's own job); «вклад в общую работу» (the alternative) fixes the shared-work reading. The choice should follow the writer's answer to the reconciler's source feedback, so that English, Hebrew and Russian settle it the same way.",
+      "i-190335a44786, \"acknowledged\": confirm that «отмечал» carries noticing and saying so for Russian speakers in Israel, as already open for i-ac0b2c03251e in round 1, and that the repeated possessive «Мой руководитель … мой вклад» does not sound heavy.",
+      "i-aaabf87cd08c, tense of the reported clause: confirm that «моя работа полезна» does not exclude a respondent whose supervisor praised one finished task, and that it is not read as a stronger or more general claim than \"my work was useful\"; the alternative is «была полезной».",
+      "i-aaabf87cd08c: confirm the short form «полезна» as the neutral predicate (against «полезная», «приносит пользу»).",
+      "Near-repeats within the appreciation facet (measurement point, for the pilot as well as the expert): i-190335a44786 shares the verb «отмечал» with i-ac0b2c03251e and the noun «вклад» with i-566254ab85b2; i-aaabf87cd08c shares the root «полезн-» and the kind of praise with i-a9faeff3070e («называл полезным что-то из сделанного мной»). Confirm that each pair reads as different behaviours in Russian. If respondents read them as the same question, their answers will correlate beyond the common factor (correlated residuals) and inflate reliability; this is my inference, not a computed result. Whether such close items belong in the pool is for the writer and the reviewer, not translation.",
+      "*/f strategy: full agreement «моя руководительница» + feminine verb, as in round 1; the round-1 open point on whether «руководительница» sounds colloquial or diminishing in business settings applies to both units (dq-007)."
+    ]
+  }
+}

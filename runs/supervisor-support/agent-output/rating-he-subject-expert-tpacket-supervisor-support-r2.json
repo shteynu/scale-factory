@@ -1,0 +1,218 @@
+{
+  "id": "rating-he-subject-expert-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:38:32Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "choice": "proposed",
+        "reason": "The plain verb לעשות matches 'doing'; לבצע is a notch more formal than the source."
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "choice": "proposed",
+        "reason": "Direct, plain question, same directness as the English; a and b identical."
+      },
+      {
+        "unit": "i-1169bca27700",
+        "choice": "proposed",
+        "reason": "Hebrew reported speech keeps the present of the original statement; keeps 'valuable to our work' at the same level. The past alternative is also faithful but narrows toward one past contribution."
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "choice": "proposed",
+        "reason": "Keeps the workload-sharing meaning at plain register; a and b identical."
+      },
+      {
+        "unit": "i-2872910d5278",
+        "choice": "proposed",
+        "reason": "הכיר בתרומה האישית keeps acknowledgement of one's own contribution without adding praise."
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "choice": "proposed",
+        "reason": "יחד איתי is the common order; wording-only difference; need condition as in round 1."
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "choice": "proposed",
+        "reason": "Keeps 'my work' (העבודה שלי) so the item is about the respondent's own work, not the workplace in general, as in the other items."
+      },
+      {
+        "unit": "i-8125756890b5",
+        "choice": "proposed",
+        "reason": "a and b identical; הולכים טוב is at the level of the English."
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "choice": "proposed",
+        "reason": "גילה דאגה is the established collocation; the analytic possessive keeps one plain register across items, as suits a school or business form."
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "choice": "proposed",
+        "reason": "נתן לי לדעת keeps the indirectness of 'let me know' (any way of showing it); הודיע narrows to a formal announcement."
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "choice": "proposed",
+        "reason": "הודיע על שינויים is how workplaces speak of advance notice, and matches round 1's advance-notice item; a's word order is round 1's."
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "choice": "proposed",
+        "reason": "a and b identical; מועילה is the round-1 word and 'said' without addressee follows the source."
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "choice": "proposed",
+        "reason": "Neutral wording, nothing agrees with the not-yet-known supervisor gender."
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "choice": "proposed",
+        "reason": "גבר pairs with אישה and fits a question that says מגדר; זכר reads as biological sex. Pair chosen together."
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "choice": "proposed",
+        "reason": "אישה pairs with גבר; נקבה about a person can sound impolite at work."
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "choice": "proposed",
+        "reason": "a and b identical."
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "choice": "proposed",
+        "reason": "Keeps the first-person voice of the English and the items; the plural impersonal reads as someone else answering."
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "choice": "proposed",
+        "reason": "Keeps round 1's instruction wording for the supervisor description and the impersonal address; the tenure clause matches the tenure question and covers the under-three-months case as the English does."
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "choice": "proposed",
+        "reason": "Common survey phrasing; same meaning as the alternative without the repeated root."
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "choice": "proposed",
+        "reason": "Real school titles for principal and deputy, agreeing with the supervisor form; a and b identical."
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "choice": "proposed",
+        "reason": "רכז / רכזת is the actual school title."
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "choice": "proposed",
+        "reason": "מורה does not vary; one form is enough."
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "choice": "alternative",
+        "reason": "For a woman team leader, ראש צוות is the usual workplace form (ראשת צוות is rare), so the alternative fits actual usage; the proposed form marks gender more consistently. Listed for the expert."
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "choice": "proposed",
+        "reason": "בעל העסק names the owner of the respondent's own workplace, which is how employees speak of such a supervisor and what the option means."
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "choice": "proposed",
+        "reason": "One ungendered form, תפקיד אחר (נא לפרט), fits the question and needs no supervisor forms."
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "choice": "proposed",
+        "reason": "Avoids a masculine default before the supervisor's gender is known and describes the supervisor with the same words as the instruction; clear enough for a workplace form."
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "choice": "proposed",
+        "reason": "a and b identical."
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "choice": "proposed",
+        "reason": "a and b identical."
+      },
+      {
+        "unit": "i-d31926100d22",
+        "choice": "proposed",
+        "reason": "Plain register like the English, no visible gender marking in a single-form unit; same wording as the instruction."
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "choice": "proposed",
+        "reason": "a and b identical; digits as in the English."
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "choice": "proposed",
+        "reason": "Usual Hebrew way to state a range, and the line starts with a letter, so direction is stable."
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "choice": "proposed",
+        "reason": "a and b identical; digits as in the English."
+      }
+    ],
+    "open_for_expert": [
+      "i-d162915d56d5: ראשת צוות or ראש צוות for a woman; I chose the alternative (ראש צוות) on usage, the reconciler proposed ראשת for consistent gender marking.",
+      "i-1169bca27700: present (בעלת ערך) or past (הייתה בעלת ערך) in reported speech; whether a native reader hears a difference.",
+      "i-8bfe9fabf3c5: רווחה can suggest welfare services in a school or business; check it reads as well-being, and whether לרווחתי sounds more natural.",
+      "i-b65e9a057ae7: הודיע על שינויים may read as a near-duplicate of the round-1 advance-notice item if both are in the same scale.",
+      "i-51d95b8e6459: לחץ also means pressure; whether אם העבודה שלי מלחיצה אותי would be more idiomatic.",
+      "i-2872910d5278 and i-1169bca27700: source ambiguity (our work, my own contribution) kept in Hebrew; native check of התרומה האישית שלי.",
+      "i-6dd0ec1dde1c: in the female form the clause agrees with האדם then with the supervisor (שהפכה); check it reads naturally, and ממונה עליך פחות משלושה חודשים versus מזה פחות משלושה חודשים.",
+      "i-070560b8ab0d: אעדיף לא לומר versus אעדיף לא לציין.",
+      "i-ddd7447ffbe1 and i-a2e4c257d294: גבר / אישה versus זכר / נקבה in current Israeli survey practice.",
+      "i-e55f03db9688: whether the definite בעל העסק reads naturally next to the indefinite מנהל בכיר.",
+      "i-a91e98c34d9e, i-f344ae6b10de, i-6a07da1f0682: check the rendered right-to-left lines with digits."
+    ]
+  }
+}

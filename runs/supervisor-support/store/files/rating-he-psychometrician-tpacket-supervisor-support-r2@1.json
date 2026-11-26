@@ -1,0 +1,222 @@
+{
+  "id": "rating-he-psychometrician-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:31:04Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "psychometrician",
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "choice": "proposed",
+        "reason": "לעשות matches the plain English \"doing\"; לבצע raises the register without adding meaning, and item difficulty should not differ from the source. The need condition (כשמשהו מנע ממני) and round 1's עזר להסיר את המכשול are kept, so the item still fits the not-needed option. Both supervisor forms differ only in the verb."
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "choice": "proposed",
+        "reason": "a and b are identical and keep the source: one behaviour (the supervisor asked), one object (anything at work troubling me). The present tense in the reported question is the Hebrew equivalent of the English backshift and does not change the time reference. My assumption, not checked with a native reader: the harassment sense of מטריד is unlikely with the subject משהו."
+      },
+      {
+        "unit": "i-1169bca27700",
+        "choice": "proposed",
+        "reason": "The English backshifted \"was valuable\" most plausibly reports \"your contribution is valuable\"; the nominal present keeps that, while הייתה בעלת ערך can be read as a contribution that is over, which narrows the set of occasions a respondent counts on a frequency scale. בעלת ערך keeps the strength of \"valuable\" (not the stronger חשובה). The ambiguity of העבודה שלנו is the source's own and is carried over, not added."
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "choice": "proposed",
+        "reason": "a and b are identical. The condition stays about time (ממה שהיה לי זמן לעשות), not about coping, so the item does not merge with round 1's workload item; לקח על עצמו says the supervisor did part of the work personally, which is the instrumental behaviour the source describes."
+      },
+      {
+        "unit": "i-2872910d5278",
+        "choice": "proposed",
+        "reason": "a and b are identical, with the round-1 verb הכיר ב. האישית is the only wording offered for \"own\" and does not drop the source; the two translators read it differently (leaning to mine-as-distinct-from-the-team's, or keeping both readings), which is a point for a native speaker and for the item writer, not a reason to reject the only version. Inference: if האישית narrows the item, endorsement in Hebrew would be lower than in English, which the invariance test would have to catch."
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "choice": "proposed",
+        "reason": "The two versions differ only in word order; יחד איתי is the reconciler's more common order and the meaning is the same. The need condition is the round-1 wording כשנזקקתי לכך, which keeps the conditioned items uniform."
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "choice": "proposed",
+        "reason": "העבודה שלי keeps the source's \"my work\" and the wording of the other items; bare העבודה could be read as the workplace in general, which would widen the item's content beyond the respondent's own work. גורמת לי לחץ avoids the double ל-. לחץ is shared by both translators; its extra sense of pressure is recorded for the expert."
+      },
+      {
+        "unit": "i-8125756890b5",
+        "choice": "proposed",
+        "reason": "a and b are identical. הולכים טוב is at the level of \"going well\" and in line with round 1's איך הולך לי בעבודה; the item stays help-giving feedback (which parts are going well), not evaluation, as the specification's informational facet requires."
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "choice": "proposed",
+        "reason": "The analytic possessive לרווחה שלי matches every other item (העבודה שלי, התרומה שלי), so this item does not stand out in register, which could otherwise add method variance to a single item. גילה דאגה is described by the reconciler and translator a as the established collocation; I rely on that and list it for the expert. רווחה is the same term in both versions and is the single term for well-being the specification asks for."
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "choice": "proposed",
+        "reason": "נתן לי לדעת keeps \"let me know\" open to signs other than an explicit statement; הודיע לי narrows it to a formal announcement, which would lower how often respondents can truthfully endorse the item and change its difficulty against the English. The pronoun and participle agree with the supervisor in each form, as dq-007's provisional choice requires."
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "choice": "proposed",
+        "reason": "The meaning is the same with either verb; הודיע לי על כך reads naturally for advance notice, while אמר לי על כך needs an added object to stand and reads less like plain Hebrew, and a harder-to-read stem is a measurement cost. מספיק מוקדם is the round-1 order. The price is that the wording comes close to round 1's i-80298ecd0c83; that closeness is mainly in the content and would remain with אמר, so it is raised for the expert and the pilot rather than decided by the verb."
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "choice": "proposed",
+        "reason": "a and b are identical: מועילה is the round-1 word, \"said\" stays without an addressee as in the English, and the past tense fits work on a task that was done. The bare על משימה mirrors the source's indefinite \"a task\"; smoothing it would add a word the source does not have, so it is left for the item writer (source feedback)."
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "choice": "proposed",
+        "reason": "a and b are identical. Nothing in the question agrees with the supervisor or with the respondent in unpointed writing, which is what a unit shown before the supervisor form is known needs; the answer routes the item forms, so a neutral stem matters."
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "choice": "proposed",
+        "reason": "The question asks about gender (מגדר) and the third option is מגדר אחר, so גבר is the consistent category label; זכר reads as biological sex beside a gender question. Chosen as a pair with אישה in i-a2e4c257d294; respondents would route the same way with either pair."
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "choice": "proposed",
+        "reason": "Pairs with גבר (i-ddd7447ffbe1); the two options must come from the same version. Translator a notes that נקבה about a person can sound impolite; an option that puts respondents off raises the risk of the no-say answer, which has no item form yet (dq-024)."
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "choice": "proposed",
+        "reason": "a and b are identical and repeat the question's own word מגדר."
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "choice": "proposed",
+        "reason": "אעדיף לא לומר keeps the first-person voice of the English and of the items and has no respondent-gendered form, as dq-007's provisional choice needs; the impersonal plural מעדיפים שלא לציין changes the voice of an answer the respondent gives about themselves. The meaning is the same in both."
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "choice": "proposed",
+        "reason": "The first two sentences are the round-1 final instruction word for word, so the referent definition, the three-month window and the frequency question are the same for items of both rounds; b's שמקצה לך would define the referent in different words from round 1. The condition clause אם האדם הזה ממונה עליך matches the proposed tenure question, and מאז שהפך / שהפכה לממונה שלך avoids the alternative's double ש (שמאז שנעשה). Respondent address stays impersonal and the supervisor has two forms."
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "choice": "proposed",
+        "reason": "Same meaning in both; the proposed wording avoids the repeated root (תיאורים ... מתאר) and nothing in it agrees with the supervisor or the respondent."
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "choice": "proposed",
+        "reason": "a and b are identical and the role nouns follow the supervisor form chosen at the gender question. The gender that סגן מנהל / סגנית מנהלת gives to the principal being deputized for is a point for a native speaker; it does not change which respondents pick this option."
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "choice": "proposed",
+        "reason": "a and b are identical; רכז / רכזת is the school title both translators name."
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "choice": "proposed",
+        "reason": "The displayed text מורה is the same in every version; a single form is enough because the word does not vary, and it needs nothing from the undecided dq-024."
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "choice": "proposed",
+        "reason": "The female form marks the feminine throughout (מנהלת או ראשת צוות), consistent with מנהלת, רכזת and סגנית in the other options and with dq-007's rejection of a masculine default. The option is a recorded classification, not a scored item, and both forms name the same role, so the choice does not affect scores."
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "choice": "proposed",
+        "reason": "The definite בעל העסק / בעלת העסק points to the owner of the business where the respondent works, which is what the role option records; indefinite בעל עסק can be read as anyone who owns some business. The senior-executive half is the same in both."
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "choice": "proposed",
+        "reason": "תפקיד אחר (נא לפרט) has one form that agrees with the noun תפקיד, not with the supervisor, so it also works for respondents whose gender answer was Another gender or I prefer not to say, for whom no supervisor form is decided (dq-024). The added תפקיד repeats the question's own word and adds no meaning."
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "choice": "proposed",
+        "reason": "The screening answer decides who is scored, so it must describe the same person as the instruction: the proposed version repeats the round-1 instruction's definition word for word (שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה), while b's שמקצה לך differs from it. מי שממונה עליך ישירות is spelled the same for a male and a female supervisor; b's ממונה ישיר is the masculine default that dq-007's provisional choice rejected, and a respondent with a female supervisor should not be nudged toward \"no\"."
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "choice": "proposed",
+        "reason": "a and b are identical."
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "choice": "proposed",
+        "reason": "a and b are identical."
+      },
+      {
+        "unit": "i-d31926100d22",
+        "choice": "proposed",
+        "reason": "Plain register like the English, the same wording as the instruction's condition clause (האדם הזה ממונה עליך), and no visibly masculine verb in a single-form unit (b's משמש). The answer sets the under-four-weeks flag, so the question and the instruction should name the state in the same words."
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "choice": "proposed",
+        "reason": "a and b are identical; the boundary (less than 4 weeks) and the digits are as in the English, which the under-four-weeks flag depends on."
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "choice": "proposed",
+        "reason": "Same range in both versions; בין 4 שבועות ל-3 חודשים is the reconciler's usual Hebrew range form and starts the line with a Hebrew letter. The three options keep the English boundaries, which as I read them do not overlap (less than 4 weeks / 4 weeks to 3 months / more than 3 months); exactly 3 months falls in this option in both languages."
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "choice": "proposed",
+        "reason": "a and b are identical; the boundary matches the instruction's three-month window."
+      }
+    ],
+    "open_for_expert": [
+      "Status: every choice here is one agent panelist's provisional choice, made from the written versions and the translators' and reconciler's notes; nothing was read aloud by a native speaker or pretested, and no statement about naturalness in my reasons is verified.",
+      "Gender strategy (dq-007, open with the owner): all items, the instruction and four role options have */m and */f supervisor forms; confirm they read naturally and that single-form units (the screening, gender, role and tenure questions, מורה, תפקיד אחר) show nothing gendered. The item form for the answers Another gender and I prefer not to say is undecided (dq-024).",
+      "i-1169bca27700: present בעלת ערך or past הייתה בעלת ערך: does a native reader hear a general statement versus one about a specific past contribution, and would that change how often they answer? העבודה שלנו is as open as \"our work\" (source feedback).",
+      "i-2872910d5278: does התרומה האישית שלי read as mere emphasis or as mine-as-distinct-from-the-team's, against plain התרומה שלי? The translators disagree; a narrower Hebrew reading would make the item harder to endorse than the English.",
+      "i-51d95b8e6459: לחץ also means pressure (for example time pressure), broader than stress; does that change the answer? Is אם העבודה שלי מלחיצה אותי (offered by neither translator) more natural?",
+      "i-8bfe9fabf3c5: confirm רווחה as the single Hebrew term for well-being (it can suggest welfare services), גילה דאגה as the collocation, and לרווחה שלי against לרווחתי.",
+      "i-a60a2e8ddb71: does נתן לי לדעת sound natural or literary? Does מעריך read as appreciates and not as evaluates (formal evaluation is outside the construct)? For the cognitive interviews as well.",
+      "i-021e7817d52a: confirm that מטריד is not read in the sense of harassment with the subject משהו.",
+      "i-b65e9a057ae7: the proposed wording is close to round 1's i-80298ecd0c83 (הודיע לי מספיק מוקדם על שינויים ... כדי שאוכל להתכונן). I did not see whether both items are in the same scale; if they are, two near-identical items would share variance beyond the construct (local dependence) and should not both be kept. Also: should \"told\" map to אמר in every item or to הודיע here?",
+      "i-f1cf847050cd: העבודה שלי על משימה reads bare; whether על משימה מסוימת is needed is for the item writer (source feedback), since it adds a word to the source.",
+      "i-ddd7447ffbe1 and i-a2e4c257d294: גבר / אישה or זכר / נקבה in current Israeli survey practice for a gender question; neither translator checked practice. i-070560b8ab0d: אעדיף לא לומר, or אעדיף לא לציין.",
+      "i-6dd0ec1dde1c: in the female form the clause agrees first with האדם (masculine) and then with the supervisor (שהפכה); does that read naturally? Is ממונה עליך פחות משלושה חודשים natural, or מזה פחות משלושה חודשים? The round-1 questions on מטיל עליך and מפקח על remain open.",
+      "i-620af6e7fb45: is מי שממונה עליך ישירות clear to a reader who has not yet seen the noun הממונה הישיר/ה? An unclear screening question misclassifies who is scored.",
+      "Role options: סגנית מנהלת or סגנית מנהל (i-e9aa7aa23128); ראשת צוות or ראש צוות for a woman (i-d162915d56d5); whether definite בעל העסק reads naturally beside indefinite מנהל בכיר (i-e55f03db9688); מנהל serves both the principal and the manager option, told apart only by בית ספר.",
+      "Tenure options (i-a91e98c34d9e, i-f344ae6b10de, i-6a07da1f0682): check the rendered lines, digits after a hyphen and two numbers in a right-to-left line."
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "pipeline": "question",
+  "step": "write-questions",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 4
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/questions-supervisor-support-v1.json",
+  "model": "claude-sonnet-5-5",
+  "role": "writer-q"
+}

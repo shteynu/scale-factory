@@ -1,0 +1,1 @@
+{ "model": "code: services/pipeline/rights-guard.mjs (threshold 0.6, dq-016)", "skill_version": "scale-ip-guard@draft", "runs_per_case": 1, "note": "Deterministic code; one run is the result." }

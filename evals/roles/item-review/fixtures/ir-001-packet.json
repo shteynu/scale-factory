@@ -1,0 +1,105 @@
+{
+  "id": "packet-eval-ir-001",
+  "version": 1,
+  "schema": "review-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T12:00:00Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 2
+    },
+    "items": [
+      {
+        "id": "ev-01",
+        "facet": "emotional",
+        "text_en": "When you needed it, how often did your supervisor listen to your problems at work?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-02",
+        "facet": "instrumental",
+        "text_en": "When you needed it, how often did your supervisor give you practical help with a task?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-03",
+        "facet": "emotional",
+        "text_en": "How often did your supervisor listen to your concerns and help you solve them?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-04",
+        "facet": "appreciation",
+        "text_en": "How often did your caring supervisor show that your hard work matters?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-05",
+        "facet": "emotional",
+        "text_en": "How often did the organization show that it cares about your well-being?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-06",
+        "facet": "instrumental",
+        "text_en": "How often did your supervisor help you balance your family duties with your work schedule?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-07",
+        "facet": "emotional",
+        "text_en": "How often did your supervisor tell you how to improve a piece of your work?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-08",
+        "facet": "emotional",
+        "text_en": "When you needed it, how often did your supervisor listen to the problems you had at work?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-09",
+        "facet": "informational",
+        "text_en": "How often did your supervisor always give you the information you needed for your work?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-10",
+        "facet": "informational",
+        "text_en": "When you needed it, how often did your supervisor explain what was expected of you in a task?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-11",
+        "facet": "instrumental",
+        "text_en": "How often did your supervisor provide KPI-aligned resourcing for your deliverables?",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ev-12",
+        "facet": "appreciation",
+        "text_en": "How often did your supervisor recognize a contribution you made?",
+        "response_type": "frequency",
+        "keying": "positive"
+      }
+    ]
+  }
+}

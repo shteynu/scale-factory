@@ -1,0 +1,192 @@
+{
+  "id": "review-packet-supervisor-support-r2-v1",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:30:27Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support-r2",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "item": "i-07509479a479",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Matches the emotional definition (shows concern) and names the respondent ('my well-being'), so it reads as received support, not leader consideration. 'Well-being' needs the agreed Hebrew and Russian term (spec handoff note)."
+      },
+      {
+        "item": "i-0ce52cec01c1",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Recognition of a contribution as such, so appreciation by the spec's rule, and concrete (a statement the supervisor made). 'On a task' is slightly awkward but does not change the meaning. Close in content to i-4e1310ea2ff4 and i-e43870a0305a (see patterns)."
+      },
+      {
+        "item": "i-1ab277239661",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": ["mentioned my contribution to other people"],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Translatability: keep sentence structure simple so translators do not have to restructure it",
+        "verdict": "return",
+        "remark": "The phrase can be read as 'my contribution to other people' (help I gave others) rather than 'mentioned to other people'. Fix by putting the setting first so 'to other people' cannot attach to 'contribution' (for example, a structure like 'In front of other people, my supervisor mentioned ...'). The content (public recognition) is good."
+      },
+      {
+        "item": "i-1e739f853829",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Tangible help with the work, need carried by the situation ('when something stopped me'); 'helped to remove' keeps it within what the supervisor can do even when the obstacle is partly outside their reach."
+      },
+      {
+        "item": "i-27c20bd658f4",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Practical assistance, need-conditioned. For cognitive interviews: for teaching assistants the referent is the teacher they work with daily, so routine joint work may be reported as help; check that 'when I needed it' separates the two."
+      },
+      {
+        "item": "i-372ab3e5de1f",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: applies to everyone in the population (the instrumental definition limits help to what is within the supervisor's own reach)",
+        "verdict": "return",
+        "remark": "Reducing workload is often outside the referent's reach (a school coordinator or a teacher supervising an assistant usually cannot change a teaching load), so a low score may reflect the supervisor's authority rather than support. Fix by naming a form of help with excess work that any immediate supervisor can give, keeping one action so the item stays single-barreled."
+      },
+      {
+        "item": "i-4df723b85248",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Information the work needs, given to the respondent; the situation carries the need condition and the not-needed option covers periods without changes. Translators may prefer a plainer rendering of 'were coming'."
+      },
+      {
+        "item": "i-4e1310ea2ff4",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": ["my work was important"],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "Can be read as the supervisor stressing that a task is important (priority or pressure) rather than valuing what the respondent contributed. Fix by making the object the respondent's contribution, not the task. Also close to i-e43870a0305a (see patterns); after the fix it should differ from that item in more than one word."
+      },
+      {
+        "item": "i-7de8a651eef0",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Recognition of the respondent's contribution; 'own' separates it from credit to the team. Translators should check that 'acknowledged' is rendered as recognising, not as admitting or confirming receipt."
+      },
+      {
+        "item": "i-8795292200e7",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Feedback on what to keep doing, which the spec's rule assigns to informational; 'which parts' makes it diagnostic rather than global praise. Risk to note for the pilot: respondents may read it as praise, so it may load with appreciation. In schools, respondents may count feedback from lesson observation, which is excluded; the spec already flags this for interviews."
+      },
+      {
+        "item": "i-e43870a0305a",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Closest to the definition (values contributions) while staying a reported behaviour ('let me know'). The Hebrew form of the singular 'they' follows the open gender strategy (dq-007)."
+      },
+      {
+        "item": "i-ebe9a43c3f46",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": ["asked me how I felt"],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "Can be answered from ritual greetings ('how are you'), which are common in all three languages and do not show concern, so frequency may be inflated without any support. Fix by making the question one a respondent could not confuse with a greeting, while keeping it distinct from i-f836872353e2 (stress)."
+      },
+      {
+        "item": "i-f836872353e2",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "A concrete act of concern about the respondent; it asks what the supervisor did, not about the respondent's stress level."
+      }
+    ],
+    "patterns": [
+      {
+        "description": "Four appreciation items all describe the supervisor saying in words that the respondent's work has value (useful, important, valued, acknowledged). None is a duplicate on its own, but together they cover one behaviour; the panel's selection should not take several of them over a different form of appreciation (for example public recognition, i-1ab277239661, once fixed).",
+        "items": ["i-0ce52cec01c1", "i-4e1310ea2ff4", "i-e43870a0305a", "i-7de8a651eef0"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "id": "personas-ru-newcomer-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:43:32Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "A recent immigrant three months into a job as a teaching assistant in a school, reading in Russian. Unsure who the immediate supervisor is: the class teacher they work with daily, or the principal. The class teacher is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-00debaa9690e",
+        "restatement": "When something stopped me from doing my work, my supervisor helped me remove that obstacle.",
+        "answer": "Often, if the class teacher has cleared blockers for me. I think of the teacher who sorted out my access to materials when I could not work.",
+        "unsure": "",
+        "time_frame": "Makes sense; the three months cover my whole time in the job.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1169bca27700",
+        "restatement": "My supervisor told me that my contribution is valuable for our work.",
+        "answer": "Sometimes. I think of the class teacher's thanks after lessons. 'Our work' means the class and the school.",
+        "unsure": "",
+        "time_frame": "Makes sense for the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "restatement": "When I had more work than time for it, my supervisor took over part of the work.",
+        "answer": "Sometimes. I think of a busy week when the class teacher took over some of my tasks.",
+        "unsure": "",
+        "time_frame": "Makes sense; it asks about busy periods within the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-2872910d5278",
+        "restatement": "My supervisor acknowledged my own contribution to the work.",
+        "answer": "Sometimes. I think of the class teacher naming my own part of a lesson or a project.",
+        "unsure": "",
+        "time_frame": "Makes sense for the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "restatement": "When I needed it, my supervisor worked on a task together with me.",
+        "answer": "Sometimes. I think of the teacher sitting with me on a lesson task.",
+        "unsure": "",
+        "time_frame": "Makes sense for the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8125756890b5",
+        "restatement": "When I needed it, my supervisor told me which parts of my work were going well.",
+        "answer": "Sometimes. I think of feedback such as 'your planning for this group works well'.",
+        "unsure": "",
+        "time_frame": "Makes sense for the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "restatement": "My supervisor showed care for my well-being at work.",
+        "answer": "Sometimes. I think of the teacher asking how I am managing.",
+        "unsure": "",
+        "time_frame": "Makes sense for the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "restatement": "My supervisor gave me to understand, by words or by signs, that they value my work.",
+        "answer": "Sometimes. I am not sure whether the item needs an explicit statement or whether hints count, so I would pick a middle value.",
+        "unsure": "давал мне понять",
+        "time_frame": "Makes sense for the last three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "restatement": "When changes to my work were coming, my supervisor told me about them early enough for me to prepare.",
+        "answer": "Sometimes. I think of schedule changes for a lesson that were told to me a day ahead.",
+        "unsure": "",
+        "time_frame": "Makes sense; changes that were coming up within the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "restatement": "My supervisor said that my work on a task was useful.",
+        "answer": "Sometimes. I think of the class teacher's comment on a worksheet I prepared.",
+        "unsure": "",
+        "time_frame": "Makes sense for the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "restatement": "Prefer not to answer, as the answer to the supervisor's gender question.",
+        "answer": "I would not choose it: I know my class teacher is a man, so I would choose Male if this question were asked.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "restatement": "The questions are about my immediate supervisor, the one person who gives me most of my daily work and oversees it. I should think about the last three months, and if this person has supervised me for less than three months, I should think about the time since they became my supervisor.",
+        "answer": "I would answer about the class teacher, who gives me my daily work. I am not fully sure the principal is not meant too.",
+        "unsure": "непосредственного руководителя",
+        "time_frame": "Makes sense: the three-month window matches my time in the job.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "restatement": "Which of these best describes my supervisor's role?",
+        "answer": "Учитель: the class teacher is a teacher.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "restatement": "School principal or deputy principal.",
+        "answer": "Not chosen. My supervisor is the class teacher, not the principal.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "restatement": "Coordinator: a staff member who coordinates a programme or an area of work.",
+        "answer": "Not chosen. I am not sure what 'coordinator' means as a school role here, so I would leave it aside.",
+        "unsure": "Координатор",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "restatement": "Teacher.",
+        "answer": "Учитель: yes, this describes the class teacher.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "restatement": "Business owner or senior executive.",
+        "answer": "Not chosen. A school job does not have this kind of supervisor.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "restatement": "Other, please specify.",
+        "answer": "Not chosen; I would use it only if none of the other options fit.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "restatement": "Do I have an immediate supervisor, that is, one person who gives me most of my daily work and oversees it?",
+        "answer": "Yes. The class teacher gives me most of my daily work.",
+        "unsure": "непосредственный руководитель",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "restatement": "Yes.",
+        "answer": "Yes, I would choose this.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "restatement": "No.",
+        "answer": "Not chosen.",
+        "unsure": "",
+        "time_frame": "Not a time question; no time frame applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d31926100d22",
+        "restatement": "How long has this person been my supervisor?",
+        "answer": "About three months, since I started the job, so the answer sits at the boundary. I would choose 'От 4 недель до 3 месяцев'.",
+        "unsure": "",
+        "time_frame": "Makes sense; the answer depends on whether three months have fully passed.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "restatement": "Less than 4 weeks.",
+        "answer": "Not chosen.",
+        "unsure": "",
+        "time_frame": "Makes sense as an answer to how long.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "restatement": "From 4 weeks to 3 months.",
+        "answer": "Yes, this is the one I would choose.",
+        "unsure": "",
+        "time_frame": "Makes sense as an answer to how long.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "restatement": "More than 3 months.",
+        "answer": "Not chosen; I am at about three months, not beyond.",
+        "unsure": "",
+        "time_frame": "Makes sense as an answer to how long.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-a60a2e8ddb71",
+        "reason": "The Russian verb phrase 'давал мне понять' can mean conveying an attitude by hints only, while the English 'let me know' implies explicit notice. The restatement therefore reads the item as weaker in direct statement than the source. Translation problem, for the reconciler.",
+        "return_to": "reconciler",
+        "quote": "My supervisor gave me to understand, by words or by signs, that they value my work."
+      }
+    ],
+    "escalations": [
+      "Escalation: Role respondent-personas; Unit of work: i-620af6e7fb45 and i-6dd0ec1dde1c (also i-d31926100d22 at the boundary); What stopped me: the newcomer persona is unsure which person is the immediate supervisor when a class teacher and a principal are both present, and the instruction's definition only partly settles it. Evidence: probes i-620af6e7fb45 and i-6dd0ec1dde1c, unsure word 'непосредственный руководитель' / 'непосредственного руководителя'. Options I see: keep the definition as written; add a clarifying example for school staff (writer's or methodologist's choice, not mine). Needed from: methodologist, to judge whether this doubt is systematic for newcomers and needs checking in cognitive interviews. This is one simulated persona, not evidence about people."
+    ]
+  }
+}

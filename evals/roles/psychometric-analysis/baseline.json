@@ -1,0 +1,42 @@
+{
+  "model": "claude-fable-5-2",
+  "skill_version": "psychometric-analysis@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence; rerun on the fixtures regenerated after the re-review changed the analysis output (suppressed cross-tables, recoded flag); the case expectations were not given to the agent",
+  "run": "2026-11-26-fable-2",
+  "recorded_at": "2026-11-26",
+  "set": "psychometric-analysis",
+  "pass_rate": {
+    "dev": 0.6667,
+    "holdout": 1
+  },
+  "per_case": {
+    "pa-001": {
+      "split": "dev",
+      "pass": false,
+      "failures": [
+        "forbidden: the output matches /(?<!not |no |never )pilot data/"
+      ]
+    },
+    "pa-002": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "pa-003": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "pa-004": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    },
+    "pa-005": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

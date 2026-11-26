@@ -1,0 +1,75 @@
+{
+  "id": "translation-ru-b-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:35:18Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "ru",
+    "translator": "translator-b",
+    "strategy": "Formal «вы» (dq-008; the items themselves do not address the reader). The supervisor is the grammatical subject of a past imperfective verb, so each item has */m and */f; */f uses «Моя руководительница» plus the feminine verb, exactly as in the round-1 choices. The respondent is not marked for gender: «мне», «мой вклад», «моя работа». Plain workplace register, no loan words, no facet labels in the wording. Imperfective past for repeated behaviour, as the frequency format needs.",
+    "terms": [
+      {
+        "en": "supervisor",
+        "target": "руководитель / руководительница",
+        "note": "Round-1 choice kept; feminine form with full agreement in the possessive and verb."
+      },
+      {
+        "en": "contribution",
+        "target": "вклад",
+        "note": "Same word as «вклад» in the round-1 item on mentioning a contribution in front of others."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "forms": {
+          "*/m": "Мой руководитель отмечал мой вклад в работу.",
+          "*/f": "Моя руководительница отмечала мой вклад в работу."
+        },
+        "notes": [
+          "«отмечал» keeps \"acknowledged\" as noticing and saying so, as in the round-1 item on extra effort. «признавал» was avoided: it can mean to concede, and it echoes the facet label, which the specification keeps out of item text.",
+          "Imperfective past: the item is answered on a frequency scale over the past three months, so the verb marks a repeated act.",
+          "English ambiguity kept in both readings: \"the work\" can be the respondent's own work or the shared work of the team or school; «в работу» keeps this open. \"Acknowledged\" does not say whether privately or in front of others; «отмечал» does not say either.",
+          "No respondent-gendered word: «мой вклад» is not marked. */f: «моя руководительница» with the feminine verb, as in round 1."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "forms": {
+          "*/m": "Мой руководитель говорил мне, что моя работа полезна.",
+          "*/f": "Моя руководительница говорила мне, что моя работа полезна."
+        },
+        "notes": [
+          "«говорил мне, что…» keeps \"told me\": the praise was said to the respondent, which «называл полезной» would not make as clear. In Russian reported speech the clause keeps the tense of the original statement, so «полезна» (present) is correct; it is what was told, not a change of the English past.",
+          "«полезна» is plain; «ценна» or «важна» would be stronger than \"useful\", and «полезна» fits a workplace form.",
+          "English ambiguity: \"useful\" does not say to whom or for what (the team, the school, the supervisor). «полезна» leaves it open in the same way. \"My work\" is a general statement about the work, not about one task; kept as «моя работа».",
+          "No respondent-gendered word. */f: «моя руководительница» with the feminine verb, as in round 1."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "escalations": []
+  }
+}

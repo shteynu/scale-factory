@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "review-packet@1",
+  "title": "Blinded review packet",
+  "description": "Written by the coordinator for item-review and scale-ip-guard: the writers' pools mixed in a fixed order, writer identity and rationale removed (item-review, Blind review).",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "properties": {
+        "schema": { "const": "review-packet@1" },
+        "status": { "const": "ready" },
+        "content": {
+          "type": "object",
+          "required": ["construct_spec", "items"],
+          "additionalProperties": false,
+          "properties": {
+            "construct_spec": { "$ref": "envelope@1#/$defs/ref" },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "facet", "text_en", "response_type", "keying"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "$ref": "envelope@1#/$defs/id" },
+                  "facet": { "$ref": "envelope@1#/$defs/id" },
+                  "text_en": { "type": "string", "minLength": 1 },
+                  "response_type": { "enum": ["frequency", "agreement", "intensity"] },
+                  "keying": { "enum": ["positive", "reverse"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

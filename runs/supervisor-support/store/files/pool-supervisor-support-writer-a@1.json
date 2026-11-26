@@ -1,0 +1,189 @@
+{
+  "id": "pool-supervisor-support-writer-a",
+  "version": 1,
+  "schema": "item-pool@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-26T10:21:36Z",
+  "status": "draft",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-a",
+    "target_per_facet": 3,
+    "items": [
+      {
+        "id": "ss-emotional-a1",
+        "facet": "emotional",
+        "text_en": "My supervisor listened when I talked about a problem at work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: no need condition, so the pilot can separate the format effect; covers listening to the employee's problems at work."
+      },
+      {
+        "id": "ss-emotional-a2",
+        "facet": "emotional",
+        "text_en": "My supervisor showed concern for how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: no need condition (format-effect design); covers the supervisor showing concern for the employee."
+      },
+      {
+        "id": "ss-emotional-a3",
+        "facet": "emotional",
+        "text_en": "When I needed it, my supervisor made time to hear my concerns about work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried in the item; covers listening to the employee's problems at work."
+      },
+      {
+        "id": "ss-emotional-a4",
+        "facet": "emotional",
+        "text_en": "When I had a hard time at work, my supervisor showed concern for me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried in the item (hard time as the occasion); covers the supervisor's concern for the employee."
+      },
+      {
+        "id": "ss-emotional-a5",
+        "facet": "emotional",
+        "text_en": "When I needed it, my supervisor took my work problems seriously.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried in the item; covers concern for and attention to the employee's work problems."
+      },
+      {
+        "id": "ss-instrumental-a1",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor helped me with a task.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried in the item; covers practical assistance with a task."
+      },
+      {
+        "id": "ss-instrumental-a2",
+        "facet": "instrumental",
+        "text_en": "When I had too much to do, my supervisor took a task from me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried by the occasion in the item; covers tangible relief of workload within the supervisor's reach."
+      },
+      {
+        "id": "ss-instrumental-a3",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor gave me what I needed to do my work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried in the item; covers tangible resources for the work within the supervisor's reach."
+      },
+      {
+        "id": "ss-instrumental-a4",
+        "facet": "instrumental",
+        "text_en": "When something blocked my work, my supervisor helped remove it.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried by the occasion in the item; covers concrete help that clears the way for the work."
+      },
+      {
+        "id": "ss-instrumental-a5",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor worked with me on a task for a while.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried in the item; covers hands-on practical assistance with the work."
+      },
+      {
+        "id": "ss-informational-a1",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor gave me the information I needed for my work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "information: need condition carried in the item; covers the work information the employee needs."
+      },
+      {
+        "id": "ss-informational-a2",
+        "facet": "informational",
+        "text_en": "My supervisor told me about changes that affected my work early enough for me to prepare.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "information: relies on the instruction for need (no need wording in the item); covers timely work information."
+      },
+      {
+        "id": "ss-informational-a3",
+        "facet": "informational",
+        "text_en": "When I had a question about my work, my supervisor gave me a clear answer.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "information: need condition carried by the occasion in the item; covers information the work needs."
+      },
+      {
+        "id": "ss-informational-a4",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me how I could do a task better.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "feedback: need condition carried in the item; covers help-giving feedback on how to do the work, not an evaluation."
+      },
+      {
+        "id": "ss-informational-a5",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me what to keep doing in my work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "feedback: need condition carried in the item; covers feedback on what to keep doing, framed as help for the work, not appraisal or recognition."
+      },
+      {
+        "id": "ss-appreciation-a1",
+        "facet": "appreciation",
+        "text_en": "My supervisor noticed the work I did.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers the supervisor noticing the employee's contributions."
+      },
+      {
+        "id": "ss-appreciation-a2",
+        "facet": "appreciation",
+        "text_en": "My supervisor showed that my work was valued.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers the supervisor valuing the employee's contributions."
+      },
+      {
+        "id": "ss-appreciation-a3",
+        "facet": "appreciation",
+        "text_en": "My supervisor noticed when I made an extra effort.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers noticing effort beyond the routine."
+      },
+      {
+        "id": "ss-appreciation-a4",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged what I added to our work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers acknowledging what the employee contributes."
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "facet": "appreciation",
+        "text_en": "My supervisor said that something I did was useful.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers a concrete expression of valuing a contribution."
+      }
+    ]
+  }
+}

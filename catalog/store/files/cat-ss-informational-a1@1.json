@@ -1,0 +1,111 @@
+{
+  "id": "cat-ss-informational-a1",
+  "version": 1,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "ss-informational-a1",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "informational",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-a",
+    "source": {
+      "id": "ss-informational-a1",
+      "version": 1
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "draft",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "When I needed it, my supervisor gave me the information I needed for my work.",
+        "options": {}
+      },
+      "he": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      },
+      "ru": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [],
+        "rights_checks": [],
+        "reworks": [],
+        "translation_packets": [],
+        "translations": [],
+        "reconciliations": [],
+        "panel_ratings": [],
+        "decisions": [],
+        "persona_reports": []
+      },
+      "missing": [
+        "he: no final text (the unit is draft)",
+        "he: translation a",
+        "he: translation b",
+        "he: reconciliation",
+        "he: persona probe",
+        "he: bilingual expert confirmation (people)",
+        "ru: no final text (the unit is draft)",
+        "ru: translation a",
+        "ru: translation b",
+        "ru: reconciliation",
+        "ru: persona probe",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-038"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-informational-a1@1",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

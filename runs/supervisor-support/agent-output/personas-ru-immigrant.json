@@ -1,0 +1,236 @@
+{
+  "id": "persona-report-supervisor-support-ru-immigrant",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": { "role": "respondent-personas", "skill": "respondent-personas@draft" },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    { "id": "translation-decision-supervisor-support-ru", "version": 1 },
+    { "id": "tpacket-supervisor-support", "version": 1 }
+  ],
+  "produced_at": "2026-11-26T10:50:31Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": { "id": "translation-decision-supervisor-support-ru", "version": 1 },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "immigrant",
+      "description": "A Russian-speaking immigrant who has worked in Israel for eight years as a laboratory technician in a hospital, reading in Russian; Hebrew is a second language. Reads carefully and literally; workplace terms come from another system ('начальник', 'заведующая'). The supervisor is a woman.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "instruction",
+        "restatement": "The questions are about my direct supervisor, the one person who gives me most of my daily work and checks it. I should think about the last three months and how often my female supervisor did each of the things listed. If I have worked with her for less than three months, I should think about the time since I started.",
+        "answer": "Not a number, I answer each item by how often it happened. I think of my supervisor at the hospital lab, the woman who gives me my work every day.",
+        "unsure": "",
+        "time_frame": "Yes. The last three months are clear and I can remember events from that period. The rule for a shorter time with her is also clear.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-1",
+        "restatement": "Anchor 1 is the lowest frequency: the supervisor did this never.",
+        "answer": "Never. I use it when the supervisor did not do the thing in the last three months.",
+        "unsure": "",
+        "time_frame": "Yes, it applies to the same three-month period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-2",
+        "restatement": "Anchor 2 is a low frequency: the supervisor did this rarely, only a few times.",
+        "answer": "Rarely. I use it when it happened once or twice and not more.",
+        "unsure": "",
+        "time_frame": "Yes, it applies to the same three-month period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-3",
+        "restatement": "Anchor 3 is the middle frequency: the supervisor did this sometimes, not always and not never.",
+        "answer": "Sometimes. I use it when it happened now and then.",
+        "unsure": "",
+        "time_frame": "Yes, it applies to the same three-month period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-4",
+        "restatement": "Anchor 4 is a high frequency: the supervisor did this often.",
+        "answer": "Often. I use it when it happened many times in the three months.",
+        "unsure": "",
+        "time_frame": "Yes, it applies to the same three-month period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-5",
+        "restatement": "Anchor 5 is the highest frequency: the supervisor did this every time, always.",
+        "answer": "Always. I use it only when it happened every time I needed it.",
+        "unsure": "",
+        "time_frame": "Yes, it applies to the same three-month period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "not-needed",
+        "restatement": "The option says: I did not need this, or there was no occasion for it.",
+        "answer": "I would choose it for an item where I never had that situation in the last three months, for example when I did not need help with a problem.",
+        "unsure": "",
+        "time_frame": "Yes. Within the three months I can recall whether there was a reason for the situation.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "restatement": "How often did my supervisor thank me for the work I did?",
+        "answer": "Often or sometimes. I think of when she thanked me for finishing a difficult sample on time.",
+        "unsure": "",
+        "time_frame": "Yes, I can recall it in the last three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "restatement": "When I needed more time for a task, how often did my supervisor give me more time?",
+        "answer": "Sometimes. I think of a case when a test needed a longer run and she let me have more time.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "restatement": "When I wanted to improve my work, how often did my supervisor give me advice I could use?",
+        "answer": "Sometimes. I think of advice on how to record results more clearly.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "restatement": "When I needed to know whether I was doing a task correctly, how often did my supervisor tell me?",
+        "answer": "Often. She checked my procedures and told me when something was right or wrong.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44043860b286",
+        "restatement": "When I needed it, how often did my supervisor tell me how to do a task better?",
+        "answer": "Sometimes. I think of one case with new equipment.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "restatement": "When I needed it, how often did my supervisor take my problems at work seriously?",
+        "answer": "Often. I think of when I raised a concern about shift staffing and she listened.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "restatement": "When something stopped me from working, how often did my supervisor help to remove it?",
+        "answer": "Sometimes. I think of a broken device that she had repaired.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "restatement": "When I had more work than I could handle, how often did my supervisor reduce my workload?",
+        "answer": "Sometimes. I think of a busy week when she moved some samples to a colleague.",
+        "unsure": "по силам",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "restatement": "How often did my supervisor mention my contribution in front of other people?",
+        "answer": "Sometimes. I think of a meeting where she named my work.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "restatement": "When I lacked something necessary for work, how often did my supervisor provide it?",
+        "answer": "Often. I think of gloves and reagents that she ordered when we ran short.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "restatement": "How often did my supervisor tell me about changes that affect my work early enough for me to prepare?",
+        "answer": "Sometimes. She told me about a new schedule with enough time before it started.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "restatement": "When I wanted to talk about a difficulty at work, how often did my supervisor make time for me?",
+        "answer": "Often. I think of a conversation she arranged the same day.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "restatement": "How often did my supervisor say that something I had done was useful?",
+        "answer": "Sometimes. I think of a report that she called useful for the team.",
+        "unsure": "называла полезным",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "restatement": "How often did my supervisor notice the extra effort I put in?",
+        "answer": "Often. I think of weekends when I stayed to finish a batch, and she noticed.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "restatement": "When I needed information for work, how often did my supervisor give it to me?",
+        "answer": "Always or often. I ask her and she gives me the information.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c6f310892589",
+        "restatement": "When I had a question about work, how often did my supervisor give me a clear answer?",
+        "answer": "Often. Her answers are clear to me.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "restatement": "How often did my supervisor show interest in how I was doing at work?",
+        "answer": "Sometimes. She asked how things were going at the start of the week.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "restatement": "When things were hard for me at work, how often did my supervisor show care for me?",
+        "answer": "Sometimes. I think of a difficult month when she asked how I was.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "restatement": "When I was not sure how to do a task, how often did my supervisor explain it to me?",
+        "answer": "Often. She explained each step when I asked.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

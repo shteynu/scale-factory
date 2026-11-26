@@ -1,0 +1,100 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v2-subject-expert",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T17:30:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 2
+    },
+    "panelist": "subject-expert",
+    "verdict": "approve_with_changes",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Good. The need-conditioning was removed from the definition and the global-versus-behaviour choice is now stated (frequency of received behaviour; total score stands for the global perception), with the inference flag kept. The Kurtessis quote supports the first sentence and the Kossek quote supports the three House types. Appreciation is the fourth facet but the Kossek quote does not mention it; the definition's own sentence covers this by the inference flag, so I accept it. One practical point: 'this project measures it as how often the employee received' is a design decision, not a literature finding; it is flagged, which is enough."
+      },
+      {
+        "section": "facets",
+        "assessment": "Emotional and instrumental read right for both settings and are supported (Kossek 'expressions of concern' and 'tangible assistance'; COPSOQ 'listens to problems'). Informational: the round-1 collision with performance management is now handled by an explicit rule and flagged as inference, which is the right fix. In schools the rule will be hard to keep: the main way a principal or coordinator gives feedback to a teacher is after a lesson observation or appraisal, which the spec puts outside the construct, so writers may find almost no school-valid feedback items. This should be stated as a known risk and tested in the Hebrew and Russian interviews with teachers. Appreciation: the definition clause 'meeting the employee's need for approval and esteem' is cited to a Kurtessis passage about perceived organizational support (POS), not the supervisor, yet the definition carries no inference flag; that is a mismatch between quote and claim. Instrumental 'resources' is also weak for schools, where a principal often does not control resources or time (timetable, ministry-set budgets): items should be about what the supervisor does within their own reach (covering, adjusting a schedule, helping solve a work problem)."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "Round-1 request met: other managers, formal evaluation and appraisal, colleagues, organization, work-family, hostility are all excluded, and the inference flags are in place. Cross-language comparison is correctly kept outside what the scale supports until invariance is tested. One gap: the boundary on 'items report what the employee received' is an analyst proposal with no citation, which is honest. Another: the boundary 'support from other managers than the immediate supervisor' is correct, but in a school a coordinator may be the person who gives daily guidance while the principal is the formal supervisor; the population section handles this by 'the one they work with most', which contradicts 'reports to directly' in the same sentence for matrix and project settings (see population)."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "Complete and each difference is stated in terms the writers can use (items name the supervisor; no mutual trust; what the supervisor did for the respondent). Quotes support the claims, with LMX, consideration and abusive supervision correctly flagged as inference. The pilot marker measures (POS, LMX or consideration) are in the escalations for the owner. Nothing to change."
+      },
+      {
+        "section": "population",
+        "assessment": "Much better than version 1: the referent is defined, the role is named once, non-teaching staff and several supervisors are mentioned, language choice is stated, the Hebrew SPOS claim is limited to existence of a translation, and anonymity is in the escalations. Remaining problems from the workplace: (1) 'the one person the respondent reports to directly for daily work' and 'with several supervisors, the one they work with most' can name different people (a business employee in a matrix or project team; a teaching assistant who reports to a class teacher but is formally under the principal); the instruction needs a single rule and a fixed order, for example the person who assigns and checks daily work. (2) No rule for respondents with no supervisor in the sense used (owner-managers, a lone staff member in a small business) or for respondents who are themselves supervisors answering about their own supervisor; say they answer about their own, and those with none leave the scale out. (3) Little contact is mentioned as a school feature, but the format does not say how it is answered: 'I did not need this' means no need, whereas a teacher who rarely sees the principal means no occasion. The two will be marked the same and will lower the score validity unless the option is worded to cover both and its rate per item is reported by role and setting. (4) The 'inference' flag on the whole population paragraph is acceptable; the quote about isolation is from a dissertation about one sample, so 'often' should not generalize to all schools."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "Round-1 request met in form (holiday rule, short tenure rule, interviews must test), and 'no source addresses it' is stated honestly as the analyst's proposal. Problems of fit: (1) 'since the start of this school term' is not a fixed period; with collection allowed from six weeks into a term, the window runs from six weeks to the whole term, and it differs from the business three months, so the two settings differ in both length and anchor, a confound if they are compared. (2) Israeli schools run by school year and semester rather than 'terms' as the Hebrew and Russian readers know them, and the first weeks of the year (September to October) are broken by holidays; 'term' needs a local definition and the six-week rule needs to be tied to the calendar the school actually uses. (3) Hebrew and Russian wording of 'since the start of the term' must be tested; I would offer a fixed three-month window for schools as well, excluding school holidays by instruction, as the alternative to test."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Round-1 requests are met: five labelled points, identical for all items, need condition limited to help-type facets, 'not needed' marked as the analyst's proposal and scored as missing, minimum answered items set, rate per item and per language reported, and the appreciation format difference named as a method effect. The cited COPSOQ passages support need-conditioned wording and nothing beyond it, as stated. Concerns from the workplace: (1) 'always' as a point is natural in English but extreme for 'my supervisor gave me the information I needed'; the anchors fixed at translation need a check that Hebrew and Russian equivalents are not stronger than the English, which the cross-cultural panelist should judge. (2) Need-conditioned frequency ('when you needed it, how often...') is a harder question for a teacher or a shift worker than a plain frequency; test it in the interviews, and keep the agreement format as the fallback the pilot can compare. (3) The facet minimum of 3 answered items out of at least 4 allows a lot of 'not needed' missingness for instrumental help; if the rate is high the facet will drop out in a setting, so the pilot analysis plan should say what happens then (report the rate; do not impute)."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "Card ids are used and the item counts and formats follow the cards; the gap in the COPSOQ card (no Social Support from Supervisor row) is stated, and the supervisor adaptations of the SPOS are named as absent from the corpus. This is accurate and honest. For practical use I would add one line: whether any of the three scales has a supervisor-specific, school-validated or Hebrew or Russian-validated version is 'not found' in the corpus, so the project cannot say it replaces anything. Minor; fine as is."
+      },
+      {
+        "section": "citations",
+        "assessment": "I opened the Kossek, COPSOQ III and Kurtessis passages. Kossek supports emotional and instrumental as 'general supervisor support' (and the House three types); COPSOQ supports listening, the 'immediate' referent, need-conditioning, and a performance item, but 'talks about performance' does not by itself show 'help-giving feedback', which the spec correctly flags as inference. The Kurtessis 'approval, esteem' passage is about POS and organizational identification, not about the supervisor: it is used for the appreciation facet without an inference flag (see change). The HSE informational quote covers 'colleagues and superiors' together and is flagged by the inference marker; acceptable. Every other claim I checked is supported or flagged. Approval of the primary source gap (Eisenberger 2002 not in corpus) is correctly escalated."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Writing by facet as concrete behaviours is what a practitioner needs to check coverage, and a total score alone cannot tell a principal or manager what to do. Not reporting facet scores before the pilot, at least 4 items per facet and fixed competing models are sound. For schools I would keep the pilot able to drop informational as a separate facet if the appraisal boundary leaves too few items."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Appreciation is half of the cited definition and, for teachers and staff, being noticed and thanked is something they name separately from concern or help. Keep it as a facet; if it does not separate from emotional in the pilot, merge it. Position 2 would make the definition's second half disappear into a facet defined by concern."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "Frequency with a need condition lets a respondent say what actually happened and separates low support from no need, which agreement items ('my supervisor cares') cannot do. Condition: cognitive interviews with teachers and staff test the need wording, and agreement is kept as the fallback."
+      }
+    ],
+    "changes": [
+      "Facets, appreciation: add the inference flag to the facet definition (the Kurtessis 'approval, esteem' passage is about POS, not the supervisor), or drop 'meeting the employee's need for approval and esteem' from the text.",
+      "Facets, informational: state as a known risk that, in schools, most feedback comes through lesson observation or appraisal, which is outside the construct, so informational school items may be few; require the Hebrew and Russian cognitive interviews with teachers to test the rule, and let the pilot protocol allow the facet to be dropped or merged if fewer than 4 school-valid items survive.",
+      "Facets, instrumental: say that instrumental items concern help within the supervisor's own reach (covering, adjusting a schedule, solving a work problem), not resources the supervisor does not control (budgets, timetables set by others); remove 'resources' from the definition or mark it inference.",
+      "Population: replace the two referent rules ('reports to directly for daily work' and 'works with most') with one rule and a fixed order for conflicts (for example the person who assigns and checks daily work; if two, the one they work with most), and cover matrix and project work and teaching assistants who report to a teacher but are formally under the principal.",
+      "Population: add that a respondent with no supervisor does not take the scale, and that a respondent who is a supervisor answers about their own supervisor.",
+      "Population: state that little contact with the supervisor is not the same as no need, and either word the 'did not need this' option to cover 'no occasion' too (and say so in the specification), or add a way to tell them apart; report the option's rate per item by role and setting.",
+      "Population: soften 'teachers often work isolated' to what the source supports (one dissertation sample) so it does not read as a general fact about schools.",
+      "Time frame: make the two settings comparable: either propose a fixed three-month window for schools as well (holidays excluded by instruction) as the variant to test against 'since the start of the school term', or state that the difference in length and anchor is a confound to be tested.",
+      "Time frame: define 'school term' for the Israeli school calendar (school year, semester, the broken weeks of September to October) and tie the 'no earlier than six weeks' rule to it; require the Hebrew and Russian wordings to be tested in the interviews.",
+      "Response type: require that the Hebrew and Russian equivalents of 'always' and 'never' are checked to be no stronger than the English anchors, and that the cognitive interviews test the need-conditioned frequency wording with teachers and with shift or non-office workers, keeping agreement as the fallback format.",
+      "Response type: add to the pilot analysis plan what happens when the 'did not need this' rate is high for an item or facet in a setting (report the rate, no imputation, facet dropped for that setting if below the minimum answered items)."
+    ],
+    "escalations": [
+      "The primary source for perceived supervisor support (Eisenberger et al., 2002) and a supervisor-specific source for instrumental and informational support are not in the corpus; owner to supply, as the specification already requests.",
+      "Rules of the setting that no panelist has: how Israeli schools define the term or semester for a survey window, whether lesson-observation feedback may be asked about at all under the Ministry of Education's approval, and the minimum group size for small schools (dq-006). A person who knows Israeli school practice must decide these before the school pilot.",
+      "Whether the owner or the human methodologist accepts a different time frame for schools and businesses, since it affects any cross-setting comparison."
+    ]
+  }
+}

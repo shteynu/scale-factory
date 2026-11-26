@@ -1,0 +1,345 @@
+{
+  "id": "translation-decision-supervisor-support-he",
+  "version": 1,
+  "schema": "translation-decision@1",
+  "produced_by": {
+    "role": "methodologist-panel",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-supervisor-support-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:48:36Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "reconciliation": {
+      "id": "reconciliation-supervisor-support-he",
+      "version": 1
+    },
+    "packet": {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    },
+    "language": "he",
+    "units": [
+      {
+        "unit": "instruction",
+        "choice": "proposed",
+        "final": {
+          "*/m": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם התחלת לעבוד עם הממונה הזה לפני פחות משלושה חודשים, יש לחשוב על התקופה שמאז תחילת העבודה איתו.",
+          "*/f": "השאלות שלהלן עוסקות בממונה הישירה שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשתה הממונה שלך כל אחד מהדברים הבאים? אם התחלת לעבוד עם הממונה הזאת לפני פחות משלושה חודשים, יש לחשוב על התקופה שמאז תחילת העבודה איתה."
+        },
+        "reason": "Proposed (translator a). Keeps \"the one person\" (האדם האחד), which the specification needs for matrix work and assistants; b drops it. a's */f agrees in gender throughout (הישירה, עשתה, הזאת, איתה), while b as written mixed genders in */f. The impersonal כשחושבים / יש לחשוב avoids a respondent-gendered imperative, matching dq-007. The masculine participles שמטיל ... ומפקח in */f agree with האדם and are grammatical; the expert checks that they do not read as an error.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "anchor-1",
+        "choice": "proposed",
+        "final": {
+          "*/*": "אף פעם"
+        },
+        "reason": "Both translators gave the identical set אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד; plain end-points with no intensifier, so not stronger than never/always. Kept as a set; even spacing is for bilingual confirmation.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-2",
+        "choice": "proposed",
+        "final": {
+          "*/*": "לעיתים רחוקות"
+        },
+        "reason": "Both translators gave the identical set אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד; plain end-points with no intensifier, so not stronger than never/always. Kept as a set; even spacing is for bilingual confirmation.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-3",
+        "choice": "proposed",
+        "final": {
+          "*/*": "לפעמים"
+        },
+        "reason": "Both translators gave the identical set אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד; plain end-points with no intensifier, so not stronger than never/always. Kept as a set; even spacing is for bilingual confirmation.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-4",
+        "choice": "proposed",
+        "final": {
+          "*/*": "לעיתים קרובות"
+        },
+        "reason": "Both translators gave the identical set אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד; plain end-points with no intensifier, so not stronger than never/always. Kept as a set; even spacing is for bilingual confirmation.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-5",
+        "choice": "proposed",
+        "final": {
+          "*/*": "תמיד"
+        },
+        "reason": "Both translators gave the identical set אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד; plain end-points with no intensifier, so not stronger than never/always. Kept as a set; even spacing is for bilingual confirmation.",
+        "depends_on": []
+      },
+      {
+        "unit": "not-needed",
+        "choice": "proposed",
+        "final": {
+          "*/*": "לא נזקקתי לכך / לא התעורר מקרה כזה"
+        },
+        "reason": "Proposed (translator b's second part). Both share לא נזקקתי לכך, not gendered and echoing כשנזקקתי in the items. For \"there was no occasion\", b's לא התעורר מקרה כזה points at the situation arising, as the English does, and is less open than a's לא היה מקרה כזה to the reading \"the supervisor never did this\", which the packet note forbids. That risk is an inference, not tested; the collocation of התעורר with מקרה is for the expert.",
+        "depends_on": []
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "choice": "proposed",
+        "final": {
+          "*/m": "הממונה שלי הודה לי על עבודה שעשיתי.",
+          "*/f": "הממונה שלי הודתה לי על עבודה שעשיתי."
+        },
+        "reason": "Proposed. The translations are identical; only the past verb varies with the supervisor's gender (dq-007).",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשנזקקתי לזמן נוסף למשימה, הממונה שלי נתן לי זמן נוסף.",
+          "*/f": "כשנזקקתי לזמן נוסף למשימה, הממונה שלי נתנה לי זמן נוסף."
+        },
+        "reason": "Proposed (a). זמן נוסף is the usual written phrase for extra time on a task and keeps the source's repetition; b's יותר זמן means the same and is slightly more colloquial.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשרציתי לשפר את העבודה שלי, הממונה שלי נתן לי עצה שיכולתי להיעזר בה.",
+          "*/f": "כשרציתי לשפר את העבודה שלי, הממונה שלי נתנה לי עצה שיכולתי להיעזר בה."
+        },
+        "reason": "Proposed (combined). b's שיכולתי להיעזר בה is the natural collocation with עצה and keeps \"could\" (usable, not necessarily used); a's possessive. Analytic possessive (העבודה שלי) as in every unit, so the set has one plain register.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמר לי.",
+          "*/f": "כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמרה לי."
+        },
+        "reason": "Proposed (combined). a's נכון is the plain equivalent of \"correctly\" (b's כראוי is more formal, \"as it should be\"); b's elliptical אמר לי follows the source. כשהיה לי צורך לדעת avoids the gendered הייתי צריך/ה; עושה relies on identical unpointed spelling for both respondent genders.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-44043860b286",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי אמר לי איך אוכל לבצע משימה טוב יותר.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי אמרה לי איך אוכל לבצע משימה טוב יותר."
+        },
+        "reason": "Proposed (a). The versions differ only in איך versus כיצד; איך keeps the plain register of the source and matches the other items.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי התייחס ברצינות לבעיות שלי בעבודה.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי התייחסה ברצינות לבעיות שלי בעבודה."
+        },
+        "reason": "Proposed. The translations are identical; only the verb varies with the supervisor's gender (dq-007).",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשמשהו חסם את העבודה שלי, הממונה שלי עזר להסיר את המכשול.",
+          "*/f": "כשמשהו חסם את העבודה שלי, הממונה שלי עזרה להסיר את המכשול."
+        },
+        "reason": "Proposed (a). a's עזר להסיר leaves open who removed the obstacle, as the English does; b's עזר לי להסיר makes the respondent the remover and could lower answers where the supervisor removed it alone. Both replace \"it\" with את המכשול, which Hebrew needs. Analytic possessive (העבודה שלי) as in every unit, so the set has one plain register.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשהייתה לי יותר עבודה ממה שיכולתי לעמוד בה, הממונה שלי הפחית את עומס העבודה שלי.",
+          "*/f": "כשהייתה לי יותר עבודה ממה שיכולתי לעמוד בה, הממונה שלי הפחיתה את עומס העבודה שלי."
+        },
+        "reason": "Proposed (b), provisionally. The source \"more work than I could manage\" is ambiguous and each version keeps one reading; b's לעמוד בה (cope with, withstand) is the broader one and covers excess volume as well as strain, and \"reduced my workload\" fits both. a's להספיק narrows it to getting the work done in time. Inference, not tested; to be revisited when the writer states the intended reading (reconciliation source_feedback).",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "choice": "proposed",
+        "final": {
+          "*/m": "הממונה שלי הזכיר את התרומה שלי בפני אנשים אחרים.",
+          "*/f": "הממונה שלי הזכירה את התרומה שלי בפני אנשים אחרים."
+        },
+        "reason": "Proposed (a). The versions differ only in the possessive; both keep the neutral הזכיר (mentioned), not praise. Analytic possessive (העבודה שלי) as in every unit, so the set has one plain register.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשהיה חסר לי משהו שנזקקתי לו לעבודה שלי, הממונה שלי השיג אותו בשבילי.",
+          "*/f": "כשהיה חסר לי משהו שנזקקתי לו לעבודה שלי, הממונה שלי השיגה אותו בשבילי."
+        },
+        "reason": "Proposed (a). היה חסר is unambiguously past in unpointed text, while b's bare חסר can be read as present; same meaning otherwise. Analytic possessive (העבודה שלי) as in every unit, so the set has one plain register.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "choice": "proposed",
+        "final": {
+          "*/m": "הממונה שלי הודיע לי מספיק מוקדם על שינויים שהשפיעו על העבודה שלי, כדי שאוכל להתכונן.",
+          "*/f": "הממונה שלי הודיעה לי מספיק מוקדם על שינויים שהשפיעו על העבודה שלי, כדי שאוכל להתכונן."
+        },
+        "reason": "Proposed (a). a places מספיק מוקדם next to the verb הודיע, so \"early enough\" modifies the telling as in the English; in b's order it can attach to שהשפיעו. The past שהשפיעו is kept as in the source; the tense question and the missing need condition are with the writer (source_feedback). Analytic possessive (העבודה שלי) as in every unit, so the set has one plain register.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי.",
+          "*/f": "כשרציתי לדבר על קושי בעבודה, הממונה שלי מצאה זמן בשבילי."
+        },
+        "reason": "Proposed. The translations are identical; only the verb varies with the supervisor's gender (dq-007).",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "choice": "proposed",
+        "final": {
+          "*/m": "הממונה שלי אמר שמשהו שעשיתי היה מועיל.",
+          "*/f": "הממונה שלי אמרה שמשהו שעשיתי היה מועיל."
+        },
+        "reason": "Proposed. The translations are identical; only the verb varies with the supervisor's gender (dq-007).",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "choice": "proposed",
+        "final": {
+          "*/m": "הממונה שלי הכיר במאמץ מעבר לרגיל שהשקעתי.",
+          "*/f": "הממונה שלי הכירה במאמץ מעבר לרגיל שהשקעתי."
+        },
+        "reason": "Proposed (a). מאמץ מעבר לרגיל states \"beyond the usual\" outright and cannot be read as \"one more attempt\", which מאמץ נוסף can. Both use הכיר ב for \"acknowledged\"; whether it implies the acknowledgement was shown is for the expert.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשנזקקתי למידע לצורך העבודה שלי, הממונה שלי נתן לי אותו.",
+          "*/f": "כשנזקקתי למידע לצורך העבודה שלי, הממונה שלי נתנה לי אותו."
+        },
+        "reason": "Proposed (a). The versions differ only in the possessive. Analytic possessive (העבודה שלי) as in every unit, so the set has one plain register.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-c6f310892589",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשהייתה לי שאלה על העבודה שלי, הממונה שלי נתן לי תשובה ברורה.",
+          "*/f": "כשהייתה לי שאלה על העבודה שלי, הממונה שלי נתנה לי תשובה ברורה."
+        },
+        "reason": "Proposed (a). The versions differ only in the possessive. Analytic possessive (העבודה שלי) as in every unit, so the set has one plain register.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "choice": "proposed",
+        "final": {
+          "*/m": "הממונה שלי הראה שאכפת לו איך הולך לי בעבודה.",
+          "*/f": "הממונה שלי הראתה שאכפת לה איך הולך לי בעבודה."
+        },
+        "reason": "Proposed (a). איך הולך לי בעבודה keeps both readings of the ambiguous \"how I was doing at work\" instead of resolving it in translation (multilingual-equivalence: do not fix the source silently); b's לשלומי בעבודה keeps only the well-being reading. b's wording becomes the better choice if the writer confirms well-being, which the emotional facet definition suggests (source_feedback). הראה שאכפת לו avoids the worry sense of דאגה and is the one term for both concern items.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשהיה לי קשה בעבודה, הממונה שלי הראה שאכפת לו ממני.",
+          "*/f": "כשהיה לי קשה בעבודה, הממונה שלי הראתה שאכפת לה ממני."
+        },
+        "reason": "Proposed (a). Same concern term as i-c800da0ac29d, so the two items use one wording; היה לי קשה is shared and not gendered.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "choice": "proposed",
+        "final": {
+          "*/m": "כשלא היה לי ברור איך לבצע משימה, הממונה שלי הסביר לי.",
+          "*/f": "כשלא היה לי ברור איך לבצע משימה, הממונה שלי הסבירה לי."
+        },
+        "reason": "Proposed (new wording by the reconciler). כשלא היה לי ברור איך is impersonal, so not gendered for the respondent, and closer to the plain register of \"was unsure\" than a's לא ידעתי בוודאות (formal, \"did not know for certain\") or b's היה לי ספק כיצד (a less common construction); with איך and b's elliptical הסביר לי. It keeps the source meaning, but it did not come from an independent translation, so it is the first item for the expert to confirm; a's version is the fallback.",
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "open_for_expert": [
+      "Status: every choice here is the agent panel's provisional choice (one adjudicator instance, dq-009), not verified; nothing has been read aloud by a native speaker or pretested.",
+      "i-d6821d8cf612: confirm the reconciler's new wording כשלא היה לי ברור איך לבצע משימה; it shifts slightly from the respondent's uncertainty to a lack of clarity, and it was not independently translated. Fallback: a's כשלא ידעתי בוודאות איך לבצע משימה, הממונה שלי הסביר/ה לי זאת.",
+      "Anchors: confirm even spacing of אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד, that תמיד and אף פעם are no stronger than always and never, and the spelling convention לעיתים (full spelling) versus לעתים for the whole questionnaire.",
+      "not-needed: confirm that לא התעורר מקרה כזה is a natural collocation and does not read as \"never\"; a's לא היה מקרה כזה is the alternative, and a further candidate from the reconciler, not offered by either translator, is לא נוצר מצב כזה. Check also that לא נזקקתי לכך answers sensibly on i-c800da0ac29d and i-80298ecd0c83, whose text has no need condition.",
+      "Gender strategy (dq-007, open with the owner): every item and the instruction exist in */m and */f by supervisor gender; no respondent versions, relying on first-person past verbs, impersonal forms and words spelled the same for both genders when unpointed (שלך, עליך, התחלת, עושה). Confirm that this reads naturally and that the masculine participles שמטיל ... ומפקח (agreeing with האדם) in the instruction's */f form do not read as an error next to הממונה הישירה. If the text is ever pointed or read aloud, the identical-spelling words need respondent versions.",
+      "Referent term: ממונה (chosen by both translators over מנהל/ת, which school staff read as the principal) — does it read naturally to teachers, non-teaching staff and a teaching assistant whose referent is the teacher? Does מפקח על (oversees) recall the Ministry inspector (מפקח/ת)? Is מטיל עליך (assigns) neutral, or does it suggest burden, against b's מקצה לך?",
+      "Possessive register: the final set uses the analytic form (העבודה שלי, התרומה שלי) in every unit; b used the synthetic form (עבודתי, תרומתי) throughout. Confirm one register for the whole questionnaire.",
+      "Concern items (i-c800da0ac29d, i-cd47133dc1e2): הראה/הראתה שאכפת לו/לה chosen over גילה/גילתה דאגה because דאגה may read as worry; confirm, and confirm that the conversational איך הולך לי בעבודה is acceptable in a questionnaire. If the writer settles \"how I was doing\" as well-being, b's לשלומי בעבודה is the replacement.",
+      "i-4df541bee3c7: confirm that לעמוד בה conveys excess volume as well as coping; candidates להספיק (a) and להתמודד איתה (reconciler). Revisit when the writer states the intended reading of \"manage\".",
+      "Wording points to confirm: i-30286e5a0c06 להיעזר בה versus להשתמש בה and singular עצה; i-37a00a8d9dc7 bare אמר לי versus אמר לי זאת; i-4b6352f13a65 whether עזר להסיר is read as עזר לי anyway; i-80298ecd0c83 הודיע/להתכונן versus עדכן/להיערך, and the past שהשפיעו for changes not yet in effect; i-ac0b2c03251e whether הכיר ב implies the acknowledgement was shown, and מאמץ מעבר לרגיל versus מאמץ נוסף; i-7c62ca8f6724 whether a's longer wording reads heavy; i-1da599e66fb9 זמן נוסף versus יותר זמן.",
+      "Terms, facet concepts (not packet units; used in specification, catalog and reports, never in item text). My view, not checked against Hebrew literature: emotional — b's תמיכה רגשית as the label, the established and transparent term, with a's אכפתיות והקשבה as its gloss; instrumental — סיוע מעשי (b without בעבודה, or a's עזרה מעשית; both avoid the literal אינסטרומנטלית), I lean to סיוע מעשי as the more formal label; informational — a's מידע ומשוב לצורך העבודה, which matches the item wording לצורך העבודה שלי (b's מידע ומשוב לעבודה is the same idea); appreciation — a's הכרה בתרומה, which echoes the item verb הכיר ב and is plain, over b's הוקרה של תרומה, which stresses valuing and is more elevated; both rightly avoid הערכה (also appraisal, which the specification excludes). The expert fixes one set.",
+      "Terms, leader consideration (not a packet unit): a התחשבות המנהיג בעובדים, b התחשבות המנהיג בכפיפים. My view: בכפיפים, because it renders the source's \"subordinates\", marks the hierarchical direction of a leadership style toward people in general, and keeps the word עובד free for the individual employee whose experience perceived supervisor support measures — the distinction the specification asks the term to carry. Not checked against Hebrew literature. Leader-member exchange is the same in both (יחסי חליפין בין מנהיג לעובד); if כפיפים is adopted, the expert may consider whether LMX should align (בין מנהיג לכפיף) or keep עובד. Well-being: a רווחה (רווחת העובד), b רווחה; same core term, with a's qualifier to avoid the welfare-services sense; שלומוּת is a further candidate. Support: תמיכה in both.",
+      "Not in the packet, so not adjudicated: the supervisor-gender question and the supervisor-role question that dq-007 and the instruction note place before the instruction, and their Hebrew role examples. The translators' examples differ (a: המורה שעובדים איתו/איתה ביום-יום for an assistant, מנהל/ת משמרת; b: מורה, אחראי משמרת, masculine only) and use slash forms, which dq-007 rejected for items; these need their own translation and adjudication."
+    ]
+  }
+}

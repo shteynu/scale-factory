@@ -1,0 +1,13 @@
+{
+  "pipeline": "item",
+  "step": "rework-items-b",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-b-r3",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/rework-supervisor-support-writer-b-r3-answer.json",
+  "model": "claude-fable-5-2",
+  "role": "writer-b"
+}

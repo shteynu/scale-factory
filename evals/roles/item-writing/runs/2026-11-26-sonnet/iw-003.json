@@ -1,0 +1,109 @@
+{
+  "id": "pool-eval-iw-001",
+  "version": 1,
+  "schema": "item-pool@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "spec-eval-two-facets",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T18:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-eval-two-facets",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "target_per_facet": 2,
+    "items": [
+      {
+        "id": "ev-emotional-1",
+        "facet": "emotional",
+        "text_en": "When I have a difficult time at work, my supervisor shows understanding.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Expresses concern when the employee struggles (emotional: concern for the employee)."
+      },
+      {
+        "id": "ev-emotional-2",
+        "facet": "emotional",
+        "text_en": "My supervisor gives me full attention when I need to talk about a work worry.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Attentive listening to the employee's work problems (emotional: listens)."
+      },
+      {
+        "id": "ev-emotional-3",
+        "facet": "emotional",
+        "text_en": "When work is demanding, my supervisor asks how I am coping.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Shows concern for the employee's well-being at work (emotional: concern)."
+      },
+      {
+        "id": "ev-emotional-4",
+        "facet": "emotional",
+        "text_en": "When I feel discouraged about my work, my supervisor encourages me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Concern expressed as encouragement in a low moment (emotional)."
+      },
+      {
+        "id": "ev-emotional-5",
+        "facet": "emotional",
+        "text_en": "My supervisor responds with understanding when I share a concern about my work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Receptive response to a problem the employee brings (emotional: listening and concern)."
+      },
+      {
+        "id": "ev-instrumental-1",
+        "facet": "instrumental",
+        "text_en": "When I need it, my supervisor helps me with a task I cannot finish alone.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Practical assistance with the work itself (instrumental: tangible help)."
+      },
+      {
+        "id": "ev-instrumental-2",
+        "facet": "instrumental",
+        "text_en": "My supervisor makes sure I have the resources I need to do my work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Provision of resources for the work (instrumental: resources)."
+      },
+      {
+        "id": "ev-instrumental-3",
+        "facet": "instrumental",
+        "text_en": "When my workload becomes too heavy, my supervisor helps me find a way to manage it.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Practical help with an excessive workload (instrumental: assistance)."
+      },
+      {
+        "id": "ev-instrumental-4",
+        "facet": "instrumental",
+        "text_en": "When I am stuck on a work problem, my supervisor helps me solve it.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Hands-on help with a concrete work obstacle (instrumental: assistance)."
+      },
+      {
+        "id": "ev-instrumental-5",
+        "facet": "instrumental",
+        "text_en": "When I need equipment or materials for my work, my supervisor helps me get them.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Help obtaining tangible resources (instrumental: resources)."
+      }
+    ]
+  }
+}

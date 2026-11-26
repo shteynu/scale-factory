@@ -1,0 +1,199 @@
+{
+  "id": "cat-ss-instrumental-a4",
+  "version": 1,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "ss-instrumental-a4",
+      "version": 6
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "instrumental",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-a",
+    "source": {
+      "id": "ss-instrumental-a4",
+      "version": 6
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T10:27:26Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T10:49:37Z",
+        "provisional": true
+      },
+      {
+        "from": "translated",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:31:13Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T12:40:44Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "When something stopped me from doing my work, my supervisor helped to remove the obstacle.",
+        "options": {}
+      },
+      "he": {
+        "forms": {
+          "*/m": "כשמשהו מנע ממני לעשות את העבודה שלי, הממונה שלי עזר להסיר את המכשול.",
+          "*/f": "כשמשהו מנע ממני לעשות את העבודה שלי, הממונה שלי עזרה להסיר את המכשול."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Когда что-то не давало мне выполнять работу, мой руководитель помогал устранить это препятствие.",
+          "*/f": "Когда что-то не давало мне выполнять работу, моя руководительница помогала устранить это препятствие."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-packet-supervisor-support-r2-v1@1"
+        ],
+        "rights_checks": [
+          "rights-packet-supervisor-support-r2@1"
+        ],
+        "reworks": [
+          "rework-supervisor-support-writer-a-r1-answer@1"
+        ],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1",
+          "tpacket-supervisor-support@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1",
+          "translation-supervisor-support-he-a@1",
+          "translation-supervisor-support-he-b@1",
+          "translation-supervisor-support-ru-a@1",
+          "translation-supervisor-support-ru-b@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1",
+          "reconciliation-supervisor-support-he@1",
+          "reconciliation-supervisor-support-ru@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1"
+        ],
+        "decisions": [
+          "translation-decision-supervisor-support-he@1",
+          "translation-decision-supervisor-support-ru@1",
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1"
+        ],
+        "persona_reports": [
+          "persona-report-supervisor-support-he-newcomer@1",
+          "persona-report-supervisor-support-he-sales-manager@1",
+          "persona-report-supervisor-support-he-teacher@1",
+          "persona-report-supervisor-support-ru-immigrant@1",
+          "persona-report-supervisor-support-ru-newcomer@1",
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-021",
+      "dq-029",
+      "dq-030",
+      "dq-038"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-instrumental-a4@6",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

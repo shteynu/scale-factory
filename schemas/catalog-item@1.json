@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog-item@1",
+  "title": "Catalog entry of an item or a question",
+  "description": "Written only by the catalog build (scale-catalog-keeping). Mirrors one version of a run unit: its status and provisional flag as they are in the run store, texts in every language, the TRAPD trail with missing pieces listed, open queue entries, licence, change log. draft -> published and published -> deprecated belong to the owner; a published entry is never rewritten (provenance-versioning).",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "required": [
+        "transitions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "catalog-item@1"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "published",
+            "deprecated"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "kind",
+            "construct",
+            "source",
+            "source_store",
+            "source_status",
+            "source_provisional",
+            "status_history",
+            "texts",
+            "trail",
+            "open_decisions",
+            "licence",
+            "changelog"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "item",
+                "question"
+              ]
+            },
+            "construct": {
+              "$ref": "envelope@1#/$defs/id"
+            },
+            "facet": {
+              "$ref": "envelope@1#/$defs/id"
+            },
+            "question_kind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "response_type": {
+              "enum": [
+                "frequency",
+                "agreement",
+                "intensity"
+              ]
+            },
+            "keying": {
+              "enum": [
+                "positive",
+                "reverse"
+              ]
+            },
+            "writer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "source_store": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_status": {
+              "enum": [
+                "draft",
+                "reviewed",
+                "translated",
+                "interviewed",
+                "in_pilot",
+                "verified",
+                "rejected"
+              ]
+            },
+            "source_provisional": {
+              "type": "boolean"
+            },
+            "status_history": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "from",
+                  "to",
+                  "by",
+                  "at"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "to": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "by": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "at": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "provisional": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "texts": {
+              "type": "object",
+              "required": [
+                "en",
+                "he",
+                "ru"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "en": {
+                  "type": "object",
+                  "required": [
+                    "text",
+                    "options"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "options": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "he": {
+                  "type": "object"
+                },
+                "ru": {
+                  "type": "object"
+                }
+              }
+            },
+            "trail": {
+              "type": "object",
+              "required": [
+                "files",
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "object"
+                },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "open_decisions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^dq-[0-9]+$"
+              },
+              "uniqueItems": true
+            },
+            "licence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "changelog": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "entry_version",
+                  "at",
+                  "what",
+                  "why",
+                  "approved_by",
+                  "revisit_earlier_results"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "entry_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "at": {
+                    "$ref": "envelope@1#/$defs/timestamp"
+                  },
+                  "what": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "approved_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "revisit_earlier_results": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

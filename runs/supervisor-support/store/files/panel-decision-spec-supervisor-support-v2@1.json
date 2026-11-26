@@ -1,0 +1,112 @@
+{
+  "id": "panel-decision-spec-supervisor-support-v2",
+  "version": 1,
+  "schema": "panel-decision@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@spec-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "panel-rating-spec-supervisor-support-v2-psychometrician",
+      "version": 1
+    },
+    {
+      "id": "panel-rating-spec-supervisor-support-v2-subject-expert",
+      "version": 1
+    },
+    {
+      "id": "panel-rating-spec-supervisor-support-v2-cross-cultural",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:16:01Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 2
+    },
+    "ratings": [
+      {
+        "id": "panel-rating-spec-supervisor-support-v2-psychometrician",
+        "version": 1
+      },
+      {
+        "id": "panel-rating-spec-supervisor-support-v2-subject-expert",
+        "version": 1
+      },
+      {
+        "id": "panel-rating-spec-supervisor-support-v2-cross-cultural",
+        "version": 1
+      }
+    ],
+    "verdicts": {
+      "psychometrician": "approve_with_changes",
+      "subject-expert": "approve_with_changes",
+      "cross-cultural": "approve_with_changes"
+    },
+    "outcome": "revise",
+    "changes": [
+      "psychometrician: Response type: add a design element that separates the format from the appreciation facet, as the analyst's proposal for the pilot protocol: for example, at least two unconditioned items in the emotional facet, or a randomised split in which half of respondents get the emotional items without the need condition. Without it, state plainly that the method effect and the appreciation facet cannot be told apart in the pilot.",
+      "psychometrician: Response type: state the scoring function (proposed: the mean of answered items, total computed over all items) and state that not-needed answers are missing by design and not at random, so the pilot protocol must fix in advance how they are treated in the factor models and compare total scores with and without the need-conditioned missingness.",
+      "psychometrician: Response type: state whether the not-needed option is shown on appreciation items, and correct 'identical for all items' to say what is identical (the five labelled points) and what differs (the need condition and the extra option).",
+      "psychometrician: Response type: mark the minimum of 3 answered items for a facet score as applying only if facet scores are admitted after the pilot, so it does not contradict the definition.",
+      "psychometrician: Population: add the rule for a respondent with no immediate supervisor (proposed: a screening question; the scale is skipped and the case is counted, not scored).",
+      "psychometrician: Population: require the language version each respondent chose to be recorded with the response.",
+      "psychometrician: Time frame: state that the recall window differs between schools and businesses and within schools by collection date, require the number of weeks covered to be recorded per collection, and add to the boundaries that school and business scores are not compared until invariance across sector is tested.",
+      "psychometrician: Time frame: add a minimum exposure to the current supervisor as the analyst's proposal (proposed: four weeks), below which the response is collected and flagged, and the pilot protocol says whether it enters the analysis.",
+      "psychometrician: Facets, informational: require each informational item to be tagged in the item record as information or feedback, with at least two of each in the pilot, so the pilot can show whether feedback items go with appreciation.",
+      "psychometrician: Open question oq-structure: add a model with a general factor (bifactor or second-order) to the models to be fixed in the pilot protocol, since the total score depends on it.",
+      "subject-expert: Facets, appreciation: add the inference flag to the facet definition (the Kurtessis 'approval, esteem' passage is about POS, not the supervisor), or drop 'meeting the employee's need for approval and esteem' from the text.",
+      "subject-expert: Facets, informational: state as a known risk that, in schools, most feedback comes through lesson observation or appraisal, which is outside the construct, so informational school items may be few; require the Hebrew and Russian cognitive interviews with teachers to test the rule, and let the pilot protocol allow the facet to be dropped or merged if fewer than 4 school-valid items survive.",
+      "subject-expert: Facets, instrumental: say that instrumental items concern help within the supervisor's own reach (covering, adjusting a schedule, solving a work problem), not resources the supervisor does not control (budgets, timetables set by others); remove 'resources' from the definition or mark it inference.",
+      "subject-expert: Population: replace the two referent rules ('reports to directly for daily work' and 'works with most') with one rule and a fixed order for conflicts (for example the person who assigns and checks daily work; if two, the one they work with most), and cover matrix and project work and teaching assistants who report to a teacher but are formally under the principal.",
+      "subject-expert: Population: add that a respondent with no supervisor does not take the scale, and that a respondent who is a supervisor answers about their own supervisor.",
+      "subject-expert: Population: state that little contact with the supervisor is not the same as no need, and either word the 'did not need this' option to cover 'no occasion' too (and say so in the specification), or add a way to tell them apart; report the option's rate per item by role and setting.",
+      "subject-expert: Population: soften 'teachers often work isolated' to what the source supports (one dissertation sample) so it does not read as a general fact about schools.",
+      "subject-expert: Time frame: make the two settings comparable: either propose a fixed three-month window for schools as well (holidays excluded by instruction) as the variant to test against 'since the start of the school term', or state that the difference in length and anchor is a confound to be tested.",
+      "subject-expert: Time frame: define 'school term' for the Israeli school calendar (school year, semester, the broken weeks of September to October) and tie the 'no earlier than six weeks' rule to it; require the Hebrew and Russian wordings to be tested in the interviews.",
+      "subject-expert: Response type: require that the Hebrew and Russian equivalents of 'always' and 'never' are checked to be no stronger than the English anchors, and that the cognitive interviews test the need-conditioned frequency wording with teachers and with shift or non-office workers, keeping agreement as the fallback format.",
+      "subject-expert: Response type: add to the pilot analysis plan what happens when the 'did not need this' rate is high for an item or facet in a setting (report the rate, no imputation, facet dropped for that setting if below the minimum answered items).",
+      "cross-cultural: Definition: add a translator note stating the intended sense of 'support' (help, concern, information, recognition), and record one agreed Hebrew term and one Russian term for 'well-being' (round-1 change, not addressed). Mark the terms as the analyst's proposal until bilingual experts confirm them.",
+      "cross-cultural: Facets: add an instruction that facet labels never appear in respondent-facing text and that each translated item is written from its behaviour definition, not from its label (round-1 change, not addressed). Add a translator warning that 'informational' and 'appreciation' have literal renderings in Hebrew and Russian that read as data or as formal evaluation.",
+      "cross-cultural: Neighbors: add the Hebrew and Russian terms for 'leader consideration' and 'leader-member exchange' to the translator instructions, with the distinction the neighbours section states (round-1 change, not addressed). Mark them as proposals for bilingual confirmation.",
+      "cross-cultural: Population: give role examples for the referent in each language (for schools: principal, coordinator, other, with the gendered forms left open until the Hebrew gender strategy is decided), and state that the Hebrew referent wording depends on that open decision.",
+      "cross-cultural: Time frame: express the 'school term' window as calendar dates in the Israeli school year, check the six-week holiday rule against the Israeli calendar, and ensure the Hebrew and Russian wording does not depend on the English term 'term'.",
+      "cross-cultural: Response type: propose the five anchor labels in English, Hebrew and Russian as a translation-stage output for bilingual expert confirmation, instead of 'fixed once at translation' (round-1 change, partly addressed). Record the proposal in the specification so that the three versions can be compared.",
+      "cross-cultural: Response type: add that the not-needed option's wording in each language is tested in the Hebrew and Russian cognitive interviews, not only the time frame wording (round-1 change, partly addressed)."
+    ],
+    "open_questions": [
+      {
+        "id": "oq-appreciation",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      },
+      {
+        "id": "oq-response",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      },
+      {
+        "id": "oq-structure",
+        "choices": [
+          "proposal",
+          "proposal",
+          "proposal"
+        ],
+        "agreed": true
+      }
+    ],
+    "queue_entry": "dq-017"
+  }
+}

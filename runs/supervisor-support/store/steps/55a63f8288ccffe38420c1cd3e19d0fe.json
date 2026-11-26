@@ -1,0 +1,20 @@
+{
+  "step": "adjudicate-ru",
+  "inputs": [
+    {
+      "id": "reconciliation-supervisor-support-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "translation-decision-supervisor-support-ru",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T10:49:37Z"
+}

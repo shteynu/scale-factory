@@ -1,0 +1,192 @@
+{
+  "id": "pool-supervisor-support-writer-b",
+  "version": 1,
+  "schema": "item-pool@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-26T10:21:57Z",
+  "status": "draft",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-b",
+    "target_per_facet": 3,
+    "items": [
+      {
+        "id": "ss-emotional-b1",
+        "facet": "emotional",
+        "text_en": "When I had a problem at work, my supervisor listened to me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Covers the 'listens to the employee's problems at work' part of the definition; the need condition is in the item.",
+        "close_to_existing": "COPSOQ III Social Support from Supervisor item SSX2, known to me only from the label quoted in the specification ('Supervisor listens to problems'); the content is the facet definition itself."
+      },
+      {
+        "id": "ss-emotional-b2",
+        "facet": "emotional",
+        "text_en": "When work was hard for me, my supervisor showed concern for me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Covers the 'shows concern for the employee' part of the definition as a received behaviour; the need condition is in the item."
+      },
+      {
+        "id": "ss-emotional-b3",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: asking how the employee is doing is an observable expression of concern for the employee; no need condition, by the response_type design."
+      },
+      {
+        "id": "ss-emotional-b4",
+        "facet": "emotional",
+        "text_en": "My supervisor paid attention to how my work was affecting me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: attention to the effect of work on the person is concern for the employee rather than help or information; no need condition, by the response_type design."
+      },
+      {
+        "id": "ss-emotional-b5",
+        "facet": "emotional",
+        "text_en": "When I wanted to talk about a difficulty at work, my supervisor found time for me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Being available to hear a difficulty is the precondition of listening to the employee's problems; the need condition is in the item."
+      },
+      {
+        "id": "ss-instrumental-b1",
+        "facet": "instrumental",
+        "text_en": "When I needed help with a task, my supervisor helped me with it.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Direct practical assistance with a task, the definition's own example of tangible help; the need condition is in the item.",
+        "close_to_existing": "Possibly the COPSOQ III Social Support from Supervisor item on getting help from the supervisor if needed; recalled from memory, not checked against the published text."
+      },
+      {
+        "id": "ss-instrumental-b2",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I could manage, my supervisor reduced my workload.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Reducing the load is tangible help with the work that is within the supervisor's own reach; the need condition is in the item."
+      },
+      {
+        "id": "ss-instrumental-b3",
+        "facet": "instrumental",
+        "text_en": "When I lacked something I needed for my work, my supervisor got it for me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Providing a missing resource is tangible help with the work, as the facet's distinction (concrete help or resources) names; the need condition is in the item."
+      },
+      {
+        "id": "ss-instrumental-b4",
+        "facet": "instrumental",
+        "text_en": "When something stopped me from doing my work, my supervisor acted to solve it.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Removing an obstacle by the supervisor's own action is practical assistance with the employee's work; the need condition is in the item."
+      },
+      {
+        "id": "ss-instrumental-b5",
+        "facet": "instrumental",
+        "text_en": "When I needed more time for a task, my supervisor gave me more time.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Extra time is a tangible resource for the work that the supervisor can grant personally; the need condition is in the item."
+      },
+      {
+        "id": "ss-informational-b1",
+        "facet": "informational",
+        "text_en": "When I needed information for my work, my supervisor gave it to me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "information: the supervisor gives the information the work needs, the first half of the definition; the need condition is in the item."
+      },
+      {
+        "id": "ss-informational-b2",
+        "facet": "informational",
+        "text_en": "When I was unsure how to do a task, my supervisor explained it to me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "information: an explanation of how to do a task is information the work needs, given to the employee; the need condition is in the item."
+      },
+      {
+        "id": "ss-informational-b3",
+        "facet": "informational",
+        "text_en": "When something changed that affected my work, my supervisor told me in time.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "information: timely news of a change is information the work needs; the occasion in the item serves as the need condition."
+      },
+      {
+        "id": "ss-informational-b4",
+        "facet": "informational",
+        "text_en": "When I wanted to improve my work, my supervisor gave me advice I could use.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "feedback: usable advice on improving the work is feedback meant to help the employee do the work, not an evaluation; the need condition is in the item."
+      },
+      {
+        "id": "ss-informational-b5",
+        "facet": "informational",
+        "text_en": "When I needed to know whether I was doing a task correctly, my supervisor told me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "feedback: telling the employee whether the work is done correctly is help-giving feedback on what to keep doing, outside formal appraisal; the need condition is in the item."
+      },
+      {
+        "id": "ss-appreciation-b1",
+        "facet": "appreciation",
+        "text_en": "My supervisor thanked me for work I did.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Thanks for work done is an observable sign that the supervisor values the employee's contribution; no need condition."
+      },
+      {
+        "id": "ss-appreciation-b2",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was valuable.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "A direct statement that the supervisor values the employee's contributions, the core of the definition; no need condition.",
+        "close_to_existing": "Possibly the 'values my contribution' item of the SPOS and its supervisor adaptations (agreement format); recalled from memory, not checked against the published text."
+      },
+      {
+        "id": "ss-appreciation-b3",
+        "facet": "appreciation",
+        "text_en": "My supervisor mentioned my contribution in front of other people.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Public mention shows the contribution was noticed and gives the approval and esteem the definition refers to; no need condition."
+      },
+      {
+        "id": "ss-appreciation-b4",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged extra effort I had made.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Acknowledging effort beyond the usual shows the supervisor notices what the employee contributes; no need condition."
+      },
+      {
+        "id": "ss-appreciation-b5",
+        "facet": "appreciation",
+        "text_en": "My supervisor acted on a suggestion I made.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Using the employee's suggestion is a behavioural sign that the supervisor values the contribution, beyond words of thanks; no need condition."
+      }
+    ]
+  }
+}

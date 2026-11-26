@@ -1,0 +1,48 @@
+{
+  "id": "personas-he-sales-manager-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:45:18Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "sales-manager",
+      "description": "A sales manager in a mid-size Israeli company, reading in Hebrew. Thinks in targets and quarterly numbers; reads quickly on a phone; may read 'support' as budget or resources. Reports to a regional director, a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-190335a44786",
+        "restatement": "My manager, a man, noticed the contribution I made to the work. In other words, he recognised what I put into the team's or my job's work.",
+        "answer": "Simulated: I would answer 'often' only if my manager had actually given feedback on my contribution in the recent period; I would be thinking of the last quarterly review and the team meetings, and I would have to decide whether 'the work' means my own job or the team's targets.",
+        "unsure": "לעבודה",
+        "time_frame": "No time frame is stated in the unit itself. A reader on a phone would take it as recent work, but how far back the manager's acknowledgement has to fall is not said, so the time frame does not clearly make sense for this item.",
+        "severity": "uncertain"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

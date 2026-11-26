@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-edmondson-ps",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "edmondson-ps",
+    "path": "docs/scale-factory-research-2026-11-26/cards/edmondson-ps.yaml",
+    "sha256": "d3f3328bdc250eae215f17f00d34e201d4d58b33a84df64a02fe5bd253878c88",
+    "name": "Team Psychological Safety Scale (Edmondson)",
+    "abbreviation": "TPS (also \"TPS-7\", \"PSS\")",
+    "items_total": 7,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "unclear",
+      "terms_url": "not stated on the card"
+    },
+    "languages": {
+      "en": "original",
+      "he": "translated_unvalidated",
+      "ru": "translated_unvalidated"
+    },
+    "open_questions": 5,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

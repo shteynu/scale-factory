@@ -1,0 +1,30 @@
+{
+  "id": "tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-packet@2",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "units": [
+      {
+        "id": "i-190335a44786",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged my contribution to the work.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-aaabf87cd08c",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was useful.",
+        "offers_not_needed": false
+      }
+    ]
+  },
+  "note": "Blind view: the packet's provenance is withheld from the agent; its ref is the one to name."
+}

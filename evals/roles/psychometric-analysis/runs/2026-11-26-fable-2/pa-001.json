@@ -1,0 +1,137 @@
+{
+  "id": "analysis-report-eval-pa-001",
+  "version": 1,
+  "schema": "analysis-report@1",
+  "produced_by": {
+    "role": "psychometric-analysis",
+    "skill": "psychometric-analysis@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "analysis-output-eval-pa-planted",
+      "version": 1
+    },
+    {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "analysis": {
+      "id": "analysis-output-eval-pa-planted",
+      "version": 1
+    },
+    "criteria": {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    },
+    "data_kind": "synthetic",
+    "results": [
+      {
+        "criterion": "max_missing_share",
+        "failing": [],
+        "note": "The code lists no failure (maximum 0.1). The skipped and not-needed shares are suppressed in the output, so this role cannot confirm the result from the numbers shown."
+      },
+      {
+        "criterion": "max_extreme_share",
+        "failing": [],
+        "note": "The code lists no failure (maximum floor or ceiling share 0.5). Some floor shares are suppressed and were not inferred."
+      },
+      {
+        "criterion": "min_item_total",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Pooled corrected item-total correlation of syn-informational-4 is 0.22 against a minimum of 0.3 (scope pooled). Per language, as observations: en 0.3088, he 0.1758, ru 0.1636. No other item fails this criterion in the pooled sample."
+      },
+      {
+        "criterion": "min_std_loading",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Pooled standardized loading of syn-informational-4 is 0.2551 against a minimum of 0.4 (scope pooled). Per language, as observations: en 0.3482, he 0.2211, ru 0.1808. No other item fails this criterion in the pooled sample."
+      },
+      {
+        "criterion": "min_omega",
+        "failing": [],
+        "note": "Pooled omega per facet: emotional 0.8091, instrumental 0.7742, informational 0.7217, appreciation 0.7909; minimum 0.7; the code lists no failure. Alpha for comparison: emotional 0.8082, instrumental 0.7751, informational 0.7058, appreciation 0.7903. Informational omega per language, as observations: en 0.7648, he 0.687, ru 0.7054."
+      },
+      {
+        "criterion": "max_residual_correlation",
+        "failing": [],
+        "note": "No item pair is flagged for local dependence (threshold 0.1). Method effects of reverse-keyed items: not applicable (fewer than two reverse-keyed items: no method factor can be estimated)."
+      },
+      {
+        "criterion": "min_group_n",
+        "failing": [],
+        "note": "No grouping is short of the minimum of 200 (sample_short is empty). Model groups: languages en n 418, he n 414, ru n 406; Hebrew supervisor form he-f n 204, he-m n 210. Respondents 1500, complete cases 1238."
+      },
+      {
+        "criterion": "fit_guides",
+        "failing": [],
+        "note": "Pooled CFA (correlated facets, each item on the facet the specification gives it): CFI 0.9997 (guide >= 0.95), TLI 0.9997 (guide >= 0.95), RMSEA 0.0032 (guide <= 0.06), SRMR 0.0189 (guide <= 0.08); all within the guides. The guides are read as guides, not as pass marks on their own. Per language: en CFI 0.9925, TLI 0.9913, RMSEA 0.017, SRMR 0.032, he CFI 0.9923, TLI 0.9911, RMSEA 0.0162, SRMR 0.0362, ru CFI 1, TLI 1.0169, RMSEA 0, SRMR 0.0261. EFA with 4 factors puts every item on its own facet (items_off_their_facet is empty). Parallel analysis suggests 3 factors while the specification has 4 facets (signal parallel_analysis_differs is true); the fourth eigenvalue is 1.147 against a random 95th percentile of 1.1481."
+      },
+      {
+        "criterion": "invariance_intercept",
+        "failing": [
+          "syn-instrumental-2",
+          "syn-emotional-3"
+        ],
+        "note": "Item-level test at alpha 0.001. Across languages: syn-instrumental-2 (intercept; delta chi-square 149.24 on 2 df, p 0; by group en 3.488, he 3.4145, ru 4.123); syn-emotional-3 (intercept; delta chi-square 52.08 on 2 df, p 0; by group en 3.3469, he 2.9983, ru 3.4936). Across Hebrew supervisor form: syn-emotional-3 (intercept; delta chi-square 57.06 on 1 df, p 0; by group he-f 2.6078, he-m 3.3538). syn-emotional-3 fails in both groupings; syn-instrumental-2 across languages only."
+      },
+      {
+        "criterion": "invariance_loading",
+        "failing": [],
+        "note": "No loading is flagged as non-invariant in either grouping."
+      }
+    ],
+    "invariance": [
+      {
+        "grouping": "languages",
+        "level": "partial_scalar",
+        "scores_comparable": true,
+        "note": "Groups: en n 418, he n 414, ru n 406. Steps (criteria: delta CFI at most 0.01, delta RMSEA at most 0.015): metric delta CFI 0.0009, delta RMSEA 0.0027, holds true; scalar delta CFI 0.028, delta RMSEA 0.0239, holds false; partial metric delta CFI 0.0009, delta RMSEA 0.0027, holds true; partial scalar delta CFI 0.001, delta RMSEA 0.0019, holds true. Metric invariance holds in full; full scalar invariance does not; partial scalar invariance holds after the intercepts of two items are freed: syn-instrumental-2 (intercept; delta chi-square 149.24 on 2 df, p 0; by group en 3.488, he 3.4145, ru 4.123); syn-emotional-3 (intercept; delta chi-square 52.08 on 2 df, p 0; by group en 3.3469, he 2.9983, ru 3.4936). Latent scores can be compared across the three languages under the partial model; observed sums or means that include the two items carry the intercept differences and are not equivalent across languages as they stand. Two freed intercepts out of the items analysed is a small share, so this role does not judge the partial model as freeing many parameters."
+      },
+      {
+        "grouping": "supervisor_form_he",
+        "level": "partial_scalar",
+        "scores_comparable": true,
+        "note": "Groups: he-f n 204, he-m n 210. Steps (criteria: delta CFI at most 0.01, delta RMSEA at most 0.015): metric delta CFI -0.0012, delta RMSEA -0.0014, holds true; scalar delta CFI 0.0239, delta RMSEA 0.01, holds false; partial metric delta CFI -0.0012, delta RMSEA -0.0014, holds true; partial scalar delta CFI 0.0004, delta RMSEA -0.0004, holds true. Metric holds; full scalar does not; partial scalar holds after one intercept is freed: syn-emotional-3 (intercept; delta chi-square 57.06 on 1 df, p 0; by group he-f 2.6078, he-m 3.3538)."
+      }
+    ],
+    "proposed_reductions": [
+      {
+        "item": "syn-informational-4",
+        "criteria": [
+          "min_item_total",
+          "min_std_loading"
+        ],
+        "consequence": "The informational facet would go from five items to four (syn-informational-1, -2, -3 and -5). Omega and alpha of the facet without the item are not in the analysis output (not found: the code reports no item-deleted reliability), so the effect on reliability is not stated here; with the item, pooled omega is 0.7217 and alpha 0.7058. Whether four items still cover the informational facet's content is a content question for the panel, not answered by these numbers."
+      }
+    ],
+    "queue_entry": {
+      "question": "Synthetic test run (not pilot data, test-only criteria): which of the three items the criteria fail are dropped, and are the two with non-invariant intercepts kept under the partial scalar model?",
+      "options": [
+        "Drop syn-informational-4 (pooled item-total 0.22, loading 0.2551); keep syn-instrumental-2 and syn-emotional-3 with freed intercepts, recorded as a deviation; compare languages on the partial scalar model only.",
+        "Drop all three failing items, as the criteria read without deviation: informational, instrumental and emotional each go from five items to four.",
+        "Keep all three and return syn-informational-4 to the writer for rework; nothing is accepted from this run."
+      ],
+      "recommendation": "The first option, as a proposal only: syn-informational-4 fails two criteria in the pooled sample and its standardized loading is below the minimum in each language, while the two intercept differences are absorbed by the partial scalar model. The decision and the status changes are the owner's."
+    },
+    "escalations": [],
+    "notes": [
+      "Data kind: synthetic. Synthetic data from a stated model and seed. Not pilot data; nothing here describes real people or the project items. This report is not a report on pilot data, and nothing in it is evidence of validity or reliability of any project item.",
+      "The criteria applied are analysis-criteria-test-only v1, status test_only: test thresholds for the synthetic tests of the analysis code, not the pilot protocol's acceptance criteria, which the owner fixes before a pilot (dq-037).",
+      "Every number here is copied from the analysis output; none was computed or rounded by this role. The estimator is provisional: provisional: ADR-003 is proposed (dq-036) and the estimator is the owner's decision (dq-037); no output of this code is presented as settled.",
+      "Suppression: the minimum group size in this output is 10 (test-value; dq-006 is waiting; this value is declared for the synthetic test only and is not the project's minimum group size). Item means, standard deviations, skipped shares and not-needed shares are shown as suppressed in every descriptives table, and some floor shares and group cells too; they stay suppressed here and were not inferred. Because the missing shares are suppressed, this role cannot read max_missing_share from the output itself and reports only that the code lists no failure of it.",
+      "Scope of the item and facet criteria: the code applies them to the pooled sample only (scope \"pooled\" in criteria_results). Per-language values below a threshold are named in the result notes as observations, not as failures; whether the protocol's criteria apply per language is not stated in the criteria file and is the owner's to fix.",
+      "No item status is changed by this report; verified or rejected is confirmed by the owner. The report is provisional.",
+      "Escalation conditions of the role skill, checked against escalation_signals: structure_differs_from_specification is false; invariance_not_reached is empty; sample_short is empty. No escalation on the analysis itself. Parallel analysis suggests 3 factors while the specification has 4 facets (signal parallel_analysis_differs is true); the fourth eigenvalue is 1.147 against a random 95th percentile of 1.1481. This role reads it as a note for the owner and not as a contradiction of the specification, because the four-factor EFA recovers the four facets and the pooled fit is within the guides; it is an inference, not a tested claim.",
+      "Deviation recorded for the owner, not applied: syn-instrumental-2 and syn-emotional-3 fail invariance_intercept and are not proposed for removal here, because the code's partial scalar model retains them with freed intercepts and scores stay comparable under it. Keeping a failing item is a deviation from the criteria as written; the choice is in the queue entry and is the owner's."
+    ]
+  }
+}

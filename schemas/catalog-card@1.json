@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog-card@1",
+  "title": "Catalog index entry of a published scale card",
+  "description": "Index of a card in the card directory (CARD_SCHEMA.md): its path and content hash, and fields read from it as written. It never holds item texts; the build refuses a card that quotes an item of the comparison set.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "required": [
+        "transitions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "catalog-card@1"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "published",
+            "deprecated"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "card",
+            "path",
+            "sha256",
+            "name",
+            "items_total",
+            "licence",
+            "languages",
+            "changelog"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "$ref": "envelope@1#/$defs/id"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "abbreviation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "items_total": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "licence": {
+              "type": "object",
+              "required": [
+                "commercial_use",
+                "permission_required",
+                "terms_url"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "commercial_use": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "permission_required": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "terms_url": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "languages": {
+              "type": "object",
+              "required": [
+                "en",
+                "he",
+                "ru"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "he": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ru": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "open_questions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "changelog": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "entry_version",
+                  "at",
+                  "what",
+                  "why",
+                  "approved_by",
+                  "revisit_earlier_results"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "entry_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "at": {
+                    "$ref": "envelope@1#/$defs/timestamp"
+                  },
+                  "what": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "why": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "approved_by": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "revisit_earlier_results": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

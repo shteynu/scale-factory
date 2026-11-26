@@ -1,0 +1,16 @@
+{
+  "step": "review-items",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "review-packet-supervisor-support-r2-v1",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T11:31:13Z"
+}

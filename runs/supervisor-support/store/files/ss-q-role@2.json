@@ -1,0 +1,90 @@
+{
+  "id": "ss-q-role",
+  "version": 2,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-role",
+      "version": 1
+    },
+    {
+      "id": "questions-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T11:35:12Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:12Z",
+      "evidence": [
+        "questions-supervisor-support@2"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "referent-role",
+    "text_en": "Which of these best describes your supervisor's role?",
+    "options": [
+      {
+        "id": "principal",
+        "text_en": "School principal or deputy principal"
+      },
+      {
+        "id": "coordinator",
+        "text_en": "Coordinator"
+      },
+      {
+        "id": "teacher",
+        "text_en": "Teacher"
+      },
+      {
+        "id": "manager",
+        "text_en": "Manager or team leader"
+      },
+      {
+        "id": "owner",
+        "text_en": "Business owner or senior executive"
+      },
+      {
+        "id": "other",
+        "text_en": "Other (please specify)"
+      }
+    ],
+    "routing": "Reached after the gender question, so the Hebrew role options can follow the supervisor form chosen there. Any answer: continue to the tenure question. The role, and the text of an Other answer, are recorded with the response. If the gender answer was Another gender or I prefer not to say, the form of the Hebrew options is the one decided in dq-024.",
+    "rationale": "Changed as the review returned: the question now follows the gender question so gendered Hebrew role nouns can agree with it (dq-007), and Other asks for a specification so the role is usable in analysis; the options are the same.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 2
+    },
+    "writer": "writer-q",
+    "evidence": [
+      {
+        "id": "questions-supervisor-support",
+        "version": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ss-instrumental-b1",
+  "version": 1,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:22:25Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "instrumental",
+    "text_en": "When I needed help with a task, my supervisor helped me with it.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Direct practical assistance with a task, the definition's own example of tangible help; the need condition is in the item.",
+    "close_to_existing": "Possibly the COPSOQ III Social Support from Supervisor item on getting help from the supervisor if needed; recalled from memory, not checked against the published text.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": []
+  }
+}

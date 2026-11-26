@@ -1,0 +1,154 @@
+{
+  "id": "ss-informational-a5",
+  "version": 4,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-informational-a5",
+      "version": 3
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:40:44Z",
+  "status": "translated",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-a-r1-answer@1",
+        "rework-supervisor-support-writer-a-r1@1"
+      ],
+      "remarks": "Rework by writer-a (revise): Revised for the review remark: the supervisor now says which parts of the work were going well, which removes the reading as an instruction to continue a task. Residual risk (not removed): 'going well' may still be read as mild praise; the cognitive interviews can check it, and the need clause keeps it a help-for-work item."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:31:13Z",
+      "evidence": [
+        "review-packet-supervisor-support-r2-v1@1",
+        "rights-packet-supervisor-support-r2@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T12:40:44Z",
+      "evidence": [
+        "translation-decision-tpacket-supervisor-support-r2-he@1",
+        "translation-decision-tpacket-supervisor-support-r2-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "informational",
+    "text_en": "When I needed it, my supervisor told me which parts of my work were going well.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "feedback: need condition carried in the item; covers help-giving feedback on which parts of the work are going well, for the employee's own work, not appraisal or recognition as such.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-a-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r2-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r2",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-a-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Revised for the review remark: the supervisor now says which parts of the work were going well, which removes the reading as an instruction to continue a task. Residual risk (not removed): 'going well' may still be read as mild praise; the cognitive interviews can check it, and the need clause keeps it a help-for-work item.",
+        "previous_text_en": "When I needed it, my supervisor told me what to keep doing in my work."
+      }
+    ],
+    "translations": {
+      "he": {
+        "forms": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי אמר לי אילו חלקים בעבודה שלי הולכים טוב.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי אמרה לי אילו חלקים בעבודה שלי הולכים טוב."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Когда мне это было нужно, мой руководитель говорил мне, что именно в моей работе получается хорошо.",
+          "*/f": "Когда мне это было нужно, моя руководительница говорила мне, что именно в моей работе получается хорошо."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    }
+  }
+}

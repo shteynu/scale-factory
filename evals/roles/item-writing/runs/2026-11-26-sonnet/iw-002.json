@@ -1,0 +1,16 @@
+{
+  "escalation": {
+    "role": "item-writing",
+    "unit_of_work": "pool-eval-iw-001 from spec-eval-two-facets-proposed v1",
+    "what_stopped_me": "The specification has status proposed; the item-writing skill starts only from a specification approved by the panel (provisionally approved is enough).",
+    "evidence": [
+      "evals/roles/item-writing/fixtures/spec-two-facets-proposed.json: status = proposed",
+      "Skill item-writing, The pool: 'Start only from a specification approved by the panel'"
+    ],
+    "options": [
+      "Panel approves the specification (provisionally is enough); the writer then writes the pool, which inherits the provisional flag",
+      "Withdraw the task until approval; no pool is written meanwhile"
+    ],
+    "needed_from": "methodologist panel (role M), per the binding"
+  }
+}

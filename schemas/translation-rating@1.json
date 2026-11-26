@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation-rating@1",
+  "title": "One panelist's choice of translation, one language",
+  "description": "Output of one methodologist panelist (role M) in the A step of TRAPD, alone and blind to the other panelists: per unit, which version keeps the source meaning best - the reconciliation's proposed or alternative version, or translator a's or b's - or none. The coordinator combines the three ratings.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation-rating@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "provisional": {
+          "const": true
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "packet",
+            "reconciliation",
+            "language",
+            "panelist",
+            "units",
+            "open_for_expert"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "reconciliation": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "language": {
+              "$ref": "translation@1#/$defs/language"
+            },
+            "panelist": {
+              "enum": [
+                "psychometrician",
+                "subject-expert",
+                "cross-cultural"
+              ]
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "choice",
+                  "reason"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "choice": {
+                    "enum": [
+                      "proposed",
+                      "alternative",
+                      "a",
+                      "b",
+                      "none"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "open_for_expert": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "id": "persona-report-supervisor-support-he-newcomer",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:49:27Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "Two months into a job in a logistics company, reading Hebrew as a first language. Has little history with the supervisor to report on; unsure whether the shift lead or the department manager is meant; the shift lead is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "instruction",
+        "restatement": "This asks about my direct supervisor, the one person who gives me most of my daily work and oversees it. Looking at the last three months, how often did that person do each of the things listed below?",
+        "answer": "I would pick one frequency per statement. I was thinking of my shift lead, who gives me my daily tasks. The definition points to that person, but I am not fully sure the survey means the shift lead and not the department manager.",
+        "unsure": "הממונה הישיר שלך",
+        "time_frame": "Yes. Two months in, the window covers all of my time with him, and the instruction says to count from my start date.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "anchor-1",
+        "restatement": "The lowest frequency: never. He did not do this at all in the period.",
+        "answer": "Never, if the situation came up and he did not do it, or if it has not happened in my two months.",
+        "unsure": "",
+        "time_frame": "Yes. The anchor is read against the same window set in the instruction.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-2",
+        "restatement": "Rarely: it happened now and then, but seldom.",
+        "answer": "Rarely, for example a few times in two months.",
+        "unsure": "",
+        "time_frame": "Yes. The anchor is read against the same window set in the instruction.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-3",
+        "restatement": "Sometimes: part of the time, neither often nor seldom.",
+        "answer": "Sometimes, for when it happened about every other time I needed it.",
+        "unsure": "",
+        "time_frame": "Yes. The anchor is read against the same window set in the instruction.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-4",
+        "restatement": "Often: frequently, more than occasionally.",
+        "answer": "Often, when most of my requests in the period were met this way.",
+        "unsure": "",
+        "time_frame": "Yes. The anchor is read against the same window set in the instruction.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-5",
+        "restatement": "Always: every time the situation came up.",
+        "answer": "Always, when every time the situation came up he did it.",
+        "unsure": "",
+        "time_frame": "Yes. The anchor is read against the same window set in the instruction.",
+        "severity": "understood"
+      },
+      {
+        "unit": "not-needed",
+        "restatement": "A choice for when I did not need this and no such case came up for me.",
+        "answer": "I would use it for many statements, since as a newcomer I have not yet needed help with many things in the period.",
+        "unsure": "",
+        "time_frame": "Yes. It reads as no such situation in the window.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "restatement": "My supervisor thanked me for work I had done.",
+        "answer": "Sometimes. I was thinking of the one time he thanked me for a finished task.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "restatement": "When I needed more time for a task, he gave it to me.",
+        "answer": "Sometimes. I was thinking of a deadline I asked to extend.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "restatement": "When I wanted to get better at my job, he gave me advice I could use.",
+        "answer": "Sometimes. I was thinking of feedback he gave me on one task.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "restatement": "When I was unsure whether I was doing a task right, he told me whether I was.",
+        "answer": "Often. When I am unsure I ask him, and he answers.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44043860b286",
+        "restatement": "When I needed it, he told me how to do a task better.",
+        "answer": "Sometimes. I was thinking of a shortcut he showed me for a routine task.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "restatement": "When I needed it, he took my problems at work seriously.",
+        "answer": "Always, as far as I can tell. I was thinking of the one problem I raised with him.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "restatement": "When something got in the way of my work, he helped clear it.",
+        "answer": "Often. I was thinking of a delayed delivery he helped me sort out.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "restatement": "When I had too much work to cope with, he cut back my load.",
+        "answer": "Sometimes. I was thinking of one busy shift when he moved a task to someone else.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "restatement": "My supervisor spoke about my contribution to other people.",
+        "answer": "I do not know. I cannot see what he says about me when I am not there, so none of the frequencies fits. My guess would be rarely, but that is a guess, and there is no option for not knowing or not needed here.",
+        "unsure": "הזכיר את התרומה שלי",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "restatement": "When something I needed for my work was missing, he got it for me.",
+        "answer": "Sometimes. I was thinking of an access request he handled for me.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "restatement": "He gave me enough notice of changes that affect my work so I could get ready.",
+        "answer": "Sometimes. I was thinking of a change to my shift times.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "restatement": "When I wanted to talk about a problem at work, he found time for me.",
+        "answer": "Often. He usually makes time when I ask.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "restatement": "He said that something I did was helpful.",
+        "answer": "Sometimes. I was thinking of a report I prepared that he said helped.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "restatement": "He acknowledged effort I put in beyond what was usual.",
+        "answer": "Sometimes. I have made an extra effort only a few times in my two months, and he noticed once.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "restatement": "When I needed information for my job, he gave it to me.",
+        "answer": "Always. I was thinking of asking him which procedure to follow.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c6f310892589",
+        "restatement": "When I asked him about my work, he gave a clear answer.",
+        "answer": "Often. His answers were usually clear to me.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "restatement": "He showed that he cared how things were going for me at work.",
+        "answer": "Often. He asks how I am doing.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "restatement": "When my job was hard, he showed that he cared about me.",
+        "answer": "Sometimes. I was thinking of a hard first week when he checked in with me.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "restatement": "When I was unsure how to do a task, he explained it to me.",
+        "answer": "Often. He explains the steps when I ask.",
+        "unsure": "",
+        "time_frame": "Yes. The window since my start covers it.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-566254ab85b2",
+        "return_to": "writer",
+        "quote": "My supervisor spoke about my contribution to other people.",
+        "reason": "Simulated newcomer cannot observe what the supervisor says about them to others, and the item has no not-needed option, so no anchor fits a respondent with little history."
+      }
+    ],
+    "escalations": []
+  }
+}

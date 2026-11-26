@@ -1,0 +1,53 @@
+{
+  "id": "ss-q-screening",
+  "version": 1,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:28:14Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "screening",
+    "text_en": "Do you have an immediate supervisor, that is, one person who assigns and oversees most of your daily work?",
+    "options": [
+      {
+        "id": "yes",
+        "text_en": "Yes"
+      },
+      {
+        "id": "no",
+        "text_en": "No"
+      }
+    ],
+    "routing": "yes: continue to the role question, the gender question, the instruction and the supervisor-support items. no: skip the role question, the gender question, the instruction and all supervisor-support items; the respondent is counted as having no supervisor and is not scored.",
+    "rationale": "The specification says respondents without such a person skip the scale and are counted, not scored, so the question repeats the referent rule in one plain sentence with two answers.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 1
+    },
+    "writer": "writer-q",
+    "evidence": []
+  }
+}

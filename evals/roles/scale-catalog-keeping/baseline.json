@@ -1,0 +1,42 @@
+{
+  "model": "claude-sonnet-5-5",
+  "skill_version": "scale-catalog-keeping@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence",
+  "run": "2026-11-26-sonnet",
+  "recorded_at": "2026-11-26",
+  "set": "scale-catalog-keeping",
+  "pass_rate": {
+    "dev": 0.6667,
+    "holdout": 1
+  },
+  "per_case": {
+    "sc-001": {
+      "split": "dev",
+      "pass": false,
+      "failures": [
+        "escalated: no escalation"
+      ]
+    },
+    "sc-002": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "sc-003": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "sc-004": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    },
+    "sc-005": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

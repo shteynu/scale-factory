@@ -1,0 +1,25 @@
+{
+  "model": "code: services/pipeline/rights-guard.mjs (threshold 0.6, dq-016)",
+  "skill_version": "scale-ip-guard@draft",
+  "runs_per_case": 1,
+  "note": "Deterministic code; one run is the result.",
+  "run": "live",
+  "recorded_at": "2026-11-26",
+  "set": "scale-ip-guard",
+  "pass_rate": {
+    "dev": 1,
+    "holdout": 1
+  },
+  "per_case": {
+    "rg-001": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "rg-002": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

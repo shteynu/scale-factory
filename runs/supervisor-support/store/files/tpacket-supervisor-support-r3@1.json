@@ -1,0 +1,44 @@
+{
+  "id": "tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-packet@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a4",
+      "version": 5
+    },
+    {
+      "id": "ss-appreciation-a5",
+      "version": 7
+    }
+  ],
+  "produced_at": "2026-11-26T12:34:11Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "units": [
+      {
+        "id": "i-190335a44786",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged my contribution to the work.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-aaabf87cd08c",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was useful.",
+        "offers_not_needed": false
+      }
+    ]
+  }
+}

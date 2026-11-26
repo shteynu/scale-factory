@@ -1,0 +1,29 @@
+{
+  "pipeline": "item",
+  "step": "rate-translation-ru-psychometrician",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/rating-ru-psychometrician-tpacket-supervisor-support-r2.json",
+  "file": {
+    "id": "rating-ru-psychometrician-tpacket-supervisor-support-r2",
+    "version": 1
+  },
+  "model": "claude-fable-5-2",
+  "role": "panel-psychometrician"
+}

@@ -1,0 +1,16 @@
+{
+  "step": "check-rights",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support",
+      "version": 2
+    }
+  ],
+  "outputs": [
+    {
+      "id": "rights-packet-supervisor-support",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T10:27:15Z"
+}

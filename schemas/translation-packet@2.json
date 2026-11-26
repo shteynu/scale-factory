@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation-packet@2",
+  "title": "Translation packet",
+  "description": "Written by the coordinator for item-translation (role 5): the units to translate under blind ids. Adds to @1 the kinds question and option (an option names its question in `of`), for the questions besides the items (question-pipeline.1). Files of @1 stay valid.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation-packet@2"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "construct_spec",
+            "units"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "construct_spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "kind",
+                  "text_en"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "kind": {
+                    "enum": [
+                      "item",
+                      "instruction",
+                      "anchor",
+                      "not-needed",
+                      "question",
+                      "option"
+                    ]
+                  },
+                  "facet": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "offers_not_needed": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "of": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "question_kind": {
+                    "enum": [
+                      "instruction",
+                      "screening",
+                      "referent-role",
+                      "referent-gender",
+                      "referent-tenure"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

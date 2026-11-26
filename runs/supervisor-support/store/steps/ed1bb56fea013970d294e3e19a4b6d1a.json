@@ -1,0 +1,16 @@
+{
+  "step": "write-questions",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 4
+    }
+  ],
+  "outputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T11:28:14Z"
+}

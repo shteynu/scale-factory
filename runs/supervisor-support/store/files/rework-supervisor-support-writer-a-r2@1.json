@@ -1,0 +1,77 @@
+{
+  "id": "rework-supervisor-support-writer-a-r2",
+  "version": 1,
+  "schema": "rework-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a4",
+      "version": 3
+    },
+    {
+      "id": "ss-appreciation-a5",
+      "version": 5
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:28:40Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-a",
+    "items": [
+      {
+        "id": "ss-appreciation-a4",
+        "version": 3,
+        "status": "reviewed",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged my own contribution at work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers acknowledging the employee's own contribution.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-he-tpacket-supervisor-support-r2",
+              "version": 1
+            },
+            "unit": "i-2872910d5278",
+            "text": "he reconciler: Both translators flagged \"my own contribution\" as ambiguous (mere emphasis, or the respondent's contribution as distinct from the team's) and chose התרומה האישית שלי, which they read differently; the item writer may want to say which is meant."
+          }
+        ]
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "version": 5,
+        "status": "reviewed",
+        "facet": "appreciation",
+        "text_en": "My supervisor said that my work on a task was useful.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers a concrete spoken expression of valuing a contribution.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-he-tpacket-supervisor-support-r2",
+              "version": 1
+            },
+            "unit": "i-f1cf847050cd",
+            "text": "he reconciler: Both translators struggled with \"my work on a task\": translator b flagged that \"a task\" may be one particular task or any task, translator a that the indefinite reads bare in Hebrew; the item writer may want to make the task reference explicit."
+          }
+        ]
+      }
+    ]
+  }
+}

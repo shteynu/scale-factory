@@ -1,0 +1,13 @@
+{
+  "pipeline": "question",
+  "step": "review-questions",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 2
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/review-questions-supervisor-support-v2.json",
+  "model": "claude-opus-5-5",
+  "role": "reviewer"
+}

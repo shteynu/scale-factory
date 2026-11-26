@@ -1,0 +1,431 @@
+{
+  "id": "translation-he-b-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:51:58Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-b",
+    "strategy": "dq-007: the instruction uses the impersonal plural (כשחושבים, יש לחשוב) and first-person past verbs, so no respondent-gendered forms are needed. Each item has the supervisor as the subject of a past verb, so items have */m and */f forms; the supervisor-gender question, the screening question and the tenure question are asked before or independent of the supervisor's gender and have one form; role options carry the supervisor's gender. Register: a plain workplace form. Terms follow round 1: הממונה (שלי/הישיר), רווחה for well-being.",
+    "terms": [
+      {
+        "en": "supervisor (immediate)",
+        "target": "הממונה (הישיר)",
+        "note": "As in round 1. Noun in the generic form where the supervisor's gender is not yet known (screening, gender question); otherwise agrees through the verbs."
+      },
+      {
+        "en": "well-being",
+        "target": "רווחה",
+        "note": "רווחתי in the item; not שלום (safety, greeting)."
+      },
+      {
+        "en": "support",
+        "target": "תמיכה",
+        "note": "No unit of this packet uses the word; kept consistent with round 1 for the scale."
+      },
+      {
+        "en": "stress",
+        "target": "לחץ",
+        "note": "Everyday workplace term; not clinical מתח נפשי."
+      },
+      {
+        "en": "gender (of the supervisor)",
+        "target": "מגדר; זכר/נקבה",
+        "note": "Option labels as in a form field."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "forms": {
+          "*/m": "כשמשהו מנע ממני לבצע את העבודה שלי, הממונה שלי עזר להסיר את המכשול.",
+          "*/f": "כשמשהו מנע ממני לבצע את העבודה שלי, הממונה שלי עזרה להסיר את המכשול."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'stopped me from doing' rendered as 'prevented me from carrying out'; 'obstacle' as מכשול."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "forms": {
+          "*/m": "הממונה שלי שאל אותי אם משהו בעבודה מטריד אותי.",
+          "*/f": "הממונה שלי שאלה אותי אם משהו בעבודה מטריד אותי."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'troubling' as מטריד (worry/bother), not 'harming'."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1169bca27700",
+        "forms": {
+          "*/m": "הממונה שלי אמר לי שהתרומה שלי הייתה בעלת ערך לעבודה שלנו.",
+          "*/f": "הממונה שלי אמרה לי שהתרומה שלי הייתה בעלת ערך לעבודה שלנו."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. English 'told me' kept as explicit statement (אמר לי). 'our work' is ambiguous in the English (the team's, or the respondent's and the supervisor's); kept literally as 'our work', same ambiguity."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "forms": {
+          "*/m": "כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקח על עצמו חלק ממנה.",
+          "*/f": "כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקחה על עצמה חלק ממנה."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'took on part of it' as לקח על עצמו חלק ממנה (took upon himself/herself part of the work), i.e. the supervisor does it, not delegates; same meaning as the English."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-2872910d5278",
+        "forms": {
+          "*/m": "הממונה שלי הכיר בתרומה האישית שלי בעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה האישית שלי בעבודה."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. English ambiguity: 'my own contribution' may stress that it was the respondent's own as opposed to the team's, or may be mere emphasis. Rendered with האישית ('personal'), which keeps both readings. 'Acknowledged' as הכיר ב- (recognized)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "forms": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי עבד איתי יחד על משימה.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי עבדה איתי יחד על משימה."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'When I needed it' as כשנזקקתי לכך, the need condition. 'it' is vague in the English (help? joint work?); kept equally vague with לכך."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "forms": {
+          "*/m": "הממונה שלי שאל אותי אם העבודה גורמת לי ללחץ.",
+          "*/f": "הממונה שלי שאלה אותי אם העבודה גורמת לי ללחץ."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'stress' as לחץ (everyday workplace word) rather than the clinical מתח נפשי; 'my work' as 'the work', natural in Hebrew."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8125756890b5",
+        "forms": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי אמר לי אילו חלקים בעבודה שלי הולכים טוב.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי אמרה לי אילו חלקים בעבודה שלי הולכים טוב."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'going well' as הולכים טוב (colloquial-neutral, fits workplace form)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "forms": {
+          "*/m": "הממונה שלי הראה דאגה לרווחתי בעבודה.",
+          "*/f": "הממונה שלי הראתה דאגה לרווחתי בעבודה."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'well-being' as רווחה (רווחתי), the established term; not שלום, which reads as safety/greeting."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "forms": {
+          "*/m": "הממונה שלי הודיע לי שהוא מעריך את העבודה שלי.",
+          "*/f": "הממונה שלי הודיעה לי שהיא מעריכה את העבודה שלי."
+        },
+        "notes": [
+          "The pronoun in the subordinate clause also agrees (הוא/היא; מעריך/מעריכה); English 'they' is gender-neutral. 'valued' as מעריך (appreciates); 'let me know' as הודיע לי."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "forms": {
+          "*/m": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיע לי על כך מוקדם מספיק כדי שאוכל להתכונן.",
+          "*/f": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיעה לי על כך מוקדם מספיק כדי שאוכל להתכונן."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. 'were coming' as 'were expected'. 'Early enough for me to prepare' kept as מוקדם מספיק כדי שאוכל להתכונן (אוכל is first person, not gendered)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "forms": {
+          "*/m": "הממונה שלי אמר שהעבודה שלי על משימה הייתה מועילה.",
+          "*/f": "הממונה שלי אמרה שהעבודה שלי על משימה הייתה מועילה."
+        },
+        "notes": [
+          "Verb agrees with the supervisor (dq-007): the first-person past verbs (נזקקתי etc.) are not gendered. English ambiguity: 'a task' may be one particular task or any task; kept with the indefinite משימה, same ambiguity. 'Useful' as מועילה."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "forms": {
+          "*/*": "מה המגדר של הממונה שלך?"
+        },
+        "notes": [
+          "Asked before the supervisor's gender is known, so it cannot vary by it; no respondent-gendered form is needed (שלך is unmarked in writing). הממונה is the noun used in the earlier round. Routing (asked only in the Hebrew version; other and no-say answers wait on dq-024) is in the packet, not translated."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "forms": {
+          "*/*": "זכר"
+        },
+        "notes": [
+          "'Male' as זכר, the usual form-field label for sex/gender; since the question asks about the supervisor's gender (not a statement about the respondent) it is not respondent-gendered."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "forms": {
+          "*/*": "נקבה"
+        },
+        "notes": [
+          "'Female' as נקבה, the usual form-field label paired with זכר (not אישה, which would not pair with זכר)."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "forms": {
+          "*/*": "מגדר אחר"
+        },
+        "notes": [
+          "'Another gender' as מגדר אחר (other gender); the question already says מגדר."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "forms": {
+          "*/*": "מעדיפים שלא לציין"
+        },
+        "notes": [
+          "'I prefer not to say': first-person singular present tense is gendered in Hebrew (מעדיף/מעדיפה), so an impersonal plural phrasing is used per dq-007; the form reads as the standard form-field label. Alternative would be 'העדפה שלא לציין'."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "forms": {
+          "*/m": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמקצה לך את רוב העבודה היומיומית ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם הממונה הזה הוא הממונה שלך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפך לממונה שלך.",
+          "*/f": "השאלות שלהלן עוסקות בממונה הישירה שלך: האדם האחד שמקצה לך את רוב העבודה היומיומית ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשתה הממונה שלך כל אחד מהדברים הבאים? אם הממונה הזאת היא הממונה שלך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפכה לממונה שלך."
+        },
+        "notes": [
+          "Forms by supervisor gender (referent, adjective, verbs); the reader is addressed with the impersonal plural/infinitive-like forms (כשחושבים, יש לחשוב) and with the unmarked שלך, so no respondent form is needed (dq-007). 'Assigns and oversees' as מקצה ... ומפקח. The phrase האדם האחד keeps 'the one person'. The 3-month rule keeps the two periods of the English: past three months, or since the supervisor started. 'Three months' written out as in a form text. Terms as in round 1: הממונה (שלי/הישיר)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "forms": {
+          "*/*": "איזה מהתיאורים הבאים מתאר בצורה הטובה ביותר את התפקיד של הממונה שלך?"
+        },
+        "notes": [
+          "The question text does not vary by the supervisor's gender (the role is a noun phrase); only the options do. Routing is in the packet."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "forms": {
+          "*/m": "מנהל בית ספר או סגן מנהל",
+          "*/f": "מנהלת בית ספר או סגנית מנהלת"
+        },
+        "notes": [
+          "Role noun agrees with the supervisor's gender, which the question just before it set (the packet's routing note)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "forms": {
+          "*/m": "רכז",
+          "*/f": "רכזת"
+        },
+        "notes": [
+          "Role noun agrees with the supervisor's gender. 'Coordinator' as רכז/רכזת, the title used in Israeli schools (מקצוע, שכבה); no other term needed."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "forms": {
+          "*/m": "מורה",
+          "*/f": "מורה"
+        },
+        "notes": [
+          "Same form for both: מורה does not change by gender. Both forms are given because the options of the question are a set with forms."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "forms": {
+          "*/m": "מנהל או ראש צוות",
+          "*/f": "מנהלת או ראש צוות"
+        },
+        "notes": [
+          "'ראש צוות' is used for both genders in practice (ראשת צוות is rare); noted as a choice."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "forms": {
+          "*/m": "בעל עסק או מנהל בכיר",
+          "*/f": "בעלת עסק או מנהלת בכירה"
+        },
+        "notes": [
+          "'Senior executive' as מנהל בכיר, the common business term."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "forms": {
+          "*/m": "אחר (נא לפרט)",
+          "*/f": "אחרת (נא לפרט)"
+        },
+        "notes": [
+          "Agrees with the supervisor's gender like the other options (אחר/אחרת); 'please specify' as נא לפרט, the usual form wording."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "forms": {
+          "*/*": "האם יש לך ממונה ישיר, כלומר אדם אחד שמקצה לך את רוב העבודה היומיומית ומפקח עליה?"
+        },
+        "notes": [
+          "Asked before the supervisor's gender is known, so the noun is the generic ממונה ישיר (as in round 1); no slash form used (dq-007). The question is addressed with אתה/את-free wording (יש לך), so no respondent form."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "forms": {
+          "*/*": "כן"
+        },
+        "notes": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "forms": {
+          "*/*": "לא"
+        },
+        "notes": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-d31926100d22",
+        "forms": {
+          "*/*": "כמה זמן אדם זה משמש כממונה שלך?"
+        },
+        "notes": [
+          "Asked after the gender and role questions, but 'this person' is rendered אדם זה, which does not vary by gender, so one form. 'Has been your supervisor' as present משמש כממונה (how long it has lasted). Time units as in the English."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "forms": {
+          "*/*": "פחות מ-4 שבועות"
+        },
+        "notes": [
+          "Digits kept as in the English; the hyphen after מ is the standard attachment to a numeral in Hebrew."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "forms": {
+          "*/*": "4 שבועות עד 3 חודשים"
+        },
+        "notes": [
+          "Both ends as in the English (4 weeks to 3 months); the boundaries overlap with the options before and after in the English too, and are kept so, not fixed here."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "forms": {
+          "*/*": "יותר מ-3 חודשים"
+        },
+        "notes": [
+          "Digits kept as in the English."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}

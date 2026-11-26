@@ -1,0 +1,6 @@
+{
+  "model": "claude-sonnet-5-5",
+  "skill_version": "bundle-assembly@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence"
+}

@@ -1,0 +1,16 @@
+{
+  "step": "rate-spec-subject-expert",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "panel-rating-spec-supervisor-support-v1-subject-expert",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T10:11:16Z"
+}

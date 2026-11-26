@@ -1,0 +1,88 @@
+{
+  "id": "review-questions-supervisor-support-v3",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 3
+    }
+  ],
+  "produced_at": "2026-11-26T11:50:02Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "questions-supervisor-support",
+      "version": 3
+    },
+    "ratings": [
+      {
+        "item": "ss-q-instruction",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Sets the referent with the specification's definition (population), states the three-month window once and the short-tenure rule in the same terms as the tenure question (time as your supervisor), matching spec-supervisor-support@4 time_frame. 'assigns and oversees' is the specification's own definition of one referent, not two ideas to rate; the teacher fit of that definition is dq-022 (provisional keep), not a defect of this text."
+      },
+      {
+        "item": "ss-q-screening",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Finds who has an immediate supervisor with the same definition as the instruction; Yes/No is exhaustive; the No branch skips every supervisor question and the items and counts the respondent unscored, as the specification asks. The Yes branch names the gender question unconditionally, but that question carries its own condition (Hebrew only, Russian in dq-024), so the order is determinable; the writer may add 'where it is asked' for programmers in a later version, not required."
+      },
+      {
+        "item": "ss-q-role",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Gives the role the specification records (school roles principal, coordinator, teacher, other, plus business roles); 'best describes' resolves the possible overlap of a coordinator who also teaches; Other now asks for a specification, so the list is exhaustive and usable. Placement after the gender question lets the Hebrew role nouns agree with the supervisor form (dq-007); the form for Another gender and I prefer not to say names dq-024, which is open with the owner and is not a defect of the question."
+      },
+      {
+        "item": "ss-q-tenure",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Asks the time in the supervisor relation, as the specification's time_frame does; the options do not overlap and cover all durations (exactly 4 weeks falls in the middle option, exactly 3 months in the middle option, whose short-tenure wording then equals the three-month window); routing flags under four weeks and applies the right window per answer."
+      },
+      {
+        "item": "ss-q-gender",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Gives the supervisor form dq-007 (provisional) needs, has an option not to answer and an option beyond the binary, and is limited to the Hebrew version; the routing for Another gender and I prefer not to say, and whether Russian asks it, name dq-024 (owner, with the bilingual experts), which is open and is not a defect of the question. Note for the Hebrew translator, not a return: 'I prefer not to say' renders most naturally as a respondent-gendered present form (מעדיף / מעדיפה) in the one version where this question is shown; per dq-007's provisional choice the translator should use an impersonal or first-person future form where natural Hebrew allows."
+      }
+    ],
+    "patterns": []
+  }
+}

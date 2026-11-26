@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "panel-decision@1",
+  "title": "Combined panel decision",
+  "description": "Written by the coordinator from the three panel-rating files (methodologist-panel, Combining). Always provisional: unanimous approval is a provisional decision recorded in the decision queue; anything else is no decision.",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "properties": {
+        "schema": { "const": "panel-decision@1" },
+        "status": { "const": "done" },
+        "provisional": { "const": true },
+        "content": {
+          "type": "object",
+          "required": ["subject", "ratings", "verdicts", "outcome", "changes", "open_questions", "queue_entry"],
+          "additionalProperties": false,
+          "properties": {
+            "subject": { "$ref": "envelope@1#/$defs/ref" },
+            "ratings": { "type": "array", "minItems": 3, "items": { "$ref": "envelope@1#/$defs/ref" } },
+            "verdicts": {
+              "type": "object",
+              "required": ["psychometrician", "subject-expert", "cross-cultural"],
+              "additionalProperties": false,
+              "properties": {
+                "psychometrician": { "enum": ["approve", "approve_with_changes", "reject"] },
+                "subject-expert": { "enum": ["approve", "approve_with_changes", "reject"] },
+                "cross-cultural": { "enum": ["approve", "approve_with_changes", "reject"] }
+              }
+            },
+            "outcome": { "enum": ["approve", "revise", "reject", "split"] },
+            "changes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "open_questions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "choices", "agreed"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "$ref": "envelope@1#/$defs/id" },
+                  "choices": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                  "agreed": { "type": "boolean" }
+                }
+              }
+            },
+            "queue_entry": { "type": ["string", "null"], "pattern": "^dq-[0-9]+$" }
+          }
+        }
+      }
+    }
+  ]
+}

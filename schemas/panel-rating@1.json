@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "panel-rating@1",
+  "title": "One panelist's rating",
+  "description": "Output of one methodologist-panel member (role M), written without seeing the other panelists. For a specification: a verdict with reasons per section. For items: relevance 1-4 per item.",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "properties": {
+        "schema": { "const": "panel-rating@1" },
+        "status": { "const": "done" },
+        "content": {
+          "type": "object",
+          "required": ["subject", "panelist", "verdict", "sections", "changes", "escalations"],
+          "additionalProperties": false,
+          "properties": {
+            "subject": { "$ref": "envelope@1#/$defs/ref" },
+            "panelist": { "enum": ["psychometrician", "subject-expert", "cross-cultural"] },
+            "verdict": { "enum": ["approve", "approve_with_changes", "reject"] },
+            "sections": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["section", "assessment"],
+                "additionalProperties": false,
+                "properties": {
+                  "section": { "type": "string", "minLength": 1 },
+                  "assessment": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "open_questions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "choice", "reason"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "$ref": "envelope@1#/$defs/id" },
+                  "choice": { "type": "string", "pattern": "^(proposal|position-[0-9]+|other)$" },
+                  "reason": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "item_ratings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["item", "relevance"],
+                "additionalProperties": false,
+                "properties": {
+                  "item": { "$ref": "envelope@1#/$defs/id" },
+                  "relevance": { "type": "integer", "minimum": 1, "maximum": 4 },
+                  "remark": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "changes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "escalations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "packet-supervisor-support-r3",
+  "version": 1,
+  "schema": "review-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b3",
+      "version": 5
+    },
+    {
+      "id": "ss-appreciation-b5",
+      "version": 3
+    },
+    {
+      "id": "ss-emotional-b3",
+      "version": 3
+    },
+    {
+      "id": "ss-instrumental-b2",
+      "version": 5
+    }
+  ],
+  "produced_at": "2026-11-26T11:35:12Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "items": [
+      {
+        "id": "i-54f4df432382",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I had time for, my supervisor took on part of it.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-781ccd634302",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me whether anything at work was troubling me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-ae1b6c350de1",
+        "facet": "appreciation",
+        "text_en": "In front of other people, my supervisor mentioned my contribution.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-d1b86742eab3",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my contribution was valuable for our work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      }
+    ]
+  }
+}

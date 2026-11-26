@@ -1,0 +1,25 @@
+{
+  "pipeline": "item",
+  "step": "reconcile-ru",
+  "inputs": [
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/reconciliation-ru-tpacket-supervisor-support-r2.json",
+  "file": {
+    "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+    "version": 1
+  },
+  "model": "claude-opus-5-5",
+  "role": "reconciler"
+}

@@ -1,0 +1,16 @@
+{
+  "step": "rework-items-b",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-b-r1",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "rework-supervisor-support-writer-b-r1-answer",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T11:28:14Z"
+}

@@ -1,0 +1,29 @@
+{
+  "source_id": "holsblat-elte-dissertation-teachers-ocb",
+  "title": "Doctoral dissertation on Israeli teachers' organizational citizenship behavior (ELTE Faculty of Education and Psychology); the file has no title page",
+  "authors": [
+    "Holsblat, R."
+  ],
+  "year": null,
+  "language": "en",
+  "access": "open_access",
+  "verification": "C",
+  "url": "https://www.ppk.elte.hu/file/holsblat_rachel_dissz.pdf",
+  "constructs": [
+    "supervisor-support",
+    "perceived-organizational-support",
+    "school-context"
+  ],
+  "citation": "Doctoral dissertation, ELTE PPK, Budapest. Title and year not in the file (PDF created 2009-06-15).",
+  "registry_ref": "cards/spos.yaml languages.he",
+  "licence": "University site; no licence stated in the file.",
+  "retrieved": {
+    "url_opened": "https://www.ppk.elte.hu/file/holsblat_rachel_dissz.pdf",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "application/pdf, pdftotext -enc UTF-8"
+  },
+  "processing": "None beyond conversion.",
+  "contains_scale_items": true,
+  "notes": "Appendix 4 gives the 8-item SPOS adapted to \"school\", in English. The extracted text holds no Hebrew characters, although cards/spos.yaml says the Hebrew version is in appendix 4."
+}

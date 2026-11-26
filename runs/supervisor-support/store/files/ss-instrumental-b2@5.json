@@ -1,0 +1,153 @@
+{
+  "id": "ss-instrumental-b2",
+  "version": 5,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-instrumental-b2",
+      "version": 4
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r3-answer",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:35:11Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T10:27:26Z",
+      "evidence": [
+        "review-packet-supervisor-support@1",
+        "rights-packet-supervisor-support@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T10:49:37Z",
+      "evidence": [
+        "translation-decision-supervisor-support-he@1",
+        "translation-decision-supervisor-support-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    },
+    {
+      "from": "translated",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r1-answer@1",
+        "rework-supervisor-support-writer-b-r1@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the Hebrew reconciler's remark, which is right: 'more work than I could manage' had two readings. The intended one is quantity against time, more work than could be got done in the time available (the reading translator a chose), not being unable to cope emotionally; that reading matches the help named, a reduced workload, and keeps the item instrumental and not emotional. The condition now says so in the English source."
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:11Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r3-answer@1",
+        "rework-supervisor-support-writer-b-r3@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the review remark (i-372ab3e5de1f): 'reduced my workload' needs authority over the load that a coordinator or a teacher supervising an assistant may lack. 'Took on part of it' is help any immediate supervisor can give with their own hands, and it is one action. The need condition in the item is unchanged."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "instrumental",
+    "text_en": "When I had more work than I had time for, my supervisor took on part of it.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Taking on part of the work when its amount exceeds the time available is tangible practical assistance with a task that is within any immediate supervisor's own reach; the need condition is in the item.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-ru",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-b-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-b-r3-answer",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the Hebrew reconciler's remark, which is right: 'more work than I could manage' had two readings. The intended one is quantity against time, more work than could be got done in the time available (the reading translator a chose), not being unable to cope emotionally; that reading matches the help named, a reduced workload, and keeps the item instrumental and not emotional. The condition now says so in the English source.",
+        "previous_text_en": "When I had more work than I could manage, my supervisor reduced my workload."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r3-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the review remark (i-372ab3e5de1f): 'reduced my workload' needs authority over the load that a coordinator or a teacher supervising an assistant may lack. 'Took on part of it' is help any immediate supervisor can give with their own hands, and it is one action. The need condition in the item is unchanged.",
+        "previous_text_en": "When I had more work than I had time for, my supervisor reduced my workload."
+      }
+    ]
+  }
+}

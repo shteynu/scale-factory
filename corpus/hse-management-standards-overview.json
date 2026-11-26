@@ -1,0 +1,27 @@
+{
+  "source_id": "hse-management-standards-overview",
+  "title": "What are the Management Standards?",
+  "authors": [
+    "Health and Safety Executive (UK)"
+  ],
+  "year": null,
+  "language": "en",
+  "access": "open_access",
+  "verification": "V",
+  "url": "https://www.hse.gov.uk/stress/standards/overview.htm",
+  "constructs": [
+    "supervisor-support",
+    "psychosocial-risk-framework"
+  ],
+  "citation": "HSE Management Standards for work-related stress, overview page.",
+  "registry_ref": "sources-theory.md F4",
+  "licence": "Crown copyright; Open Government Licence v3 per cards/hse-ms-it.yaml (the copyright page was not re-opened this session).",
+  "retrieved": {
+    "url_opened": "https://www.hse.gov.uk/stress/standards/overview.htm",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "text/html, main content"
+  },
+  "processing": "Kept the main content.",
+  "contains_scale_items": false
+}

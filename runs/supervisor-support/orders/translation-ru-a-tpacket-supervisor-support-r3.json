@@ -1,0 +1,17 @@
+{
+  "pipeline": "item",
+  "step": "translate-ru-a",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/translation-ru-a-tpacket-supervisor-support-r3.json",
+  "file": {
+    "id": "translation-ru-a-tpacket-supervisor-support-r3",
+    "version": 1
+  },
+  "model": "claude-fable-5-2",
+  "role": "translator-a"
+}

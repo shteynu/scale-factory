@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-nsq",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "nsq",
+    "path": "docs/scale-factory-research-2026-11-26/cards/nsq.yaml",
+    "sha256": "63747f62bba7020e773019834474eaa240dfda655adc158e43a849261eed30f2",
+    "name": "Newcomer Socialization Questionnaire",
+    "abbreviation": "NSQ",
+    "items_total": 35,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "true",
+      "terms_url": "https://doi.org/10.1016/S0001-8791(02)00017-9"
+    },
+    "languages": {
+      "en": "original",
+      "he": "not_found",
+      "ru": "validated"
+    },
+    "open_questions": 5,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

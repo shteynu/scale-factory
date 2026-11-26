@@ -1,0 +1,62 @@
+{
+  "id": "rating-ru-subject-expert-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:42:46Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "choice": "proposed",
+        "reason": "Translators a and b wrote identical forms, which the proposal keeps. «Отмечал» and «вклад» match the round-1 finals (i-ac0b2c03251e, i-566254ab85b2), and «вклад в работу» keeps the source's own ambiguity about \"the work\". For a respondent at work this is plain workplace wording. «В общую работу» (the alternative) adds a word the English lacks and fixes the shared-work reading; whether to fix it is a source question for the writer, not for the translation."
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "choice": "proposed",
+        "reason": "a and b are identical here too. «Говорил мне» keeps \"told me\" as in round 1. «Моя работа полезна» is natural Russian reported speech, and it is the wider reading: a respondent whose supervisor praised one finished task and one whose supervisor praised their work in general can both answer it. The alternative «была полезной» narrows the claim toward a piece of work already done, which would exclude some of the situations the English covers."
+      }
+    ],
+    "open_for_expert": [
+      "i-190335a44786: confirm that «отмечал» fully carries \"acknowledged\" (noticing and saying so) for Russian speakers in Israel, as already open for i-ac0b2c03251e in round 1.",
+      "i-190335a44786: confirm that «вклад в работу» is understood as a contribution to the shared work, and not only to the respondent's own job, in a school or business.",
+      "i-aaabf87cd08c: confirm that the present-tense «полезна» does not exclude a respondent whose supervisor praised a single finished task.",
+      "Both units: confirm that i-190335a44786 and i-aaabf87cd08c read as different behaviours from the round-1 appreciation items (i-ac0b2c03251e, i-566254ab85b2, i-a9faeff3070e) and are not near-repeats. Whether such close items belong in the pool is for the writer and the reviewer.",
+      "Both units: confirm that the repeated possessive «мой руководитель … мой вклад / моя работа» is not heavy, and that «руководительница» sounds neutral and not colloquial or diminishing in business settings (round-1 open point)."
+    ]
+  }
+}

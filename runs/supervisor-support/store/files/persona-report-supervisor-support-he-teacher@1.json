@@ -1,0 +1,257 @@
+{
+  "id": "persona-report-supervisor-support-he-teacher",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:49:28Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "teacher",
+      "description": "An experienced teacher in an Israeli public school, reading in Hebrew. Knows the school hierarchy (principal, coordinators, the Ministry's inspector); skeptical of forms that come from management; fills the form in a short break between lessons. Their immediate supervisor is a subject coordinator, a woman, whom they see about once a week.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "instruction",
+        "restatement": "The questions are about my direct supervisor, the one person who gives me most of my daily work and oversees it. Thinking about the last three months, how often did she do each of the listed things? If I started working with her less than three months ago, I count only from my start date.",
+        "answer": "I would think of the subject coordinator, whom I see about once a week. But she does not give me most of my daily work: my timetable and my classes come from the principal's office. So I would read the questions as about the coordinator and answer from our weekly contact, which is a mismatch with the wording.",
+        "unsure": "האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך",
+        "time_frame": "Yes. Three months is enough to see a pattern when I meet her about once a week.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "anchor-1",
+        "restatement": "The lowest frequency: she never did this in the past three months.",
+        "answer": "Never. I would choose it for things she has never done for me. For things that simply did not come up, I would use the not-needed option instead.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-2",
+        "restatement": "Rarely: she did this only a few times in three months.",
+        "answer": "A few times, for example once or twice in the period. I would pick it for things that happened now and then, not regularly.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-3",
+        "restatement": "Sometimes: she did this on some occasions, more than rarely but not regularly.",
+        "answer": "Several times over the three months, but not every week. I would pick it for things she does occasionally in our meetings.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-4",
+        "restatement": "Often: she did this many times over the three months.",
+        "answer": "Most weeks, or many times in the period. I would pick it only if it really happened that often, given I see her about once a week.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-5",
+        "restatement": "Always: every time the situation came up, she did this.",
+        "answer": "Every time, without exception. With a weekly contact I would be careful with this, and would choose it only when it held every time the situation arose.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "not-needed",
+        "restatement": "If I did not need this help, or the situation never came up in the past three months, I should choose this option instead of a frequency.",
+        "answer": "I would choose it for an item where I never had the need, for example when I had no question of that kind this term. It is clear enough and separate from 'never'.",
+        "unsure": "",
+        "time_frame": "Yes. If no occasion arose in three months, the option fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "restatement": "My supervisor thanked me for work I did. How often did that happen?",
+        "answer": "Sometimes. She thanks me occasionally, for example after a joint event or a report. Not every week.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "restatement": "When I needed more time for a task, she gave me more time for it.",
+        "answer": "Rarely. The deadlines for reports come from the school and the Ministry, and she can sometimes move one. I would think of the end-of-term reports.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "restatement": "When I wanted to improve my work, she gave me advice I could use.",
+        "answer": "Sometimes. She gives practical tips in our weekly meeting, and I would think of the tips on lesson planning.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "restatement": "When I needed to know whether I was doing a task correctly, she told me (whether I was doing it right).",
+        "answer": "Sometimes. The sentence stops after 'told me', but the situation makes clear what she told me: whether I was doing it right.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44043860b286",
+        "restatement": "When I needed help with a task, she told me how I could carry it out better.",
+        "answer": "Sometimes. But 'לכך' (that) has no clear referent in the item, so I assumed it means help with a task. I would think of a lesson or a form.",
+        "unsure": "כשנזקקתי לכך",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "restatement": "When I needed that, she took my work problems seriously.",
+        "answer": "Sometimes. Again 'לכך' (that) has no clear referent, so I read it as needing her to hear my problems. I would think of a difficulty with a class or a parent.",
+        "unsure": "כשנזקקתי לכך",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "restatement": "When something blocked my work, she helped remove the obstacle.",
+        "answer": "Sometimes. She has resolved small obstacles, such as a room or a material. For larger ones that come from the principal she cannot do much.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "restatement": "When I had more work than I could manage, she reduced my workload.",
+        "answer": "Rarely, if ever. My weekly hours are set by the principal, and the coordinator does not control them. I would think of the cases she can move one task off my plate.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "restatement": "She mentioned my contribution to other people.",
+        "answer": "Rarely. I would think of a staff meeting where she named something I did.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "restatement": "When something I needed for my work was missing, she got it for me.",
+        "answer": "Sometimes. I would think of teaching materials or equipment she obtained for a lesson.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "restatement": "She told me early enough about changes that affected my work, so I could prepare.",
+        "answer": "Sometimes. Many changes come from the principal's office, often late, and she passes them on. I would answer from the last-minute timetable changes.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "restatement": "When I wanted to talk about a difficulty at work, she made time for me.",
+        "answer": "Sometimes. She is busy and I see her about once a week, but she has made time when I asked.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "restatement": "She said that something I did was helpful.",
+        "answer": "Sometimes. She has said so after I shared a lesson or a plan.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "restatement": "She acknowledged the extra effort I put in, beyond what was usual.",
+        "answer": "Sometimes. She notices effort, but I would not say it is every week.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "restatement": "When I needed information for my work, she gave it to me.",
+        "answer": "Often. She is my main source for curriculum and procedure information from management.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c6f310892589",
+        "restatement": "When I had a question about my work, she gave me a clear answer.",
+        "answer": "Often, though sometimes she says she will check with the principal first. I would count a clear answer only when she gives one.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "restatement": "She showed that she cares how things are going for me at work.",
+        "answer": "Sometimes. She asks how I am doing, but in a short weekly contact that is limited.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "restatement": "When work was hard for me, she showed that she cared about me.",
+        "answer": "Sometimes. It is close to the previous item about how things are going; I would answer the same way for both, which suggests the two overlap for a reader like me.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "restatement": "When I was not clear how to carry out a task, she explained it to me.",
+        "answer": "Often. Tasks such as assessment forms are where I ask her for an explanation.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "instruction",
+        "return_to": "writer",
+        "quote": "The questions are about my direct supervisor, the one person who gives me most of my daily work and oversees it.",
+        "reason": "Simulated teacher: the definition of the supervisor as the person who assigns most daily work does not fit a school teacher, whose daily work comes from the timetable and the principal. The subject coordinator is the immediate supervisor, but she does not assign most of the work. Phrase: 'האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך'."
+      }
+    ],
+    "escalations": [
+      "Escalation: Role: respondent-personas (simulated teacher persona). Unit of work: instruction. What stopped me: for a school teacher the supervisor definition ('the one person who gives you most of your daily work') may not match the reporting line, so the construct may differ for this group. Evidence: probe 'instruction' in this file, restatement and unsure phrase 'האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך'; one persona only, so not yet systematic. Options: (a) keep the instruction and have the writer check the supervisor definition for teachers (the definition stays generic); (b) add a separate supervisor definition for school staff (a new variant to review and translate). Needed from: writer (role 2) and methodologist panel (role M)."
+    ]
+  }
+}

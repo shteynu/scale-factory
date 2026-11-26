@@ -1,0 +1,86 @@
+{
+  "id": "translation-he-a-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:35:20Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-a",
+    "strategy": "dq-007 provisional choice (versions on two axes). Supervisor axis: each item has the supervisor as the subject of a past verb, so each has a */m and a */f form. Respondent axis: no respondent versions; the items contain no word that agrees with the respondent's gender (possessive שלי and the pronoun לי do not vary). Terms and register follow the round-1 Hebrew decision (translation-decision-supervisor-support-he@1): the referent is הממונה שלי, the possessive is analytic (התרומה שלי, העבודה שלי), 'acknowledged' is הכיר ב, 'contribution' is תרומה, 'useful' is מועיל. Both units are appreciation items without a need condition and without the not-needed option, so neither is added. Not read aloud by or pretested with a native speaker.",
+    "terms": [
+      {
+        "en": "my supervisor",
+        "target": "הממונה שלי",
+        "note": "Round-1 referent term, kept. The noun is spelled the same for a male and a female supervisor; only the verb shows the gender."
+      },
+      {
+        "en": "acknowledged",
+        "target": "הכיר ב / הכירה ב",
+        "note": "Kept from round-1 unit i-ac0b2c03251e (הכיר במאמץ). The round-1 decision left open for the expert whether הכיר ב implies that the acknowledgement was shown to the employee; the same point applies here."
+      },
+      {
+        "en": "contribution",
+        "target": "תרומה",
+        "note": "Kept from round-1 unit i-566254ab85b2 (התרומה שלי)."
+      },
+      {
+        "en": "useful",
+        "target": "מועיל / מועילה",
+        "note": "Kept from round-1 unit i-a9faeff3070e (היה מועיל); feminine here because it agrees with עבודה."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "forms": {
+          "*/m": "הממונה שלי הכיר בתרומה שלי לעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה שלי לעבודה."
+        },
+        "notes": [
+          "הכיר ב for 'acknowledged', as in the round-1 final of i-ac0b2c03251e. It can also be read as inward recognition (the supervisor was aware of the contribution) without anything said or shown; the English 'acknowledged' leans to an expressed act. An alternative that states the expression outright, ציין את התרומה שלי, would move toward 'mentioned' (round-1 הזכיר) and was not chosen, to keep one term for 'acknowledged'.",
+          "The English 'the work' is ambiguous: the shared work of the team or unit, or the respondent's own job. לעבודה with the definite article and no possessive keeps both readings, as the English does; לעבודת הצוות would resolve it to the first reading and was not used.",
+          "Analytic possessive התרומה שלי (in the item: בתרומה שלי), as in every round-1 unit.",
+          "Forms differ only in the past verb, which agrees with the supervisor's gender (dq-007). Nothing agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "forms": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שלי מועילה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שלי מועילה."
+        },
+        "notes": [
+          "The English is ambiguous in tense: 'told me that my work was useful' can be the backshift of 'your work is useful' (work in general, ongoing) or of 'your work was useful' (a finished piece of work). Hebrew reported speech keeps the tense of the original statement, so the translation must choose. Chosen: present מועילה, the first reading. The second reading is: הממונה שלי אמר/אמרה לי שהעבודה שלי הייתה מועילה. Round-1 unit i-a9faeff3070e used the past (שמשהו שעשיתי היה מועיל) because its subject is a completed act; here the subject is 'my work', so the present was preferred. For the reconciler and the writer to settle.",
+          "'my work' can mean the respondent's work in general or a particular product; העבודה שלי covers both, as the English does.",
+          "אמר לי keeps 'told me' (the statement was made to the respondent), which distinguishes this unit from round-1 i-a9faeff3070e, where the source has 'said' without an addressee.",
+          "מועילה for 'useful', the round-1 term, agreeing with the feminine noun עבודה; this agreement is not with the respondent or the supervisor.",
+          "Forms differ only in the past verb, which agrees with the supervisor's gender (dq-007). Nothing agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "escalations": []
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "id": "cat-ss-appreciation-a4",
+  "version": 1,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a4",
+      "version": 6
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "published",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "published",
+      "by": {
+        "kind": "person",
+        "name": "owner"
+      },
+      "at": "2026-11-26T18:00:00Z",
+      "evidence": [
+        "dl-900"
+      ],
+      "remarks": "EVAL FIXTURE: publication is fictional; dl-900 does not exist in the decision log."
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-a",
+    "source": {
+      "id": "ss-appreciation-a4",
+      "version": 6
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:31:13Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T12:32:39Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T12:34:10Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T12:44:14Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "My supervisor acknowledged my contribution to the work.",
+        "options": {}
+      },
+      "he": {
+        "forms": {
+          "*/m": "הממונה שלי הכיר בתרומה שלי לעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה שלי לעבודה."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r3-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Мой руководитель отмечал мой вклад в работу.",
+          "*/f": "Моя руководительница отмечала мой вклад в работу."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r3-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-packet-supervisor-support-r2-v1@1",
+          "review-packet-supervisor-support-r4-v1@1"
+        ],
+        "rights_checks": [
+          "rights-packet-supervisor-support-r2@1",
+          "rights-packet-supervisor-support-r4@1"
+        ],
+        "reworks": [
+          "rework-supervisor-support-writer-a-r1-answer@1",
+          "rework-supervisor-support-writer-a-r2-answer@1"
+        ],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1",
+          "tpacket-supervisor-support-r3@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-a-tpacket-supervisor-support-r3@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r3@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r3@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r3@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-he-tpacket-supervisor-support-r3@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r3@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-cross-cultural-tpacket-supervisor-support-r3@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r3@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r3@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r3@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r3@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r3@1"
+        ],
+        "decisions": [
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1",
+          "translation-decision-tpacket-supervisor-support-r3-he@1",
+          "translation-decision-tpacket-supervisor-support-r3-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-newcomer-tpacket-supervisor-support-r3@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r3@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r3@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r3@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r3@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-029",
+      "dq-030",
+      "dq-031",
+      "dq-033",
+      "dq-034",
+      "dq-038"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-appreciation-a4@6",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

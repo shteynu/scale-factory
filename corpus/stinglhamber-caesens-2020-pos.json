@@ -1,0 +1,28 @@
+{
+  "source_id": "stinglhamber-caesens-2020-pos",
+  "title": "Perceived organizational support",
+  "authors": [
+    "Stinglhamber, F.",
+    "Caesens, G."
+  ],
+  "year": 2020,
+  "language": "en",
+  "access": "open_access",
+  "verification": "C",
+  "url": "https://research.dial.uclouvain.be/bitstreams/456ccb9a-2bde-43bc-a5ae-a885b63667b6/download",
+  "constructs": [
+    "supervisor-support",
+    "perceived-organizational-support"
+  ],
+  "citation": "In V. I. Sessa & N. A. Bowling (Eds.), Essentials of job attitudes and other workplace psychological constructs. Taylor & Francis. https://doi.org/10.4324/9780429325755. Accepted chapter (ChapterPOSStinglhamberCaesensfinal.docx), UCLouvain DIAL record https://hdl.handle.net/2078.5/224491.",
+  "registry_ref": "free-alternatives-theory.md P1 substitute (1)",
+  "licence": "DIAL record dcterms.accessRights \"openaccess\"; no licence stated in the record. Not the publisher version: page numbers are not available.",
+  "retrieved": {
+    "url_opened": "https://research.dial.uclouvain.be/bitstreams/456ccb9a-2bde-43bc-a5ae-a885b63667b6/download",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document, textutil -convert txt"
+  },
+  "processing": "None beyond conversion.",
+  "contains_scale_items": false
+}

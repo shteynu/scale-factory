@@ -1,0 +1,191 @@
+{
+  "id": "cat-ss-q-tenure",
+  "version": 1,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-tenure",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "question",
+    "construct": "supervisor-support",
+    "question_kind": "referent-tenure",
+    "writer": "writer-q",
+    "source": {
+      "id": "ss-q-tenure",
+      "version": 4
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T11:35:12Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:48:02Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:50:41Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T12:40:44Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "How long has this person been your supervisor?",
+        "options": {
+          "under4w": "Less than 4 weeks",
+          "4w3m": "4 weeks to 3 months",
+          "over3m": "More than 3 months"
+        }
+      },
+      "he": {
+        "forms": {
+          "*/*": "כמה זמן האדם הזה ממונה עליך?"
+        },
+        "options": {
+          "under4w": {
+            "*/*": "פחות מ-4 שבועות"
+          },
+          "4w3m": {
+            "*/*": "בין 4 שבועות ל-3 חודשים"
+          },
+          "over3m": {
+            "*/*": "יותר מ-3 חודשים"
+          }
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-he",
+          "version": 1
+        },
+        "depends_on": []
+      },
+      "ru": {
+        "forms": {
+          "*/*": "Как давно этот человек руководит вами?"
+        },
+        "options": {
+          "under4w": {
+            "*/*": "Меньше 4 недель"
+          },
+          "4w3m": {
+            "*/*": "От 4 недель до 3 месяцев"
+          },
+          "over3m": {
+            "*/*": "Больше 3 месяцев"
+          }
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-questions-supervisor-support-v1@1",
+          "review-questions-supervisor-support-v2@1",
+          "review-questions-supervisor-support-v3@1"
+        ],
+        "rights_checks": [],
+        "reworks": [],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1"
+        ],
+        "decisions": [
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-008",
+      "dq-029",
+      "dq-030",
+      "dq-038"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-q-tenure@4",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

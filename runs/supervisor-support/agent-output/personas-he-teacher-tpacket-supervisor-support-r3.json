@@ -1,0 +1,48 @@
+{
+  "id": "personas-he-teacher-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:45:20Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "teacher",
+      "description": "An experienced teacher in an Israeli public school, reading in Hebrew. Knows the school hierarchy (principal, coordinators, the Ministry's inspector); skeptical of forms that come from management; fills the form in a short break between lessons. Their immediate supervisor is a subject coordinator, a woman, whom they see about once a week.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "i-190335a44786",
+        "restatement": "My supervisor, the subject coordinator who is a woman, has recognized my contribution to the work, and I am being asked how often that has happened.",
+        "answer": "I would answer by counting how often she has actually done it, not by what I think she should do. I was thinking of her comments on my lesson plans and on the committee report in recent weeks, and how few of them there were. Simulated answer: a low frequency.",
+        "unsure": "לעבודה",
+        "time_frame": "Makes sense. It asks about something I can recall from recent weeks, and the unit names no period, so I would assume the usual recent period on the form.",
+        "severity": "uncertain"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}
