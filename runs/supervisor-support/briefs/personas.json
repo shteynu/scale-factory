@@ -1,0 +1,35 @@
+{
+  "note": "Persona set for the phase-3 probe (respondent-personas, The personas); each is filled into briefs/persona.md. Simulated readers, not participants.",
+  "personas": [
+    {
+      "language": "he",
+      "persona": "newcomer",
+      "forms_read": "*/m",
+      "description": "Two months into a job in a logistics company, reading Hebrew as a first language. Has little history with the supervisor to report on; unsure whether the shift lead or the department manager is meant; the shift lead is a man."
+    },
+    {
+      "language": "he",
+      "persona": "sales-manager",
+      "forms_read": "*/m",
+      "description": "A sales manager in a mid-size Israeli company, reading in Hebrew. Thinks in targets and quarterly numbers; reads quickly on a phone; may read 'support' as budget or resources. Reports to a regional director, a man."
+    },
+    {
+      "language": "he",
+      "persona": "teacher",
+      "forms_read": "*/f",
+      "description": "An experienced teacher in an Israeli public school, reading in Hebrew. Knows the school hierarchy (principal, coordinators, the Ministry's inspector); skeptical of forms that come from management; fills the form in a short break between lessons. Their immediate supervisor is a subject coordinator, a woman, whom they see about once a week."
+    },
+    {
+      "language": "ru",
+      "persona": "immigrant",
+      "forms_read": "*/f",
+      "description": "A Russian-speaking immigrant who has worked in Israel for eight years as a laboratory technician in a hospital, reading in Russian; Hebrew is a second language. Reads carefully and literally; workplace terms come from another system ('начальник', 'заведующая'). The supervisor is a woman."
+    },
+    {
+      "language": "ru",
+      "persona": "newcomer",
+      "forms_read": "*/m",
+      "description": "A recent immigrant three months into a job as a teaching assistant in a school, reading in Russian. Unsure who the immediate supervisor is: the class teacher they work with daily, or the principal. The class teacher is a man."
+    }
+  ]
+}

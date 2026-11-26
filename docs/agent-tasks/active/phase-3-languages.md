@@ -90,10 +90,19 @@ coordinator's guard on `reviewed -> translated`; schemas for the new files.
   ambiguities in "how I was doing at work" and "more work than I could
   manage"; terms for well-being, leader consideration and LMX are the
   translators' own, unchecked.
+- Reconciliation (R, opus): he - 5 meaning and 1 format differences;
+  proposals 21 a, 2 b, 2 combined, 1 new (i-d6821d8cf612, needs a native
+  speaker); b's instruction */f mixed genders (caught). ru - 7 meaning, 0
+  format; proposals 5 a (anchors), 7 b, 14 combined; feminine referent «моя
+  руководительница» proposed throughout (open point). Source feedback: he 4,
+  ru 2 (i-4b6352f13a65 "blocked" weakened in both languages; "how I was
+  doing" and "manage" ambiguous; i-80298ecd0c83 offers not-needed without a
+  need condition). The reconcilers wrote no queue entries (brief: one file);
+  the bilingual-expert entry collects their open points.
 
 ## In progress
 
-- Reconcilers (opus), he and ru.
+- Adjudicators (opus, separate instances), he and ru.
 
 ## Remaining
 
@@ -144,6 +153,7 @@ None yet.
 
 ## Next concrete step
 
-When `agent-output/reconciliation-<lang>.json` exist: `pilot-run.mjs
-supervisor-support reconcile`, then adjudicators (opus, separate instance;
-briefs/adjudicator.md), then `adjudicate`.
+When `agent-output/decision-<lang>.json` exist for both languages:
+`pilot-run.mjs supervisor-support adjudicate` (moves items to translated),
+then the five persona probes (haiku; briefs/persona.md, briefs/personas.json),
+then `probe`.

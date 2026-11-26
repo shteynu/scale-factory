@@ -29,3 +29,6 @@
 {"step":"translate-he-b","key":"196565fb90eb84a5dccd0eace4c75ebf","attempt":1,"ok":true,"outputs":["translation-supervisor-support-he-b@1"],"at":"2026-11-26T10:40:43Z"}
 {"step":"translate-ru-a","key":"bb29aaed6d3aac017d33240b15fb1927","attempt":1,"ok":true,"outputs":["translation-supervisor-support-ru-a@1"],"at":"2026-11-26T10:40:43Z"}
 {"step":"translate-ru-b","key":"f8553aa290121903d1a1ec8225f49281","attempt":1,"ok":true,"outputs":["translation-supervisor-support-ru-b@1"],"at":"2026-11-26T10:40:43Z"}
+{"step":"reconcile-he","key":"06fa4d01faad07c6b05cd72a963b43ee","attempt":1,"ok":true,"outputs":["reconciliation-supervisor-support-he@1"],"at":"2026-11-26T10:45:52Z"}
+{"step":"reconcile-he","key":"06fa4d01faad07c6b05cd72a963b43ee","ok":true,"reused":true,"at":"2026-11-26T10:46:41Z"}
+{"step":"reconcile-ru","key":"d079c13443ff2a00dda1ed33dd780207","attempt":1,"ok":true,"outputs":["reconciliation-supervisor-support-ru@1"],"at":"2026-11-26T10:46:41Z"}
