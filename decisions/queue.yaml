@@ -543,3 +543,46 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-040
+  kind: choose
+  question: 'When are scores comparable across languages after partial invariance? The analysis code calls scores comparable from metric invariance up, partial included, whatever share of parameters was freed (psychometric-analysis, Invariance across languages: "Without at least metric invariance, scores are not compared"). In the role-8 evaluation (pa-005) half the Russian loadings had to be freed; the psychometrician agent set scores_comparable to false against the code. Whether mean comparison needs scalar rather than metric invariance is also open (phase-5 code review, Not checked).'
+  options:
+    - {id: as-is, summary: 'Metric or partial metric is enough; no limit on freed parameters', consequence: 'The code stays; the agent reports a judgement apart'}
+    - {id: limit, summary: 'A limit on freed parameters per facet (for example at most half, with at least two invariant items per facet) in the criteria file', consequence: 'analysis-criteria@1 gains the limit; the code applies it'}
+    - {id: scalar-for-means, summary: 'Means are compared only from (partial) scalar invariance; metric allows correlations only', consequence: 'scores_comparable splits into two flags'}
+  evidence: [services/analysis/analyze.mjs, evals/roles/psychometric-analysis/runs/2026-11-26-fable/pa-005.json, docs/reviews/phase-5-code-review.md]
+  recommendation: {option: null, by: phase-5 worker session, rationale: 'A methods question for the human methodologist and the owner; part of the pilot criteria (dq-037).'}
+  provisional_choice: null
+  affects: [services/analysis/, psychometric-analysis]
+  owner: owner, with the human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-041
+  kind: choose
+  question: 'Where do the role and tenure questions go? bundle-assembly says demographic questions go at the end; the interview bundle asks screening, supervisor gender, role and tenure before the scale, because they route the items (the supervisor-gender versions, dq-007) and screen respondents. Are role and tenure demographics in this sense (phase-5 QA)?'
+  options:
+    - {id: routing-first, summary: 'Screening and routing questions first; role and tenure count as routing', consequence: 'The skill is worded to say so'}
+    - {id: demographics-last, summary: 'Only screening and supervisor gender first; role and tenure at the end', consequence: 'The bundle specification moves them'}
+  evidence: [catalog/bundle-specs/bundle-spec-supervisor-support-interview-1.json, docs/reviews/phase-5-qa.md, .agents/skills/bundle-assembly/SKILL.md]
+  recommendation: {option: null, by: phase-5 worker session, rationale: 'An order rule of the owner''s questionnaire design; either is defensible.'}
+  provisional_choice: null
+  affects: [bundle-assembly, catalog/bundle-specs/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-042
+  kind: choose
+  question: 'Must a pilot or client bundle use published catalog entries? The assembler admits units by their status in the run (interview translated, pilot in_pilot, client verified) and accepts draft catalog entries; publishing an entry is the owner''s (scale-catalog-keeping, Publishing a version). Statuses above the purpose''s are admitted too (a verified item may go to a pilot), which the skill does not state (phase-5 code review and QA).'
+  options:
+    - {id: published-for-pilot-and-client, summary: 'Pilot and client bundles need published entries; interview bundles may use drafts', consequence: 'The assembler refuses draft entries for those purposes; the owner publishes first'}
+    - {id: status-only, summary: 'The unit status is enough; publication follows use', consequence: 'Entries used in a bundle that reaches anyone are published afterwards'}
+  evidence: [services/bundle/assemble.mjs, docs/reviews/phase-5-code-review.md, docs/reviews/phase-5-qa.md]
+  recommendation: {option: published-for-pilot-and-client, by: phase-5 worker session, rationale: 'A version that reaches people is immutable (provenance-versioning); publishing it first makes that the owner''s act.'}
+  provisional_choice: null
+  affects: [services/bundle/, bundle-assembly, scale-catalog-keeping]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting

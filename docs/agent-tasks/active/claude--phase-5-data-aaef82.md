@@ -6,7 +6,7 @@
 - Base branch: phase-4-service at 9785804 (equal to `main` at the start)
 - Base commit: 9785804
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: in progress (E5 baselines, E3, E4)
+- Status: phase check reached; fixes not re-reviewed; waiting on owner decisions
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-5 worker session (claude-opus-5-5)
 
@@ -135,19 +135,41 @@ if a new folder pattern), `decisions/queue.yaml`.
 - D10 to D12 name their code, outputs and sets; D12 adds the interview
   purpose and the waiting rule (provisional, dl-005); binding Paths (81c60d7).
 
+- E5 baselines (90fb4f0, 26109a6): psychometric analysis 5/5
+  (claude-fable-5-2); bundle assembly 4/4 and catalog keeping 4/5
+  (claude-sonnet-5-5; sc-001 set the licence with quotes but did not
+  escalate the licence change).
+- E3 code review (claude-fable-5-2, 0ee00d3): 3 blocking, 9 important, 8
+  minor. E4 QA (claude-sonnet-5-5, 52580cf): 101 property tests, defects
+  D1 to D11.
+- Queue entries renumbered after phase 4 took dq-035 (c7f123e): dq-035 ->
+  dq-036 (approve ADR-003), dq-036 -> dq-037 (criteria and estimator),
+  dq-037 -> dq-038 (licence of the project's items), dq-038 -> dq-039
+  (consent and demographics). Merged origin/phase-4-service (c35739d).
+- Fixes (879f631 bundle, 50c332c analysis, 40217a6 catalog and minor), all
+  blocking and important findings and D1 to D11; response in
+  `docs/reviews/phase-5-review-response.md`; new owner questions dq-040
+  (comparability after partial invariance), dq-041 (role and tenure before
+  the scale), dq-042 (published entries for pilot and client bundles).
+- Phase check: (a) the stored synthetic output v2 (fixed code) recovers the
+  planted answer: failing items exactly syn-emotional-3,
+  syn-informational-4, syn-instrumental-2; both groupings partial_scalar;
+  the recovery tests pass with their stated tolerances. (b) The catalog
+  rebuilds with 62 entries unchanged; the interview bundle in en/he/ru is
+  assembled from it, not fieldable (waits on dq-021, 024, 029, 030, 032,
+  033, 034, 039; no consent text).
+
 ## In progress
 
-- Subagents running: eval runs (role 8 on claude-fable-5-2; role 9 and
-  bundle assembly on claude-sonnet-5-5), E3 code review (claude-fable-5-2,
-  `docs/reviews/phase-5-code-review.md`), E4 QA (claude-sonnet-5-5,
-  `services/*/properties.test.mjs`, `docs/reviews/phase-5-qa.md`).
+- Nothing running.
 
 ## Remaining
 
-1. Grade the eval runs; record baselines.
-2. Fix E3/E4 findings or put them to the owner.
-3. Phase check (re-run synthetic, catalog build, bundle build; gate); final
-   task file; push; report.
+1. Owner decisions: dq-036 (ADR-003), dq-037 to dq-042; dq-013 and dq-023
+   (ADR-001, ADR-002) before merging.
+2. A second independent review of the fixes, if the owner wants one before
+   merging.
+3. Open minor findings (review response, "Open" rows).
 
 ## Changed files
 
@@ -162,9 +184,11 @@ if a new folder pattern), `decisions/queue.yaml`.
 
 ### Passed
 
-- 81c60d7: `node --test scripts/*.test.mjs services/*/*.test.mjs`: 232
-  tests, 231 pass, 1 todo (the stub's cross-language gap), 0 fail;
-  `check-skills` and `check-boundaries` pass.
+- After 40217a6 and the queue entries: `node --test scripts/*.test.mjs
+  services/*/*.test.mjs`: 348 tests, 347 pass, 1 todo (the stub's
+  cross-language gap), 0 fail; `check-skills` and `check-boundaries` pass.
+- Eval baselines hold after the fixes: psychometric analysis 1/1, catalog
+  keeping 0.67/1, bundle assembly 1/1 (dev/holdout), gate ok.
 
 ### Failed
 
@@ -172,7 +196,7 @@ None.
 
 ### Blocked or not run
 
-- Eval baselines, E3, E4: running.
+- No second review of the fixes.
 
 ### Environment
 
@@ -201,11 +225,13 @@ macOS, Node 22, zsh.
 ## Questions requiring an owner decision
 
 - dq-036 (approve ADR-003), dq-037 (criteria and estimator), dq-038
-  (licence of the project's items), dq-039 (consent and demographics).
+  (licence of the project's items), dq-039 (consent and demographics),
+  dq-040 (comparability after partial invariance), dq-041 (role and tenure
+  before the scale), dq-042 (published entries for pilot and client
+  bundles).
 
 ## Next concrete step
 
-Grade the three eval runs (`node services/evals/run-evals.mjs <role>
-<run-id>`), fix set defects if a failure is the set's, then record with
-`--record`; read the E3 and E4 reports and fix or queue each finding;
-phase check.
+Wait for the owner on the queue entries above; on request, a second
+review of the fix commits 879f631, 50c332c and 40217a6 by a model other
+than claude-opus-5-5.
