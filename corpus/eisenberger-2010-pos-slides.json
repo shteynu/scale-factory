@@ -1,0 +1,28 @@
+{
+  "source_id": "eisenberger-2010-pos-slides",
+  "title": "Perceived Organizational Support: How Organizations Can Do Well By Doing Good",
+  "authors": [
+    "Eisenberger, R."
+  ],
+  "year": 2010,
+  "language": "en",
+  "access": "open_access",
+  "verification": "C",
+  "url": "https://www.uh.edu/class/psychology/io-psych/_docs/eisenberger_ioob_2010.pdf",
+  "constructs": [
+    "supervisor-support",
+    "perceived-organizational-support"
+  ],
+  "citation": "Conference slides, IOOB Conference, 13 March 2010. Slides, not an article.",
+  "registry_ref": "free-alternatives-theory.md P6 substitute",
+  "licence": "University of Houston site; no licence stated in the file.",
+  "retrieved": {
+    "url_opened": "https://www.uh.edu/class/psychology/io-psych/_docs/eisenberger_ioob_2010.pdf",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "application/pdf, pdftotext -enc UTF-8"
+  },
+  "processing": "None beyond conversion.",
+  "contains_scale_items": true,
+  "notes": "The second slide reproduces eight SPOS items; they are not to be reused (scale-ip-guard)."
+}

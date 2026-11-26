@@ -1,0 +1,30 @@
+{
+  "source_id": "worley-2009-spos-which-measure",
+  "title": "The survey of perceived organisational support: Which measure should we use?",
+  "authors": [
+    "Worley, J. A.",
+    "Fuqua, D. R.",
+    "Hellman, C. M."
+  ],
+  "year": 2009,
+  "language": "en",
+  "access": "open_access",
+  "verification": "V",
+  "url": "https://sajip.co.za/index.php/sajip/article/download/754/869",
+  "constructs": [
+    "supervisor-support",
+    "perceived-organizational-support"
+  ],
+  "citation": "SA Journal of Industrial Psychology, 35(1), Art. #754. https://doi.org/10.4102/sajip.v35i1.754",
+  "registry_ref": "cards/spos.yaml short_forms",
+  "licence": "Creative Commons Attribution License (stated in the article; version not stated in the extracted text).",
+  "retrieved": {
+    "url_opened": "https://sajip.co.za/index.php/sajip/article/download/754/869",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "application/pdf (publisher), pdftotext -enc UTF-8"
+  },
+  "processing": "Removed the page footer lines \"http://www.sajip.co.za\", \"Article #754\" and \"(page number not for citation purposes)\".",
+  "contains_scale_items": true,
+  "notes": "Discusses SPOS forms and may list items; items are not to be reused (scale-ip-guard)."
+}

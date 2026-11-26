@@ -6,9 +6,9 @@
 - Base branch: phase-1-core, then main once dq-013 is decided
 - Base commit: 921222c
 - Current HEAD: the commit that adds this file
-- Status: in progress; retrieval stub done; corpus not started
+- Status: in progress; retrieval stub and supervisor-support corpus done (both branches local only: push refused)
 - Last updated: 2026-11-26
-- Last agent/tool: Claude Code (desktop app)
+- Last agent/tool: Claude Code (desktop app), corpus session
 
 ## Objective
 
@@ -54,6 +54,9 @@ run shows.
   SQLite FTS5 (no dependency, same Node as the gate), and a library instead
   of an MCP server (open question 2 of the draft).
 - Everything rests on ADR-001, still proposed (dq-013).
+- dq-015 provisional: texts that are legal to read but carry no open licence
+  stay in `corpus/` while the repository is private.
+- Corpus construct tags (`corpus/README.md`) are provisional, with dq-011.
 
 ## Completed
 
@@ -63,6 +66,13 @@ run shows.
   id, filters, `corpus_version` check), `get` (any valid span, context),
   `verify_quote` (all five reasons), `list_sources`; 27 tests.
 - Binding `Paths`: the stub is no longer planned; `corpus/` is.
+- `corpus/`: 10 open-access sources for supervisor support (Kurtessis 2017,
+  Kossek 2011, Stinglhamber & Caesens 2020, QIC-WD POS summary, Eisenberger
+  2010 slides, Worley 2009, HSE Support and overview pages, COPSOQ III,
+  Holsblat dissertation), each with the opened URL, date, licence and
+  processing; paid and library sources listed as owner requests in
+  `corpus/README.md`; `services/retrieval-stub/corpus.test.mjs` checks the
+  stub loads it. Corpus version 2de734544e509aed.
 
 ## In progress
 
@@ -70,10 +80,9 @@ Nothing.
 
 ## Remaining
 
-1. Corpus: open-access texts for supervisor support, found and fetched by
-   source-research rules (publisher, author or repository; every URL
-   recorded; no shadow libraries), with source metadata. Paid sources stay
-   out of the repository.
+1. Owner requests from `corpus/README.md`: the paid and library sources
+   (above all P6, Eisenberger et al. 2002, perceived supervisor support) and
+   the Russian Smirnova 2015 article blocked by the network filter.
 2. E9 question set (section 5 of the draft) for the corpus, with a baseline.
 3. Construct analysis (role 1) -> `construct-spec@1`, with a citation check
    wired into the coordinator.
@@ -84,8 +93,10 @@ Nothing.
 ## Changed files
 
 - New: `services/retrieval-stub/{normalize,retrieval,retrieval.test}.mjs`,
-  this file.
-- Changed: `.agents/skills/scale-factory-binding/SKILL.md`.
+  this file; `corpus/` (README and 10 sources);
+  `services/retrieval-stub/corpus.test.mjs`.
+- Changed: `.agents/skills/scale-factory-binding/SKILL.md`,
+  `decisions/queue.yaml` (dq-015).
 
 ## Verification evidence
 
@@ -95,14 +106,22 @@ Nothing.
   2026-11-26: 53 of 53 tests; "Skills check passed: 14 project skills on
   21 kit skills".
 
+- Same command after the corpus, 2026-11-26: 57 of 57 tests; skills check
+  passed.
+
 ### Failed
 
 None.
 
 ### Blocked or not run
 
-- `git push` is refused by this session's permission check (tried on
-  phase-1-core three times); commits here are local until pushed.
+- `git push` is refused by the permission check (phase-1-core, three times
+  in the previous session). In a new session on 2026-11-26, with the allow
+  rules in `.claude/settings.json`, `git push origin phase-1-core` was
+  refused again ("Permission to use Bash ... has been denied"). Per the
+  owner's instruction no other form was tried; `phase-2-pilot` was not
+  pushed. Both branches are local only: phase-1-core 921222c, phase-2-pilot
+  at the corpus commit.
 - Cross-language search: the stub is lexical and cannot do it; the draft
   requires it of the real implementation.
 
@@ -134,8 +153,8 @@ None yet.
 
 ## Next concrete step
 
-Build the supervisor-support corpus: list the open-access sources for the
-construct in `docs/scale-factory-research-2026-11-26/sources-theory.md` and
-the cards (`spos.yaml` and others), fetch each from its publisher or a
-legal repository, record the URL and access, and write
-`corpus/<source_id>.json` and `.txt`.
+Write the E9 question set (section 5 of the ADR-E9 draft) for the
+supervisor-support corpus: questions with expected evidence as a source and
+a quote, never a fragment id; measure recall@k and MRR on the stub and
+record the baseline. The owner pushes both branches (or fixes the push
+permission) before or alongside.

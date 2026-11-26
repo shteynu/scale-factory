@@ -187,3 +187,17 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-015
+  kind: approve
+  question: May the corpus store full texts that are open to read but carry no open licence (author-institution, PMC and repository copies), for internal retrieval while the repository is private?
+  options:
+    - {id: store-private, summary: Keep them in corpus/ while the repository stays private, consequence: Search and verify_quote work on them; making the repository public needs a rights review first}
+    - {id: licensed-only, summary: Keep only openly licensed texts (CC, OGL), consequence: The corpus drops 7 of 10 supervisor-support sources, including both meta-analyses}
+  evidence: [corpus/README.md]
+  recommendation: {option: store-private, by: phase-2 corpus session, rationale: The texts are legal copies used only internally to check quotes; nothing is republished}
+  provisional_choice: store-private
+  affects: [corpus, services/retrieval-stub]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting

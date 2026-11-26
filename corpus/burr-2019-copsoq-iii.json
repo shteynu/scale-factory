@@ -1,0 +1,31 @@
+{
+  "source_id": "burr-2019-copsoq-iii",
+  "title": "The third version of the Copenhagen Psychosocial Questionnaire",
+  "authors": [
+    "Burr, H.",
+    "Berthelsen, H.",
+    "Moncada, S.",
+    "et al."
+  ],
+  "year": 2019,
+  "language": "en",
+  "access": "open_access",
+  "verification": "C",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6933167/fullTextXML",
+  "constructs": [
+    "supervisor-support",
+    "psychosocial-risk-framework"
+  ],
+  "citation": "Safety and Health at Work, 10(4), 482-503. https://doi.org/10.1016/j.shaw.2019.10.002 (PMC6933167).",
+  "registry_ref": "sources-theory.md F5; cards/copsoq-iii.yaml",
+  "licence": "CC BY-NC-ND 4.0 (stated in the article XML).",
+  "retrieved": {
+    "url_opened": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6933167/fullTextXML",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "application/xml (JATS, Europe PMC), article-title + abstract + body"
+  },
+  "processing": "Text of the title, abstract and body; references and table markup dropped.",
+  "contains_scale_items": true,
+  "notes": "Tables give COPSOQ items, including supervisor support; use the dimension framework only, not the items (sources-theory.md, cards/copsoq-iii.yaml)."
+}

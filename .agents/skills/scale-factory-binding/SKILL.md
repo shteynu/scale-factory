@@ -85,7 +85,7 @@ calibration, no panel decision leaves provisional status.
 | Coordinator and item pipeline (draft, ADR-001 proposed) | `services/pipeline/` |
 | Catalog | `catalog/` (planned) |
 | Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
-| Corpus of source texts for the stub | `corpus/` (planned) |
+| Corpus of source texts for the stub (supervisor support; rights provisional, dq-015) | `corpus/` |
 
 ## Models
 

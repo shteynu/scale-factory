@@ -1,0 +1,28 @@
+{
+  "source_id": "qicwd-2020-pos-umbrella-summary",
+  "title": "Umbrella Summary: Perceived Organizational Support",
+  "authors": [
+    "Quality Improvement Center for Workforce Development (QIC-WD)"
+  ],
+  "year": 2020,
+  "language": "en",
+  "access": "open_access",
+  "verification": "V",
+  "url": "https://www.qic-wd.org/umbrella-summary/perceived-organizational-support",
+  "constructs": [
+    "supervisor-support",
+    "perceived-organizational-support"
+  ],
+  "citation": "QIC-WD umbrella summary web page, posted 20 May 2020. Secondary source: summarizes meta-analyses of POS.",
+  "registry_ref": "free-alternatives-theory.md P1 substitute (3)",
+  "licence": "Organisation web page; terms of use not checked.",
+  "retrieved": {
+    "url_opened": "https://www.qic-wd.org/umbrella-summary/perceived-organizational-support",
+    "date": "2026-11-26",
+    "state": "opened",
+    "format": "text/html, the page content node"
+  },
+  "processing": "Kept the article node; navigation and footer dropped.",
+  "contains_scale_items": true,
+  "notes": "Quotes two SPOS example items; those are not to be reused (scale-ip-guard)."
+}
