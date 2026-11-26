@@ -110,5 +110,5 @@ Clone with submodules:
 git clone --recurse-submodules <this repository>
 ```
 
-The kit repository is private, so cloning it needs access to
-`shteynu/agent-skills` with the machine's Git credentials.
+The kit repository `shteynu/agent-skills` is public (dl-006), so cloning
+it needs no access of its own.
