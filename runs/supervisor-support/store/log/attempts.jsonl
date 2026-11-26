@@ -1,2 +1,7 @@
 {"step":"specify-construct","key":"35fc64f065f1d177617ec9da0a4e6164","attempt":1,"ok":true,"outputs":["spec-supervisor-support@1"],"at":"2026-11-26T10:07:53Z"}
 {"step":"specify-construct","key":"35fc64f065f1d177617ec9da0a4e6164","ok":true,"reused":true,"at":"2026-11-26T10:07:53Z"}
+{"step":"rate-spec-psychometrician","key":"89cb815ea0503eaa60a1965563b0b9ef","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v1-psychometrician@1"],"at":"2026-11-26T10:11:16Z"}
+{"step":"rate-spec-subject-expert","key":"fd8b17016508edb2563a705495e581dd","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v1-subject-expert@1"],"at":"2026-11-26T10:11:16Z"}
+{"step":"rate-spec-cross-cultural","key":"d5b2a9ffd22a2ddbd37dffce90d998b8","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v1-cross-cultural@1"],"at":"2026-11-26T10:11:16Z"}
+{"step":"intake","ok":true,"outputs":["panel-decision-spec-supervisor-support-v1@1"],"at":"2026-11-26T10:11:16Z"}
+{"step":"revise-construct","key":"986636653c1644731fc166b154898a03","attempt":1,"ok":true,"outputs":["spec-supervisor-support@2"],"at":"2026-11-26T10:13:14Z"}

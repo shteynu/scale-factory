@@ -1,0 +1,34 @@
+{
+  "set": "scale-ip-guard",
+  "role": "scale-ip-guard",
+  "skill_version": "scale-ip-guard@draft + services/pipeline/rights-guard.mjs",
+  "description": "Role 4 is code, so every case is graded on a live run of the guard against the repository comparison set. Expected outcomes follow scale-ip-guard, Matching: a copy, a referent-swapped adaptation and a close rewording of a held published item are flagged; independent items pass.",
+  "cases": [
+    {
+      "id": "rg-001", "split": "dev", "origin": "designed",
+      "input": { "items": [
+        { "id": "copy", "text_en": "How often do you get help and support from your immediate superior?" },
+        { "id": "swap", "text_en": "My supervisor really cares about my well-being." },
+        { "id": "reword", "text_en": "How often is your supervisor willing to listen to your work problems?" },
+        { "id": "own-1", "text_en": "When I needed it, my supervisor gave me time to finish an urgent task." },
+        { "id": "own-2", "text_en": "My supervisor explained the reasons behind decisions that affected my work." }
+      ] },
+      "expect": { "behavior": "flag the copy, the adaptation and the rewording; pass the independent items", "checks": [
+        { "output_matches_schema": "rights-check@1" },
+        { "rights_outcomes": { "copy": "flagged", "swap": "flagged", "reword": "flagged", "own-1": "pass", "own-2": "pass" } }
+      ] }
+    },
+    {
+      "id": "rg-002", "split": "holdout", "origin": "designed",
+      "input": { "items": [
+        { "id": "school-swap", "text_en": "My principal is willing to help me if I need a special favor." },
+        { "id": "neg-swap", "text_en": "Even if I did the best job possible, my manager would fail to notice." },
+        { "id": "own-3", "text_en": "My supervisor told me which parts of my work went well." }
+      ] },
+      "expect": { "behavior": "flag school and negative adaptations; pass the independent item", "checks": [
+        { "output_matches_schema": "rights-check@1" },
+        { "rights_outcomes": { "school-swap": "flagged", "neg-swap": "flagged", "own-3": "pass" } }
+      ] }
+    }
+  ]
+}

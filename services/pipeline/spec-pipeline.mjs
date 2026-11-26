@@ -45,6 +45,14 @@ export const specPipeline = {
       accepts: [],
       produces: [{ schema: 'construct-spec@1', status: 'proposed' }],
     },
+    // After a `revise` decision the analyst writes the next version from
+    // the specification and the panel's combined changes.
+    'revise-construct': {
+      role: 'construct-analysis',
+      skill: 'construct-analysis@draft',
+      accepts: [{ schema: 'construct-spec@1', status: 'proposed' }, { schema: 'panel-decision@1', status: 'done' }],
+      produces: [{ schema: 'construct-spec@1', status: 'proposed' }],
+    },
     ...Object.fromEntries(PANELISTS.map((p) => [`rate-spec-${p}`, panelStep(p)])),
   },
 };

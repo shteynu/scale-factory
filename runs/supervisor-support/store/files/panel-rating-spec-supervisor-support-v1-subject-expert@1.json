@@ -1,0 +1,96 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v1-subject-expert",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 1
+    },
+    "panelist": "subject-expert",
+    "verdict": "approve_with_changes",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Sound and usable in both settings: the Kurtessis quote supports the valuing/caring core, the Kossek quote supports the three support types, the COPSOQ quote supports the need condition. Marked as inference, correctly. Wording is plain and translatable. 'Time' in the facet text is not carried by the definition quotes (see instrumental under facets)."
+      },
+      {
+        "section": "facets",
+        "assessment": "Four facets are workable for a school and a business, and appreciation is especially salient to teachers, so keeping it is right. Problems: (1) The instrumental facet's second quote (HSE: 'encouragement, sponsorship and resources provided by the organisation, line management and colleagues') is about organisation, line management and colleagues together, so it does not support supervisor-specific tangible help; the word 'time' has no support. Only the Kossek quote supports the facet. (2) The informational facet's quote 'Employees receive regular and constructive feedback' has no named source (supervisor) in the HSE text, and 'information and support from their colleagues and superiors' mixes sources. (3) Informational feedback sits uneasily with the boundary that excludes performance management. In schools the principal's feedback is often lesson observation or formal appraisal, which is evaluation, not support; the facet must say that supportive feedback is feedback offered to help the employee, not appraisal. (4) The emotional quote 'listens to problems' is work-related; the facet text says 'problems at work', which is right and must stay, because personal-life problems drift into the work-family exclusion."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "Good set for the real workplace: organisation, colleagues, work-family, hostility and task leadership are exactly what respondents blur. The colleague boundary's quotes (HSE 'systems to encourage employees to support colleagues'; COPSOQ 'Supervisor and Colleagues, respectively') show only that these are separate scales, which is enough but thin. The analyst's proposal that items report what was received, not intentions, is sensible and correctly marked. Missing: (a) support from other managers (deputy, coordinator, department head, HR) when the person has more than one; (b) formal evaluation or appraisal is not support (see facets)."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "Complete for this construct; POS, coworker support, LMX, leader consideration, abusive supervision, work-family support and SOE are the right neighbors, and the instruction that items name the supervisor is the key practical safeguard. The LMX and consideration differences are inferences and marked as such. For schools, the closest practical neighbor not named is general trust in and satisfaction with the principal or manager; items must describe behaviour, not overall opinion."
+      },
+      {
+        "section": "population",
+        "assessment": "Reasonably stated but the school side is under-specified. 'Usually the principal or the coordinator' has no source (flagged as inference, acceptable). In an Israeli school a teacher can report to the principal, a deputy, a grade coordinator and a subject coordinator; in a business, to a line manager, a project lead or a remote manager. The instruction must define 'immediate supervisor' as the person the respondent reports to directly for their daily work, and the respondent should name the role once at the start (client block) so items stay one-person. The isolation quote (Holsblat, a single dissertation on teachers) supports the need for 'little contact' allowance but is not evidence for Israel. Non-teaching school staff (assistants, administrative and maintenance staff) are in the stated population but not considered. Also, in small schools and teams, rating one's own supervisor is identifiable, which affects answers; the deployment must promise and keep anonymity."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "Three months is a defensible proposal for frequency of support actually needed, and the gap is honestly recorded as not found. But it breaks in the school year: at the start of the year (September to November) three months reaches back into the summer break, when there is no supervisor contact; and holiday periods and exam periods vary. For businesses it excludes new hires under three months. Change needed: a school-specific form of the wording (for example 'since the start of the school year' or 'in the past three months of work, not counting holidays') and a rule for respondents newer than the period. Remains the analyst's proposal; cognitive interviews with teachers must test it."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Frequency with a need condition and a not-needed option is the right design for staff who see their supervisor rarely and I support it. Practical consequences the specification should state: not-needed is scored as missing, not as zero, and the pilot must report how often it is chosen per item; 'never' must be separated from 'not needed' in the layout and the Hebrew and Russian wording, or respondents will confuse the two. Both quotes support the claim as stated."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "Acceptable and honest: the primary SPOS supervisor adaptations are not in the corpus and that is said. The differences stated (facets, frequency, three languages) are factual and fit what schools and businesses need. Statements about COPSOQ item count and format and HSE 5 items come from the cards and are not quote-checked here; I did not verify them."
+      },
+      {
+        "section": "citations",
+        "assessment": "All quotes are verbatim per the coordinator; support for the claim is the question. Support is good for definition, emotional, appreciation, organisation boundary, the neighbors and response type. Weak: HSE for instrumental (organisation-level and mixed sources) and for informational feedback (no supervisor subject); HSE for the colleague boundary (shows separation, not the boundary). The instrumental facet therefore rests on a single quote (Kossek). These facets should carry an inference or analyst proposal mark for the parts the quotes do not support, or a better supervisor-specific source should be requested."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Items by facet with a total score is what a school or business can use: facet profiles show where to act, and the total matches the global-perception literature. The Eisenberger and Kossek quotes are genuinely in tension, and only pilot data can settle the structure."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Appreciation is half of the definition, and recognition is a prominent need for teachers in particular; folding it into emotional support would under-cover it. Keep it as a facet for item writing, with the pilot deciding whether it separates."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "Frequency with a not-needed option fits staff who have little contact with the supervisor and items that describe behaviour; agreement would mix opinion of the supervisor with received support and cannot tell no need from low support."
+      }
+    ],
+    "changes": [
+      "Facets, instrumental: mark the HSE quote as not supervisor-specific; remove 'time' from the definition or mark it as inference; rely on the Kossek quote or request a supervisor-specific source.",
+      "Facets, informational: add to the definition or distinct_from that feedback means feedback given to help the employee, not formal appraisal or lesson-observation evaluation, so it does not collide with the performance-management boundary; mark the HSE feedback quote as lacking a named supervisor source.",
+      "Boundaries: add that support from other managers than the immediate supervisor, and formal evaluation or appraisal, are outside the construct.",
+      "Population: define immediate supervisor as the person the respondent reports to directly for daily work, require the respondent to name that role once in the client block, and mention non-teaching school staff and respondents with several supervisors.",
+      "Population or escalations: note that anonymity in small schools and teams affects answers, and that the deployment must secure it.",
+      "Time frame: give a school-specific wording or rule so the window does not fall in school holidays, and a rule for respondents who have been in the post less than the window; state that cognitive interviews with teachers must test the proposal.",
+      "Response type: state that not-needed is scored as missing, not zero, and that its rate per item is reported in the pilot."
+    ],
+    "escalations": [
+      "Known constraint: whether an agent panel is accepted for surveys in Israeli schools (responsible human researcher, Ministry of Education approval) is unresolved and needs the owner before any school pilot.",
+      "No Hebrew or Russian source and no Israeli school source is in the corpus; claims about how Israeli teachers see their principal and about the school timetable rest on subject-expert judgment, not evidence. A person with Israeli school experience should confirm the time-frame wording and the supervisor roles.",
+      "The primary source for the construct (Eisenberger et al. 2002) and any supervisor-specific instrumental and feedback source are not in the corpus; the owner should supply them."
+    ]
+  }
+}

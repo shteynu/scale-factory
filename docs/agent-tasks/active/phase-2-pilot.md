@@ -192,8 +192,10 @@ None yet.
 
 ## Next concrete step
 
-Panel (D13) on `spec-supervisor-support@1`: three subagents on different
-models (fable, sonnet, haiku; dq-009 provisional), each writes
-`runs/supervisor-support/agent-output/panel-<panelist>.json`
-(`panel-rating@1`) blind; then `node services/pipeline/pilot-run.mjs
-supervisor-support panel dq-017` with a queue entry for the decision.
+Panel round 2 on `spec-supervisor-support@2` (brief
+`runs/supervisor-support/briefs/panel-spec-v2.md`, same three models), then
+`node services/pipeline/pilot-run.mjs supervisor-support panel dq-017`.
+Round 1 (v1): all three approve_with_changes, 30 changes, outcome revise
+(`panel-decision-spec-supervisor-support-v1`); v2 built from
+`analysis/spec-draft-v2.json` (32 claims, 38 citations, all verified) and
+stored through the new `revise-construct` step.

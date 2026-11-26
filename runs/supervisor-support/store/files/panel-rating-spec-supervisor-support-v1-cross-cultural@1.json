@@ -1,0 +1,99 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v1-cross-cultural",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-cross-cultural",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:10:07Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 1
+    },
+    "panelist": "cross-cultural",
+    "verdict": "approve_with_changes",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "The definition is translatable as written: 'values their contributions' and 'cares about their well-being' have stable equivalents in Hebrew and Russian, and the sentence is a construct statement, not respondent-facing text. Two points for the translators: 'well-being' has a different register in Russian (благополучие reads closer to prosperity) and should be rendered by an agreed term in each language, and the inference flag on the definition is correct because the three-part 'emotional, instrumental and informational' clause is the analyst's synthesis of House (1981) as applied in Kossek (2011), not a stated definition. Verified quotes support the first clause; the synthesis clause is supported only as an inference."
+      },
+      {
+        "section": "facets",
+        "assessment": "The four facets are defined by behaviour, which is the right basis for translation. The labels are a risk: 'Emotional support' in Russian (эмоциональная поддержка) and in Hebrew readily reads as personal or therapeutic help, which is not the workplace concern-and-listening the definition describes (inference, not verified in any Hebrew or Russian source). 'Appreciation of contributions' has no single Hebrew or Russian term, and in both languages 'support' and 'concern' can absorb it, so the appreciation facet is the one most exposed to overlap after translation. The corpus has no cross-language evidence on facet separation; Burr (2019) states that measurement invariance across countries was not analysed and that reliability differed across countries for some dimensions. The facet labels must stay out of respondent-facing text."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "The boundaries are clear and translate without loss: organisation, colleagues, work-family, abuse and task leadership are named as separate things, each with a term that can be rendered as a distinct noun phrase. The analyst-proposal boundary ('items report what the employee received, not the supervisor's intentions') is a useful translation guard, since intention and feeling verbs are where Hebrew and Russian items tend to drift into judgments about the supervisor's character. No cross-cultural objection."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "The neighbour differences are stated in terms of the source of support and the direction of the exchange, which carries across languages. 'Leader consideration' and 'leader-member exchange' are technical labels that will need agreed Hebrew and Russian equivalents in the reconciliation packet; the distinction should be kept in the item instructions for translators, because a translator who renders 'supportive of subordinates' as a general leadership-style phrase will move an item toward the consideration neighbour. No objection to the construct boundaries themselves."
+      },
+      {
+        "section": "population",
+        "assessment": "The population sentence names three languages but does not say which language version each respondent receives; this must be fixed, since Russian-speaking staff in Israeli schools and businesses may read Hebrew, Russian or both. The Holsblat dissertation (teachers, Israel) states that a Survey of Perceived Organizational Support was translated to Hebrew, which is the only Hebrew-language evidence in the corpus, but it is an organisational measure, and its Hebrew wording was not found in the corpus, so it supports the existence of a Hebrew translation, not the equivalence of a Hebrew supervisor item. The sensitivity of rating one's own principal in a hierarchical setting is not addressed: in a small school unit, answers can be identified, which affects how honestly frequency items about the supervisor are answered. The population claim about Hebrew and Russian readers rests on no source, as the spec's own escalation says."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "'In the past three months' is a short, plain phrase that translates directly into Hebrew and Russian. The section is the analyst's proposal with no source, and the not_found list records that. From a cross-cultural view there is no objection, provided the same period is written once in the instructions in each language and checked against the school calendar that respondents will be using for recall."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Frequency anchors with a not-needed option are the strongest choice for three languages, provided the not-needed option is worded so that it cannot be read as 'never' in Hebrew or Russian. Burr (2019) supports the need condition: formerly it was not possible to distinguish between low support and no need for support, and the revised items ask people to report support when it was needed. The anchors 'never' to 'always' need exact wording in each language, because 'always' is an absolute that translators sometimes soften, and a shift of one anchor across languages changes the scale. Agreement formats (the SPOS 7-point tradition) are more exposed to acquiescence and to anchor-translation differences, and the one Russian validation of the SPOS that could have shown how the agreement format works in Russian is blocked in this corpus."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "The three existing-scale comparisons are correct about what each scale measures and do not depend on translation. For a cross-cultural purpose, the relevant gap is that none of the cited scales has a Hebrew or Russian supervisor-support version with a validation study in the corpus; the spec should say so in those words rather than leave the Hebrew and Russian status implicit."
+      },
+      {
+        "section": "citations",
+        "assessment": "The citations I checked are verbatim in the corpus (Burr 2019 on measurement invariance across countries; Holsblat on the Hebrew translation of the SPOS and on teachers isolated from the principal). The citations do support the claims they are attached to, with two limits: the cross-language claims rest on no source, and the Holsblat passage supports a Hebrew organisational measure, not a Hebrew supervisor measure. Separately, outside my panel role and for scale-ip-guard: the facet citations quote item wording from Burr (2019), a source flagged contains_scale_items with a CC BY-NC-ND licence."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Writing items by facet as concrete supervisor behaviours makes coverage checkable in each language, and a total score is the only score that could be compared across English, Hebrew and Russian versions. The proposal is acceptable only with a condition: the pilot must test measurement invariance across the three language versions before any facet or total score is interpreted across languages, because the one source on this point (Burr 2019) says invariance across countries was not analysed. Position 1 (one global perception) would translate more simply but gives no coverage check per facet."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Appreciation is half of the definition, and dropping it would leave the construct under-covered in all three languages. Its translation risk is real: it has no single Hebrew or Russian term, and it can overlap with emotional support once translated. Keeping it as a fourth facet is acceptable provided the cognitive interviews in Hebrew and Russian show that appreciation items and emotional-support items are read as different things; if they are not, the facet should merge into emotional support, which is position 2. This choice is a cross-cultural judgment that no source in the corpus tests."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "Frequency with a need condition and a not-needed option is more robust across languages than agreement: it gives a behavioural anchor that translates into concrete terms, and it avoids the acquiescence risk of agreement formats. Burr (2019) gives the source reason for the need condition. The choice is conditional on two things: the not-needed option must be worded so that it is not read as 'never' in Hebrew or Russian, and the anchors must be fixed in exact wording for each language before the pilot. The Russian SPOS validation that would bear on the agreement format could not be read, so this choice rests on the frequency logic and the Burr source, not on Russian data."
+      }
+    ],
+    "changes": [
+      "population: state which language version each respondent receives (English, Hebrew or Russian), and whether Russian-speaking staff in Israel are offered Russian, Hebrew or both.",
+      "population: cite the Holsblat passage that the SPOS was translated to Hebrew, and state in the same sentence that it is an organisational measure whose Hebrew wording was not found, so it supports only the existence of a Hebrew translation.",
+      "population: add a note that answers about one's own principal can be identified in small units, and link it to the binding's open minimum group size before any aggregate is reported.",
+      "facets: keep the facet labels out of all respondent-facing text, and require each facet's translated items to be written from its behaviour definition, not from its label.",
+      "facets or pilot criteria: add a requirement that measurement invariance across the English, Hebrew and Russian versions is tested in the pilot before any cross-language comparison, citing Burr (2019) for the gap.",
+      "response_type: require that the not-needed option is worded in each language so that it cannot be read as 'never', and test that wording in the cognitive interviews.",
+      "response_type: fix the exact five anchor labels in English, Hebrew and Russian in the specification, so that all three language versions share the same anchors.",
+      "definition: name one agreed Russian term for 'well-being' and one Hebrew term, and record them in the specification so that translators do not choose separately.",
+      "neighbors: add the Hebrew and Russian equivalents of 'leader consideration' and 'leader-member exchange' to the translator instructions, with the distinction the neighbour section states."
+    ],
+    "escalations": [
+      "Needed from the owner, for the human expert role the binding names: the Hebrew and Russian readings of this specification need a bilingual human expert, since the binding says clients and publications usually expect one and the Israeli school context may require a responsible human researcher. This panelist cannot stand in for that check.",
+      "Needed from the owner: the Russian SPOS validation (Смирнова 2015, registry cards/spos.yaml) is blocked from this network. It is the only Russian-language evidence on response format for this construct, so the owner should fetch it from another network.",
+      "Needed from the owner or the retrieval work: no Hebrew or Russian source on supervisor support is in the corpus, and the Hebrew wording of the translated SPOS was not found. The Hebrew and Russian claims in the population section stay unsupported until one of these is available.",
+      "For scale-ip-guard, outside the cross-cultural remit: the facet citations quote COPSOQ III item wording ('Supervisor listens to problems (SSX2)', 'Supervisor talks about performance (SSX3)') from a source flagged contains_scale_items with a CC BY-NC-ND licence. The rights guard should decide whether these quotes may stay in the specification."
+    ]
+  }
+}

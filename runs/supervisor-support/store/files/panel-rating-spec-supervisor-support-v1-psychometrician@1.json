@@ -1,0 +1,104 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v1-psychometrician",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:10:49Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 1
+    },
+    "panelist": "psychometrician",
+    "verdict": "approve_with_changes",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Usable, and honestly marked as an inference, but it joins three things no single cited source joins: the global belief (Kurtessis: values contributions, cares about well-being), the three support types (Kossek, said of social support in general, not of supervisor support), and a need condition. The need condition is cited to a COPSOQ III note about item wording; that supports a measurement choice, not a definition. Written into the definition it makes the construct 'support received when needed', which does not fit the appreciation facet and narrows the construct below the Kurtessis definition. The definition also leaves open whether the target is a global evaluative perception or the frequency of received behaviours; these are scored and interpreted differently and the specification should say which one the total score is meant to represent."
+      },
+      {
+        "section": "facets",
+        "assessment": "Emotional and instrumental are supported for supervisor support specifically (Kossek 8183-9024). Informational is the weakest facet: no cited passage defines informational support from a supervisor; the Kossek list (23938-24496) is about how social support in general can be measured, the HSE lines are states of an organisation-level standard ('colleagues and superiors'), and SSX3 is an item label. Its definition is double-barrelled at facet level (information the work needs AND performance feedback), and the feedback half overlaps with the appreciation facet (positive feedback is praise) and with the excluded task-focused leadership (performance management). The second instrumental citation (HSE 'encouragement, sponsorship and resources provided by the organisation, line management and colleagues') does not single out the supervisor and adds little. Appreciation is supported as half of the definition but not as a distinct type of support. I expect the four facets to correlate highly; the specification rightly leaves separation to the pilot, but it does not say that facet scores are not to be reported or interpreted before that evidence, nor how many items per facet the pool must supply for the structure to be testable (I would not go to pilot with fewer than 4 per facet, so that 3 can survive). 'distinct_from' statements are adequate for emotional and instrumental, not yet operational for informational versus appreciation."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "Organisation, colleagues and work-family boundaries are supported by their quotes. Two boundaries claim more than their quotes carry and are not marked as inference: (a) hostile behaviour - the first quote only defines abusive supervision; the second reports a weaker correlation with POS, which the source itself partly attributes to measurement wording; neither shows that absence of abuse is not support. (b) task-focused leadership - the quote says such leadership is less strongly related to POS, not that it lies outside supervisor support. Boundary (b) also sits uneasily with the informational facet, which admits performance feedback; the rule 'feedback counts only as information the employee receives for their own work' is not sharp enough for a reviewer to apply item by item. The last boundary (report what was received, not intentions) is correctly marked as a proposal and I support it."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "The list is the right one. Quotes support the POS, coworker, work-family and SOE differences; LMX and consideration are correctly marked as inference. The abusive-supervision entry states 'not the low end of support' with a quote that only defines the construct, and is not marked as inference. From a measurement view the important point is missing: supervisor support, LMX and consideration are usually very highly correlated, so wording rules alone will not establish distinctness; the specification should name which neighbours need a marker measure in the pilot (at least POS, and LMX or consideration) so discriminant evidence can be collected. I make no claim about the size of those correlations from this corpus beyond the cited rho = .60 with POS."
+      },
+      {
+        "section": "population",
+        "assessment": "The isolation quote (Holsblat, reporting Somech and Ron) supports low contact with the principal; it comes from a discussion of OCB, not of support. The statement that the supervisor is 'usually the principal or the coordinator' has no quote and rests on the inference flag only. For measurement this is the main risk in the section: if respondents in schools choose different referents (principal, coordinator, subject head) while business respondents have one line manager, scores are not comparable across settings. The instructions must fix one referent per respondent and record which one. The specification also does not say what happens to respondents with no supervisor, or with a supervisor for less than the time frame. The absence of any Hebrew or Russian source is stated openly in the escalations, which is correct."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "Correctly presented as the analyst's proposal with the failed queries listed. Three months is defensible for the reason given (it lowers the share of 'did not need' answers) and because the question is relative frequency given need rather than a count. It remains unsupported by any source and should stay marked so. It needs a rule for respondents whose supervisor changed or who joined within the period."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Frequency for behaviours follows the item-quality rules and I agree. Three problems. (1) The COPSOQ quotes support conditioning the item wording on need; they do not show a separate 'not needed' response option. That option is the analyst's addition and is not marked as such. (2) A 'not needed' option produces item-level missing data that is not random (it depends on need, tenure and contact with the supervisor), and the specification does not say how it is scored: it must be missing, never a scale point, with a stated minimum of answered items for a facet or total score and a plan to report its rate per item and per language. (3) The need condition does not fit appreciation: one does not 'need' recognition on an occasion, so either appreciation items carry a different stem and no 'not needed' option - which confounds that facet with a format difference - or the condition is forced on them and reads oddly. The number of points and the anchor labels are not specified ('never to always'); they must be fixed and identical across the scale, and frequency quantifiers are a known point of non-equivalence across translations."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "The three entries are relevant and the stated differences are plain. The description of COPSOQ III as a three-item frequency scale and of the HSE scale as five items is not checkable from the cited fragments and should rest on the scale cards; the entries name scales but do not give card ids as the construct-analysis skill asks. The missing supervisor adaptations of the SPOS (Kottke and Sharafinski; Eisenberger et al. 2002) are stated as missing, which is the honest position; they are the closest existing measures and their absence limits what this section can say."
+      },
+      {
+        "section": "citations",
+        "assessment": "I read each cited passage in the corpus text. Supporting their claims: Kurtessis for the definition and the POS and coworker relations; Kossek for emotional and instrumental support and the work-family boundary; Stinglhamber and Caesens for the agent-of-the-organisation point and SOE; COPSOQ III for need-conditioned wording and 'immediate' supervisor. Weak or over-extended: the COPSOQ need-condition quote used for the definition; the HSE quotes for instrumental and informational support (organisation-level standard, sources not separated); the second abusive-supervision quote; the QICWD quote for the task-leadership boundary; the COPSOQ quotes for a separate 'not needed' option. The core definition rests on a secondary citation because the primary source is not in the corpus; this is disclosed. Citations to labels of COPSOQ items (SSX2, SSX3) show that such items exist, not that they define a facet."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Writing by facet is the only way to make content coverage checkable, and a total score matches the global definition; dimensionality is an empirical question for the pilot. My agreement is conditional on the specification saying that facets are content categories until the pilot, that no facet score is reported before then, and that the pilot compares a one-factor, a correlated-facets and a general-plus-facets model fixed in advance."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Valuing contributions is half of the only cited definition of perceived supervisor support; folding it into emotional support would leave it to one or two items and the coverage could not be checked. Kept as a content category, with the expectation stated that it may not separate from emotional support, and with the need-condition problem for this facet resolved (see changes)."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "The facets are written as behaviours, for which frequency gives more interpretable scores than agreement and is less exposed to acquiescence; agreement would measure the global attitude and blur the facet content. I accept the proposal only with the 'not needed' option marked as the analyst's addition, its scoring fixed as missing, and the number of points and anchors specified. The cost, loss of direct comparability with SPOS-type scores, should be stated."
+      }
+    ],
+    "changes": [
+      "Definition: remove 'when the employee needs it' from the definition, or limit it explicitly to the help-type facets; keep need-conditioning in response_type, where the COPSOQ III quote supports it.",
+      "Definition: state whether the total score is meant as a global perception or as the frequency of received supportive behaviour, and keep the inference flag.",
+      "Informational facet: split or narrow it to one idea (work-related information and guidance), and state a rule that separates performance feedback from appreciation and from the excluded performance management; mark the facet definition as an inference, since no cited passage defines informational support from a supervisor.",
+      "Instrumental facet: drop the HSE 'encouragement, sponsorship and resources' citation or mark it as supporting only that resources are a form of support, not that the supervisor is the source.",
+      "Facets: add a statement that facets are content categories until pilot evidence, that facet scores are not reported before it, and a minimum number of items per facet for the pool (proposed: enough for at least 4 per facet to enter the pilot).",
+      "Boundaries and neighbors: mark as inference the claims 'the absence of abuse is not support' / 'not the low end of support' and 'task-focused leadership is outside the construct'; the quotes show a definition and a weaker relation with POS, not these claims.",
+      "Neighbors: name the neighbour constructs that need a marker measure in the pilot for discriminant evidence (at least POS, and LMX or leader consideration).",
+      "Population: require the instructions to fix one supervisor referent per respondent and to record its type (for schools: principal, coordinator, other), and define handling of respondents with no supervisor or with the current supervisor for less than the time frame.",
+      "Response type: mark the separate 'not needed' option as the analyst's proposal; the cited COPSOQ III passages support need-conditioned wording only.",
+      "Response type: specify that 'not needed' is scored as missing and never as a scale point, set the minimum number of answered items for a facet and for a total score, and require its rate to be reported per item and per language.",
+      "Response type: resolve the format for the appreciation facet (need condition and 'not needed' option do not fit it) and state the resulting format difference as a method confound to be tested in the pilot.",
+      "Response type: fix the number of points and the label of every point, identical for all items.",
+      "Time frame: add the rule for respondents whose supervisor changed, or who joined, within the three months.",
+      "Existing scales: refer to scales by their card ids and take item counts and response formats from the cards."
+    ],
+    "escalations": [
+      "Needed from the owner: the primary source for the definition (Eisenberger et al. 2002) and the supervisor adaptations of the SPOS are not in the corpus; the definition rests on a secondary citation until they are added.",
+      "Needed from the owner: no source supports the time frame, and no Hebrew or Russian source on supervisor support is in the corpus; both remain proposals without evidence.",
+      "Needed from the owner, on the panel's later proposal: the scoring rule for 'not needed' answers and the competing factor models belong in the pilot acceptance criteria, which the binding assigns to the owner to fix before data collection.",
+      "This rating is one agent panelist's provisional judgment, not a methodologist's approval; it has not been calibrated against a human methodologist."
+    ]
+  }
+}

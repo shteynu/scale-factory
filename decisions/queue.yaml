@@ -216,3 +216,17 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-017
+  kind: approve
+  question: Approve the construct specification for supervisor support (spec-supervisor-support)? Binding, Decisions and owners - the panel approves provisionally, the human methodologist confirms at audit.
+  options:
+    - {id: approve, summary: Confirm the panel's provisional approval at audit, consequence: Items written from it keep their status; only the provisional flag is lifted after calibration}
+    - {id: revise, summary: Send the specification back with changes, consequence: Pools written from it are reworked or rewritten}
+  evidence: [runs/supervisor-support/store/files/, runs/supervisor-support/analysis/]
+  recommendation: {option: approve, by: methodologist panel (agents; uncalibrated), rationale: 'Round 1 on version 1: all three panelists approve_with_changes (30 changes), outcome revise; version 2 addresses them. Round 2 result is recorded below when it exists.'}
+  provisional_choice: pending round 2
+  affects: [spec-supervisor-support, item-writing]
+  owner: human methodologist at audit; owner
+  opened_at: 2026-11-26
+  status: waiting

@@ -18,7 +18,8 @@ import { rightsGuardRole } from './rights-guard.mjs';
  *
  *   node services/pipeline/pilot-run.mjs <construct> <command>
  *
- * Commands, in order: spec, panel, write, review, status. Each is
+ * Commands, in order: spec, panel (and revise, panel again while the
+ * panel asks for changes), write, review, status. Each is
  * idempotent: a step already recorded is reused.
  */
 
@@ -35,8 +36,11 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
   const specCoordinator = createCoordinator({
     dir, definition: specPipeline, clock, contentChecks, maxAttempts: 1,
     roles: {
-      'construct-analysis': fileRole(path.join(runDir, 'analysis', `${specId}@1.json`)),
-      ...Object.fromEntries(PANELISTS.map((p) => [`panel-${p}`, fileRole(out(`panel-${p}`))])),
+      'construct-analysis': fileRole((inputs) => {
+        const prev = inputs.find((f) => f.schema === 'construct-spec@1');
+        return path.join(runDir, 'analysis', `${specId}@${prev ? prev.version + 1 : 1}.json`);
+      }),
+      ...Object.fromEntries(PANELISTS.map((p) => [`panel-${p}`, fileRole(([spec]) => out(spec.version === 1 ? `panel-${p}` : `panel-${p}-v${spec.version}`))])),
     },
   });
   const itemCoordinator = createCoordinator({
@@ -59,6 +63,15 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
 
     async spec() {
       const [ref] = must('specify-construct', await specCoordinator.runStep('specify-construct', []));
+      return ref;
+    },
+
+    async revise() {
+      const spec = latestSpec();
+      const decision = { id: `panel-decision-${spec.id}-v${spec.version}`, version: 1 };
+      const combined = specCoordinator.file(decision).content;
+      if (combined.outcome !== 'revise') throw new Error(`the panel's outcome on ${spec.id}@${spec.version} is ${combined.outcome}, not revise`);
+      const [ref] = must('revise-construct', await specCoordinator.runStep('revise-construct', [{ id: spec.id, version: spec.version }, decision]));
       return ref;
     },
 
@@ -130,7 +143,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [construct, command, ...args] = process.argv.slice(2);
   const p = pilot(construct);
   if (!p[command]) {
-    console.error('usage: pilot-run.mjs <construct> spec|panel|write|review|status');
+    console.error('usage: pilot-run.mjs <construct> spec|panel|revise|write|review|status');
     process.exit(2);
   }
   const options = command === 'panel' && args[0] ? { queueEntry: args[0] } : undefined;
