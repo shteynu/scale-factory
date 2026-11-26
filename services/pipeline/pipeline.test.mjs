@@ -6,7 +6,7 @@ import path from 'node:path';
 import { validate } from './validate.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
 import { createCoordinator } from './coordinator.mjs';
-import { buildReviewPacket, createItems, itemPipeline } from './item-pipeline.mjs';
+import { advanceReviewed, buildReviewPacket, createItems, itemPipeline, packetKey } from './item-pipeline.mjs';
 import { stubRoles } from './stub-roles.mjs';
 import { fixedClock, placeholderSpec, runDryRun } from './dry-run.mjs';
 import { loadDecisionLog } from './decisions.mjs';
@@ -274,6 +274,32 @@ test('the review packet hides the writer and the rationale', async () => {
   assert.ok(!text.includes('writer-a'));
   assert.ok(!text.includes('rationale'));
   assert.equal(packet.provisional, true);
+  const poolIds = c.file(pool).content.items.map((i) => i.id);
+  assert.ok(packet.content.items.every((i) => /^i-[0-9a-f]{12}$/.test(i.id)), 'items are listed by blind id');
+  assert.ok(poolIds.every((itemId) => !text.includes(itemId)), 'no writer item id in the packet');
+  assert.deepEqual(Object.values(packetKey(c, { id: packet.id, version: 1 })).sort(), [...poolIds].sort());
+});
+
+test('an item its writer flagged as close to a published item stays in draft even when review and rights pass', async () => {
+  const clock = fixedClock();
+  const roles = stubRoles({ definition: itemPipeline, at: clock });
+  const write = roles['item-writing'];
+  roles['item-writing'] = async (ctx) => {
+    const [pool] = await write(ctx);
+    pool.content.items[0].close_to_existing = 'Scale X item 1';
+    return [pool];
+  };
+  const { c } = setup({ roles });
+  const spec = c.intake(placeholderSpec(clock()));
+  const [pool] = (await c.runStep('write-items', [spec])).outputs;
+  const items = createItems(c, pool);
+  const packet = buildReviewPacket(c, [pool], { id: 'packet-x', at: clock() });
+  const [review] = (await c.runStep('review-items', [packet])).outputs;
+  const [rights] = (await c.runStep('check-rights', [packet])).outputs;
+  const { moved, held } = advanceReviewed(c, items, [review, rights]);
+  assert.ok(!moved.includes(items[0]));
+  assert.match(held.find((h) => h.id === items[0]).reason, /writer flagged a resemblance/);
+  assert.ok(moved.length > 0, 'the other accepted items move');
 });
 
 test('the dry run passes files by schema, blocks the person gate, and is deterministic', async () => {

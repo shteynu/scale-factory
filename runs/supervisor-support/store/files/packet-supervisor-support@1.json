@@ -1,0 +1,310 @@
+{
+  "id": "packet-supervisor-support",
+  "version": 1,
+  "schema": "review-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:22:25Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "items": [
+      {
+        "id": "ss-instrumental-a2",
+        "facet": "instrumental",
+        "text_en": "When I had too much to do, my supervisor took a task from me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-b3",
+        "facet": "instrumental",
+        "text_en": "When I lacked something I needed for my work, my supervisor got it for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-b4",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged extra effort I had made.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-a2",
+        "facet": "emotional",
+        "text_en": "My supervisor showed concern for how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-a2",
+        "facet": "informational",
+        "text_en": "My supervisor told me about changes that affected my work early enough for me to prepare.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-b5",
+        "facet": "emotional",
+        "text_en": "When I wanted to talk about a difficulty at work, my supervisor found time for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-a2",
+        "facet": "appreciation",
+        "text_en": "My supervisor showed that my work was valued.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-b5",
+        "facet": "instrumental",
+        "text_en": "When I needed more time for a task, my supervisor gave me more time.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-a3",
+        "facet": "informational",
+        "text_en": "When I had a question about my work, my supervisor gave me a clear answer.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-a4",
+        "facet": "emotional",
+        "text_en": "When I had a hard time at work, my supervisor showed concern for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-b4",
+        "facet": "informational",
+        "text_en": "When I wanted to improve my work, my supervisor gave me advice I could use.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-a5",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me what to keep doing in my work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-b4",
+        "facet": "emotional",
+        "text_en": "My supervisor paid attention to how my work was affecting me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-b1",
+        "facet": "informational",
+        "text_en": "When I needed information for my work, my supervisor gave it to me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-b1",
+        "facet": "emotional",
+        "text_en": "When I had a problem at work, my supervisor listened to me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-a4",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged what I added to our work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-a3",
+        "facet": "appreciation",
+        "text_en": "My supervisor noticed when I made an extra effort.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-b2",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I could manage, my supervisor reduced my workload.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-b3",
+        "facet": "informational",
+        "text_en": "When something changed that affected my work, my supervisor told me in time.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-a4",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me how I could do a task better.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-b1",
+        "facet": "instrumental",
+        "text_en": "When I needed help with a task, my supervisor helped me with it.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-b2",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was valuable.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-a3",
+        "facet": "emotional",
+        "text_en": "When I needed it, my supervisor made time to hear my concerns about work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-b3",
+        "facet": "appreciation",
+        "text_en": "My supervisor mentioned my contribution in front of other people.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "facet": "appreciation",
+        "text_en": "My supervisor said that something I did was useful.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-b5",
+        "facet": "informational",
+        "text_en": "When I needed to know whether I was doing a task correctly, my supervisor told me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-b1",
+        "facet": "appreciation",
+        "text_en": "My supervisor thanked me for work I did.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-a4",
+        "facet": "instrumental",
+        "text_en": "When something blocked my work, my supervisor helped remove it.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-b5",
+        "facet": "appreciation",
+        "text_en": "My supervisor acted on a suggestion I made.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-b2",
+        "facet": "emotional",
+        "text_en": "When work was hard for me, my supervisor showed concern for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-b4",
+        "facet": "instrumental",
+        "text_en": "When something stopped me from doing my work, my supervisor acted to solve it.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-a1",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor gave me the information I needed for my work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-a5",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor worked with me on a task for a while.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-b3",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-a3",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor gave me what I needed to do my work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-a1",
+        "facet": "emotional",
+        "text_en": "My supervisor listened when I talked about a problem at work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-emotional-a5",
+        "facet": "emotional",
+        "text_en": "When I needed it, my supervisor took my work problems seriously.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-informational-b2",
+        "facet": "informational",
+        "text_en": "When I was unsure how to do a task, my supervisor explained it to me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-appreciation-a1",
+        "facet": "appreciation",
+        "text_en": "My supervisor noticed the work I did.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "ss-instrumental-a1",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor helped me with a task.",
+        "response_type": "frequency",
+        "keying": "positive"
+      }
+    ]
+  }
+}

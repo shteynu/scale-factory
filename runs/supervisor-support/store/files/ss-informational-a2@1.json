@@ -1,0 +1,44 @@
+{
+  "id": "ss-informational-a2",
+  "version": 1,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:22:25Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "informational",
+    "text_en": "My supervisor told me about changes that affected my work early enough for me to prepare.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "information: relies on the instruction for need (no need wording in the item); covers timely work information.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": []
+  }
+}

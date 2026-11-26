@@ -1,0 +1,310 @@
+{
+  "id": "packet-supervisor-support",
+  "version": 2,
+  "schema": "review-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:24:09Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "items": [
+      {
+        "id": "i-0458a8086c3b",
+        "facet": "appreciation",
+        "text_en": "My supervisor noticed the work I did.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-05e113bed570",
+        "facet": "instrumental",
+        "text_en": "When something blocked my work, my supervisor helped remove it.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-05ecb842b3b1",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor helped me with a task.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-0a7104b562f8",
+        "facet": "appreciation",
+        "text_en": "My supervisor said that something I did was useful.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-0f913e8ef16f",
+        "facet": "informational",
+        "text_en": "When I was unsure how to do a task, my supervisor explained it to me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-0fe4f246c105",
+        "facet": "emotional",
+        "text_en": "When I had a hard time at work, my supervisor showed concern for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-101f9c0b6219",
+        "facet": "emotional",
+        "text_en": "When I wanted to talk about a difficulty at work, my supervisor found time for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-258124ecc9a0",
+        "facet": "instrumental",
+        "text_en": "When I had too much to do, my supervisor took a task from me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-2d6a3d978800",
+        "facet": "informational",
+        "text_en": "When I had a question about my work, my supervisor gave me a clear answer.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-36bb52b81751",
+        "facet": "appreciation",
+        "text_en": "My supervisor noticed when I made an extra effort.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-3da9c475c93a",
+        "facet": "emotional",
+        "text_en": "When work was hard for me, my supervisor showed concern for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-4266663e595b",
+        "facet": "emotional",
+        "text_en": "When I had a problem at work, my supervisor listened to me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-47417cd5727d",
+        "facet": "instrumental",
+        "text_en": "When I needed help with a task, my supervisor helped me with it.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-477f8a58375c",
+        "facet": "emotional",
+        "text_en": "My supervisor paid attention to how my work was affecting me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-5147227afff9",
+        "facet": "instrumental",
+        "text_en": "When something stopped me from doing my work, my supervisor acted to solve it.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-516802913c01",
+        "facet": "emotional",
+        "text_en": "When I needed it, my supervisor made time to hear my concerns about work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-5e98779b0186",
+        "facet": "appreciation",
+        "text_en": "My supervisor acted on a suggestion I made.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-5e9c1fe788da",
+        "facet": "appreciation",
+        "text_en": "My supervisor mentioned my contribution in front of other people.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-6ac58bd93ad4",
+        "facet": "instrumental",
+        "text_en": "When I lacked something I needed for my work, my supervisor got it for me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-70158ab2532e",
+        "facet": "informational",
+        "text_en": "My supervisor told me about changes that affected my work early enough for me to prepare.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-7b3e095d4983",
+        "facet": "informational",
+        "text_en": "When something changed that affected my work, my supervisor told me in time.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-81652b057166",
+        "facet": "emotional",
+        "text_en": "When I needed it, my supervisor took my work problems seriously.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-850a214e78d1",
+        "facet": "instrumental",
+        "text_en": "When I needed more time for a task, my supervisor gave me more time.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-8918b4f8b802",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was valuable.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-8d8fe04c0139",
+        "facet": "informational",
+        "text_en": "When I needed information for my work, my supervisor gave it to me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-a0b31393f2b5",
+        "facet": "informational",
+        "text_en": "When I needed to know whether I was doing a task correctly, my supervisor told me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-a28c9bd28f1f",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I could manage, my supervisor reduced my workload.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-a678b2cac38e",
+        "facet": "emotional",
+        "text_en": "My supervisor showed concern for how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-ab7daf57b2e0",
+        "facet": "appreciation",
+        "text_en": "My supervisor showed that my work was valued.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-abc5ad58f822",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged extra effort I had made.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-b040a98b5261",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor gave me what I needed to do my work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-b6296ca02abd",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me what to keep doing in my work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-c9eb2e8b8fae",
+        "facet": "appreciation",
+        "text_en": "My supervisor thanked me for work I did.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-d00d0330a6c7",
+        "facet": "emotional",
+        "text_en": "My supervisor asked me how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-d9c4473fb864",
+        "facet": "emotional",
+        "text_en": "My supervisor listened when I talked about a problem at work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-df770a33ad58",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor gave me the information I needed for my work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-e0d8212d10aa",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor worked with me on a task for a while.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-eb279a3f3cf1",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged what I added to our work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-fb12c51d94f1",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me how I could do a task better.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-ff83eb6a93f7",
+        "facet": "informational",
+        "text_en": "When I wanted to improve my work, my supervisor gave me advice I could use.",
+        "response_type": "frequency",
+        "keying": "positive"
+      }
+    ]
+  }
+}

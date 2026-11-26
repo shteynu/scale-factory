@@ -1,0 +1,44 @@
+{
+  "id": "ss-appreciation-a3",
+  "version": 1,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:22:25Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "text_en": "My supervisor noticed when I made an extra effort.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "No need condition (appreciation); covers noticing effort beyond the routine.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": []
+  }
+}

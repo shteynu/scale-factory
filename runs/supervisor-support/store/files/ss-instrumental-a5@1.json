@@ -1,0 +1,44 @@
+{
+  "id": "ss-instrumental-a5",
+  "version": 1,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:22:25Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "instrumental",
+    "text_en": "When I needed it, my supervisor worked with me on a task for a while.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Need condition carried in the item; covers hands-on practical assistance with the work.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": []
+  }
+}

@@ -14,3 +14,9 @@
 {"step":"rate-spec-subject-expert","key":"c0d949901eb47f5033a9b5f814a2aade","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v3-subject-expert@1"],"at":"2026-11-26T10:20:42Z"}
 {"step":"rate-spec-cross-cultural","key":"3c63a4060607a162e03f6fa9baf1a4a8","attempt":1,"ok":true,"outputs":["panel-rating-spec-supervisor-support-v3-cross-cultural@1"],"at":"2026-11-26T10:20:42Z"}
 {"step":"intake","ok":true,"outputs":["panel-decision-spec-supervisor-support-v3@1"],"at":"2026-11-26T10:20:42Z"}
+{"step":"write-items-a","key":"a9b00baad2c0b26046ad1c3df1614c14","attempt":1,"ok":true,"outputs":["pool-supervisor-support-writer-a@1"],"at":"2026-11-26T10:22:25Z"}
+{"step":"write-items-b","key":"8808482f50107ca194ddd2fc48b60511","attempt":1,"ok":true,"outputs":["pool-supervisor-support-writer-b@1"],"at":"2026-11-26T10:22:25Z"}
+{"step":"intake","ok":true,"outputs":["packet-supervisor-support@1"],"at":"2026-11-26T10:22:25Z"}
+{"step":"write-items-a","key":"a9b00baad2c0b26046ad1c3df1614c14","ok":true,"reused":true,"at":"2026-11-26T10:24:09Z"}
+{"step":"write-items-b","key":"8808482f50107ca194ddd2fc48b60511","ok":true,"reused":true,"at":"2026-11-26T10:24:09Z"}
+{"step":"intake","ok":true,"outputs":["packet-supervisor-support@2"],"at":"2026-11-26T10:24:09Z"}

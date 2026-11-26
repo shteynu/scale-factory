@@ -1,0 +1,44 @@
+{
+  "id": "ss-instrumental-b4",
+  "version": 1,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:22:25Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "instrumental",
+    "text_en": "When something stopped me from doing my work, my supervisor acted to solve it.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Removing an obstacle by the supervisor's own action is practical assistance with the employee's work; the need condition is in the item.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": []
+  }
+}

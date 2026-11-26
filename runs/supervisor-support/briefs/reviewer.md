@@ -8,11 +8,13 @@ Read, in this order, and nothing else from `runs/`:
 2. `.agents/skills/item-review/SKILL.md` (your role)
 3. `.agents/skills/item-quality-rules/SKILL.md`, `.agents/skills/scale-domain-foundations/SKILL.md`
 4. The specification: `runs/supervisor-support/store/files/<SPEC_FILE>`
-5. The blinded packet: `runs/supervisor-support/store/files/packet-supervisor-support@1.json`
+5. The blinded packet: `runs/supervisor-support/store/files/packet-supervisor-support@<PACKET_VERSION>.json`
 
 Do NOT read the writers' pools, `runs/supervisor-support/agent-output/`
-other than to write your file, or the item@1 files in the store (they name
-the writer).
+other than to write your file, any other packet version (an earlier one was
+built before blind ids and shows the writers), or any other file in the
+store (item and pool files name the writer). Items are listed under blind
+ids (`i-<hex>`); rate them by those ids.
 
 Rate every item in the packet against the specification and the rules,
 using the rubric in item-review. Verdict rules: accept = relevance 3 or 4 and
@@ -30,12 +32,12 @@ Write exactly one JSON file, `runs/supervisor-support/agent-output/review.json`:
   "schema": "review@1",
   "produced_by": { "role": "item-review", "skill": "item-review@draft" },
   "model": "<your model id>",
-  "inputs": [{ "id": "packet-supervisor-support", "version": 1 }],
+  "inputs": [{ "id": "packet-supervisor-support", "version": <PACKET_VERSION> }],
   "produced_at": "<UTC now, YYYY-MM-DDTHH:MM:SSZ>",
   "status": "done",
   "provisional": true,
   "content": {
-    "packet": { "id": "packet-supervisor-support", "version": 1 },
+    "packet": { "id": "packet-supervisor-support", "version": <PACKET_VERSION> },
     "ratings": [
       { "item": "<id>", "relevance": 1, "other_facet": null, "neighbor_confusion": null, "clarity": "clear", "double_barreled": false, "leading": false, "other_rule": null, "verdict": "accept" }
     ],

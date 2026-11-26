@@ -125,10 +125,21 @@ run shows.
   construct-analysis opus 3/3 (ca-002 escalates: no burnout source),
   item-writing sonnet 3/3, item-review opus 2/2 (item accuracy 1.0),
   methodologist-panel fable 3/3, rights guard (code) 2/2.
+- Writers on spec v4 (dq-009): writer-a sonnet, writer-b fable, 20 items
+  each (5 per facet), no escalation; writer-b flagged 3 items itself
+  (`close_to_existing`). `pilot-run.mjs write`: both pools stored through
+  `write-items-a/-b`, 40 item units in `draft`.
+- Blind packet defect found and fixed: packet v1 listed items under the
+  writers' ids (`ss-emotional-a1`), which name the writer. `blindId` (hash of
+  packet id and item id) now names every packet item; review and rights
+  files rate aliases and the guards map them back; `packetKey` gives the
+  mapping for reports. v1 stays on record (append-only store), superseded by
+  v2, never reviewed. A writer's own resemblance flag now holds the item in
+  draft as a rights question (scale-ip-guard), whatever the code match says.
 
 ## In progress
 
-- Writers A (sonnet, pool written, 20 items) and B (fable) on spec v4.
+- Reviewer (opus) on packet v2.
 
 ## Remaining
 
@@ -161,6 +172,8 @@ run shows.
   2026-11-26: 76 of 76 tests; skills check passed.
 - Same command after panel round 3 and the E5 baselines, 2026-11-26: 86 of
   86 tests; skills check passed.
+- Same command after blind ids and writer flags, 2026-11-26: 88 of 88
+  tests; skills check passed.
 
 ### Failed
 
@@ -204,6 +217,9 @@ None yet.
   Split keys from inputs before the next baseline.
 - One agent ran all cases of a set in sequence, runs_per_case 1: the
   baselines are single samples.
+- Blind ids are a deterministic hash, not a secret: a reviewer who knew the
+  id scheme and the packet id could recompute them. Independence remains by
+  brief.
 - dq-005: whether an agent panel is accepted is unresolved.
 - Hebrew minimum quote length is open (draft, open question 4).
 
@@ -217,9 +233,9 @@ None yet.
 
 ## Next concrete step
 
-When pools `agent-output/pool-writer-a.json` and `-b.json` exist:
-`pilot-run.mjs supervisor-support write` (items + blind packet), then the
-reviewer (opus, `briefs/reviewer.md` with SPEC_FILE
-`spec-supervisor-support@4.json`) writes `agent-output/review.json`, then
-`pilot-run.mjs supervisor-support review` (code rights check,
-advanceReviewed).
+When `agent-output/review.json` exists (reviewer, opus, on packet v2):
+`pilot-run.mjs supervisor-support review` (code rights check on packet v2,
+advanceReviewed). Then queue entries for the rights questions (code flag
+ss-emotional-b1 at 0.615 to COPSOQ SSX1; writer flags ss-emotional-b1,
+ss-instrumental-b1, ss-appreciation-b2) and the writers' and panel's
+non-blocking observations; then phase-2 close-out (skills-plan section 9).

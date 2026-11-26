@@ -15,9 +15,20 @@ const OWNER = { kind: 'person', name: 'owner' };
 
 const BEFORE_VERIFIED = ['draft', 'reviewed', 'translated', 'interviewed', 'in_pilot'];
 
-/** Latest rating for `itemId` in the evidence files of the given schema. */
-function findings(evidence, schema, itemId, list, key = 'item') {
-  return evidence.filter((f) => f.schema === schema).flatMap((f) => f.content[list]).filter((r) => r[key] === itemId);
+/**
+ * The name an item carries in a blinded review packet. Writers' item ids can
+ * show who wrote them (`ss-emotional-a1`), so the packet lists each item
+ * under a hash of the packet id and the item id; review and rights files
+ * rate the alias, and the guards map it back. Deterministic, so a resumed
+ * run builds the same packet; not secret: independence is still by brief.
+ */
+export const blindId = (packetId, itemId) => `i-${createHash('sha256').update(`${packetId}|${itemId}`).digest('hex').slice(0, 12)}`;
+
+/** Ratings of `itemId` in the evidence files of the given schema, by its alias in each file's packet. */
+function findings(evidence, schema, itemId, list) {
+  return evidence
+    .filter((f) => f.schema === schema)
+    .flatMap((f) => f.content[list].filter((r) => r.item === blindId(f.content.packet.id, itemId)));
 }
 
 function reviewedGuard(unit, { evidence }) {
@@ -27,6 +38,9 @@ function reviewedGuard(unit, { evidence }) {
   if (rights.length === 0) return `${unit.id}: no rights check in the evidence`;
   if (!reviews.every((r) => r.verdict === 'accept')) return `${unit.id}: the content review did not accept it`;
   if (!rights.every((r) => r.outcome === 'pass')) return `${unit.id}: the rights check flagged it`;
+  // A writer's own resemblance flag is a rights doubt the code match cannot
+  // clear (scale-ip-guard: a writer flags a resemblance); it goes to the owner.
+  if (unit.content.close_to_existing) return `${unit.id}: the writer flagged a resemblance (${unit.content.close_to_existing}); rights question for the owner`;
   return null;
 }
 
@@ -102,18 +116,18 @@ function specConstruct(coordinator, pool) {
  * mixed in an order fixed by a hash of their ids, writer and rationale
  * removed (item-review, Blind review). Deterministic for the same pools.
  */
-export function buildReviewPacket(coordinator, poolRefs, { id, at }) {
+export function buildReviewPacket(coordinator, poolRefs, { id, at, version = 1 }) {
   const pools = poolRefs.map((ref) => coordinator.file(ref));
   const specs = new Set(pools.map((p) => `${p.content.construct_spec.id}@${p.content.construct_spec.version}`));
   if (specs.size !== 1) throw new Error('pools for one packet must come from the same specification');
-  const order = (itemId) => createHash('sha256').update(itemId).digest('hex');
   const items = pools
     .flatMap((p) => p.content.items)
-    .map(({ id: itemId, facet, text_en, response_type, keying }) => ({ id: itemId, facet, text_en, response_type, keying }))
-    .sort((a, b) => order(a.id).localeCompare(order(b.id)));
+    .map(({ id: itemId, facet, text_en, response_type, keying }) => ({ id: blindId(id, itemId), facet, text_en, response_type, keying }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  if (new Set(items.map((i) => i.id)).size !== items.length) throw new Error(`${id}: two items share a blind id`);
   const packet = {
     id,
-    version: 1,
+    version,
     schema: 'review-packet@1',
     produced_by: { role: 'coordinator', skill: 'orchestration@item-pipeline.1' },
     inputs: poolRefs,
@@ -123,6 +137,14 @@ export function buildReviewPacket(coordinator, poolRefs, { id, at }) {
     content: { construct_spec: pools[0].content.construct_spec, items },
   };
   return coordinator.intake(packet);
+}
+
+/** Alias -> item id for a stored packet, for reports to people (the reviewer never gets it). */
+export function packetKey(coordinator, packetRef) {
+  const packet = coordinator.file(packetRef);
+  const key = {};
+  for (const ref of packet.inputs) for (const item of coordinator.file(ref).content.items) key[blindId(packet.id, item.id)] = item.id;
+  return key;
 }
 
 /**

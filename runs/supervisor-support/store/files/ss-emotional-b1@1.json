@@ -1,0 +1,45 @@
+{
+  "id": "ss-emotional-b1",
+  "version": 1,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:22:25Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "emotional",
+    "text_en": "When I had a problem at work, my supervisor listened to me.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Covers the 'listens to the employee's problems at work' part of the definition; the need condition is in the item.",
+    "close_to_existing": "COPSOQ III Social Support from Supervisor item SSX2, known to me only from the label quoted in the specification ('Supervisor listens to problems'); the content is the facet definition itself.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": []
+  }
+}

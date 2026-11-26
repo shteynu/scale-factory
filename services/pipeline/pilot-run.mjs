@@ -5,7 +5,7 @@ import { createRetrieval } from '../retrieval-stub/retrieval.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
 import { fileRole } from './file-roles.mjs';
-import { advanceReviewed, buildReviewPacket, createItems, itemPipeline } from './item-pipeline.mjs';
+import { advanceReviewed, buildReviewPacket, createItems, itemPipeline, packetKey } from './item-pipeline.mjs';
 import { MAX_SPEC_ROUNDS, PANELISTS, recordPanelDecision, specPipeline } from './spec-pipeline.mjs';
 import { rightsGuardRole } from './rights-guard.mjs';
 
@@ -32,6 +32,7 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
   const contentChecks = { 'construct-spec@1': citationCheck(retrieval) };
   const dir = path.join(runDir, 'store');
   const specId = `spec-${construct}`;
+  const packetId = `packet-${construct}`;
 
   const specCoordinator = createCoordinator({
     dir, definition: specPipeline, clock, contentChecks, maxAttempts: 1,
@@ -110,19 +111,27 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
         if (!result.reused) createItems(c, pool);
         pools.push(pool);
       }
-      const packetId = `packet-${construct}`;
-      const packet = specCoordinator.store.get(packetId, 1) ? { id: packetId, version: 1 } : buildReviewPacket(itemCoordinator, pools, { id: packetId, at: clock() });
+      // A packet whose items are not all under blind ids was built before
+      // blindId existed (supervisor-support v1); it is kept on record and
+      // superseded by the next version, never reviewed.
+      const latest = specCoordinator.store.latest(packetId);
+      const blind = latest && latest.content.items.every((i) => /^i-[0-9a-f]{12}$/.test(i.id));
+      const packet = blind
+        ? { id: packetId, version: latest.version }
+        : buildReviewPacket(itemCoordinator, pools, { id: packetId, at: clock(), version: (latest?.version ?? 0) + 1 });
       return { pools, packet };
     },
 
     async review() {
-      const packet = { id: `packet-${construct}`, version: 1 };
+      const latest = specCoordinator.store.latest(packetId);
+      if (!latest) throw new Error(`no ${packetId}; run write first`);
+      const packet = { id: packetId, version: latest.version };
       const [review] = must('review-items', await itemCoordinator.runStep('review-items', [packet]));
       const [rights] = must('check-rights', await itemCoordinator.runStep('check-rights', [packet]));
       const items = itemCoordinator.file(packet).content.items.map((i) => i.id);
       const pending = items.filter((id) => itemCoordinator.unit(id).status === 'draft' && !itemCoordinator.unit(id).content.evidence.some((e) => e.id === review.id));
       const { moved, held } = advanceReviewed(itemCoordinator, pending, [review, rights]);
-      return { review, rights, moved, held };
+      return { review, rights, packet, key: packetKey(itemCoordinator, packet), moved, held };
     },
 
     status() {

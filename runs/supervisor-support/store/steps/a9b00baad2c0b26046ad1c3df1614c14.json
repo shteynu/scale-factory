@@ -1,0 +1,16 @@
+{
+  "step": "write-items-a",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 4
+    }
+  ],
+  "outputs": [
+    {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T10:22:25Z"
+}
