@@ -142,3 +142,7 @@
 {"step":"code:advance-questions-reviewed","key":"review-questions-supervisor-support-v4@1","ok":true,"result":{"moved":["ss-q-gender"],"held":[]},"at":"2026-11-26T23:09:51Z"}
 {"step":"intake","ok":true,"outputs":["tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:09:51Z"}
 {"step":"code:apply-translation-choices","key":"tpacket-supervisor-support-r2@1|translation-decision-tpacket-supervisor-support-r2-he@1,translation-decision-tpacket-supervisor-support-r2-ru@1,translation-choice-tpacket-supervisor-support-r2-he@1,translation-choice-tpacket-supervisor-support-r2-ru@1|ss-q-gender","ok":true,"result":{"moved":["ss-q-gender"],"held":[]},"at":"2026-11-26T23:09:52Z"}
+{"step":"translate-he-a","key":"70cd64f26f9188384abbe7244409624b","attempt":1,"ok":true,"outputs":["translation-he-a-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:13:28Z"}
+{"step":"translate-he-b","key":"dacf3781a5404b10878b470e43d42f56","attempt":1,"ok":true,"outputs":["translation-he-b-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:13:28Z"}
+{"step":"translate-ru-a","key":"d6df66a574ab4591b2ddbb214ef98251","attempt":1,"ok":true,"outputs":["translation-ru-a-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:13:28Z"}
+{"step":"translate-ru-b","key":"ffb8614bc3bbd7c64b3ec6bbe4a8a615","attempt":1,"ok":true,"outputs":["translation-ru-b-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:13:29Z"}

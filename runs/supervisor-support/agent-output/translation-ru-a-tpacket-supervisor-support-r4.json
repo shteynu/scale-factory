@@ -1,0 +1,199 @@
+{
+  "id": "translation-ru-a-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:11:45Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "ru",
+    "translator": "translator-a",
+    "strategy": "Meaning at the same difficulty and directness, in the register of a plain workplace form; the source is not improved. Items follow the round-1 choices (translation-decision-supervisor-support-ru@1, Russian final forms): the referent is «мой руководитель» / «моя руководительница», so each item has a male-supervisor form (*/m) and a female-supervisor form (*/f); the supervisor's actions are in the imperfective past (отзывался, работал, уделял, говорил), which reads as repeated behaviour and fits the frequency anchors Никогда – Всегда. No form agrees with the respondent's gender: the need clauses are impersonal («мне нужна была», «мне нужно было») and the respondent's own verbs are in the present tense («я делаю», «предпочитаю»), so no respondent versions are needed. The supervisor-gender question addresses the reader with formal «вы» (dq-008) and has one form, because it is shown before the supervisor's gender is known; its options are in the case that answers it. Vocabulary avoids terms tied to one country's workplace system. The specification's terms 'support' and 'well-being' do not occur in this packet's units, so no choice about them is made here.",
+    "terms": [
+      {
+        "en": "my supervisor",
+        "target": "мой руководитель / моя руководительница",
+        "note": "Kept from the round-1 choices; the feminine noun «руководительница» is the round-1 form for a female supervisor."
+      },
+      {
+        "en": "your supervisor (before the supervisor's gender is known)",
+        "target": "ваш руководитель",
+        "note": "The masculine noun used generically in the gender question only; formal «вы», lower-case, as in the round-1 instruction."
+      },
+      {
+        "en": "contribution",
+        "target": "вклад",
+        "note": "Kept from the round-1 choices («о моём вкладе»)."
+      },
+      {
+        "en": "in front of other people",
+        "target": "в присутствии других людей",
+        "note": "Kept from the round-1 choices for the presence of others; the plainer alternative is «при других людях»."
+      },
+      {
+        "en": "task",
+        "target": "задача",
+        "note": "Kept from the round-1 choices."
+      },
+      {
+        "en": "a difficulty at work",
+        "target": "трудность на работе",
+        "note": "Kept from the round-1 choices («поговорить о трудности на работе»), singular as in the source."
+      },
+      {
+        "en": "assistance",
+        "target": "помощь",
+        "note": "Russian has no everyday word between 'help' and 'assistance'; «содействие» is officialese."
+      },
+      {
+        "en": "gender",
+        "target": "пол",
+        "note": "The established word on Russian forms; it covers both 'sex' and 'gender'. The loanword «гендер» is less familiar and marked."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "forms": {
+          "*/m": "В присутствии других людей мой руководитель хорошо отзывался о моём вкладе.",
+          "*/f": "В присутствии других людей моя руководительница хорошо отзывалась о моём вкладе."
+        },
+        "notes": [
+          "'spoke well of' is rendered «хорошо отзывался о», the usual Russian collocation for speaking of someone's work with approval; «хвалил» (praised) would be stronger than the source and was not used.",
+          "'In front of other people' is «в присутствии других людей», the wording of the round-1 choices, kept in the sentence-initial position of the source. It is slightly more formal than the English; «при других людях» is the plainer alternative for the reconciler.",
+          "«вклад» stands without a complement, as 'my contribution' does in the source; in Russian it is a little more abstract than in English (people more often say «вклад в работу»). Kept bare for consistency with round 1 and so as not to add content.",
+          "Imperfective past («отзывался») marks repeated behaviour, to match the frequency answers.",
+          "Two forms by the supervisor's gender (noun and past verb agree); nothing agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-168200303e07",
+        "forms": {
+          "*/m": "Когда мне нужна была помощь с задачей, мой руководитель работал над ней вместе со мной.",
+          "*/f": "Когда мне нужна была помощь с задачей, моя руководительница работала над ней вместе со мной."
+        },
+        "notes": [
+          "'assistance' is «помощь»: Russian has no neutral word distinct from 'help' at this register («содействие» is bureaucratic), so the slight formality of 'assistance' is lost.",
+          "«помощь с задачей» is the short conversational construction; «помощь в выполнении задачи» is more bookish and longer, and was not used to keep the item's difficulty.",
+          "'worked on it with me' is «работал над ней вместе со мной»: «вместе» keeps the sense of doing the task jointly rather than doing it for the respondent.",
+          "The need clause is impersonal («мне нужна была помощь»; the verb agrees with «помощь»), so it does not vary by the respondent's gender.",
+          "Two forms by the supervisor's gender."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "forms": {
+          "*/m": "Когда мне нужно было поговорить о трудности на работе, мой руководитель уделял мне внимание.",
+          "*/f": "Когда мне нужно было поговорить о трудности на работе, моя руководительница уделяла мне внимание."
+        },
+        "notes": [
+          "'needed to talk' is «мне нужно было поговорить», not «мне хотелось поговорить»: the round-1 choices contain an item with «хотелось поговорить о трудности на работе», and the need wording here is kept distinct from it, as the source has 'needed'.",
+          "'gave me their attention' is «уделял мне внимание», the standard collocation. The English is open between 'paid attention to me' and 'gave me full attention / listened'; the Russian phrase has the same breadth. «внимательно выслушивал» (listened attentively) would narrow it to listening and was not used.",
+          "The singular 'their' is the English gender-neutral possessive; Russian needs no possessive here, and the supervisor's gender is carried by the two forms.",
+          "English ambiguity: 'at work' can attach to 'a difficulty' (a work difficulty) or to 'talk' (to talk while at work). «о трудности на работе» reads first as a work difficulty and leaves the same second reading open.",
+          "«трудность» is singular as in the source and in round 1; «о трудностях» (plural) is more idiomatic Russian but changes the number."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-96715348e54d",
+        "forms": {
+          "*/m": "Мой руководитель говорил мне, что работа, которую я делаю, важна.",
+          "*/f": "Моя руководительница говорила мне, что работа, которую я делаю, важна."
+        },
+        "notes": [
+          "'told me' is the imperfective «говорил мне» (repeated behaviour, to match the frequency answers); the perfective «сказал» would read as a single occasion.",
+          "'the work I do' is kept as «работа, которую я делаю» rather than shortened to «моя работа», which could also be read as 'my job' (the position); «делаю» is the plain verb, as 'do' is.",
+          "The subordinate clause stays in the present tense, as in the source: the work in general is important, not one past piece of it.",
+          "'important' has no stated 'to whom' in the source; «важна» leaves it equally open.",
+          "«я делаю» is present tense, so nothing agrees with the respondent's gender; two forms by the supervisor's gender."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b74474997367",
+        "forms": {
+          "*/*": "Какого пола ваш руководитель?"
+        },
+        "notes": [
+          "One form: the question is asked before the supervisor's gender is known, so it cannot take a male or female form. It therefore uses the masculine noun «руководитель» generically, which is ordinary Russian but is itself a gendered default; a wording that avoids the noun («Какого пола человек, который вами руководит?») is heavier and was not used.",
+          "'gender' is «пол», the word Russian forms use; it covers both 'sex' and 'gender'. The English 'gender' points to social gender; «гендер» would match that more narrowly but is a less familiar, marked loanword. Flag for the bilingual experts: with «пол», the option 'Another gender' may read oddly to some respondents.",
+          "Kept as a question, as in the source. The form-style alternative «Пол вашего руководителя:» would take the options in the nominative (Мужской / Женский / Другой); if the reconciler prefers it, the options must change case with it.",
+          "«ваш» is lower-case formal address (dq-008); 'supervisor' is «руководитель» without «непосредственный», as the source has no 'immediate' here.",
+          "Position: the round-1 instruction already has male and female forms, so this question has to be shown before that instruction; this is routing, not wording, and is noted for the assembler."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "forms": {
+          "*/*": "Мужского"
+        },
+        "notes": [
+          "Genitive, so that it answers «Какого пола ваш руководитель?» (— Мужского). If the question becomes «Пол вашего руководителя:», this becomes «Мужской»."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "forms": {
+          "*/*": "Женского"
+        },
+        "notes": [
+          "Genitive, parallel to «Мужского», answering «Какого пола ваш руководитель?». If the question becomes «Пол вашего руководителя:», this becomes «Женский»."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "forms": {
+          "*/*": "Другого пола"
+        },
+        "notes": [
+          "The source names the noun in this option only ('Another gender', against 'Male' and 'Female'); the Russian does the same («Другого пола»), because bare «Другого» is hard to read on its own. A fully parallel set would be Мужского / Женского / Другого.",
+          "Concept flag: «пол» is commonly understood in Russian as one of two, so «другого пола» may puzzle some respondents or read as marked; «другого гендера» is closer to the English concept but uses the loanword. This is for the bilingual experts and the cognitive interviews; it also bears on dq-024 (which item form such an answer shows), which is not decided here."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-335bbea015db",
+        "forms": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "notes": [
+          "Present tense without the pronoun: it does not agree with the respondent's gender and does not address the reader. «Я предпочёл бы / предпочла бы» would need respondent forms and was avoided.",
+          "'not to say' is «не отвечать» (not to answer this question); «не указывать» is the other common form wording and «не говорить» the literal one. No final full stop, as on the other options and the round-1 anchors."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}
