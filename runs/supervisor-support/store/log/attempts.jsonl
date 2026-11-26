@@ -40,3 +40,7 @@
 {"step":"probe-he-newcomer","key":"953b7c82325734abaf17938cf2ccc1bb","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-he-newcomer@1"],"at":"2026-11-26T10:51:33Z"}
 {"step":"probe-ru-immigrant","key":"0e7d874af88bdccee237f2d2a3e19128","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-ru-immigrant@1"],"at":"2026-11-26T10:51:33Z"}
 {"step":"probe-ru-newcomer","key":"79c32eff65e4749099e660d4900389dc","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-ru-newcomer@1"],"at":"2026-11-26T10:51:33Z"}
+{"step":"code:advance-reviewed","key":"packet-supervisor-support@2","ok":true,"at":"2026-11-26T11:25:45Z"}
+{"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-a-r1@1"],"at":"2026-11-26T11:25:45Z"}
+{"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-b-r1@1"],"at":"2026-11-26T11:25:45Z"}
+{"step":"code:apply-translations","key":"tpacket-supervisor-support@1|translation-decision-supervisor-support-he@1,translation-decision-supervisor-support-ru@1","ok":true,"at":"2026-11-26T11:25:46Z"}

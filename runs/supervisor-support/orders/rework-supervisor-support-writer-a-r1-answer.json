@@ -1,0 +1,13 @@
+{
+  "pipeline": "item",
+  "step": "rework-items-a",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-a-r1",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/rework-supervisor-support-writer-a-r1-answer.json",
+  "model": "claude-sonnet-5-5",
+  "role": "writer-a"
+}

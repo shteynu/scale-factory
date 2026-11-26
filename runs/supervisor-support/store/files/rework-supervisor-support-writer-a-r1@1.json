@@ -1,0 +1,244 @@
+{
+  "id": "rework-supervisor-support-writer-a-r1",
+  "version": 1,
+  "schema": "rework-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a1",
+      "version": 1
+    },
+    {
+      "id": "ss-appreciation-a4",
+      "version": 1
+    },
+    {
+      "id": "ss-appreciation-a5",
+      "version": 3
+    },
+    {
+      "id": "ss-emotional-a2",
+      "version": 3
+    },
+    {
+      "id": "ss-informational-a2",
+      "version": 3
+    },
+    {
+      "id": "ss-informational-a5",
+      "version": 1
+    },
+    {
+      "id": "ss-instrumental-a4",
+      "version": 3
+    },
+    {
+      "id": "ss-instrumental-a5",
+      "version": 1
+    },
+    {
+      "id": "review-packet-supervisor-support",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-supervisor-support-ru",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-supervisor-support-he",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:25:45Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-a",
+    "items": [
+      {
+        "id": "ss-appreciation-a1",
+        "version": 1,
+        "status": "draft",
+        "facet": "appreciation",
+        "text_en": "My supervisor noticed the work I did.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers the supervisor noticing the employee's contributions.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-0458a8086c3b",
+            "text": "'Noticed' is the supervisor's perception, which the respondent can only infer, and noticing someone's work can also be read as monitoring it (performance management, outside the construct). An observable sign that the work was recognised would fix it."
+          }
+        ]
+      },
+      {
+        "id": "ss-appreciation-a4",
+        "version": 1,
+        "status": "draft",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged what I added to our work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers acknowledging what the employee contributes.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-eb279a3f3cf1",
+            "text": "'Our work' is unclear (the team's, or the supervisor's and the respondent's) and assumes shared work, which fits poorly for staff who work largely on their own (spec population: little contact). Naming the respondent's own contribution would fix it."
+          }
+        ]
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "version": 3,
+        "status": "translated",
+        "facet": "appreciation",
+        "text_en": "My supervisor said that something I did was useful.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers a concrete expression of valuing a contribution.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-supervisor-support-ru",
+              "version": 1
+            },
+            "unit": "i-a9faeff3070e",
+            "text": "ru reconciler: Both Russian translators had to restructure \"something I did\" to avoid a past verb that agrees with the respondent's gender («что я сделал/сделала»), and one version narrowed it to \"one of my actions\". A source wording without a first-person past verb (for example \"said that my work on something was useful\") would carry more directly; the same pressure exists in other items with \"I did\", \"I had made\", \"I could\"."
+          }
+        ]
+      },
+      {
+        "id": "ss-emotional-a2",
+        "version": 3,
+        "status": "translated",
+        "facet": "emotional",
+        "text_en": "My supervisor showed concern for how I was doing at work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "unconditioned: no need condition (format-effect design); covers the supervisor showing concern for the employee.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-supervisor-support-he",
+              "version": 1
+            },
+            "unit": "i-c800da0ac29d",
+            "text": "he reconciler: \"how I was doing at work\" is ambiguous between well-being at work and how the work was going; both translators flagged it. a kept both readings (איך הולך לי בעבודה), b chose well-being (שלומי בעבודה). The writer should state the intended reading; the emotional facet definition suggests well-being."
+          }
+        ]
+      },
+      {
+        "id": "ss-informational-a2",
+        "version": 3,
+        "status": "translated",
+        "facet": "informational",
+        "text_en": "My supervisor told me about changes that affected my work early enough for me to prepare.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "information: relies on the instruction for need (no need wording in the item); covers timely work information.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-supervisor-support-he",
+              "version": 1
+            },
+            "unit": "i-80298ecd0c83",
+            "text": "he reconciler: Both translators flagged this item, on different points: a, the past \"changes that affected my work\" for changes announced before they took effect (\"that would affect\" or \"that concerned\" would remove it); b, the item has no need condition in its text yet offers the not-needed option. For the writer to check both."
+          }
+        ]
+      },
+      {
+        "id": "ss-informational-a5",
+        "version": 1,
+        "status": "draft",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me what to keep doing in my work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "feedback: need condition carried in the item; covers feedback on what to keep doing, framed as help for the work, not appraisal or recognition.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-b6296ca02abd",
+            "text": "The spec's rule places 'what to keep doing' feedback in informational, but as an item 'told me what to keep doing in my work' can be read as an instruction to continue a task (task direction, outside the construct) or as praise (appreciation). Making it explicit that the supervisor said which parts of the work went well enough to continue would fix it."
+          }
+        ]
+      },
+      {
+        "id": "ss-instrumental-a4",
+        "version": 3,
+        "status": "translated",
+        "facet": "instrumental",
+        "text_en": "When something blocked my work, my supervisor helped remove it.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried by the occasion in the item; covers concrete help that clears the way for the work.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-supervisor-support-he",
+              "version": 1
+            },
+            "unit": "i-4b6352f13a65",
+            "text": "he reconciler: Both translators replaced \"it\" in \"helped remove it\" with \"the obstacle\" (המכשול), because the pronoun after \"something\" does not carry in Hebrew. Not a defect in the English; noted so the writer knows the Hebrew names the obstacle."
+          },
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-supervisor-support-ru",
+              "version": 1
+            },
+            "unit": "i-4b6352f13a65",
+            "text": "ru reconciler: Both Russian translators weakened \"blocked my work\" to «мешало» (hindered): the idiom has no direct Russian equivalent and the literal «блокировало» reads as IT jargon. If \"blocked\" is meant as a full obstacle, the writer could say so in plainer words (for example \"stopped me from doing my work\"); if \"got in the way\" is meant, the English could say that."
+          }
+        ]
+      },
+      {
+        "id": "ss-instrumental-a5",
+        "version": 1,
+        "status": "draft",
+        "facet": "instrumental",
+        "text_en": "When I needed it, my supervisor worked with me on a task for a while.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Need condition carried in the item; covers hands-on practical assistance with the work.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-e0d8212d10aa",
+            "text": "'For a while' is vague and has no single natural rendering in Hebrew and Russian; without it the item is close to i-47417cd5727d. If the point is hands-on joint work, saying that the supervisor worked on the task together with the respondent would fix it."
+          }
+        ]
+      }
+    ]
+  }
+}
