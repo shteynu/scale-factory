@@ -1,0 +1,199 @@
+{
+  "id": "cat-ss-appreciation-b5",
+  "version": 2,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "cat-ss-appreciation-b5",
+      "version": 1
+    },
+    {
+      "id": "ss-appreciation-b5",
+      "version": 6
+    }
+  ],
+  "produced_at": "2026-11-27T00:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T00:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-b",
+    "source": {
+      "id": "ss-appreciation-b5",
+      "version": 6
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "draft",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:35:11Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:39:01Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T12:40:44Z",
+        "provisional": true
+      },
+      {
+        "from": "translated",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:07:33Z"
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "My supervisor told me that my contribution was valuable for the work of our team.",
+        "options": {}
+      },
+      "he": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      },
+      "ru": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-packet-supervisor-support-r2-v1@1",
+          "review-packet-supervisor-support-r3-v1@1",
+          "review-packet-supervisor-support-r5-v1@1"
+        ],
+        "rights_checks": [
+          "rights-packet-supervisor-support-r2@1",
+          "rights-packet-supervisor-support-r3@1",
+          "rights-packet-supervisor-support-r5@1"
+        ],
+        "reworks": [
+          "rework-supervisor-support-writer-b-r1-answer@1",
+          "rework-supervisor-support-writer-b-r3-answer@1",
+          "rework-supervisor-support-writer-b-r4-answer@1"
+        ],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1"
+        ],
+        "decisions": [
+          "translation-choice-tpacket-supervisor-support-r2-he@1",
+          "translation-choice-tpacket-supervisor-support-r2-ru@1",
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1"
+        ]
+      },
+      "missing": [
+        "he: no final text (the unit is draft)",
+        "he: bilingual expert confirmation (people)",
+        "ru: no final text (the unit is draft)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-029",
+      "dq-030",
+      "dq-038",
+      "dq-048"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-appreciation-b5@5",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      },
+      {
+        "entry_version": 2,
+        "at": "2026-11-27T00:00:00Z",
+        "what": "source ss-appreciation-b5@5 -> ss-appreciation-b5@6; status translated -> draft; status_history changed; texts changed; trail changed; open_decisions changed",
+        "why": "translated -> draft by code coordinator: Rework by writer-b (revise): Answers the Hebrew reconciler's remark and the guidance of dl-041: 'our work' becomes 'the work of our team', so the meaning is the work of the whole team the respondent belongs to, not only of the respondent and the supervisor; nothing else changes. Not done, because I cannot do it: the guidance also asks to keep the item distinct from ss-appreciation-a4 and from i-566254ab85b2. I do not see the other writer's items and cannot resolve that unit id from my packet, so distinctness from those two is not checked by me and is left to the reviewer. Within this packet it differs from ss-appreciation-b2 (the importance of the respondent's work in general) and ss-appreciation-b3 (recognition in front of others). A risk for the interviews: a respondent who works almost alone has to decide who 'our team' is.",
+        "approved_by": null,
+        "revisit_earlier_results": "yes: cat-ss-appreciation-b5@1 was used by bundle-bundle-spec-supervisor-support-interview-1@1; results from it should be revisited"
+      }
+    ]
+  }
+}

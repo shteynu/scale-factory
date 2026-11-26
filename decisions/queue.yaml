@@ -343,6 +343,7 @@
   owner: owner, with the bilingual experts
   opened_at: 2026-11-26
   status: waiting
+  note: "Concept question for the owner and the bilingual experts with this entry (escalated by the Russian reconciler of tpacket-supervisor-support-r4 and by all three Russian panelists of r5, provisional agents; two simulated Russian personas of r5, immigrant and newcomer, flagged «Другой» to the reconciler, and the driver ordered no reconciler step): under «пол», the word Russian forms use for this question, the option «Другой» may read as \"another sex\" rather than a gender, or puzzle respondents who read «пол» as two categories. Options the reconciler named: keep «пол» (the r5 panel agreed on «Каков пол …» / «Другой», dq-054); use «гендер» (closer concept, less familiar loanword, other register); keep the set and test it in the Russian cognitive interviews. None chosen. Evidence: runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r4@1.json, the open_for_expert lists of runs/supervisor-support/store/files/rating-ru-*-tpacket-supervisor-support-r5@1.json. Related: dq-050, dq-054."
 
 - id: dq-025
   kind: choose
@@ -737,6 +738,7 @@
   owner: bilingual experts; owner
   opened_at: 2026-11-26
   status: waiting
+  note: "The split unit i-eadce80c1b6e (\"Another gender\") carries a concept question, recorded on dq-024 (the word «пол» and the third option); choose it with dq-024."
   driver_key: "translation-decision-tpacket-supervisor-support-r4-ru"
 
 - id: dq-051

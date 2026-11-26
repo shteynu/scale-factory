@@ -1,0 +1,228 @@
+{
+  "id": "cat-ss-appreciation-a4",
+  "version": 2,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "cat-ss-appreciation-a4",
+      "version": 1
+    },
+    {
+      "id": "ss-appreciation-a4",
+      "version": 7
+    }
+  ],
+  "produced_at": "2026-11-27T00:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T00:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-a",
+    "source": {
+      "id": "ss-appreciation-a4",
+      "version": 7
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "draft",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:31:13Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T12:32:39Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T12:34:10Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T12:44:14Z",
+        "provisional": true
+      },
+      {
+        "from": "translated",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:07:33Z"
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "My supervisor acknowledged my contribution to our shared work.",
+        "options": {}
+      },
+      "he": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      },
+      "ru": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-packet-supervisor-support-r2-v1@1",
+          "review-packet-supervisor-support-r4-v1@1",
+          "review-packet-supervisor-support-r5-v1@1"
+        ],
+        "rights_checks": [
+          "rights-packet-supervisor-support-r2@1",
+          "rights-packet-supervisor-support-r4@1",
+          "rights-packet-supervisor-support-r5@1"
+        ],
+        "reworks": [
+          "rework-supervisor-support-writer-a-r1-answer@1",
+          "rework-supervisor-support-writer-a-r2-answer@1",
+          "rework-supervisor-support-writer-a-r3-answer@1"
+        ],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1",
+          "tpacket-supervisor-support-r3@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-a-tpacket-supervisor-support-r3@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r3@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r3@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r3@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-he-tpacket-supervisor-support-r3@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r3@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-cross-cultural-tpacket-supervisor-support-r3@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r3@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r3@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r3@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r3@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r3@1"
+        ],
+        "decisions": [
+          "translation-choice-tpacket-supervisor-support-r2-he@1",
+          "translation-choice-tpacket-supervisor-support-r2-ru@1",
+          "translation-choice-tpacket-supervisor-support-r3-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1",
+          "translation-decision-tpacket-supervisor-support-r3-he@1",
+          "translation-decision-tpacket-supervisor-support-r3-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-newcomer-tpacket-supervisor-support-r3@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r3@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r3@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r3@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r3@1"
+        ]
+      },
+      "missing": [
+        "he: no final text (the unit is draft)",
+        "he: bilingual expert confirmation (people)",
+        "ru: no final text (the unit is draft)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-029",
+      "dq-030",
+      "dq-033",
+      "dq-034",
+      "dq-038",
+      "dq-047"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-appreciation-a4@6",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      },
+      {
+        "entry_version": 2,
+        "at": "2026-11-27T00:00:00Z",
+        "what": "source ss-appreciation-a4@6 -> ss-appreciation-a4@7; status translated -> draft; status_history changed; texts changed; trail changed; open_decisions changed",
+        "why": "translated -> draft by code coordinator: Rework by writer-a (revise): Answers both reconcilers' remark that 'the work' could be the team's work or the respondent's own job: the work meant is now named, 'our shared work', that is, the work the respondent does under this supervisor, which fits the population definition of the immediate supervisor and avoids 'team', a neighbor construct and absent for some teachers; 'my contribution' is a noun, so there is no gendered first-person past verb in Hebrew or Russian. Per dl-042 the item stays about acknowledging a contribution in general: it says nothing about an audience, so it is distinct from i-566254ab85b2 (acknowledgement in front of others), and the reconciler's lesser point on how the supervisor acknowledged is deliberately left open for the same reason. I cannot see ss-appreciation-b5 and did not compare against it; any overlap is for the reviewer.",
+        "approved_by": null,
+        "revisit_earlier_results": "yes: cat-ss-appreciation-a4@1 was used by bundle-bundle-spec-supervisor-support-interview-1@1; results from it should be revisited"
+      }
+    ]
+  }
+}

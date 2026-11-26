@@ -348,9 +348,11 @@ test('catalog I1: a published entry is held when its source changes, never rewri
 test('catalog I2: a published entry whose source did not change is not held and not rewritten', () => {
   const cards = cardsCopy();
   const b = build({ cardsDir: cards });
-  coordinatorFor(b.catalogDir, 'catalog-item@1').transition('cat-ss-appreciation-b3', 'published', OWNER, { decision: 'dl-900' });
+  // A draft item, so that no form follows its publication (the run moves on).
+  const draft = sourceUnits.find((u) => u.schema === 'item@1' && u.status === 'draft');
+  assert.equal(coordinatorFor(b.catalogDir, 'catalog-item@1').transition(`cat-${draft.id}`, 'published', OWNER, { decision: 'dl-900' }).ok, true);
   const report = buildCatalog({ ...p, cardsDir: cards, catalogDir: b.catalogDir, at: T1 });
-  assert.ok(report.every((r) => r.action === 'unchanged'));
+  assert.ok(report.every((r) => r.action === 'unchanged'), JSON.stringify(report.filter((r) => r.action !== 'unchanged')));
 });
 
 test('catalog I3: a deprecated entry is held too, for items, forms and cards', () => {

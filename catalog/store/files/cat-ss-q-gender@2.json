@@ -1,0 +1,306 @@
+{
+  "id": "cat-ss-q-gender",
+  "version": 2,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "cat-ss-q-gender",
+      "version": 1
+    },
+    {
+      "id": "ss-q-gender",
+      "version": 10
+    }
+  ],
+  "produced_at": "2026-11-27T00:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T00:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "question",
+    "construct": "supervisor-support",
+    "question_kind": "referent-gender",
+    "writer": "writer-q",
+    "source": {
+      "id": "ss-q-gender",
+      "version": 10
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:35:12Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:39:01Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:04:09Z",
+        "provisional": true
+      },
+      {
+        "from": "translated",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:07:40Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:09:51Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:09:52Z",
+        "provisional": true
+      },
+      {
+        "from": "translated",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:20:02Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:22:14Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T23:30:48Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "What is your immediate supervisor's gender?",
+        "options": {
+          "male": "Male",
+          "female": "Female",
+          "other": "Another gender",
+          "nosay": "I prefer not to say"
+        }
+      },
+      "he": {
+        "forms": {
+          "*/*": "מה המגדר של הממונה עליך ישירות?"
+        },
+        "options": {
+          "male": {
+            "*/*": "גבר"
+          },
+          "female": {
+            "*/*": "אישה"
+          },
+          "other": {
+            "*/*": "מגדר אחר"
+          },
+          "nosay": {
+            "*/*": "אעדיף לא לציין"
+          }
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r5-he",
+          "version": 1
+        },
+        "depends_on": []
+      },
+      "ru": {
+        "forms": {
+          "*/*": "Каков пол вашего непосредственного руководителя?"
+        },
+        "options": {
+          "male": {
+            "*/*": "Мужской"
+          },
+          "female": {
+            "*/*": "Женский"
+          },
+          "other": {
+            "*/*": "Другой"
+          },
+          "nosay": {
+            "*/*": "Предпочитаю не отвечать"
+          }
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r5-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-008"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-questions-supervisor-support-v1@1",
+          "review-questions-supervisor-support-v2@1",
+          "review-questions-supervisor-support-v3@1",
+          "review-questions-supervisor-support-v4@1",
+          "review-questions-supervisor-support-v5@1"
+        ],
+        "rights_checks": [],
+        "reworks": [],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1",
+          "tpacket-supervisor-support-r4@1",
+          "tpacket-supervisor-support-r5@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-a-tpacket-supervisor-support-r4@1",
+          "translation-he-a-tpacket-supervisor-support-r5@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r4@1",
+          "translation-he-b-tpacket-supervisor-support-r5@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r4@1",
+          "translation-ru-a-tpacket-supervisor-support-r5@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r4@1",
+          "translation-ru-b-tpacket-supervisor-support-r5@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-he-tpacket-supervisor-support-r4@1",
+          "reconciliation-he-tpacket-supervisor-support-r5@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r4@1",
+          "reconciliation-ru-tpacket-supervisor-support-r5@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-cross-cultural-tpacket-supervisor-support-r4@1",
+          "rating-he-cross-cultural-tpacket-supervisor-support-r5@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r4@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r5@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r4@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r5@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r4@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r5@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r4@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r5@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r4@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r5@1"
+        ],
+        "decisions": [
+          "translation-choice-tpacket-supervisor-support-r2-he@1",
+          "translation-choice-tpacket-supervisor-support-r2-ru@1",
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1",
+          "translation-decision-tpacket-supervisor-support-r4-he@1",
+          "translation-decision-tpacket-supervisor-support-r4-ru@1",
+          "translation-decision-tpacket-supervisor-support-r5-he@1",
+          "translation-decision-tpacket-supervisor-support-r5-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-newcomer-tpacket-supervisor-support-r4@1",
+          "personas-he-newcomer-tpacket-supervisor-support-r5@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r4@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r5@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r4@1",
+          "personas-he-teacher-tpacket-supervisor-support-r5@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r4@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r5@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r4@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r5@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-008",
+      "dq-024",
+      "dq-029",
+      "dq-030",
+      "dq-038",
+      "dq-049",
+      "dq-050",
+      "dq-052",
+      "dq-053",
+      "dq-054"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-q-gender@3",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      },
+      {
+        "entry_version": 2,
+        "at": "2026-11-27T00:00:00Z",
+        "what": "source ss-q-gender@3 -> ss-q-gender@10; status reviewed -> translated; status_history changed; texts changed; trail changed; open_decisions changed",
+        "why": "reviewed -> translated by code coordinator: Provisional choice for split units; the bilingual experts confirm or change it (binding, Decisions and owners). translation-choice-tpacket-supervisor-support-r2-he@1: provisional choice of dq-030 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translation-choice-tpacket-supervisor-support-r2-ru@1: provisional choice of dq-029 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translated -> draft by code coordinator | draft -> reviewed by code coordinator | reviewed -> translated by code coordinator: Provisional choice for split units; the bilingual experts confirm or change it (binding, Decisions and owners). translation-choice-tpacket-supervisor-support-r2-he@1: provisional choice of dq-030 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translation-choice-tpacket-supervisor-support-r2-ru@1: provisional choice of dq-029 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translated -> draft by code coordinator | draft -> reviewed by code coordinator | reviewed -> translated by role methodologist-panel: Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners).",
+        "approved_by": null,
+        "revisit_earlier_results": "yes: cat-ss-q-gender@1 was used by bundle-bundle-spec-supervisor-support-interview-1@1; results from it should be revisited"
+      }
+    ]
+  }
+}
