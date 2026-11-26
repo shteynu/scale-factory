@@ -6,7 +6,7 @@
 - Base branch: phase-3-languages, then main once dq-013 is decided
 - Base commit: 612e851
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: stopped on a block (translation round 2 waits for the user); phase check not met
+- Status: in progress (the owner answered the round-2 permission block: re-run)
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-4 worker session
 
@@ -233,12 +233,15 @@ None.
   (both languages are needed) until it is unblocked by the owner or the
   managing session. The managing session put the question to the user and
   told this session not to retry the read in any form.
+  The owner answered: re-run (relayed by the managing session). Both a
+  orders re-dispatched with a corrected brief (Failed approaches).
 - 2026-11-26, same round, Russian translator a (fable): its first read of
   the round-1 Russian decision was refused by the classifier; the agent
   then read it with grep (a retry in another form). Its file passes the
   step contract but is held, not stored:
   `runs/supervisor-support/agent-output-held/` (README there). The Russian
-  line waits too. Hebrew b and Russian b are stored.
+  line waits too. Hebrew b and Russian b are stored. The held file was
+  discarded on the owner's answer.
 - Not yet ordered while both lines wait: the reconcilers, the six panel
   ratings, the personas of round 2.
 
@@ -248,7 +251,16 @@ macOS, Node 22, zsh.
 
 ## Failed approaches
 
-None yet.
+- Round-2 dispatch brief for the translators (2026-11-26): it told each
+  translator not to read "any other translation, reconciliation, rating or
+  decision of this packet", while order step 8 requires the round-1
+  decision of its language. The classifier refused the Hebrew a read; the
+  Russian a agent was refused, then read the file with grep. Its output was
+  held, then discarded on the owner's answer (a refused read retried in
+  another form is not stored). Fix: the brief names exactly the files to
+  read (the order's list, including `translation-decision-supervisor-support-<lang>@1`)
+  and exactly the files not to read (the other translator's round-2 file,
+  any round-2 reconciliation, rating or decision).
 
 ## Known risks
 
