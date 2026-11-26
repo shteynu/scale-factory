@@ -1,0 +1,77 @@
+{
+  "id": "review-questions-supervisor-support-v1",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:30:27Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "questions-supervisor-support",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "item": "ss-q-instruction",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": ["the time since you started"],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Routing/data gap: spec-supervisor-support@4 time_frame says responses with the current supervisor under four weeks are flagged, but no question in the set records how long the respondent has worked with this supervisor, so the flag cannot be computed. Clarity: 'since you started' can be read as since starting the job rather than since starting with this supervisor (the spec says 'since they started with them').",
+        "verdict": "return",
+        "remark": "Referent and three-month window are stated as the specification requires and fit the frequency scale; the definition is kept per dq-022 (provisional: keep). Two fixes: (1) say 'the time since you started working with them' (or 'with this supervisor'); (2) add a question, placed before the instruction and after the screening, on how long the respondent has worked with this supervisor (for example: less than 4 weeks / 4 weeks to 3 months / more than 3 months, mutually exclusive), so the under-four-weeks flag and the shortened window can be recorded."
+      },
+      {
+        "item": "ss-q-screening",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Repeats the specification's referent rule in one sentence; yes/no is exhaustive for this purpose and the no-branch skips the role, gender, instruction and items and counts the respondent unscored, as spec-supervisor-support@4 population requires. Whether teachers answer 'no' because the definition does not fit them is left to cognitive interviews per dq-022 (provisional), with the no-rate reported by role; not a defect of this question."
+      },
+      {
+        "item": "ss-q-role",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Translatability (item-quality-rules, Translatability; dq-007 provisional choice): the options are person nouns that take a gendered form in Hebrew (for example principal, coordinator, manager) and the question is routed before ss-q-gender, so the Hebrew options cannot use the supervisor's form chosen by that question and would need a default or paired forms that dq-007 rejected. Minor overlap: 'Manager or team leader' and 'Business owner or senior executive' can both fit an owner-manager of a small business; 'best describes' mitigates it.",
+        "verdict": "return",
+        "remark": "Covers the specification's school roles (principal, coordinator, teacher, other) and adds business roles, with 'Other' making the list exhaustive. Fix: route ss-q-gender before ss-q-role so the Hebrew role options can follow the chosen supervisor form, or word the options as positions rather than persons where a neutral Hebrew structure exists (for the translators to confirm). Optionally add 'please specify' to 'Other' so the role is usable in analysis."
+      },
+      {
+        "item": "ss-q-gender",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Routing incomplete: for 'other' and 'nosay' it points to a form 'that carries both gender endings, which does not exist yet', and such slash forms are what dq-007's provisional choice rejected; the routing also extends supervisor-gender versions to Russian, which dq-007 (a Hebrew decision) does not cover. The question is asked of English respondents although the routing says English items do not change, so a sensitive personal answer is collected without use.",
+        "verdict": "return",
+        "remark": "Neutral wording and an option not to answer are present, and male/female routing gives what dq-007's provisional choice needs. Fixes: (1) the form shown for 'other' and 'nosay' needs a decision (dq-007 covers only male and female supervisor forms) — until then the routing should name the pending decision rather than a form that does not exist; (2) show the question only in the language versions whose items vary by supervisor gender (Hebrew; Russian only if a decision adds Russian versions); (3) state in the routing whether a Russian supervisor-gender version is intended, since Russian past-tense agreement with 'руководитель' is not decided anywhere I read. Note: the set has no respondent-gender question, which is correct only while the translations need no respondent versions (dq-007 provisional)."
+      }
+    ],
+    "patterns": []
+  }
+}

@@ -73,6 +73,11 @@ test('revise makes a new draft version with the new text; it needs review again 
   assert.equal(c.file(round).content.items[0].id, blindId('packet-dry-run-r2', 'dry-run-f1-a2'));
   assert.deepEqual(itemsNeedingReview(c.store, 'dry-run'), []);
   assert.deepEqual(openRemarks(c.store, 'dry-run-f1-a2'), [], 'remarks were about the old text');
+  // A return of the new text is a second round, numbered after the packet rounds (the answer file shares the prefix).
+  const rating = { item: blindId('packet-dry-run-r2', 'dry-run-f1-a2'), relevance: 3, other_facet: null, neighbor_confusion: null, clarity: 'ambiguous', double_barreled: false, leading: false, other_rule: null, verdict: 'return', remark: 'Still unclear.' };
+  c.intake({ ...env('review-dry-run-r2', 'review@1', 'done', [round], { packet: round, ratings: [rating], patterns: [] }), produced_by: { role: 'item-review', skill: 'item-review@draft' } });
+  const [second] = buildReworkPackets(c, { construct: 'dry-run', at: clock() });
+  assert.equal(packet.id.replace(/-r1$/, '-r2'), second.id);
 });
 
 test('keep on a draft item makes a new version with the same text; another writer\'s rework is refused', async () => {

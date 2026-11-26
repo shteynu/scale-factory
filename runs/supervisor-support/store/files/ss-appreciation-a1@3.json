@@ -1,0 +1,103 @@
+{
+  "id": "ss-appreciation-a1",
+  "version": 3,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a1",
+      "version": 2
+    },
+    {
+      "id": "review-packet-supervisor-support-r2-v1",
+      "version": 1
+    },
+    {
+      "id": "rights-packet-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:31:13Z",
+  "status": "reviewed",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-a-r1-answer@1",
+        "rework-supervisor-support-writer-a-r1@1"
+      ],
+      "remarks": "Rework by writer-a (revise): Revised for the review remark: replaced the inferred 'noticed' (and its monitoring reading) with an observable sign of recognition, the supervisor letting the respondent know they valued the work. No first-person past verb."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:31:13Z",
+      "evidence": [
+        "review-packet-supervisor-support-r2-v1@1",
+        "rights-packet-supervisor-support-r2@1"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "text_en": "My supervisor let me know that they valued my work.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "No need condition (appreciation); covers the supervisor showing, by an observable statement, that they value the employee's work.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-a-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r2-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r2",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-a-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Revised for the review remark: replaced the inferred 'noticed' (and its monitoring reading) with an observable sign of recognition, the supervisor letting the respondent know they valued the work. No first-person past verb.",
+        "previous_text_en": "My supervisor noticed the work I did."
+      }
+    ]
+  }
+}

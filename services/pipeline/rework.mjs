@@ -140,7 +140,9 @@ export function buildReworkPackets(coordinator, { construct, at, skip = new Set(
   const made = [];
   for (const [writer, entries] of [...byWriter.entries()].sort()) {
     const prefix = `rework-${construct}-${writer}-r`;
-    const round = store.ids().filter((id) => id.startsWith(prefix)).length + 1;
+    // Next round after the highest packet round (not a count of ids: the writer's `-answer` files share the prefix).
+    const rounds = store.ids().filter((id) => id.startsWith(prefix) && /^\d+$/.test(id.slice(prefix.length))).map((id) => Number(id.slice(prefix.length)));
+    const round = Math.max(0, ...rounds) + 1;
     const specs = new Set(entries.map(({ unit }) => key(coordinator.file(unit.content.pool).content.construct_spec)));
     if (specs.size !== 1) throw new Error(`${writer}: items to rework come from more than one specification`);
     const spec = coordinator.file(entries[0].unit.content.pool).content.construct_spec;
