@@ -6,7 +6,7 @@
 - Base branch: phase-4-service at 9785804 (equal to `main` at the start)
 - Base commit: 9785804
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: in progress
+- Status: in progress (E5 baselines, E3, E4)
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-5 worker session (claude-opus-5-5)
 
@@ -104,51 +104,67 @@ if a new folder pattern), `decisions/queue.yaml`.
 
 - Task file (5e3fb81).
 - ADR-003 proposed, dq-035 to dq-038 queued (b8df634).
-- Analysis service code, not yet under test or schema (this commit):
-  `services/analysis/numeric.mjs` (matrices, seeded RNG, chi-square),
-  `cfa.mjs` (ML CFA with means, multi-group configural/metric/scalar,
-  stepwise location of non-invariant loadings/intercepts),
-  `efa.mjs` (parallel analysis, PAF, varimax/promax),
-  `suppress.mjs` (primary + complementary suppression; dq-006 read from
-  the log, no default), `synthetic.mjs`, `analyze.mjs`; true model
-  `models/supervisor-support-1.json`; thresholds
-  `criteria/test-only.json` (status test_only; not the protocol's).
-- Scratch run (not a gate test yet), seed phase-5-recovery-1, k = 10 as a
-  test value: failing items exactly the three planted ones
-  (syn-informational-4 weak: loading .26, item-total .22;
-  syn-instrumental-2 intercept across languages; syn-emotional-3
-  intercept across the Hebrew supervisor-gender versions, and across
-  languages because Hebrew mixes both versions); pooled CFA CFI .9997,
-  RMSEA .003; omega .72 to .81; factor correlations within .05 of the
-  truth; he|other (6) suppressed with complements. Runtime about 3.3 s.
-  Note: parallel analysis suggests 3 factors, not 4 (so
-  `structure_differs_from_specification` is true); the four extracted
-  factors match the four facets. Decide in the test whether the
-  parallel-analysis count is part of the known answer.
+- Analysis service code (bef7c0e): `services/analysis/` numeric, cfa
+  (ML CFA with means; configural/metric/scalar; stepwise freeing at
+  alpha .001), efa (parallel analysis, PAF, varimax/promax), suppress
+  (primary + complementary; dq-006 read from the log, no default),
+  synthetic, analyze; model `models/supervisor-support-1.json`; thresholds
+  `criteria/test-only.json` (status test_only, not the protocol's).
+- Check (a) under a gate test (fe6e9fc): `services/analysis/analysis.test.mjs`
+  (14 tests) with tolerances stated at its top: partial-scalar loadings
+  within .10, factor correlations within .10, omega within .07; flagged
+  items exactly the planted ones per criterion and per grouping. Parallel
+  analysis is reported separately (`parallel_analysis_differs`); the
+  structure signal uses the EFA mapping and the fit guides. Synthetic output
+  stored in `runs/synthetic-supervisor-support/store/` (k = 10 as a declared
+  test value).
+- Check (b), catalog (fd72c85): schemas catalog-item@1, catalog-form@1,
+  catalog-card@1; `services/catalog/` (build, lineage, 8 tests); `catalog/store`
+  with 45 units (22 translated, 3 reviewed, the rest draft; all provisional),
+  one draft form of the 25 reviewed or translated items, 16 cards.
+- Check (b), bundle (00c33b2): schemas bundle-spec@1, bundle@1;
+  `services/bundle/` (deterministic assembler, 11 tests);
+  `catalog/bundle-specs/bundle-spec-supervisor-support-interview-1.json`;
+  bundle in en/he/ru under `catalog/bundles/`. Not fieldable: waits on
+  dq-021, 024, 029, 030, 032, 033, 034, 038; estimate 4.2 min.
+- E5 sets (66ce42d): `evals/roles/{psychometric-analysis,scale-catalog-keeping,bundle-assembly}/`
+  with dev and holdout cases; schemas analysis-report@1, catalog-update@1;
+  graders failing_for, numbers_from, forbidden, mentions_anywhere,
+  card_field_equals, evidence_in, no_text_from, assembler,
+  client_block_count, consent_waits_on.
+- D10 to D12 name their code, outputs and sets; D12 adds the interview
+  purpose and the waiting rule (provisional, dl-005); binding Paths (81c60d7).
 
 ## In progress
 
-- Nothing running. Stopped at the usage limit after the analysis code.
+- Subagents running: eval runs (role 8 on claude-fable-5-2; role 9 and
+  bundle assembly on claude-sonnet-5-5), E3 code review (claude-fable-5-2,
+  `docs/reviews/phase-5-code-review.md`), E4 QA (claude-sonnet-5-5,
+  `services/*/properties.test.mjs`, `docs/reviews/phase-5-qa.md`).
 
 ## Remaining
 
-1. ADR-003, queue entries, schemas.
-2. Analysis service and recovery test.
-3. Catalog service and the built catalog.
-4. Bundle assembler and the built bundle.
-5. D10 to D12 readiness; E5 sets and baselines.
-6. E3 review, E4 QA, fixes.
-7. Phase check; final task file; push; report.
+1. Grade the eval runs; record baselines.
+2. Fix E3/E4 findings or put them to the owner.
+3. Phase check (re-run synthetic, catalog build, bundle build; gate); final
+   task file; push; report.
 
 ## Changed files
 
-- New: this file.
+- New: `services/analysis/`, `services/catalog/`, `services/bundle/`,
+  `catalog/`, `runs/synthetic-supervisor-support/`, schemas
+  (synthetic-model, dataset, analysis-criteria, analysis-output,
+  analysis-report, catalog-item, catalog-form, catalog-card, catalog-update,
+  bundle-spec, bundle), the three eval sets, ADR-003.
+- Changed: D10 to D12, the binding, `services/evals/`, `decisions/queue.yaml`.
 
 ## Verification evidence
 
 ### Passed
 
-None yet.
+- 81c60d7: `node --test scripts/*.test.mjs services/*/*.test.mjs`: 232
+  tests, 231 pass, 1 todo (the stub's cross-language gap), 0 fail;
+  `check-skills` and `check-boundaries` pass.
 
 ### Failed
 
@@ -156,7 +172,7 @@ None.
 
 ### Blocked or not run
 
-None.
+- Eval baselines, E3, E4: running.
 
 ### Environment
 
@@ -164,12 +180,19 @@ macOS, Node 22, zsh.
 
 ## Failed approaches
 
-None.
+- A uniform loading shift on all Russian items is absorbed by the Russian
+  factor variance (no non-invariance found); the role-8 fixture uses shifts
+  in both directions instead (fixtures/make.mjs).
+- Parallel analysis as the structure signal: with facets correlated about
+  .6 it suggests 3 factors for a true 4-factor model; kept as a separate
+  signal.
 
 ## Known risks
 
 - Inherited: one panel instance adjudicated the 19 phase-3 items (dq-021);
   translation panelists share models with translators (dq-009).
+- The estimator treats 1-5 answers as continuous (ADR-003; dq-036 is the
+  owner's).
 
 ## Approval gates
 
@@ -177,17 +200,12 @@ None.
 
 ## Questions requiring an owner decision
 
-- None new yet.
+- dq-035 (approve ADR-003), dq-036 (criteria and estimator), dq-037
+  (licence of the project's items), dq-038 (consent and demographics).
 
 ## Next concrete step
 
-Write schemas `synthetic-model@1`, `dataset@1`, `analysis-criteria@1`,
-`analysis-output@1` (model_sample values may be the string `suppressed`),
-then `services/analysis/analysis.test.mjs`: recovery within stated
-tolerances (loadings from the partial-scalar model within .10, omega
-within .07 of `trueOmega`, factor correlations within .10, exact sets of
-flagged items computed from the model), suppression cases at k = 5 and
-10, refusals (persona report, pilot without dq-006 decision, pilot with
-test_only criteria), determinism. Store the phase-check output through a
-coordinator intake in `runs/synthetic-supervisor-support/store/`. Then
-catalog, bundle, skills/E5, E3/E4 (Remaining 3 to 7).
+Grade the three eval runs (`node services/evals/run-evals.mjs <role>
+<run-id>`), fix set defects if a failure is the set's, then record with
+`--record`; read the E3 and E4 reports and fix or queue each finding;
+phase check.
