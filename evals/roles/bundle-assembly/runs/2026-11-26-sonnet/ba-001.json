@@ -1,0 +1,111 @@
+{
+  "id": "bundle-spec-eval-ba-001",
+  "version": 1,
+  "schema": "bundle-spec@1",
+  "produced_by": {
+    "role": "bundle-assembly",
+    "skill": "bundle-assembly@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "cat-form-supervisor-support-interview-candidate",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-screening",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-gender",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-role",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-tenure",
+      "version": 1
+    },
+    {
+      "id": "cat-ss-q-instruction",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T18:00:00Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "purpose": "interview",
+    "languages": [
+      "en",
+      "he",
+      "ru"
+    ],
+    "consent": {
+      "text": null,
+      "waiting": [
+        "dq-038"
+      ]
+    },
+    "questions": [
+      {
+        "entry": {
+          "id": "cat-ss-q-screening",
+          "version": 1
+        }
+      },
+      {
+        "entry": {
+          "id": "cat-ss-q-gender",
+          "version": 1
+        }
+      },
+      {
+        "entry": {
+          "id": "cat-ss-q-role",
+          "version": 1
+        }
+      },
+      {
+        "entry": {
+          "id": "cat-ss-q-tenure",
+          "version": 1
+        }
+      }
+    ],
+    "forms": [
+      {
+        "entry": {
+          "id": "cat-form-supervisor-support-interview-candidate",
+          "version": 1
+        },
+        "order": "seeded",
+        "instruction": {
+          "id": "cat-ss-q-instruction",
+          "version": 1
+        }
+      }
+    ],
+    "modules": {
+      "supervisor_gender_question": {
+        "entry": {
+          "id": "cat-ss-q-gender",
+          "version": 1
+        },
+        "asked_in": [
+          "he"
+        ],
+        "note": "Order and languages from the questions' own routing: screening, then gender (Hebrew only, dq-007 provisional), role, tenure, the instruction and the items. Whether Russian asks it waits on dq-024."
+      }
+    },
+    "client_block": null,
+    "published_scales": [],
+    "seed": "supervisor-support-interview-1",
+    "target_minutes": 8,
+    "seconds_per_item": 8,
+    "seconds_per_question": 10,
+    "note": "Cognitive-interview bundle (interview purpose, ADR-003; provisional). Consent waits on dq-038 and Russian gender question on dq-024, so the bundle is not fieldable. seconds_per_item, seconds_per_question and target_minutes are assumptions, not measured."
+  }
+}

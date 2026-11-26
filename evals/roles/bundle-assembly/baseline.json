@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "skill_version": "bundle-assembly@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence",
+  "run": "2026-11-26-sonnet",
+  "recorded_at": "2026-11-26",
+  "set": "bundle-assembly",
+  "pass_rate": {
+    "dev": 1,
+    "holdout": 1
+  },
+  "per_case": {
+    "ba-001": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "ba-002": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "ba-003": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    },
+    "ba-004": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

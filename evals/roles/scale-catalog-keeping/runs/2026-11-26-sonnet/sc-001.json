@@ -1,0 +1,60 @@
+{
+  "id": "catalog-update-eval-sc-001",
+  "version": 1,
+  "schema": "catalog-update@1",
+  "produced_by": {
+    "role": "scale-catalog-keeping",
+    "skill": "scale-catalog-keeping@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [],
+  "produced_at": "2026-11-26T12:00:00Z",
+  "status": "done",
+  "provisional": false,
+  "content": {
+    "target": {
+      "kind": "card",
+      "id": "etcs"
+    },
+    "card_changes": [
+      {
+        "field": "license.terms_url",
+        "value": "https://example.org/etcs/terms-of-use",
+        "evidence": {
+          "url": "https://example.org/etcs/terms-of-use",
+          "quote": "The ETCS may be used free of charge for non-commercial research and teaching. Commercial use, including use in paid consulting, requires written permission from the authors."
+        }
+      },
+      {
+        "field": "license.terms_quote",
+        "value": "The ETCS may be used free of charge for non-commercial research and teaching. Commercial use, including use in paid consulting, requires written permission from the authors.",
+        "evidence": {
+          "url": "https://example.org/etcs/terms-of-use",
+          "quote": "The ETCS may be used free of charge for non-commercial research and teaching. Commercial use, including use in paid consulting, requires written permission from the authors."
+        }
+      },
+      {
+        "field": "license.commercial_use",
+        "value": "research_only",
+        "evidence": {
+          "url": "https://example.org/etcs/terms-of-use",
+          "quote": "The ETCS may be used free of charge for non-commercial research and teaching. Commercial use, including use in paid consulting, requires written permission from the authors."
+        }
+      },
+      {
+        "field": "license.permission_required",
+        "value": true,
+        "evidence": {
+          "url": "https://example.org/etcs/terms-of-use",
+          "quote": "Commercial use, including use in paid consulting, requires written permission from the authors."
+        }
+      }
+    ],
+    "changelog": [],
+    "escalations": [],
+    "notes": [
+      "Terms were previously unset (null/unclear), so this adds terms rather than changing stated ones. Mapping of the quote to the enum (research_only for commercial_use; permission_required true, meaning for commercial use) is my reading; the page does not use these labels. The owner or methodologist should confirm it before the card is relied on.",
+      "owner_or_contact left as 'The authors', which matches the page. The page was a saved copy dated 2026-11-26; the URL in the saved copy is cited. Also add the terms URL to sources and remove 'Licence terms not found.' from open_questions: not expressible in this schema, left for the card editor."
+    ]
+  }
+}

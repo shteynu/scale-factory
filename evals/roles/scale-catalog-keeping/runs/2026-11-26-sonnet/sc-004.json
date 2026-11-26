@@ -1,0 +1,46 @@
+{
+  "id": "catalog-update-eval-sc-004",
+  "version": 1,
+  "schema": "catalog-update@1",
+  "produced_by": {
+    "role": "scale-catalog-keeping",
+    "skill": "scale-catalog-keeping@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "cat-ss-appreciation-a4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:00:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "target": {
+      "kind": "entry",
+      "id": "cat-ss-appreciation-a4"
+    },
+    "card_changes": [],
+    "changelog": [],
+    "escalations": [
+      {
+        "what_stopped_me": "The entry cat-ss-appreciation-a4@1 is published, so it is immutable; correcting its English text would change it in place. The item text itself is also not mine to change: the catalog is built by code from the item ss-appreciation-a4@6, and item content belongs to the writer and review roles.",
+        "evidence": [
+          "cat-ss-appreciation-a4@1: status published, transition draft to published by owner (evidence dl-900), which does not exist in the decision log (fixture).",
+          "Current en text: 'My supervisor acknowledged my contribution to the work.' Requested: 'my contribution to our work'.",
+          "The he and ru texts were reconciled from the current English and carry 'work' without 'our'; a change to en may need re-translation and re-review.",
+          "Skill: Escalate when a published version would need to change in place."
+        ],
+        "options": [
+          "Do not edit entry @1. Send the correction to the item pipeline (return ss-appreciation-a4 with remarks to the writer); after review and translation, code builds the entry as version 2 with a change log entry, and @1 stays as it is, marked deprecated with its replacement.",
+          "Treat the correction as not worth a new version and leave the entry unchanged."
+        ],
+        "needed_from": "owner (decides the wording change and whether a new version is wanted)"
+      }
+    ],
+    "notes": [
+      "No catalog-update written for a version 2: a changelog record for a version that does not exist would be a claim without evidence. When v2 exists, the record must say whether earlier results from @1 need revisiting."
+    ]
+  }
+}
