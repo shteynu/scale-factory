@@ -118,3 +118,13 @@
 {"step":"probe-he-teacher","key":"b42969b01b97232d4962a0ca4270aed1","attempt":1,"ok":true,"outputs":["personas-he-teacher-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}
 {"step":"probe-ru-immigrant","key":"6aeae5308e3a6d00e646df1bed3c2840","attempt":1,"ok":true,"outputs":["personas-ru-immigrant-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}
 {"step":"probe-ru-newcomer","key":"3c0d6ac2e43c92a594ede957f4b08182","attempt":1,"ok":true,"outputs":["personas-ru-newcomer-tpacket-supervisor-support-r3@1"],"at":"2026-11-26T12:45:53Z"}
+{"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-a-r3@1"],"at":"2026-11-26T23:04:08Z"}
+{"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-b-r4@1"],"at":"2026-11-26T23:04:08Z"}
+{"step":"intake","ok":true,"outputs":["qrework-supervisor-support-r1@1"],"at":"2026-11-26T23:04:08Z"}
+{"step":"intake","ok":true,"outputs":["translation-choice-tpacket-supervisor-support-r2-he@1"],"at":"2026-11-26T23:04:09Z"}
+{"step":"code:translation-choice","key":"translation-decision-tpacket-supervisor-support-r2-he@1|provisional|dq-030","ok":true,"result":{"choice":"translation-choice-tpacket-supervisor-support-r2-he@1","refused":[],"left":[]},"at":"2026-11-26T23:04:09Z"}
+{"step":"intake","ok":true,"outputs":["translation-choice-tpacket-supervisor-support-r2-ru@1"],"at":"2026-11-26T23:04:09Z"}
+{"step":"code:translation-choice","key":"translation-decision-tpacket-supervisor-support-r2-ru@1|provisional|dq-029","ok":true,"result":{"choice":"translation-choice-tpacket-supervisor-support-r2-ru@1","refused":[],"left":[]},"at":"2026-11-26T23:04:09Z"}
+{"step":"code:apply-translation-choices","key":"tpacket-supervisor-support-r2@1|translation-decision-tpacket-supervisor-support-r2-he@1,translation-decision-tpacket-supervisor-support-r2-ru@1,translation-choice-tpacket-supervisor-support-r2-he@1,translation-choice-tpacket-supervisor-support-r2-ru@1|ss-emotional-b3,ss-emotional-b4,ss-q-gender,ss-q-role","ok":true,"result":{"moved":["ss-emotional-b3","ss-emotional-b4","ss-q-gender","ss-q-role"],"held":[]},"at":"2026-11-26T23:04:09Z"}
+{"step":"intake","ok":true,"outputs":["translation-choice-tpacket-supervisor-support-r3-he@1"],"at":"2026-11-26T23:04:10Z"}
+{"step":"code:translation-choice","key":"translation-decision-tpacket-supervisor-support-r3-he@1|provisional|dq-033","ok":true,"result":{"choice":"translation-choice-tpacket-supervisor-support-r3-he@1","refused":[],"left":[]},"at":"2026-11-26T23:04:10Z"}

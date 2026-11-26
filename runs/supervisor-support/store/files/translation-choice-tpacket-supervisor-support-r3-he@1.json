@@ -1,0 +1,82 @@
+{
+  "id": "translation-choice-tpacket-supervisor-support-r3-he",
+  "version": 1,
+  "schema": "translation-choice@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:04:10Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r3-he",
+      "version": 1
+    },
+    "packet": {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    "language": "he",
+    "queue_entry": "dq-033",
+    "basis": {
+      "kind": "provisional",
+      "queue_entry": "dq-033",
+      "provisional_choice": "proposed",
+      "provisional_basis": "Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-033 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.",
+      "authority": "dl-009"
+    },
+    "units": [
+      {
+        "unit": "i-aaabf87cd08c",
+        "choice": "proposed",
+        "final": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שלי מועילה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שלי מועילה."
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-033"
+        ],
+        "panel_otherwise": [
+          {
+            "panelist": "subject-expert",
+            "choice": "alternative"
+          },
+          {
+            "panelist": "cross-cultural",
+            "choice": "alternative"
+          }
+        ]
+      }
+    ],
+    "left": []
+  }
+}

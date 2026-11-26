@@ -1,0 +1,199 @@
+{
+  "id": "ss-emotional-b3",
+  "version": 5,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-emotional-b3",
+      "version": 4
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    },
+    {
+      "id": "translation-choice-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:04:09Z",
+  "status": "translated",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r1-answer@1",
+        "rework-supervisor-support-writer-b-r1@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the review remark: 'how I was doing at work' could be a greeting or a check on performance. 'How I felt at work' points the question at the person's state, not at results. Translation note: the meaning is the employee's feeling or state at work, not a greeting formula and not progress on tasks; a noun construction ('what my feeling at work was') avoids a gendered verb in Hebrew. Still unconditioned, as the spec's design for two emotional items requires."
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:11Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r3-answer@1",
+        "rework-supervisor-support-writer-b-r3@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the review remark (i-ebe9a43c3f46): 'asked me how I felt at work' could be answered from a ritual greeting; a question whether anything at work is troubling the respondent is not a greeting formula in English, Hebrew or Russian, so it has to be a real enquiry. It stays unconditioned (the supervisor asks; no 'when I needed it') and asks about any trouble at work, not about stress or pressure, to stay apart from the stress item i-f836872353e2, which I cannot see; the reviewer has to confirm that distance."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:39:01Z",
+      "evidence": [
+        "review-packet-supervisor-support-r3-v1@1",
+        "rights-packet-supervisor-support-r3@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:04:09Z",
+      "evidence": [
+        "translation-decision-tpacket-supervisor-support-r2-he@1",
+        "translation-decision-tpacket-supervisor-support-r2-ru@1",
+        "translation-choice-tpacket-supervisor-support-r2-he@1",
+        "translation-choice-tpacket-supervisor-support-r2-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional choice for split units; the bilingual experts confirm or change it (binding, Decisions and owners). translation-choice-tpacket-supervisor-support-r2-he@1: provisional choice of dq-030 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translation-choice-tpacket-supervisor-support-r2-ru@1: provisional choice of dq-029 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "emotional",
+    "text_en": "My supervisor asked me whether anything at work was troubling me.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "unconditioned: asking whether anything at work troubles the employee is an observable expression of concern and an opening to listen to the employee's problems at work; no need condition, by the response_type design.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-b-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-b-r3-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r3-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r3",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+        "version": 1
+      },
+      {
+        "id": "translation-choice-tpacket-supervisor-support-r2-he",
+        "version": 1
+      },
+      {
+        "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the review remark: 'how I was doing at work' could be a greeting or a check on performance. 'How I felt at work' points the question at the person's state, not at results. Translation note: the meaning is the employee's feeling or state at work, not a greeting formula and not progress on tasks; a noun construction ('what my feeling at work was') avoids a gendered verb in Hebrew. Still unconditioned, as the spec's design for two emotional items requires.",
+        "previous_text_en": "My supervisor asked me how I was doing at work."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r3-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the review remark (i-ebe9a43c3f46): 'asked me how I felt at work' could be answered from a ritual greeting; a question whether anything at work is troubling the respondent is not a greeting formula in English, Hebrew or Russian, so it has to be a real enquiry. It stays unconditioned (the supervisor asks; no 'when I needed it') and asks about any trouble at work, not about stress or pressure, to stay apart from the stress item i-f836872353e2, which I cannot see; the reviewer has to confirm that distance.",
+        "previous_text_en": "My supervisor asked me how I felt at work."
+      }
+    ],
+    "translations": {
+      "he": {
+        "forms": {
+          "*/m": "הממונה שלי שאל אותי אם משהו בעבודה מטריד אותי.",
+          "*/f": "הממונה שלי שאלה אותי אם משהו בעבודה מטריד אותי."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r2-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Мой руководитель спрашивал меня, не беспокоит ли меня что-нибудь на работе.",
+          "*/f": "Моя руководительница спрашивала меня, не беспокоит ли меня что-нибудь на работе."
+        },
+        "decision": {
+          "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    }
+  }
+}
