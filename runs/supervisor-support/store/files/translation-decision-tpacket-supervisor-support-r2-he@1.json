@@ -1,0 +1,689 @@
+{
+  "id": "translation-decision-tpacket-supervisor-support-r2-he",
+  "version": 1,
+  "schema": "translation-decision@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "rating-he-psychometrician-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "rating-he-subject-expert-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "rating-he-cross-cultural-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:40:44Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "language": "he",
+    "ratings": [
+      {
+        "id": "rating-he-psychometrician-tpacket-supervisor-support-r2",
+        "version": 1
+      },
+      {
+        "id": "rating-he-subject-expert-tpacket-supervisor-support-r2",
+        "version": 1
+      },
+      {
+        "id": "rating-he-cross-cultural-tpacket-supervisor-support-r2",
+        "version": 1
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "כשמשהו מנע ממני לעשות את העבודה שלי, הממונה שלי עזר להסיר את המכשול.",
+          "*/f": "כשמשהו מנע ממני לעשות את העבודה שלי, הממונה שלי עזרה להסיר את המכשול."
+        },
+        "reasons": {
+          "psychometrician": "לעשות matches the plain English \"doing\"; לבצע raises the register without adding meaning, and item difficulty should not differ from the source. The need condition (כשמשהו מנע ממני) and round 1's עזר להסיר את המכשול are kept, so the item still fits the not-needed option. Both supervisor forms differ only in the verb.",
+          "subject-expert": "The plain verb לעשות matches 'doing'; לבצע is a notch more formal than the source.",
+          "cross-cultural": "The plainer verb לעשות matches the English \"doing\"; alternative לבצע is more formal. Both keep the meaning. Supervisor forms only, as dq-007 and round 1."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי שאל אותי אם משהו בעבודה מטריד אותי.",
+          "*/f": "הממונה שלי שאלה אותי אם משהו בעבודה מטריד אותי."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and keep the source: one behaviour (the supervisor asked), one object (anything at work troubling me). The present tense in the reported question is the Hebrew equivalent of the English backshift and does not change the time reference. My assumption, not checked with a native reader: the harassment sense of מטריד is unlikely with the subject משהו.",
+          "subject-expert": "Direct, plain question, same directness as the English; a and b identical.",
+          "cross-cultural": "a and b are identical and keep the meaning. The legal sense of מטריד is unlikely with the subject משהו; noted for the expert, not a reason to change."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1169bca27700",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי אמר לי שהתרומה שלי בעלת ערך לעבודה שלנו.",
+          "*/f": "הממונה שלי אמרה לי שהתרומה שלי בעלת ערך לעבודה שלנו."
+        },
+        "reasons": {
+          "psychometrician": "The English backshifted \"was valuable\" most plausibly reports \"your contribution is valuable\"; the nominal present keeps that, while הייתה בעלת ערך can be read as a contribution that is over, which narrows the set of occasions a respondent counts on a frequency scale. בעלת ערך keeps the strength of \"valuable\" (not the stronger חשובה). The ambiguity of העבודה שלנו is the source's own and is carried over, not added.",
+          "subject-expert": "Hebrew reported speech keeps the present of the original statement; keeps 'valuable to our work' at the same level. The past alternative is also faithful but narrows toward one past contribution.",
+          "cross-cultural": "Present nominal בעלת ערך keeps the English backshifted \"was\" under Hebrew reported-speech practice and is the simpler form. The past alternative also keeps the meaning, so the choice is for the expert to confirm."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקח על עצמו חלק ממנה.",
+          "*/f": "כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקחה על עצמה חלק ממנה."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical. The condition stays about time (ממה שהיה לי זמן לעשות), not about coping, so the item does not merge with round 1's workload item; לקח על עצמו says the supervisor did part of the work personally, which is the instrumental behaviour the source describes.",
+          "subject-expert": "Keeps the workload-sharing meaning at plain register; a and b identical.",
+          "cross-cultural": "Identical in a and b; keeps the meaning of \"more work than I had time for\" and \"took on part of it\". Reflexive agrees with the supervisor form."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-2872910d5278",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי הכיר בתרומה האישית שלי בעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה האישית שלי בעבודה."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical, with the round-1 verb הכיר ב. האישית is the only wording offered for \"own\" and does not drop the source; the two translators read it differently (leaning to mine-as-distinct-from-the-team's, or keeping both readings), which is a point for a native speaker and for the item writer, not a reason to reject the only version. Inference: if האישית narrows the item, endorsement in Hebrew would be lower than in English, which the invariance test would have to catch.",
+          "subject-expert": "הכיר בתרומה האישית keeps acknowledgement of one's own contribution without adding praise.",
+          "cross-cultural": "Identical in a and b; הכיר ב is the round-1 term for \"acknowledged\". The ambiguity of \"my own contribution\" is carried over, as in the source."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי עבד יחד איתי על משימה.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי עבדה יחד איתי על משימה."
+        },
+        "reasons": {
+          "psychometrician": "The two versions differ only in word order; יחד איתי is the reconciler's more common order and the meaning is the same. The need condition is the round-1 wording כשנזקקתי לכך, which keeps the conditioned items uniform.",
+          "subject-expert": "יחד איתי is the common order; wording-only difference; need condition as in round 1.",
+          "cross-cultural": "Word order יחד איתי is the more common order and keeps the meaning. The alternative order differs only in style. Need condition is the round-1 wording."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי שאל אותי אם העבודה שלי גורמת לי לחץ.",
+          "*/f": "הממונה שלי שאלה אותי אם העבודה שלי גורמת לי לחץ."
+        },
+        "reasons": {
+          "psychometrician": "העבודה שלי keeps the source's \"my work\" and the wording of the other items; bare העבודה could be read as the workplace in general, which would widen the item's content beyond the respondent's own work. גורמת לי לחץ avoids the double ל-. לחץ is shared by both translators; its extra sense of pressure is recorded for the expert.",
+          "subject-expert": "Keeps 'my work' (העבודה שלי) so the item is about the respondent's own work, not the workplace in general, as in the other items.",
+          "cross-cultural": "Keeps \"my work\" as in the source and as in the other items (העבודה שלי). The alternative drops \"my\" and would widen the reading to the workplace in general, which the source does not say."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8125756890b5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי אמר לי אילו חלקים בעבודה שלי הולכים טוב.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי אמרה לי אילו חלקים בעבודה שלי הולכים טוב."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical. הולכים טוב is at the level of \"going well\" and in line with round 1's איך הולך לי בעבודה; the item stays help-giving feedback (which parts are going well), not evaluation, as the specification's informational facet requires.",
+          "subject-expert": "a and b identical; הולכים טוב is at the level of the English.",
+          "cross-cultural": "Identical in a and b; הולכים טוב keeps the plain level of the English. The ambiguity of \"it\" is carried over from the source."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי גילה דאגה לרווחה שלי בעבודה.",
+          "*/f": "הממונה שלי גילתה דאגה לרווחה שלי בעבודה."
+        },
+        "reasons": {
+          "psychometrician": "The analytic possessive לרווחה שלי matches every other item (העבודה שלי, התרומה שלי), so this item does not stand out in register, which could otherwise add method variance to a single item. גילה דאגה is described by the reconciler and translator a as the established collocation; I rely on that and list it for the expert. רווחה is the same term in both versions and is the single term for well-being the specification asks for.",
+          "subject-expert": "גילה דאגה is the established collocation; the analytic possessive keeps one plain register across items, as suits a school or business form.",
+          "cross-cultural": "גילה דאגה is the idiomatic collocation for \"showed concern\" and keeps the meaning. The analytic possessive matches every other unit. The alternative with הראה is less natural with דאגה."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי נתן לי לדעת שהוא מעריך את העבודה שלי.",
+          "*/f": "הממונה שלי נתנה לי לדעת שהיא מעריכה את העבודה שלי."
+        },
+        "reasons": {
+          "psychometrician": "נתן לי לדעת keeps \"let me know\" open to signs other than an explicit statement; הודיע לי narrows it to a formal announcement, which would lower how often respondents can truthfully endorse the item and change its difficulty against the English. The pronoun and participle agree with the supervisor in each form, as dq-007's provisional choice requires.",
+          "subject-expert": "נתן לי לדעת keeps the indirectness of 'let me know' (any way of showing it); הודיע narrows to a formal announcement.",
+          "cross-cultural": "נתן לי לדעת keeps the indirectness of \"let me know\" as in the source; the alternative הודיע narrows it to an explicit, more formal message."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיע לי על כך מספיק מוקדם כדי שאוכל להתכונן.",
+          "*/f": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיעה לי על כך מספיק מוקדם כדי שאוכל להתכונן."
+        },
+        "reasons": {
+          "psychometrician": "The meaning is the same with either verb; הודיע לי על כך reads naturally for advance notice, while אמר לי על כך needs an added object to stand and reads less like plain Hebrew, and a harder-to-read stem is a measurement cost. מספיק מוקדם is the round-1 order. The price is that the wording comes close to round 1's i-80298ecd0c83; that closeness is mainly in the content and would remain with אמר, so it is raised for the expert and the pilot rather than decided by the verb.",
+          "subject-expert": "הודיע על שינויים is how workplaces speak of advance notice, and matches round 1's advance-notice item; a's word order is round 1's.",
+          "cross-cultural": "The combined form takes b's הודיע, the usual Hebrew verb for advance notice of changes, with a's word order, and keeps the meaning. The alternative with אמר also keeps the meaning but reads less like advance notice."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי אמר שהעבודה שלי על משימה הייתה מועילה.",
+          "*/f": "הממונה שלי אמרה שהעבודה שלי על משימה הייתה מועילה."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical: מועילה is the round-1 word, \"said\" stays without an addressee as in the English, and the past tense fits work on a task that was done. The bare על משימה mirrors the source's indefinite \"a task\"; smoothing it would add a word the source does not have, so it is left for the item writer (source feedback).",
+          "subject-expert": "a and b identical; מועילה is the round-1 word and 'said' without addressee follows the source.",
+          "cross-cultural": "Identical in a and b; מועילה is the round-1 word. The indefinite על משימה and the reading of \"said\" follow the source."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "מה המגדר של הממונה שלך?"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical. Nothing in the question agrees with the supervisor or with the respondent in unpointed writing, which is what a unit shown before the supervisor form is known needs; the answer routes the item forms, so a neutral stem matters.",
+          "subject-expert": "Neutral wording, nothing agrees with the not-yet-known supervisor gender.",
+          "cross-cultural": "Identical in a and b; asked before the supervisor's form is known, so nothing agrees with the supervisor. Keeps the meaning of \"What is your supervisor's gender?\"."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "גבר"
+        },
+        "reasons": {
+          "psychometrician": "The question asks about gender (מגדר) and the third option is מגדר אחר, so גבר is the consistent category label; זכר reads as biological sex beside a gender question. Chosen as a pair with אישה in i-a2e4c257d294; respondents would route the same way with either pair.",
+          "subject-expert": "גבר pairs with אישה and fits a question that says מגדר; זכר reads as biological sex. Pair chosen together.",
+          "cross-cultural": "גבר fits the question about מגדר and the natural answer about a person; זכר reads as biological sex. Chosen together with i-a2e4c257d294 as one pair."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "אישה"
+        },
+        "reasons": {
+          "psychometrician": "Pairs with גבר (i-ddd7447ffbe1); the two options must come from the same version. Translator a notes that נקבה about a person can sound impolite; an option that puts respondents off raises the risk of the no-say answer, which has no item form yet (dq-024).",
+          "subject-expert": "אישה pairs with גבר; נקבה about a person can sound impolite at work.",
+          "cross-cultural": "אישה pairs with גבר for the same question; נקבה can read as impolite about a person. Chosen together with i-ddd7447ffbe1 as one pair."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "מגדר אחר"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and repeat the question's own word מגדר.",
+          "subject-expert": "a and b identical.",
+          "cross-cultural": "Identical in a and b; keeps the meaning of \"Another gender\"."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "אעדיף לא לומר"
+        },
+        "reasons": {
+          "psychometrician": "אעדיף לא לומר keeps the first-person voice of the English and of the items and has no respondent-gendered form, as dq-007's provisional choice needs; the impersonal plural מעדיפים שלא לציין changes the voice of an answer the respondent gives about themselves. The meaning is the same in both.",
+          "subject-expert": "Keeps the first-person voice of the English and the items; the plural impersonal reads as someone else answering.",
+          "cross-cultural": "The first-person אעדיף keeps the voice of \"I prefer not to say\" and is not gendered. The alternative מעדיפים is an impersonal plural that reads as someone else answering. No alternative from the reconciliation was preferred."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפך לממונה שלך.",
+          "*/f": "השאלות שלהלן עוסקות בממונה הישירה שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשתה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפכה לממונה שלך."
+        },
+        "reasons": {
+          "psychometrician": "The first two sentences are the round-1 final instruction word for word, so the referent definition, the three-month window and the frequency question are the same for items of both rounds; b's שמקצה לך would define the referent in different words from round 1. The condition clause אם האדם הזה ממונה עליך matches the proposed tenure question, and מאז שהפך / שהפכה לממונה שלך avoids the alternative's double ש (שמאז שנעשה). Respondent address stays impersonal and the supervisor has two forms.",
+          "subject-expert": "Keeps round 1's instruction wording for the supervisor description and the impersonal address; the tenure clause matches the tenure question and covers the under-three-months case as the English does.",
+          "cross-cultural": "The first two sentences are the round-1 instruction, which keeps the meaning and the impersonal forms. The proposed last clause (שהפך / שהפכה לממונה) is smoother than the alternative passive נעשה / נעשתה. Both versions have a clause that agrees first with האדם and then with the supervisor in the female form; the expert should judge it."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "איזו מהאפשרויות הבאות מתארת בצורה הטובה ביותר את התפקיד של הממונה שלך?"
+        },
+        "reasons": {
+          "psychometrician": "Same meaning in both; the proposed wording avoids the repeated root (תיאורים ... מתאר) and nothing in it agrees with the supervisor or the respondent.",
+          "subject-expert": "Common survey phrasing; same meaning as the alternative without the repeated root.",
+          "cross-cultural": "The common survey phrasing; the repeated root in the alternative (תיאורים ... מתאר) is clumsier. Meaning is the same in both."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "מנהל בית ספר או סגן מנהל",
+          "*/f": "מנהלת בית ספר או סגנית מנהלת"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the role nouns follow the supervisor form chosen at the gender question. The gender that סגן מנהל / סגנית מנהלת gives to the principal being deputized for is a point for a native speaker; it does not change which respondents pick this option.",
+          "subject-expert": "Real school titles for principal and deputy, agreeing with the supervisor form; a and b identical.",
+          "cross-cultural": "Identical in a and b; the role nouns agree with the supervisor form chosen at the gender question, as the routing requires. Keeps the meaning of \"School principal or deputy principal\"."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "רכז",
+          "*/f": "רכזת"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical; רכז / רכזת is the school title both translators name.",
+          "subject-expert": "רכז / רכזת is the actual school title.",
+          "cross-cultural": "Identical in a and b; רכז / רכזת is the school title and keeps the meaning of \"Coordinator\"."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "מורה"
+        },
+        "reasons": {
+          "psychometrician": "The displayed text מורה is the same in every version; a single form is enough because the word does not vary, and it needs nothing from the undecided dq-024.",
+          "subject-expert": "מורה does not vary; one form is enough.",
+          "cross-cultural": "מורה does not change by gender and keeps the meaning of \"Teacher\"; one form is correct here. No alternative was offered."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "תפקיד אחר (נא לפרט)"
+        },
+        "reasons": {
+          "psychometrician": "תפקיד אחר (נא לפרט) has one form that agrees with the noun תפקיד, not with the supervisor, so it also works for respondents whose gender answer was Another gender or I prefer not to say, for whom no supervisor form is decided (dq-024). The added תפקיד repeats the question's own word and adds no meaning.",
+          "subject-expert": "One ungendered form, תפקיד אחר (נא לפרט), fits the question and needs no supervisor forms.",
+          "cross-cultural": "One form for \"Other (please specify)\" that agrees with the added noun תפקיד, so it needs no supervisor forms. Keeps the meaning. The alternative with אחר / אחרת adds gendered forms the option does not need."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "האם יש מי שממונה עליך ישירות, כלומר אדם אחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה?"
+        },
+        "reasons": {
+          "psychometrician": "The screening answer decides who is scored, so it must describe the same person as the instruction: the proposed version repeats the round-1 instruction's definition word for word (שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה), while b's שמקצה לך differs from it. מי שממונה עליך ישירות is spelled the same for a male and a female supervisor; b's ממונה ישיר is the masculine default that dq-007's provisional choice rejected, and a respondent with a female supervisor should not be nudged toward \"no\".",
+          "subject-expert": "Avoids a masculine default before the supervisor's gender is known and describes the supervisor with the same words as the instruction; clear enough for a workplace form.",
+          "cross-cultural": "Avoids the masculine generic of the alternative (האם יש לך ממונה ישיר), which dq-007 rejects as excluding, and the slash form it also rejects. מי שממונה עליך ישירות keeps the meaning of \"an immediate supervisor\" and is spelled the same for either gender."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "כן"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical.",
+          "subject-expert": "a and b identical.",
+          "cross-cultural": "Identical in a and b; כן keeps the meaning of \"Yes\"."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "לא"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical.",
+          "subject-expert": "a and b identical.",
+          "cross-cultural": "Identical in a and b; לא keeps the meaning of \"No\"."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-d31926100d22",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "כמה זמן האדם הזה ממונה עליך?"
+        },
+        "reasons": {
+          "psychometrician": "Plain register like the English, the same wording as the instruction's condition clause (האדם הזה ממונה עליך), and no visibly masculine verb in a single-form unit (b's משמש). The answer sets the under-four-weeks flag, so the question and the instruction should name the state in the same words.",
+          "subject-expert": "Plain register like the English, no visible gender marking in a single-form unit; same wording as the instruction.",
+          "cross-cultural": "Plain register like the English; the participle ממונה is spelled the same for either supervisor gender. The alternative is more formal (משמש כממונה) and its משמש is visibly masculine in a single-form unit."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "פחות מ-4 שבועות"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical; the boundary (less than 4 weeks) and the digits are as in the English, which the under-four-weeks flag depends on.",
+          "subject-expert": "a and b identical; digits as in the English.",
+          "cross-cultural": "Identical in a and b; keeps the meaning of \"Less than 4 weeks\"."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "בין 4 שבועות ל-3 חודשים"
+        },
+        "reasons": {
+          "psychometrician": "Same range in both versions; בין 4 שבועות ל-3 חודשים is the reconciler's usual Hebrew range form and starts the line with a Hebrew letter. The three options keep the English boundaries, which as I read them do not overlap (less than 4 weeks / 4 weeks to 3 months / more than 3 months); exactly 3 months falls in this option in both languages.",
+          "subject-expert": "Usual Hebrew way to state a range, and the line starts with a letter, so direction is stable.",
+          "cross-cultural": "בין ... ל... is the usual Hebrew way to state a range and starts the line with a Hebrew letter, which keeps the direction stable. The alternative mirrors the English \"to\" but starts with a digit. Same range in both."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "יותר מ-3 חודשים"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical; the boundary matches the instruction's three-month window.",
+          "subject-expert": "a and b identical; digits as in the English.",
+          "cross-cultural": "Identical in a and b; keeps the meaning of \"More than 3 months\"."
+        },
+        "depends_on": []
+      }
+    ],
+    "split": [
+      {
+        "unit": "i-d162915d56d5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "alternative"
+        },
+        "reasons": {
+          "psychometrician": "The female form marks the feminine throughout (מנהלת או ראשת צוות), consistent with מנהלת, רכזת and סגנית in the other options and with dq-007's rejection of a masculine default. The option is a recorded classification, not a scored item, and both forms name the same role, so the choice does not affect scores.",
+          "subject-expert": "For a woman team leader, ראש צוות is the usual workplace form (ראשת צוות is rare), so the alternative fits actual usage; the proposed form marks gender more consistently. Listed for the expert.",
+          "cross-cultural": "The alternative female form מנהלת או ראש צוות keeps the meaning and uses the form that native readers use most; ראשת צוות, the proposed form, is rare (translator b), so it reads less naturally. The masculine noun in the female form is the same as in the alternative; the expert should confirm the choice of ראש צוות for a woman."
+        }
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "alternative"
+        },
+        "reasons": {
+          "psychometrician": "The definite בעל העסק / בעלת העסק points to the owner of the business where the respondent works, which is what the role option records; indefinite בעל עסק can be read as anyone who owns some business. The senior-executive half is the same in both.",
+          "subject-expert": "בעל העסק names the owner of the respondent's own workplace, which is how employees speak of such a supervisor and what the option means.",
+          "cross-cultural": "The indefinite בעל עסק / בעלת עסק keeps the English \"Business owner\" without adding a claim that the owner is the owner of the respondent's workplace. The proposed definite form adds a reference the source does not have, so the alternative keeps the source meaning more exactly."
+        }
+      }
+    ],
+    "open_for_expert": [
+      "psychometrician: Status: every choice here is one agent panelist's provisional choice, made from the written versions and the translators' and reconciler's notes; nothing was read aloud by a native speaker or pretested, and no statement about naturalness in my reasons is verified.",
+      "psychometrician: Gender strategy (dq-007, open with the owner): all items, the instruction and four role options have */m and */f supervisor forms; confirm they read naturally and that single-form units (the screening, gender, role and tenure questions, מורה, תפקיד אחר) show nothing gendered. The item form for the answers Another gender and I prefer not to say is undecided (dq-024).",
+      "psychometrician: i-1169bca27700: present בעלת ערך or past הייתה בעלת ערך: does a native reader hear a general statement versus one about a specific past contribution, and would that change how often they answer? העבודה שלנו is as open as \"our work\" (source feedback).",
+      "psychometrician: i-2872910d5278: does התרומה האישית שלי read as mere emphasis or as mine-as-distinct-from-the-team's, against plain התרומה שלי? The translators disagree; a narrower Hebrew reading would make the item harder to endorse than the English.",
+      "psychometrician: i-51d95b8e6459: לחץ also means pressure (for example time pressure), broader than stress; does that change the answer? Is אם העבודה שלי מלחיצה אותי (offered by neither translator) more natural?",
+      "psychometrician: i-8bfe9fabf3c5: confirm רווחה as the single Hebrew term for well-being (it can suggest welfare services), גילה דאגה as the collocation, and לרווחה שלי against לרווחתי.",
+      "psychometrician: i-a60a2e8ddb71: does נתן לי לדעת sound natural or literary? Does מעריך read as appreciates and not as evaluates (formal evaluation is outside the construct)? For the cognitive interviews as well.",
+      "psychometrician: i-021e7817d52a: confirm that מטריד is not read in the sense of harassment with the subject משהו.",
+      "psychometrician: i-b65e9a057ae7: the proposed wording is close to round 1's i-80298ecd0c83 (הודיע לי מספיק מוקדם על שינויים ... כדי שאוכל להתכונן). I did not see whether both items are in the same scale; if they are, two near-identical items would share variance beyond the construct (local dependence) and should not both be kept. Also: should \"told\" map to אמר in every item or to הודיע here?",
+      "psychometrician: i-f1cf847050cd: העבודה שלי על משימה reads bare; whether על משימה מסוימת is needed is for the item writer (source feedback), since it adds a word to the source.",
+      "psychometrician: i-ddd7447ffbe1 and i-a2e4c257d294: גבר / אישה or זכר / נקבה in current Israeli survey practice for a gender question; neither translator checked practice. i-070560b8ab0d: אעדיף לא לומר, or אעדיף לא לציין.",
+      "psychometrician: i-6dd0ec1dde1c: in the female form the clause agrees first with האדם (masculine) and then with the supervisor (שהפכה); does that read naturally? Is ממונה עליך פחות משלושה חודשים natural, or מזה פחות משלושה חודשים? The round-1 questions on מטיל עליך and מפקח על remain open.",
+      "psychometrician: i-620af6e7fb45: is מי שממונה עליך ישירות clear to a reader who has not yet seen the noun הממונה הישיר/ה? An unclear screening question misclassifies who is scored.",
+      "psychometrician: Role options: סגנית מנהלת or סגנית מנהל (i-e9aa7aa23128); ראשת צוות or ראש צוות for a woman (i-d162915d56d5); whether definite בעל העסק reads naturally beside indefinite מנהל בכיר (i-e55f03db9688); מנהל serves both the principal and the manager option, told apart only by בית ספר.",
+      "psychometrician: Tenure options (i-a91e98c34d9e, i-f344ae6b10de, i-6a07da1f0682): check the rendered lines, digits after a hyphen and two numbers in a right-to-left line.",
+      "subject-expert: i-d162915d56d5: ראשת צוות or ראש צוות for a woman; I chose the alternative (ראש צוות) on usage, the reconciler proposed ראשת for consistent gender marking.",
+      "subject-expert: i-1169bca27700: present (בעלת ערך) or past (הייתה בעלת ערך) in reported speech; whether a native reader hears a difference.",
+      "subject-expert: i-8bfe9fabf3c5: רווחה can suggest welfare services in a school or business; check it reads as well-being, and whether לרווחתי sounds more natural.",
+      "subject-expert: i-b65e9a057ae7: הודיע על שינויים may read as a near-duplicate of the round-1 advance-notice item if both are in the same scale.",
+      "subject-expert: i-51d95b8e6459: לחץ also means pressure; whether אם העבודה שלי מלחיצה אותי would be more idiomatic.",
+      "subject-expert: i-2872910d5278 and i-1169bca27700: source ambiguity (our work, my own contribution) kept in Hebrew; native check of התרומה האישית שלי.",
+      "subject-expert: i-6dd0ec1dde1c: in the female form the clause agrees with האדם then with the supervisor (שהפכה); check it reads naturally, and ממונה עליך פחות משלושה חודשים versus מזה פחות משלושה חודשים.",
+      "subject-expert: i-070560b8ab0d: אעדיף לא לומר versus אעדיף לא לציין.",
+      "subject-expert: i-ddd7447ffbe1 and i-a2e4c257d294: גבר / אישה versus זכר / נקבה in current Israeli survey practice.",
+      "subject-expert: i-e55f03db9688: whether the definite בעל העסק reads naturally next to the indefinite מנהל בכיר.",
+      "subject-expert: i-a91e98c34d9e, i-f344ae6b10de, i-6a07da1f0682: check the rendered right-to-left lines with digits.",
+      "cross-cultural: Status: all choices are one agent's provisional choice, not checked by a native speaker; the choices are not verified.",
+      "cross-cultural: i-1169bca27700: present (בעלת ערך, proposed) or past (הייתה בעלת ערך, alternative) for the backshifted \"was valuable\"; whether a native reader hears a difference.",
+      "cross-cultural: i-d162915d56d5: for a woman, ראשת צוות (proposed) or ראש צוות (chosen) as the feminine form of \"manager or team leader\"; and whether מנהל(ת) reads as the school principal, given the separate option.",
+      "cross-cultural: i-e55f03db9688: whether the indefinite בעל עסק / בעלת עסק reads naturally as a role label next to מנהל בכיר.",
+      "cross-cultural: i-f344ae6b10de: check the rendered line for the two numbers in a right-to-left line; and whether the range wording reads as inclusive at both ends.",
+      "cross-cultural: i-6dd0ec1dde1c: in the female form a clause agrees first with האדם and then with the supervisor (שהפכה); whether this reads naturally or a pronoun form is better.",
+      "cross-cultural: i-ddd7447ffbe1 and i-a2e4c257d294: גבר / אישה (chosen) or זכר / נקבה for the gender question, as current Israeli survey practice.",
+      "cross-cultural: i-070560b8ab0d: אעדיף לא לומר (chosen) or אעדיף לא לציין, keeping the first person.",
+      "cross-cultural: i-021e7817d52a: whether the legal sense of מטריד (harassment) is a risk with the subject משהו; for the cognitive interviews.",
+      "cross-cultural: i-2872910d5278: whether התרומה האישית שלי carries the \"my own, as distinct from the team's\" reading or only emphasis, compared with plain התרומה שלי.",
+      "cross-cultural: i-8bfe9fabf3c5: whether רווחה, the proposed term for well-being, can suggest welfare services; and whether לרווחה שלי or לרווחתי reads more naturally.",
+      "cross-cultural: i-a60a2e8ddb71: whether נתן לי לדעת reads natural in a questionnaire, and whether מעריך is read as \"appreciates\" rather than \"evaluates\", which is outside the construct.",
+      "cross-cultural: i-51d95b8e6459: whether לחץ (also pressure) is broad enough to change the answer compared with \"stress\".",
+      "cross-cultural: Gender strategy (dq-007, open with the owner): the chosen forms rely on */m and */f for supervisor-agreeing units and on words spelled the same for either gender in the screening, role and tenure questions. The expert should confirm this reads naturally."
+    ],
+    "queue_entry": "dq-030"
+  }
+}

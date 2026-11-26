@@ -1,0 +1,100 @@
+{
+  "id": "reconciliation-he-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:37:22Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "he",
+    "translations": {
+      "a": {
+        "id": "translation-he-a-tpacket-supervisor-support-r3",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-he-b-tpacket-supervisor-support-r3",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "differences": [],
+        "proposed": {
+          "*/m": "הממונה שלי הכיר בתרומה שלי לעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה שלי לעבודה."
+        },
+        "proposed_from": "a",
+        "reason": "The two translations are identical in both forms, so a and b give the same text. They keep the round-1 terms: referent הממונה שלי, הכיר ב for 'acknowledged' (as in the round-1 final of i-ac0b2c03251e), תרומה and the analytic possessive (התרומה שלי, as in i-566254ab85b2). Gender follows dq-007 as in round 1: */m and */f differ only in the past verb agreeing with the supervisor; nothing agrees with the respondent. No need condition and no not-needed option, as the specification requires for appreciation items. לעבודה, definite and without a possessive, keeps the English ambiguity of 'the work' open instead of resolving it (both translators' notes).",
+        "open_points": [
+          "Whether הכיר ב is read as an expressed acknowledgement (said or shown to the employee), as the English 'acknowledged' implies, or as inward awareness only. Translator a raises the inward reading, translator b holds that it implies the acknowledgement was shown; the round-1 decision left the same question open for i-ac0b2c03251e. One verdict should cover both items. If it reads as inward, a candidate is ציין/ציינה את התרומה שלי לעבודה, which moves toward 'mentioned' and overlaps with i-566254ab85b2 (הזכיר).",
+          "Whether תרומה ... לעבודה reads naturally, and whether a reader takes לעבודה as the shared work of the team or unit, the respondent's own job, or 'work' in general; the English keeps the first two open.",
+          "Not read aloud by a native speaker or pretested; the agreement is the reconciler's reading of two model translations."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "differences": [
+          {
+            "kind": "meaning",
+            "description": "Tense of the reported clause: a has present שהעבודה שלי מועילה, b has past שהעבודה שלי הייתה מועילה. English 'told me that my work was useful' is the backshifted form of either 'your work is useful' (work in general, ongoing) or 'your work was useful' (a finished piece of work). Hebrew reported speech normally keeps the tense of the original statement, so a resolves the English to the first reading and b to the second (inference from Hebrew grammar, as translator a notes; not checked with a native speaker). b's past also brings the unit closer to the round-1 final of i-a9faeff3070e (אמר שמשהו שעשיתי היה מועיל).",
+            "keeps_source": "neither"
+          }
+        ],
+        "proposed": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שלי מועילה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שלי מועילה."
+        },
+        "proposed_from": "a",
+        "reason": "Proposed provisionally, pending the writer's intended reading (source_feedback). The present מועילה reads as a statement about the respondent's work in general, which fits the appreciation facet (the supervisor values the employee's contributions) and keeps this item distinct from i-a9faeff3070e, whose round-1 final already asks in the past about a completed act (שמשהו שעשיתי היה מועיל); with b's past the two items differ mainly in אמר לי and העבודה שלי versus משהו שעשיתי. The present still allows the statement to be made about a piece of work just finished. Both versions share everything else: אמר לי keeps 'told me' with its addressee, מועילה is the round-1 term agreeing with the feminine עבודה, the possessive is analytic, and gender follows dq-007 as in round 1 (only the supervisor's past verb varies; nothing agrees with the respondent). No need condition and no not-needed option, as the specification requires for appreciation items.",
+        "alternative": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שלי הייתה מועילה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שלי הייתה מועילה."
+        },
+        "open_points": [
+          "Whether a native reader hears a difference between שהעבודה שלי מועילה and שהעבודה שלי הייתה מועילה after a past אמר לי, or reads both loosely as the same report; if no difference is heard, the choice is wording only.",
+          "If the writer intends a particular piece of work, b's past is the better fit; then check that the item does not read as a near-duplicate of i-a9faeff3070e (הממונה שלי אמר שמשהו שעשיתי היה מועיל).",
+          "Whether מועילה (useful) is read without a beneficiary, as the English is (useful to the supervisor, the team or in general); translator b notes this, and no beneficiary was added in either version.",
+          "Not read aloud by a native speaker or pretested; the tense reading is the reconciler's inference."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "source_feedback": [
+      {
+        "unit": "i-190335a44786",
+        "note": "Both translators independently flagged the same ambiguity in 'my contribution to the work': 'the work' can be the shared work of the team or unit, or the respondent's own job. Both kept it open in Hebrew (לעבודה, no possessive) rather than resolving it. The writer should say which is meant; if it is the respondent's own job, 'my contribution to my work' is odd in English too, and if it is the shared work, naming it (for example, the team's or the school's work) would remove the ambiguity in every language."
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "note": "Both translators flagged an ambiguity in 'told me that my work was useful' (a: the tense of the reported clause, ongoing 'is useful' versus a finished 'was useful'; b: useful to whom), and they resolved the tense in opposite directions (a present, b past), because Hebrew reported speech does not backshift. The writer should state whether the item is about the respondent's work in general or a particular piece of work, and how it differs from i-a9faeff3070e ('said that something I did was useful'); under the past reading the two items are close in Hebrew."
+      }
+    ],
+    "escalations": []
+  }
+}

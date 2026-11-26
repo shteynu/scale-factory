@@ -1,0 +1,97 @@
+{
+  "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:37:25Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "ru",
+    "translations": {
+      "a": {
+        "id": "translation-ru-a-tpacket-supervisor-support-r3",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-ru-b-tpacket-supervisor-support-r3",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-190335a44786",
+        "differences": [],
+        "proposed": {
+          "*/m": "Мой руководитель отмечал мой вклад в работу.",
+          "*/f": "Моя руководительница отмечала мой вклад в работу."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical in both forms, so there is no difference to classify; the proposal is that shared text (labelled a, identical to b). It keeps the round-1 final forms: «отмечал» for \"acknowledged\", as in i-ac0b2c03251e, where the panel rejected «признавал» (can mean to concede, echoes the facet label); «вклад» as in i-566254ab85b2. Imperfective past for a frequency answer over three months. */f uses full agreement «Моя руководительница» + feminine verb, the strategy the round-1 decision applied to the instruction and all 19 items. No need condition, as the specification requires for appreciation items; the packet offers no not-needed option. The item does not address the reader, so dq-008 (formal «вы») is not engaged; no word agrees with the respondent's gender («мой вклад»). «вклад в работу» keeps open both readings of \"the work\" (the shared work or the respondent's own), which both translators flagged.",
+        "alternative": {
+          "*/m": "Мой руководитель отмечал мой вклад в общую работу.",
+          "*/f": "Моя руководительница отмечала мой вклад в общую работу."
+        },
+        "open_points": [
+          "\"the work\": «вклад в работу» keeps both readings; «вклад в общую работу» (a's note, not written by either translator as a form) fixes the shared-work reading and may read more naturally, but adds a word the source lacks. The choice follows the writer's answer to the source feedback on this unit.",
+          "\"acknowledged\": whether «отмечал» carries it fully (noticing and saying so) for Russian speakers in Israel, as already left open for i-ac0b2c03251e in round 1; it does not say whether privately or in front of others (b's note), which keeps this item distinct from i-566254ab85b2 («в присутствии других людей»).",
+          "Distinctness from round-1 items: same verb as i-ac0b2c03251e («отмечал приложенные мной дополнительные усилия») and same noun as i-566254ab85b2 («упоминал о моём вкладе»); confirm the three appreciation items read as different behaviours, not as near-repeats.",
+          "Repeated possessive «Мой руководитель … мой вклад» / «Моя руководительница … мой вклад» follows the source's repeated \"my\"; confirm it does not sound heavy.",
+          "*/f strategy: full agreement «моя руководительница», as in round 1; the round-1 open point on whether «руководительница» sounds colloquial or diminishing in business settings applies here too."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-aaabf87cd08c",
+        "differences": [],
+        "proposed": {
+          "*/m": "Мой руководитель говорил мне, что моя работа полезна.",
+          "*/f": "Моя руководительница говорила мне, что моя работа полезна."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical in both forms, so there is no difference to classify; the proposal is that shared text (labelled a, identical to b). «говорил мне» keeps \"told me\" (said in words), as in round-1 items i-37a00a8d9dc7 and i-44043860b286; «полезна» shares the root of i-a9faeff3070e («называл полезным»). Present «полезна» in the reported clause: Russian does not shift tense in reported speech, so «что моя работа полезна» is the natural rendering of English \"that my work was useful\" (b's note); a notes that it also takes the wider of the two English readings. Imperfective past for repeated behaviour. */f full agreement «Моя руководительница» + «говорила», as in round 1. No need condition (appreciation item); no not-needed option in the packet. No address to the reader, so dq-008 is not engaged; nothing agrees with the respondent's gender.",
+        "alternative": {
+          "*/m": "Мой руководитель говорил мне, что моя работа была полезной.",
+          "*/f": "Моя руководительница говорила мне, что моя работа была полезной."
+        },
+        "open_points": [
+          "Tense in the reported clause (a's note): «полезна» reads as a statement about the respondent's work in general or at the time; «была полезной» (the alternative) would fix the reading \"a piece of work already done was useful\". Confirm that «полезна» does not exclude respondents whose supervisor praised one finished task.",
+          "Overlap with round-1 item i-a9faeff3070e («называл полезным что-то из сделанного мной»): the same root and the same kind of praise; the difference is the scope (something I did vs my work). Confirm the two read as different items in Russian; whether two such close items belong in the pool is for the writer and the reviewer, not translation.",
+          "«моя работа» can mean the job or its results, as \"my work\" can; «полезна» does not say to whom (b's note). Both kept as in the source.",
+          "Short form «полезна» as the neutral predicate (a: «полезная» colloquial, «приносит пользу» adds a verb); confirm with a native speaker.",
+          "*/f strategy: full agreement «моя руководительница», as in round 1; the round-1 open point on «руководительница» applies here too."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "source_feedback": [
+      {
+        "unit": "i-190335a44786",
+        "note": "Both translators flagged the same ambiguity in \"my contribution to the work\": \"the work\" can be the shared work of the team, unit or school, or the respondent's own job (a: «вклад в общую работу» would fix the first reading; b: «в работу» keeps both). Both kept it open in translation. For the writer: say which reading is meant (for example \"to our work\" or \"to the team's work\", or drop \"to the work\") so the three language versions do not settle it differently. Both also noted that \"acknowledged\" does not say how (aloud, privately or in front of others); a lesser point, since i-566254ab85b2 covers acknowledgement in front of others."
+      }
+    ],
+    "escalations": []
+  }
+}
