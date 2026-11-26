@@ -5,8 +5,8 @@
 - Branch: phase-2-pilot (cut from phase-1-core at 921222c)
 - Base branch: phase-1-core, then main once dq-013 is decided
 - Base commit: 921222c
-- Current HEAD: the commit that adds this file
-- Status: in progress; stub, corpus, E9 quality set, construct spec with citation check done
+- Current HEAD: the phase-2 close-out commit
+- Status: phase check met, provisionally (section 9: one construct to a reviewed pool; spec approved by the panel, provisional; calibration sample deferred, dq-020). Owner-gated items remain
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-2 worker session
 
@@ -136,17 +136,38 @@ run shows.
   mapping for reports. v1 stays on record (append-only store), superseded by
   v2, never reviewed. A writer's own resemblance flag now holds the item in
   draft as a rights question (scale-ip-guard), whatever the code match says.
+- Review (opus, blind, packet v2): 22 accept, 7 return, 11 reject (all
+  near-duplicates). Rights check (code, packet v2): one flag, ss-emotional-b1
+  at 0.615 to COPSOQ III SSX1. `pilot-run.mjs review` then moved 19 items to
+  `reviewed` (provisional): emotional 4, instrumental 4, informational 7,
+  appreciation 4. Held in draft: 18 not accepted, ss-emotional-b1 (rights),
+  ss-instrumental-b1 and ss-appreciation-b2 (writer flags) -> dq-018.
+  Reviewer patterns: inner-state verbs in appreciation, traced to the
+  definition ("notices and values") -> dq-019; double "need" after the need
+  condition; conditions not everyone meets where there is no not-needed
+  option. Gap: only one reviewed emotional item without the need condition
+  (ss-emotional-a2); the specification asks for two (format/facet check).
+- Calibration sample (`services/pipeline/calibration.mjs`): code-drawn,
+  deterministic, blind to the agents; the phase-2 draw is
+  `runs/calibration/sample-phase-2.json` (40 of the proposed 50 items, 2 of 3
+  decided spec versions); calibration itself is deferred to the end (dq-020).
 
 ## In progress
 
-- Reviewer (opus) on packet v2.
+Nothing.
 
 ## Remaining
 
 1. Owner requests from `corpus/README.md`: the paid and library sources
    (above all P6, Eisenberger et al. 2002, perceived supervisor support) and
    the Russian Smirnova 2015 article blocked by the network filter.
-5. Two writers, blind review, rights check through the coordinator.
+2. dq-018 (owner): the three held rights questions; on `independent`, run
+   advanceReviewed again for those items.
+3. Rework of returned items: the item-writing skill sends returns to the
+   writer for a new version; the pipeline has no rework step yet (phase 4,
+   "no manual steps"). It would also close the unconditioned-emotional gap.
+4. dq-019 (appreciation definition wording), dq-017 (spec approval at
+   audit), dq-020 (calibration), dq-009 (models), dq-016 (rights threshold).
 
 ## Changed files
 
@@ -174,6 +195,8 @@ run shows.
   86 tests; skills check passed.
 - Same command after blind ids and writer flags, 2026-11-26: 88 of 88
   tests; skills check passed.
+- Same command at the phase-2 close-out, 2026-11-26: 89 of 89 tests;
+  skills check passed.
 
 ### Failed
 
@@ -229,13 +252,11 @@ None yet.
 
 ## Questions requiring an owner decision
 
-- dq-004, dq-011, dq-013, dq-014.
+- dq-004, dq-011, dq-013, dq-014; from this phase dq-016 to dq-020 (dq-018 blocks three items).
 
 ## Next concrete step
 
-When `agent-output/review.json` exists (reviewer, opus, on packet v2):
-`pilot-run.mjs supervisor-support review` (code rights check on packet v2,
-advanceReviewed). Then queue entries for the rights questions (code flag
-ss-emotional-b1 at 0.615 to COPSOQ SSX1; writer flags ss-emotional-b1,
-ss-instrumental-b1, ss-appreciation-b2) and the writers' and panel's
-non-blocking observations; then phase-2 close-out (skills-plan section 9).
+Phase 3 (languages and personas) on a new branch `phase-3-languages` cut
+from this one, with its own task file: the 19 reviewed supervisor-support
+items into Hebrew and Russian (roles 5 and 6, D7-D9, U7, U8), then the
+persona report.

@@ -1,0 +1,199 @@
+{
+  "id": "rights-packet-supervisor-support",
+  "version": 1,
+  "schema": "rights-check@1",
+  "produced_by": {
+    "role": "scale-ip-guard",
+    "skill": "scale-ip-guard@draft"
+  },
+  "model": "code: services/pipeline/rights-guard.mjs",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T10:27:15Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support",
+      "version": 2
+    },
+    "comparison_set": [
+      "copsoq-iii: SSX1, SSX2, SCX1, SCX2, QLX1, QL3, QL4",
+      "spos: slides-1, slides-2, slides-3, slides-4, slides-5, slides-6, slides-7, slides-8, qicwd-example-1, qicwd-example-2, qicwd-example-3, worley-item-30, worley-item-36, holsblat-school-1, holsblat-school-2"
+    ],
+    "coverage": "Similarity (max of content-word and trigram Dice, referent words unified) against 22 published items quoted from the corpus; threshold 0.6, provisional (dq-016). Not covered: hse-ms-it: the Managerial support items (the Indicator Tool itself is not in the corpus); Kottke & Sharafinski (1988) perceived supervisory support measure (not in the corpus; library request); Eisenberger et al. (2002) perceived supervisor support items (registry P6; not in the corpus); spos: the full 36-item form (only the 8 items on the 2010 slides and quoted examples are held); Hebrew and Russian versions of any scale. A score below the threshold is not proof of independence.",
+    "results": [
+      {
+        "item": "i-0458a8086c3b",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-05e113bed570",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-05ecb842b3b1",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-0a7104b562f8",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-0f913e8ef16f",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-0fe4f246c105",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-101f9c0b6219",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-258124ecc9a0",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-2d6a3d978800",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-36bb52b81751",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-3da9c475c93a",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-4266663e595b",
+        "outcome": "flagged",
+        "match": {
+          "card": "copsoq-iii",
+          "note": "similarity 0.615 to copsoq-iii item SSX1"
+        }
+      },
+      {
+        "item": "i-47417cd5727d",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-477f8a58375c",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-5147227afff9",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-516802913c01",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-5e98779b0186",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-5e9c1fe788da",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-6ac58bd93ad4",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-70158ab2532e",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-7b3e095d4983",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-81652b057166",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-850a214e78d1",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-8918b4f8b802",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-8d8fe04c0139",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-a0b31393f2b5",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-a28c9bd28f1f",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-a678b2cac38e",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-ab7daf57b2e0",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-abc5ad58f822",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-b040a98b5261",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-b6296ca02abd",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-c9eb2e8b8fae",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-d00d0330a6c7",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-d9c4473fb864",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-df770a33ad58",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-e0d8212d10aa",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-eb279a3f3cf1",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-fb12c51d94f1",
+        "outcome": "pass"
+      },
+      {
+        "item": "i-ff83eb6a93f7",
+        "outcome": "pass"
+      }
+    ],
+    "rights_questions": [
+      "Is item i-4266663e595b a close paraphrase of copsoq-iii item SSX1 (similarity 0.615)? Until the owner answers, it stays in draft."
+    ]
+  }
+}

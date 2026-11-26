@@ -230,3 +230,42 @@
   owner: human methodologist at audit; owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-018
+  kind: approve
+  question: 'Rights questions on three supervisor-support items, each held in draft until answered (binding, Decisions and owners: rights questions, owner, no provisional). ss-emotional-b1 "When I had a problem at work, my supervisor listened to me." - code match 0.615 to COPSOQ III SSX1 and flagged by its writer (SSX2 label); ss-instrumental-b1 "When I needed help with a task, my supervisor helped me with it." - flagged by its writer (COPSOQ III supervisor help-if-needed item, from memory); ss-appreciation-b2 "My supervisor told me that my work was valuable." - flagged by its writer (SPOS "values my contribution", from memory). Is each one independent of the published item?'
+  options:
+    - {id: independent, summary: The item is independent wording; it may move on, consequence: The coordinator runs advanceReviewed again with this decision; the content review already accepted all three}
+    - {id: paraphrase, summary: The item is a close paraphrase; drop or rewrite it, consequence: The item stays out; a rewrite goes to its writer and through review and rights again}
+  evidence: [runs/supervisor-support/store/files/rights-packet-supervisor-support@1.json, runs/supervisor-support/store/files/review-packet-supervisor-support@1.json, corpus/comparison/comparison-set.json]
+  recommendation: {option: paraphrase, by: phase-2 worker session, rationale: 'ss-emotional-b1 is at 0.615 to SSX1 and its writer named SSX2; the reviewer kept it over its near-duplicate ss-emotional-a1 (rejected), so listening has no other reviewed item. For the two writer flags the code match is below 0.6, but the writer recalled specific published items. Without the three, emotional, instrumental and appreciation keep 4 reviewed items each, informational 7.'}
+  affects: [ss-emotional-b1, ss-instrumental-b1, ss-appreciation-b2]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-019
+  kind: choose
+  question: 'The appreciation facet of spec-supervisor-support@4 is defined as the supervisor "notices and values" contributions - inner states the respondent can only infer. Writer B wrote only observable expressions; the reviewer returned two items for inner-state verbs ("noticed", "paid attention") and names the definition as the cause. Reword the definition to observable recognition (a new specification version and a panel round), or keep version 4?'
+  options:
+    - {id: keep, summary: Keep version 4; writers and reviewer keep to observable wording, consequence: No new panel round; the definition and the items differ slightly in wording}
+    - {id: reword, summary: New version with observable recognition in the definition, consequence: One more panel round on the specification; items already reviewed stay unless the change moves them}
+  evidence: [runs/supervisor-support/store/files/spec-supervisor-support@4.json, runs/supervisor-support/agent-output/review.json, runs/supervisor-support/agent-output/pool-writer-b.json]
+  recommendation: {option: reword, by: phase-2 worker session, rationale: Writer and reviewer found it independently; the change is small and makes the definition match the boundary "what the employee received"}
+  provisional_choice: keep (the run budget MAX_SPEC_ROUNDS = 3 is spent; items are written observably)
+  affects: [spec-supervisor-support, item-writing, item-review]
+  owner: human methodologist at audit; owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-020
+  kind: approve
+  question: 'Panel calibration by the human methodologist, deferred to the end of the run (binding, Panel calibration; skills plan section 9, phase 2). Rate the code-drawn sample blind to the agents, then compare with the agents'' ratings. Redraw it at the end over all constructs: node services/pipeline/calibration.mjs runs/calibration/sample.json runs/*/store. The phase-2 draw (runs/calibration/sample-phase-2.json) holds 40 of the proposed 50 items - only that many were rated - and 2 of 3 decided specification versions. In phase 2 the agent item ratings are the reviewer''s (role 3); the panel rated specifications only.'
+  options:
+    - {id: calibrate, summary: Rate the sample at the end; the statistic and threshold are dq-010, consequence: Panel decisions that pass leave provisional status; the others are redone}
+  evidence: [services/pipeline/calibration.mjs, runs/calibration/sample-phase-2.json, .agents/skills/scale-factory-binding/SKILL.md]
+  recommendation: {option: calibrate, by: phase-2 worker session, rationale: Required by the binding before any panel decision leaves provisional status}
+  affects: [methodologist-panel, item-review, spec-supervisor-support]
+  owner: human methodologist; owner
+  opened_at: 2026-11-26
+  status: waiting

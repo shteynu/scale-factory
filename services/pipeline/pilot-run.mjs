@@ -128,10 +128,11 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
       const packet = { id: packetId, version: latest.version };
       const [review] = must('review-items', await itemCoordinator.runStep('review-items', [packet]));
       const [rights] = must('check-rights', await itemCoordinator.runStep('check-rights', [packet]));
-      const items = itemCoordinator.file(packet).content.items.map((i) => i.id);
+      const key = packetKey(itemCoordinator, packet);
+      const items = itemCoordinator.file(packet).content.items.map((i) => key[i.id]);
       const pending = items.filter((id) => itemCoordinator.unit(id).status === 'draft' && !itemCoordinator.unit(id).content.evidence.some((e) => e.id === review.id));
       const { moved, held } = advanceReviewed(itemCoordinator, pending, [review, rights]);
-      return { review, rights, packet, key: packetKey(itemCoordinator, packet), moved, held };
+      return { review, rights, packet, key, moved, held };
     },
 
     status() {

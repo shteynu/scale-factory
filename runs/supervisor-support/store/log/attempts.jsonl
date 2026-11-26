@@ -20,3 +20,7 @@
 {"step":"write-items-a","key":"a9b00baad2c0b26046ad1c3df1614c14","ok":true,"reused":true,"at":"2026-11-26T10:24:09Z"}
 {"step":"write-items-b","key":"8808482f50107ca194ddd2fc48b60511","ok":true,"reused":true,"at":"2026-11-26T10:24:09Z"}
 {"step":"intake","ok":true,"outputs":["packet-supervisor-support@2"],"at":"2026-11-26T10:24:09Z"}
+{"step":"review-items","key":"5dd4aae3f056dac8c62069a10b4eb1fc","attempt":1,"ok":true,"outputs":["review-packet-supervisor-support@1"],"at":"2026-11-26T10:27:15Z"}
+{"step":"check-rights","key":"126b066dff4a5ad191ab9e414b7fda54","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support@1"],"at":"2026-11-26T10:27:15Z"}
+{"step":"review-items","key":"5dd4aae3f056dac8c62069a10b4eb1fc","ok":true,"reused":true,"at":"2026-11-26T10:27:26Z"}
+{"step":"check-rights","key":"126b066dff4a5ad191ab9e414b7fda54","ok":true,"reused":true,"at":"2026-11-26T10:27:26Z"}
