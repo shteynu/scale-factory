@@ -1,0 +1,43 @@
+{
+  "id": "ss-q-instruction",
+  "version": 1,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:28:14Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "instruction",
+    "text_en": "The questions below are about your immediate supervisor: the one person who assigns and oversees most of your daily work. Thinking about the past three months, how often did your supervisor do each of the following? If you have worked with this supervisor for less than three months, think about the time since you started.",
+    "options": [],
+    "rationale": "Kept unchanged: it states the referent and the three-month window as the specification's population and time_frame require; the teacher persona's remark (the definition does not fit teachers) is not applied because dq-022 provisionally keeps one definition until cognitive interviews with teachers, and the spec's referent rule (assigns and oversees) is not mine to change.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 1
+    },
+    "writer": "writer-q",
+    "evidence": []
+  }
+}

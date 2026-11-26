@@ -311,3 +311,18 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-024
+  kind: choose
+  question: 'Under the dq-007 provisional choice, every Hebrew and Russian supervisor-support item has a male-supervisor and a female-supervisor form, chosen by the supervisor-gender question (ss-q-gender). Which form do respondents see when they answer "Another gender" or "I prefer not to say"? The question writer (writer-q, phase 4) could not choose without inventing a third form: dq-007 rejected both slash forms and a masculine default.'
+  options:
+    - {id: paired, summary: 'For these two answers only, a paired form with both endings (slash or both words)', consequence: 'The translators prepare a third form per unit; a small group reads a form dq-007 rejected for everyone'}
+    - {id: plural, summary: 'For these two answers, plural or impersonal wording of the supervisor', consequence: 'A third form per unit; it reads naturally but its equivalence needs testing'}
+    - {id: respondent-picks, summary: 'Ask which form the respondent prefers to read', consequence: 'One more question; no third form'}
+  evidence: [runs/supervisor-support/agent-output/questions-supervisor-support-v1.json, runs/supervisor-support/store/files/ss-q-gender@1.json]
+  recommendation: {option: respondent-picks, by: phase-4 worker session, rationale: 'It needs no third form and no rejected wording; not checked against Hebrew or Russian survey practice. The question writer also took ss-q-gender to apply to Russian (its supervisor past verbs are gendered); dq-007 names only Hebrew.'}
+  provisional_choice: null
+  affects: [item-translation, bundle-assembly, ss-q-gender]
+  owner: owner, with the bilingual experts
+  opened_at: 2026-11-26
+  status: waiting

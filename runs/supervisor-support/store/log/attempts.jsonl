@@ -44,3 +44,10 @@
 {"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-a-r1@1"],"at":"2026-11-26T11:25:45Z"}
 {"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-b-r1@1"],"at":"2026-11-26T11:25:45Z"}
 {"step":"code:apply-translations","key":"tpacket-supervisor-support@1|translation-decision-supervisor-support-he@1,translation-decision-supervisor-support-ru@1","ok":true,"at":"2026-11-26T11:25:46Z"}
+{"step":"rework-items-a","key":"1c90ee1f1fccea9be543e294b88d06dc","attempt":1,"ok":true,"outputs":["rework-supervisor-support-writer-a-r1-answer@1"],"at":"2026-11-26T11:28:14Z"}
+{"step":"code:apply-rework","key":"rework-supervisor-support-writer-a-r1-answer@1","ok":true,"at":"2026-11-26T11:28:14Z"}
+{"step":"rework-items-b","key":"e848cede361028e02ff3cf281eb81897","attempt":1,"ok":true,"outputs":["rework-supervisor-support-writer-b-r1-answer@1"],"at":"2026-11-26T11:28:14Z"}
+{"step":"code:apply-rework","key":"rework-supervisor-support-writer-b-r1-answer@1","ok":true,"at":"2026-11-26T11:28:14Z"}
+{"step":"write-questions","key":"ed1bb56fea013970d294e3e19a4b6d1a","attempt":1,"ok":true,"outputs":["questions-supervisor-support@1"],"at":"2026-11-26T11:28:14Z"}
+{"step":"intake","ok":true,"outputs":["packet-supervisor-support-r2@1"],"at":"2026-11-26T11:28:15Z"}
+{"step":"check-rights","key":"db0d682e2a2aedc35f261fc2c4e53ca4","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support-r2@1"],"at":"2026-11-26T11:28:15Z"}

@@ -1,0 +1,61 @@
+{
+  "id": "ss-q-gender",
+  "version": 1,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:28:14Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "referent-gender",
+    "text_en": "What is your supervisor's gender?",
+    "options": [
+      {
+        "id": "male",
+        "text_en": "Male"
+      },
+      {
+        "id": "female",
+        "text_en": "Female"
+      },
+      {
+        "id": "other",
+        "text_en": "Another gender"
+      },
+      {
+        "id": "nosay",
+        "text_en": "I prefer not to say"
+      }
+    ],
+    "routing": "male: Hebrew and Russian items are shown in the male-supervisor form. female: the female-supervisor form. other or nosay: provisionally the form that carries both gender endings, which does not exist yet and is to be prepared by the translators; English items are the same for every answer. Depends on dq-007; the choice of form for these two answers is for the owner and the Hebrew and Russian experts.",
+    "rationale": "The provisional choice of dq-007 has the supervisor-support items agree with the supervisor's gender, so this is asked once, in neutral wording, with an option for not saying that has its own routing.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 1
+    },
+    "writer": "writer-q",
+    "evidence": []
+  }
+}

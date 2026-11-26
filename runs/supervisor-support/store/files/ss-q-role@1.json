@@ -1,0 +1,69 @@
+{
+  "id": "ss-q-role",
+  "version": 1,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:28:14Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "referent-role",
+    "text_en": "Which of these best describes your supervisor's role?",
+    "options": [
+      {
+        "id": "principal",
+        "text_en": "School principal or deputy principal"
+      },
+      {
+        "id": "coordinator",
+        "text_en": "Coordinator"
+      },
+      {
+        "id": "teacher",
+        "text_en": "Teacher"
+      },
+      {
+        "id": "manager",
+        "text_en": "Manager or team leader"
+      },
+      {
+        "id": "owner",
+        "text_en": "Business owner or senior executive"
+      },
+      {
+        "id": "other",
+        "text_en": "Other"
+      }
+    ],
+    "routing": "Any answer: continue to the gender question. The role is recorded with the response.",
+    "rationale": "The specification asks the respondent to name the supervisor's role once (in schools: principal, coordinator, teacher, other) and the options add the business roles so one question serves both settings.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 1
+    },
+    "writer": "writer-q",
+    "evidence": []
+  }
+}

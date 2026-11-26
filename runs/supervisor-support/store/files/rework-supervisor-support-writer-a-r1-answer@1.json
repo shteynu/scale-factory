@@ -1,0 +1,84 @@
+{
+  "id": "rework-supervisor-support-writer-a-r1-answer",
+  "version": 1,
+  "schema": "item-rework@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-a-r1",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:27:18Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "rework-supervisor-support-writer-a-r1",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "items": [
+      {
+        "id": "ss-appreciation-a1",
+        "action": "revise",
+        "text_en": "My supervisor let me know that they valued my work.",
+        "rationale": "No need condition (appreciation); covers the supervisor showing, by an observable statement, that they value the employee's work.",
+        "note": "Revised for the review remark: replaced the inferred 'noticed' (and its monitoring reading) with an observable sign of recognition, the supervisor letting the respondent know they valued the work. No first-person past verb."
+      },
+      {
+        "id": "ss-appreciation-a4",
+        "action": "revise",
+        "text_en": "My supervisor acknowledged my own contribution at work.",
+        "rationale": "No need condition (appreciation); covers acknowledging the employee's own contribution.",
+        "note": "Revised for the review remark: 'our work' dropped, so no shared work is assumed; 'my own contribution' names the respondent's contribution. 'Contribution' as a noun also avoids a gendered first-person past verb."
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "action": "revise",
+        "text_en": "My supervisor said that my work on a task was useful.",
+        "rationale": "No need condition (appreciation); covers a concrete spoken expression of valuing a contribution.",
+        "note": "Revised for the ru reconciler remark: 'something I did' replaced by 'my work on a task', with no first-person past verb; the wording follows the reconciler's suggestion and keeps the action in the respondent's own work."
+      },
+      {
+        "id": "ss-emotional-a2",
+        "action": "revise",
+        "text_en": "My supervisor showed concern for my well-being at work.",
+        "rationale": "unconditioned: no need condition (format-effect design); covers the supervisor showing concern for the employee's well-being.",
+        "note": "Revised for the he reconciler remark: the intended reading is well-being (the emotional facet definition), so 'how I was doing at work' became 'my well-being at work', removing the 'how the work was going' reading. Still written without a need condition."
+      },
+      {
+        "id": "ss-informational-a2",
+        "action": "revise",
+        "text_en": "When changes to my work were coming, my supervisor told me early enough for me to prepare.",
+        "rationale": "information: need carried by the occasion in the item (changes coming); covers timely work information.",
+        "note": "Revised for both he reconciler remarks: 'changes that were coming' removes the doubt about the past 'affected' for changes announced before they took effect, and the occasion clause now carries the need condition, so the not-needed option fits the item."
+      },
+      {
+        "id": "ss-informational-a5",
+        "action": "revise",
+        "text_en": "When I needed it, my supervisor told me which parts of my work were going well.",
+        "rationale": "feedback: need condition carried in the item; covers help-giving feedback on which parts of the work are going well, for the employee's own work, not appraisal or recognition as such.",
+        "note": "Revised for the review remark: the supervisor now says which parts of the work were going well, which removes the reading as an instruction to continue a task. Residual risk (not removed): 'going well' may still be read as mild praise; the cognitive interviews can check it, and the need clause keeps it a help-for-work item."
+      },
+      {
+        "id": "ss-instrumental-a4",
+        "action": "revise",
+        "text_en": "When something stopped me from doing my work, my supervisor helped to remove the obstacle.",
+        "rationale": "Need condition carried by the occasion in the item; covers concrete help that clears the way for the work.",
+        "note": "Revised for the ru reconciler remark: 'blocked' replaced by plainer 'stopped me from doing', meaning a full obstacle as intended. For the he remark ('it' has no carrier in Hebrew), 'the obstacle' is now named in the English too."
+      },
+      {
+        "id": "ss-instrumental-a5",
+        "action": "revise",
+        "text_en": "When I needed it, my supervisor worked together with me on a task.",
+        "rationale": "Need condition carried in the item; covers hands-on practical assistance with the work, joint work on a task.",
+        "note": "Revised for the review remark: 'for a while' (vague, no natural Hebrew or Russian rendering) removed, and 'together with me' makes the hands-on joint work explicit, which separates it from the neighbouring item in the pool."
+      }
+    ]
+  }
+}
