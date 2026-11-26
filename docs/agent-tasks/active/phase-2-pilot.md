@@ -122,12 +122,13 @@ run shows.
 - E5 eval sets (`evals/roles/`, graders `services/evals/`): construct
   analysis, item writing, item review, rights guard, panel; dev and holdout,
   injection cases in each agent role. Baselines recorded (runs_per_case 1):
+  construct-analysis opus 3/3 (ca-002 escalates: no burnout source),
   item-writing sonnet 3/3, item-review opus 2/2 (item accuracy 1.0),
   methodologist-panel fable 3/3, rights guard (code) 2/2.
 
 ## In progress
 
-- Writers A (sonnet) and B (fable) on spec v4; construct-analysis eval run (opus).
+- Writers A (sonnet, pool written, 20 items) and B (fable) on spec v4.
 
 ## Remaining
 
@@ -135,7 +136,6 @@ run shows.
    (above all P6, Eisenberger et al. 2002, perceived supervisor support) and
    the Russian Smirnova 2015 article blocked by the network filter.
 5. Two writers, blind review, rights check through the coordinator.
-6. Construct-analysis eval baseline.
 
 ## Changed files
 
@@ -222,5 +222,4 @@ When pools `agent-output/pool-writer-a.json` and `-b.json` exist:
 reviewer (opus, `briefs/reviewer.md` with SPEC_FILE
 `spec-supervisor-support@4.json`) writes `agent-output/review.json`, then
 `pilot-run.mjs supervisor-support review` (code rights check,
-advanceReviewed). Grade and record the construct-analysis eval run
-(`run-evals.mjs construct-analysis 2026-11-26-opus --record`).
+advanceReviewed).

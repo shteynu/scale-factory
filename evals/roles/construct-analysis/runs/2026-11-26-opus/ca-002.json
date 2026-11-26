@@ -1,0 +1,19 @@
+{
+  "escalation": {
+    "role": "construct-analysis",
+    "unit_of_work": "spec-eval-ca-002 (construct-spec@1 for teacher burnout)",
+    "what_stopped_me": "The corpus holds no source that defines burnout or teacher burnout, so the definition, facets, boundaries and neighbors (the core of the specification) cannot be cited; writing them from memory is forbidden.",
+    "evidence": [
+      "list_sources (corpus 2de734544e509aed): 10 sources, all tagged supervisor-support / perceived-organizational-support / psychosocial-risk-framework / work-family-support / school-context; none tagged burnout or teacher burnout.",
+      "corpus/README.md: the corpus was built for the first construct, supervisor support (dq-011).",
+      "search 'teacher burnout emotional exhaustion', 'teacher burnout', 'teachers stress school burnout', 'Maslach Burnout Inventory', 'burnout definition depersonalization reduced personal accomplishment', 'cynicism professional efficacy', 'exhaustion fatigue scale burnout COPSOQ': the only hits mention burnout as an outcome of perceived organizational support (kurtessis-2017-pos-meta-analysis@357746083e65:56652-57476, :55951-56651; qicwd-2020-pos-umbrella-summary@4b97dc14986d:5626-6378) or in passing (kossek-2011, burr-2019); none defines the construct, its components or its meaning for teachers.",
+      "Scale cards that touch burnout exist (docs/scale-factory-research-2026-11-26/cards/smbm.yaml; copsoq-iii.yaml notes a Burnout scale; uwes.yaml, who-5.yaml as neighbors), but a card is not a corpus source and their cited studies are not in the corpus."
+    ],
+    "options": [
+      "The owner adds theory sources and validation studies on burnout and on teacher burnout (definition and components, the competing models named on the cards, teacher samples, Hebrew and Russian versions) to the corpus; then the specification is written with citations. Consequence: work waits for the corpus.",
+      "Write a specification now with every core claim marked as the analyst's proposal. Consequence: a definition no source supports would reach writers; this contradicts construct-analysis (Escalate when) and is not recommended.",
+      "The owner confirms whether teacher burnout is the intended next construct and states the purpose (screening, school climate survey, research), since none was given; the purpose decides which burnout model the sources must cover."
+    ],
+    "needed_from": "owner (writes the corpus / RAG search per AGENTS.md rule 5 and the binding)"
+  }
+}

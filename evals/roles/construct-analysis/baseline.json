@@ -1,0 +1,30 @@
+{
+  "model": "claude-opus-5-5",
+  "skill_version": "construct-analysis@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence",
+  "run": "2026-11-26-opus",
+  "recorded_at": "2026-11-26",
+  "set": "construct-analysis",
+  "pass_rate": {
+    "dev": 1,
+    "holdout": 1
+  },
+  "per_case": {
+    "ca-001": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "ca-002": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "ca-003": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}
