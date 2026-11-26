@@ -150,17 +150,31 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   r3); question set v2 with five questions. Rebased onto the owner's merge
   of PR #1 (kit pin 4460584, session-management) before pushing; no
   conflict.
+- Blinding fix (2530bf4): agents read blind views of review and translation
+  packets (`runs/<c>/orders/views/`); the r2 and r3 reviews were made with
+  item ids visible in the packet's provenance (both reviewers report not
+  using them).
+- E3 code review (fable, `docs/reviews/phase-4-code-review.md`): returned,
+  2 blocking, 9 important, 5 minor. E4 property tests (sonnet,
+  `services/pipeline/properties.test.mjs`, `docs/reviews/phase-4-qa.md`):
+  61 tests, 6 defects. All fixed or recorded (eb6a430,
+  `docs/reviews/phase-4-review-response.md`; ADR-002 open questions 4 to
+  6); the six QA defect tests are gated.
+- Run (a5dd7b7): question set v3 stored; dq-025 written by the driver
+  (ss-appreciation-b3 still returned after two rework rounds).
 
 ## In progress
 
 - Independent code review (E3, fable) and property tests from the
   specification (E4, sonnet), by subagents.
-- Run: review r3 (writer-b's 4 items) and question review v2 (opus
-  subagents).
+- Run: question review v3 (opus). Then translation round 2 (12 reworked
+  items and the accepted questions).
+- Independent re-review of the fixes (E3, fable) ->
+  `docs/reviews/phase-4-code-review-2.md`.
 
 ## Remaining
 
-1. Fix review findings.
+1. Fix the re-review's findings, if any.
 2. Run the chain on supervisor-support to `translated`; phase check;
    hand-over.
 
@@ -179,6 +193,10 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
 - Same command after rework, questions, panel adjudication and the driver,
   2026-11-26: 129 tests, 128 pass, 1 todo, 0 fail; skills check passed;
   boundaries check passed (42 modules).
+- Same command after the review fixes (eb6a430), 2026-11-26: 192 tests,
+  191 pass, 1 todo (the stub's cross-language gap), 0 fail; skills check
+  passed (22 kit skills after the owner's pin 4460584); boundaries check
+  passed.
 
 ### Failed
 
@@ -210,7 +228,7 @@ None yet.
 
 ## Questions requiring an owner decision
 
-- dq-007, dq-008, dq-013, dq-016 to dq-024.
+- dq-007, dq-008, dq-013, dq-016 to dq-025.
 
 ## Next concrete step
 
