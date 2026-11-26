@@ -16,7 +16,8 @@ Always in force: `Code computes, the agent interprets`, `Criteria come
 first` and `Contract`. Conditional: `What is computed` — writing, checking
 or reading the analysis; `Invariance across languages` — comparing
 language versions; `Testing the analysis` — building or changing the
-analysis code; `Data about people` — anything touching the pilot records.
+analysis code; `The analysis code` — running the analysis service or
+reading its output; `Data about people` — anything touching the pilot records.
 
 ## Code computes, the agent interprets
 
@@ -60,20 +61,47 @@ known model, including deliberately bad items and a non-invariant item. The
 code must recover the known structure and flag the planted problems. Real
 participants' data never appear in tests.
 
+## The analysis code
+
+The code is `services/analysis/` (ADR-003, proposed, dq-035): `analyze.mjs`
+writes an `analysis-output@1` from a `dataset@1` and an
+`analysis-criteria@1`; `synthetic.mjs` generates data from a
+`synthetic-model@1` (`services/analysis/models/`); `run-synthetic.mjs` stores
+the synthetic run in `runs/synthetic-supervisor-support/store/`. The method
+(ML confirmatory factor analysis with a mean structure on 1-5 scores, multi-
+group invariance with stepwise freeing, EFA with parallel analysis, omega and
+alpha) is provisional: the estimator is the owner's (dq-036). The output's
+`escalation_signals` name the cases this skill escalates; the agent reads
+them and also judges partial invariance that frees many parameters, which
+the signals do not flag. The thresholds in
+`services/analysis/criteria/test-only.json` are test values, not the
+protocol's criteria; the code refuses pilot data with criteria the owner has
+not fixed, or without the owner's decision on dq-006.
+
+The recovery test is `services/analysis/analysis.test.mjs`, with its
+tolerances stated at its top. The evaluation set is
+`evals/roles/psychometric-analysis/`.
+
 ## Data about people
 
 Pilot records stay with the analysis code. The agent receives only
 aggregated output, with groups below the binding's minimum size suppressed
 ([personal-data-handling](../shared/personal-data-handling/SKILL.md)).
+Suppression is code (`services/analysis/suppress.mjs`): primary and
+complementary, a hidden cell never shows its size. For pilot data the
+minimum size is read only from the owner's decision on dq-006; while that
+waits, the pilot analysis waits. Synthetic runs use a declared test value.
 Free-text answers are not sent to a model.
 
 ## Contract
 
 - **Input:** the analysis output for a pilot, the pre-registered criteria,
   the item records.
-- **Output:** an `analysis-report`: results per criterion, items failing
-  each, proposed reductions and their consequences per facet, and the
-  decision-queue entry for the owner.
+- **Output:** an `analysis-report@1` (`schemas/`): results per criterion,
+  items failing each, invariance per grouping, proposed reductions and their
+  consequences per facet, and the decision-queue entry for the owner. Every
+  number in it is copied from the analysis output. A report on synthetic
+  data says so and never calls it pilot data; persona output is not data.
 - **Does not:** change criteria; mark items `verified` or `rejected` (the
   owner confirms); compute statistics by itself.
 - **Escalate when:** the factor structure contradicts the specification;

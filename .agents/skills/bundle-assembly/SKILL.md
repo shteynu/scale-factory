@@ -28,7 +28,14 @@ of the specification.
 
 - Catalog versions of the project's scales, at a status the bundle's purpose
   allows: a pilot bundle may use `in_pilot` items; a client bundle uses
-  `verified` items only.
+  `verified` items only. An interview bundle (cognitive interviews before
+  the pilot; added by ADR-003, provisional under dl-005) uses `translated`
+  items.
+- A unit one status below the one its purpose allows, with a person's
+  decision pending on it in the queue, is placed marked `waiting` with that
+  decision; any other unit below the allowed status makes the assembler
+  refuse. A bundle with a waiting unit or a waiting consent block is not
+  fieldable, and every output says so.
 - Published scales only where the card's licence covers the bundle's use and
   the rights guard has passed it.
 - A client block, under the rules below.
@@ -52,7 +59,17 @@ never change the wording or order of the project's scales.
 
 ## The bundle specification
 
-A versioned file naming: purpose (pilot or client), languages, the catalog
+A versioned file (`bundle-spec@1`, `schemas/`; specifications in
+`catalog/bundle-specs/`) naming: purpose (interview, pilot or client),
+languages, the consent block (its text, or the decisions it waits on), the catalog
 versions of every scale and form, modules on or off, the client block if
 any, the seed, and the target completion time. The assembler refuses a
 specification that references a version the purpose does not allow.
+
+The assembler is `services/bundle/assemble.mjs`; `node
+services/bundle/build.mjs <spec>` writes the bundle into `catalog/store/`
+and a rendered questionnaire per language into `catalog/bundles/`. Supervisor
+forms `*/m` and `*/f` (dq-007, provisional) become branches on the gender
+question; the answers it leaves open wait on dq-024. The tests are
+`services/bundle/bundle.test.mjs`; the evaluation set is
+`evals/roles/bundle-assembly/`.

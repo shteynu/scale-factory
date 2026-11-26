@@ -87,7 +87,13 @@ calibration, no panel decision leaves provisional status.
 | File schemas, one file per schema version (draft, ADR-001 proposed) | `schemas/` |
 | Coordinator, pipelines and the driver, services/pipeline/run.mjs (draft, ADR-001 and ADR-002 proposed) | `services/pipeline/` |
 | Brief templates the driver renders into orders | `services/pipeline/briefs/` |
-| Catalog | `catalog/` (planned) |
+| Catalog store (entries, forms, cards, bundle specifications and bundles; ADR-003 proposed) | `catalog/` |
+| Bundle specifications | `catalog/bundle-specs/` |
+| Rendered bundles, one file per language | `catalog/bundles/` |
+| Analysis code: CFA, invariance, EFA, reliability, suppression, synthetic generator (ADR-003 proposed) | `services/analysis/` |
+| Catalog build and lineage | `services/catalog/` |
+| Bundle assembler | `services/bundle/` |
+| Synthetic analysis run (not pilot data) | `runs/synthetic-supervisor-support/` |
 | Retrieval interface (E9): the only way code reaches the corpus; contract tests; quality set runner | `services/retrieval/` |
 | Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
 | Corpus of source texts for the stub (supervisor support; rights provisional, dq-015) | `corpus/` |

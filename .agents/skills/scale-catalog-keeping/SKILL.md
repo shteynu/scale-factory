@@ -15,7 +15,8 @@ Draft. Provisional until the human methodologist's audit.
 Always in force: `What the catalog holds` and `Contract`. Conditional:
 `Publishing a version` — an item or scale moves to a status others will
 rely on; `Scale cards` — adding or updating a card of a published scale;
-`Documentation` — closing the TRAPD record of an item.
+`Documentation` — closing the TRAPD record of an item; `The catalog code` —
+building the catalog or reading its entries.
 
 ## What the catalog holds
 
@@ -53,10 +54,28 @@ For each item, the catalog record links the full TRAPD trail: both
 translations, the reconciliation, the decision record, persona and interview
 findings, and the final texts. Missing pieces are listed, not glossed over.
 
+## The catalog code
+
+`services/catalog/catalog.mjs` mirrors every item and question of a run
+store into a `catalog-item@1` entry with the unit's real status and
+provisional flag, builds the forms (`catalog-form@1`) and indexes the cards
+(`catalog-card@1`); `catalog/README.md` describes the store. Entries are
+`draft` until the owner publishes them by a decision in the log; code and
+agents cannot. A published entry whose source changed is reported as held,
+never rewritten. Lineage (`lineage()`) reads both ways: what an entry is
+made from and what is made from a file. An item's licence reads "project's
+own; terms not set (dq-037)" until the owner decides dq-037. The tests are
+`services/catalog/catalog.test.mjs`; the evaluation set is
+`evals/roles/scale-catalog-keeping/`.
+
 ## Contract
 
 - **Input:** item records at each status change, decision records, cards.
-- **Output:** catalog entries and change log entries; card updates.
+- **Output:** catalog entries and change log entries are written by code
+  (`node services/catalog/build.mjs`, into `catalog/store/`; ADR-003,
+  proposed); the agent writes a `catalog-update@1` (`schemas/`): card
+  changes, each with the URL opened and a verbatim quote, change log
+  records, and escalations.
 - **Does not:** change an item's content or status itself; decide licences.
 - **Escalate when:** a published version would need to change in place; a
   card's licence terms change.
