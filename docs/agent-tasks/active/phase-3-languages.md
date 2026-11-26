@@ -62,18 +62,31 @@ coordinator's guard on `reviewed -> translated`; schemas for the new files.
 
 ## Completed
 
-Nothing yet.
+- dq-007 provisional choice: versions on two axes (respondent where a form
+  agrees with the reader, avoided where possible; supervisor gender asked
+  once). Every gendered unit names dq-007 (code check).
+- Schemas `translation-packet@1`, `translation@1`, `reconciliation@1`,
+  `translation-decision@1` (provisional const), `persona-report@1`
+  (simulated const); item@1 gains optional `translations`.
+- `services/pipeline/translation.mjs`: forms sets, depends_on checks
+  (gendered -> dq-007; Russian вы -> dq-008), exact unit coverage against
+  the packet, the translation packet (blind ids, plus instruction, five
+  anchors and not-needed option), `applyTranslations`. Guard on
+  `reviewed -> translated`: a panel decision holding the item in he and ru.
+  Steps translate-<lang>-<a|b>, reconcile-<lang>, adjudicate-<lang>,
+  probe-<lang>-<persona>; steps may require content values (`content`).
+  `check-file.mjs` lets an agent run the coordinator's checks.
+- `pilot-run.mjs`: translationPacket, translate, reconcile, adjudicate,
+  probe, translationKey. Packet `tpacket-supervisor-support@1`: 26 units
+  (19 items, instruction, 5 anchors, not-needed).
+- The dry run's stub move to `translated` now goes through stub decisions.
 
 ## In progress
 
-- Task file, dq-007 provisional choice.
+- Four translators (he/ru x a fable, b sonnet).
 
 ## Remaining
 
-1. Schemas and coordinator steps: translation packet, translation,
-   reconciliation, translation decision, persona report; guard on
-   `reviewed -> translated`.
-2. Two translators per language (different models), blind to each other.
 3. Reconciliation per language; panel choice (provisional); transition.
 4. Persona report per language.
 5. Queue entry for the bilingual experts; phase check; close-out.
@@ -86,7 +99,9 @@ Nothing yet.
 
 ### Passed
 
-None yet.
+- `node --test scripts/*.test.mjs services/*/*.test.mjs && node scripts/check-skills.mjs`
+  after the translation schemas and steps, 2026-11-26: 94 of 94 tests;
+  skills check passed.
 
 ### Failed
 
@@ -119,4 +134,5 @@ None yet.
 
 ## Next concrete step
 
-Schemas and coordinator steps for translation (Remaining 1).
+When the four translation files exist: `pilot-run.mjs supervisor-support
+translate`, then the reconcilers (opus, one per language).

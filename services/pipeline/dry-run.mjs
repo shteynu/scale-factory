@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createCoordinator } from './coordinator.mjs';
 import { advanceReviewed, buildReviewPacket, createItems, itemPipeline } from './item-pipeline.mjs';
 import { stubRoles } from './stub-roles.mjs';
+import { applyTranslations, buildTranslationPacket } from './translation.mjs';
 
 /**
  * Dry run of the skills plan, phase 1: stub roles pass files by schema
@@ -68,13 +69,30 @@ export async function runDryRun({ dir, clock = fixedClock(), decisions = new Map
   const [rights] = must('check-rights', await c.runStep('check-rights', [packet]));
   const { moved, held } = advanceReviewed(c, items, [review, rights]);
 
-  // The panel's step is not built yet; the stub moves one item so that a
-  // person's transition can be attempted from the right status.
+  // Translation is not run in the dry run: stub decisions (one form per
+  // language, no translators or reconciler) move one item to `translated`
+  // so that a person's transition can be attempted from the right status.
   const [first] = moved;
-  const panel = c.transition(first, 'translated', { kind: 'role', name: 'methodologist-panel' }, {
-    remarks: 'Dry-run stub: no translation exists; this only places the item before a person gate.',
-  });
-  if (!panel.ok) throw new Error(`panel stub: ${panel.refusal.detail}`);
+  const tpacket = buildTranslationPacket(c, [first], { id: 'tpacket-dry-run', at: clock(), source: [] });
+  const stubDecisions = ["he", "ru"].map((language) => c.intake({
+    id: `decision-dry-run-${language}`,
+    version: 1,
+    schema: 'translation-decision@1',
+    produced_by: { role: 'methodologist-panel', skill: 'methodologist-panel@draft' },
+    inputs: [tpacket],
+    produced_at: clock(),
+    status: 'done',
+    provisional: true,
+    content: {
+      reconciliation: tpacket,
+      packet: tpacket,
+      language,
+      units: c.file(tpacket).content.units.map((u) => ({ unit: u.id, choice: 'other', final: { '*/*': `dry-run stub (${language})` }, reason: 'Dry-run stub: no translation exists.', depends_on: [] })),
+      open_for_expert: [],
+    },
+  }));
+  const panel = applyTranslations(c, [first], stubDecisions);
+  if (panel.moved.length !== 1) throw new Error(`panel stub: ${panel.held.map((h) => h.reason).join('; ')}`);
 
   for (const actor of [
     { kind: 'role', name: 'methodologist-panel' },

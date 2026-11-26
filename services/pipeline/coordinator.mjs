@@ -28,7 +28,8 @@ import { loadSchemas, validateFile } from './schemas.mjs';
  *                     provisional?: true, guard?: (unit, ctx) => string|null }],
  *     steps: { <name>: { role, skill, accepts: [{ schema, status }],
  *                        produces: [{ schema, status }], timeoutMs?,
- *                        writer? (the output's content.writer must equal it) } },
+ *                        writer? (the output's content.writer must equal it),
+ *                        content? ({ key: value } the output's content must carry) } },
  *   }
  */
 
@@ -107,6 +108,9 @@ export function createCoordinator({
       if (out.produced_by.role !== step.role) errors.push(`${label}: produced_by.role is ${out.produced_by.role}, expected ${step.role}`);
       if (out.produced_by.skill !== step.skill) errors.push(`${label}: produced_by.skill is ${out.produced_by.skill}, expected ${step.skill}`);
       if (step.writer && out.content?.writer !== step.writer) errors.push(`${label}: written by ${out.content?.writer}, step ${stepName} is ${step.writer}'s`);
+      for (const [key, value] of Object.entries(step.content ?? {})) {
+        if (out.content?.[key] !== value) errors.push(`${label}: content.${key} is ${out.content?.[key]}, step ${stepName} expects ${value}`);
+      }
       if (out.inputs.map(refKey).sort().join(',') !== inputKeys) errors.push(`${label}: inputs do not list exactly the files it was given`);
       if (inheritsProvisional && !out.provisional) errors.push(`${label}: an input is provisional, so the output must be provisional too`);
       if (out.transitions?.length) errors.push(`${label}: a role does not write transitions; the coordinator does`);

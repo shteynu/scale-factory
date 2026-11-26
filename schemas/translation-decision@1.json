@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation-decision@1",
+  "title": "Adjudication of one language's reconciliation",
+  "description": "The A step of TRAPD, by the methodologist panel provisionally (binding, Decisions and owners); the bilingual expert confirms or changes it. One final version per unit.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation-decision@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "provisional": {
+          "const": true
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "reconciliation",
+            "packet",
+            "language",
+            "units",
+            "open_for_expert"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "reconciliation": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "language": {
+              "$ref": "translation@1#/$defs/language"
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "choice",
+                  "final",
+                  "reason",
+                  "depends_on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "choice": {
+                    "enum": [
+                      "proposed",
+                      "alternative",
+                      "a",
+                      "b",
+                      "other"
+                    ]
+                  },
+                  "final": {
+                    "$ref": "translation@1#/$defs/forms"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "depends_on": {
+                    "$ref": "translation@1#/$defs/depends_on"
+                  }
+                }
+              }
+            },
+            "open_for_expert": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

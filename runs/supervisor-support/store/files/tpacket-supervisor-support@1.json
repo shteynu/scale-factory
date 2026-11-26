@@ -1,0 +1,273 @@
+{
+  "id": "tpacket-supervisor-support",
+  "version": 1,
+  "schema": "translation-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a5",
+      "version": 2
+    },
+    {
+      "id": "ss-appreciation-b1",
+      "version": 2
+    },
+    {
+      "id": "ss-appreciation-b3",
+      "version": 2
+    },
+    {
+      "id": "ss-appreciation-b4",
+      "version": 2
+    },
+    {
+      "id": "ss-emotional-a2",
+      "version": 2
+    },
+    {
+      "id": "ss-emotional-a4",
+      "version": 2
+    },
+    {
+      "id": "ss-emotional-a5",
+      "version": 2
+    },
+    {
+      "id": "ss-emotional-b5",
+      "version": 2
+    },
+    {
+      "id": "ss-informational-a2",
+      "version": 2
+    },
+    {
+      "id": "ss-informational-a3",
+      "version": 2
+    },
+    {
+      "id": "ss-informational-a4",
+      "version": 2
+    },
+    {
+      "id": "ss-informational-b1",
+      "version": 2
+    },
+    {
+      "id": "ss-informational-b2",
+      "version": 2
+    },
+    {
+      "id": "ss-informational-b4",
+      "version": 2
+    },
+    {
+      "id": "ss-informational-b5",
+      "version": 2
+    },
+    {
+      "id": "ss-instrumental-a4",
+      "version": 2
+    },
+    {
+      "id": "ss-instrumental-b2",
+      "version": 2
+    },
+    {
+      "id": "ss-instrumental-b3",
+      "version": 2
+    },
+    {
+      "id": "ss-instrumental-b5",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T10:36:56Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "units": [
+      {
+        "id": "instruction",
+        "kind": "instruction",
+        "text_en": "The questions below are about your immediate supervisor: the one person who assigns and oversees most of your daily work. Thinking about the past three months, how often did your supervisor do each of the following? If you have worked with this supervisor for less than three months, think about the time since you started.",
+        "note": "Drafted by the coordinator from the specification (population, time_frame, response_type); not seen by a writer or reviewer. The questionnaire also asks the supervisor's role and, for the Hebrew gender strategy (dq-007), the supervisor's gender, before this instruction."
+      },
+      {
+        "id": "anchor-1",
+        "kind": "anchor",
+        "text_en": "Never",
+        "note": "One of five frequency anchors, translated as a set: evenly spaced, \"always\" and \"never\" no stronger than in English."
+      },
+      {
+        "id": "anchor-2",
+        "kind": "anchor",
+        "text_en": "Rarely",
+        "note": "One of five frequency anchors, translated as a set: evenly spaced, \"always\" and \"never\" no stronger than in English."
+      },
+      {
+        "id": "anchor-3",
+        "kind": "anchor",
+        "text_en": "Sometimes",
+        "note": "One of five frequency anchors, translated as a set: evenly spaced, \"always\" and \"never\" no stronger than in English."
+      },
+      {
+        "id": "anchor-4",
+        "kind": "anchor",
+        "text_en": "Often",
+        "note": "One of five frequency anchors, translated as a set: evenly spaced, \"always\" and \"never\" no stronger than in English."
+      },
+      {
+        "id": "anchor-5",
+        "kind": "anchor",
+        "text_en": "Always",
+        "note": "One of five frequency anchors, translated as a set: evenly spaced, \"always\" and \"never\" no stronger than in English."
+      },
+      {
+        "id": "not-needed",
+        "kind": "not-needed",
+        "text_en": "I did not need this / there was no occasion",
+        "note": "Offered on emotional, instrumental and informational items only; it must not read as \"never\"."
+      },
+      {
+        "id": "i-09181ff59ae1",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor thanked me for work I did.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-1da599e66fb9",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When I needed more time for a task, my supervisor gave me more time.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-30286e5a0c06",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When I wanted to improve my work, my supervisor gave me advice I could use.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-37a00a8d9dc7",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When I needed to know whether I was doing a task correctly, my supervisor told me.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-44043860b286",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When I needed it, my supervisor told me how I could do a task better.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-44b730cfebe8",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "When I needed it, my supervisor took my work problems seriously.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-4b6352f13a65",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When something blocked my work, my supervisor helped remove it.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-4df541bee3c7",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When I had more work than I could manage, my supervisor reduced my workload.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-566254ab85b2",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor mentioned my contribution in front of other people.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-7c62ca8f6724",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When I lacked something I needed for my work, my supervisor got it for me.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-80298ecd0c83",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "My supervisor told me about changes that affected my work early enough for me to prepare.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-9d8cfdc76037",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "When I wanted to talk about a difficulty at work, my supervisor found time for me.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-a9faeff3070e",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor said that something I did was useful.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-ac0b2c03251e",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged extra effort I had made.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-b489fb2d35fc",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When I needed information for my work, my supervisor gave it to me.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-c6f310892589",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When I had a question about my work, my supervisor gave me a clear answer.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-c800da0ac29d",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "My supervisor showed concern for how I was doing at work.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-cd47133dc1e2",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "When I had a hard time at work, my supervisor showed concern for me.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-d6821d8cf612",
+        "kind": "item",
+        "facet": "informational",
+        "text_en": "When I was unsure how to do a task, my supervisor explained it to me.",
+        "offers_not_needed": true
+      }
+    ]
+  }
+}

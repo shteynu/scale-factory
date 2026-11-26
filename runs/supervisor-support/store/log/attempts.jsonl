@@ -24,3 +24,4 @@
 {"step":"check-rights","key":"126b066dff4a5ad191ab9e414b7fda54","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support@1"],"at":"2026-11-26T10:27:15Z"}
 {"step":"review-items","key":"5dd4aae3f056dac8c62069a10b4eb1fc","ok":true,"reused":true,"at":"2026-11-26T10:27:26Z"}
 {"step":"check-rights","key":"126b066dff4a5ad191ab9e414b7fda54","ok":true,"reused":true,"at":"2026-11-26T10:27:26Z"}
+{"step":"intake","ok":true,"outputs":["tpacket-supervisor-support@1"],"at":"2026-11-26T10:36:56Z"}

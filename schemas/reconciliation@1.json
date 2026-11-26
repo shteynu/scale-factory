@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reconciliation@1",
+  "title": "Reconciliation of two translations in one language",
+  "description": "Output of translation-reconciliation (role 6): every difference classified, a proposed version per unit and its alternative, open points for a native speaker; it does not choose. Version a is translator-a's, b is translator-b's.",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "properties": {
+        "schema": { "const": "reconciliation@1" },
+        "status": { "const": "done" },
+        "content": {
+          "type": "object",
+          "required": ["language", "translations", "units", "source_feedback", "escalations"],
+          "additionalProperties": false,
+          "properties": {
+            "language": { "$ref": "translation@1#/$defs/language" },
+            "translations": {
+              "type": "object",
+              "required": ["a", "b"],
+              "additionalProperties": false,
+              "properties": { "a": { "$ref": "envelope@1#/$defs/ref" }, "b": { "$ref": "envelope@1#/$defs/ref" } }
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["unit", "differences", "proposed", "open_points", "depends_on"],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": { "$ref": "envelope@1#/$defs/id" },
+                  "differences": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["kind", "description"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": { "enum": ["wording", "meaning", "register", "format"] },
+                        "description": { "type": "string", "minLength": 1 },
+                        "keeps_source": { "enum": ["a", "b", "both", "neither"] }
+                      }
+                    }
+                  },
+                  "proposed": { "$ref": "translation@1#/$defs/forms" },
+                  "proposed_from": { "enum": ["a", "b", "combined", "new"] },
+                  "reason": { "type": "string", "minLength": 1 },
+                  "alternative": { "$ref": "translation@1#/$defs/forms" },
+                  "open_points": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                  "depends_on": { "$ref": "translation@1#/$defs/depends_on" }
+                }
+              }
+            },
+            "source_feedback": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["unit", "note"],
+                "additionalProperties": false,
+                "properties": { "unit": { "$ref": "envelope@1#/$defs/id" }, "note": { "type": "string", "minLength": 1 } }
+              }
+            },
+            "escalations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    }
+  ]
+}

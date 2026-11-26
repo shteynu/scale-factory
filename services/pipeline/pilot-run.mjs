@@ -5,7 +5,8 @@ import { createRetrieval } from '../retrieval-stub/retrieval.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
 import { fileRole } from './file-roles.mjs';
-import { advanceReviewed, buildReviewPacket, createItems, itemPipeline, packetKey } from './item-pipeline.mjs';
+import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, packetKey, PERSONAS } from './item-pipeline.mjs';
+import { applyTranslations, buildTranslationPacket, coverageProblems, LANGUAGES, SUPERVISOR_SUPPORT_SOURCE, TRANSLATORS, translationChecks } from './translation.mjs';
 import { MAX_SPEC_ROUNDS, PANELISTS, recordPanelDecision, specPipeline } from './spec-pipeline.mjs';
 import { rightsGuardRole } from './rights-guard.mjs';
 
@@ -29,10 +30,11 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
   const runDir = path.join(root, 'runs', construct);
   const out = (name) => path.join(runDir, 'agent-output', `${name}.json`);
   const retrieval = createRetrieval({ dir: path.join(root, 'corpus') });
-  const contentChecks = { 'construct-spec@1': citationCheck(retrieval) };
+  const contentChecks = { 'construct-spec@1': citationCheck(retrieval), ...translationChecks };
   const dir = path.join(runDir, 'store');
   const specId = `spec-${construct}`;
   const packetId = `packet-${construct}`;
+  const tpacketId = `tpacket-${construct}`;
 
   const specCoordinator = createCoordinator({
     dir, definition: specPipeline, clock, contentChecks, maxAttempts: 1,
@@ -58,6 +60,21 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
     return result.outputs;
   };
   const latestSpec = () => specCoordinator.unit(specId);
+  // A step whose role is the same for several steps (writers, translators,
+  // personas) runs on its own coordinator with that step's output file.
+  const roleOfStep = (step) => itemPipeline.steps[step].role;
+  const runAs = (step, file, inputs) => createCoordinator({ dir, definition: itemPipeline, clock, contentChecks, maxAttempts: 1, roles: { [roleOfStep(step)]: fileRole(file) } }).runStep(step, inputs);
+  const latestOutputOf = (step) => {
+    const attempts = specCoordinator.store.read('attempts').filter((a) => a.step === step && a.ok && a.outputs);
+    if (attempts.length === 0) throw new Error(`no output of ${step} yet`);
+    const [key] = attempts.at(-1).outputs;
+    const [, id, version] = key.match(/^(.+)@(\d+)$/);
+    return { id, version: Number(version) };
+  };
+  const checkCoverage = (ref, packet) => {
+    const problems = coverageProblems(itemCoordinator.file(ref), itemCoordinator.file(packet));
+    if (problems.length) throw new Error(problems.join('; '));
+  };
 
   return {
     store: specCoordinator.store,
@@ -135,6 +152,83 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
       return { review, rights, packet, key, moved, held };
     },
 
+    // Translation (phase 3). Each agent role writes agent-output/<name>.json.
+
+    translationPacket() {
+      const existing = specCoordinator.store.get(tpacketId, 1);
+      if (existing) return { id: tpacketId, version: 1 };
+      const store = specCoordinator.store;
+      const reviewed = store.ids().map((id) => store.latest(id)).filter((f) => f.schema === 'item@1' && f.status === 'reviewed' && f.content.construct === specCoordinator.file({ id: specId, version: latestSpec().version }).content.construct).map((f) => f.id);
+      return buildTranslationPacket(itemCoordinator, reviewed, { id: tpacketId, at: clock(), source: SUPERVISOR_SUPPORT_SOURCE });
+    },
+
+    async translate() {
+      const packet = { id: tpacketId, version: 1 };
+      const done = [];
+      for (const language of LANGUAGES) {
+        for (const t of TRANSLATORS) {
+          const name = `translation-${language}-${t}`;
+          if (!fs.existsSync(out(name))) continue;
+          const [ref] = must(`translate-${language}-${t}`, await runAs(`translate-${language}-${t}`, out(name), [packet]));
+          checkCoverage(ref, packet);
+          done.push(ref);
+        }
+      }
+      return done;
+    },
+
+    async reconcile() {
+      const packet = { id: tpacketId, version: 1 };
+      const done = [];
+      for (const language of LANGUAGES) {
+        const name = `reconciliation-${language}`;
+        if (!fs.existsSync(out(name))) continue;
+        const translations = TRANSLATORS.map((t) => latestOutputOf(`translate-${language}-${t}`));
+        const [ref] = must(`reconcile-${language}`, await runAs(`reconcile-${language}`, out(name), [...translations, packet]));
+        checkCoverage(ref, packet);
+        done.push(ref);
+      }
+      return done;
+    },
+
+    async adjudicate() {
+      const packet = { id: tpacketId, version: 1 };
+      const decisions = [];
+      for (const language of LANGUAGES) {
+        const name = `decision-${language}`;
+        if (!fs.existsSync(out(name))) continue;
+        const [ref] = must(`adjudicate-${language}`, await runAs(`adjudicate-${language}`, out(name), [latestOutputOf(`reconcile-${language}`), packet]));
+        checkCoverage(ref, packet);
+        decisions.push(ref);
+      }
+      if (decisions.length < LANGUAGES.length) return { decisions, moved: [], held: [], note: 'both languages need a decision before items move' };
+      const items = itemCoordinator.file(packet).inputs.map((r) => r.id);
+      const pending = items.filter((id) => itemCoordinator.unit(id).status === 'reviewed');
+      return { decisions, ...applyTranslations(itemCoordinator, pending, decisions) };
+    },
+
+    async probe() {
+      const packet = { id: tpacketId, version: 1 };
+      const done = [];
+      for (const [language, personas] of Object.entries(PERSONAS)) {
+        for (const persona of personas) {
+          const name = `personas-${language}-${persona}`;
+          if (!fs.existsSync(out(name))) continue;
+          const [ref] = must(`probe-${language}-${persona}`, await runAs(`probe-${language}-${persona}`, out(name), [latestOutputOf(`adjudicate-${language}`), packet]));
+          const report = itemCoordinator.file(ref);
+          if (report.content.persona.id !== persona) throw new Error(`${ref.id}: persona ${report.content.persona.id}, step is ${persona}'s`);
+          done.push(ref);
+        }
+      }
+      return done;
+    },
+
+    /** Alias -> item id for the translation packet, for reports to people. */
+    translationKey() {
+      const packet = itemCoordinator.file({ id: tpacketId, version: 1 });
+      return Object.fromEntries(packet.inputs.map((r) => [blindId(packet.id, r.id), r.id]));
+    },
+
     status() {
       const store = specCoordinator.store;
       const items = store.ids().map((id) => store.latest(id)).filter((f) => f.schema === 'item@1');
@@ -156,7 +250,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [construct, command, ...args] = process.argv.slice(2);
   const p = pilot(construct);
   if (!p[command]) {
-    console.error('usage: pilot-run.mjs <construct> spec|panel|revise|write|review|status');
+    console.error('usage: pilot-run.mjs <construct> spec|panel|revise|write|review|translationPacket|translate|reconcile|adjudicate|probe|translationKey|status');
     process.exit(2);
   }
   const options = command === 'panel' && args[0] ? { queueEntry: args[0] } : undefined;

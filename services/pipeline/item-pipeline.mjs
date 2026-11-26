@@ -13,6 +13,9 @@ const ROLE = (name) => ({ kind: 'role', name });
 const CODE = { kind: 'code', name: 'coordinator' };
 const OWNER = { kind: 'person', name: 'owner' };
 
+/** The respondent-personas set by the language each persona reads (respondent-personas, The personas). */
+export const PERSONAS = { he: ['teacher', 'sales-manager', 'newcomer'], ru: ['immigrant', 'newcomer'] };
+
 const BEFORE_VERIFIED = ['draft', 'reviewed', 'translated', 'interviewed', 'in_pilot'];
 
 /**
@@ -44,15 +47,25 @@ function reviewedGuard(unit, { evidence }) {
   return null;
 }
 
+/** `reviewed -> translated`: a panel decision in each target language that holds a version of this item. */
+function translatedGuard(unit, { evidence }) {
+  for (const language of ['he', 'ru']) {
+    const decisions = evidence.filter((f) => f.schema === 'translation-decision@1' && f.content.language === language);
+    if (decisions.length === 0) return `${unit.id}: no panel decision on the ${language} translation in the evidence`;
+    if (!decisions.some((d) => d.content.units.some((u) => u.unit === blindId(d.content.packet.id, unit.id)))) {
+      return `${unit.id}: the ${language} decision holds no version of this item`;
+    }
+  }
+  return null;
+}
+
 export const itemPipeline = {
   name: 'item-pipeline.1',
   unitSchema: 'item@1',
   transitions: [
     { from: null, to: 'draft', by: ROLE('item-writing') },
     { from: 'draft', to: 'reviewed', by: CODE, guard: reviewedGuard },
-    // Phase 3 adds a guard here: a reconciled translation file must be in
-    // the evidence. Until then only the dry-run stub uses this transition.
-    { from: 'reviewed', to: 'translated', by: ROLE('methodologist-panel'), provisional: true },
+    { from: 'reviewed', to: 'translated', by: ROLE('methodologist-panel'), provisional: true, guard: translatedGuard },
     { from: 'translated', to: 'interviewed', by: OWNER },
     { from: 'interviewed', to: 'in_pilot', by: OWNER },
     { from: 'in_pilot', to: 'verified', by: OWNER },
@@ -81,6 +94,39 @@ export const itemPipeline = {
       accepts: [{ schema: 'review-packet@1', status: 'ready' }],
       produces: [{ schema: 'review@1', status: 'done' }],
     },
+    // TRAPD (multilingual-equivalence): two translators per language, blind
+    // to each other; a reconciler per language; the panel adjudicates,
+    // provisionally; personas probe the chosen version (a filter).
+    ...Object.fromEntries(['he', 'ru'].flatMap((language) => ['a', 'b'].map((t) => [`translate-${language}-${t}`, {
+      role: 'item-translation',
+      skill: 'item-translation@draft',
+      content: { language, translator: `translator-${t}` },
+      accepts: [{ schema: 'translation-packet@1', status: 'ready' }],
+      produces: [{ schema: 'translation@1', status: 'done' }],
+    }]))),
+    ...Object.fromEntries(['he', 'ru'].map((language) => [`reconcile-${language}`, {
+      role: 'translation-reconciliation',
+      skill: 'translation-reconciliation@draft',
+      content: { language },
+      accepts: [{ schema: 'translation@1', status: 'done' }, { schema: 'translation-packet@1', status: 'ready' }],
+      produces: [{ schema: 'reconciliation@1', status: 'done' }],
+    }])),
+    ...Object.fromEntries(['he', 'ru'].map((language) => [`adjudicate-${language}`, {
+      role: 'methodologist-panel',
+      skill: 'methodologist-panel@draft',
+      content: { language },
+      accepts: [{ schema: 'reconciliation@1', status: 'done' }, { schema: 'translation-packet@1', status: 'ready' }],
+      produces: [{ schema: 'translation-decision@1', status: 'done' }],
+    }])),
+    // One step per persona and language, so each persona runs on its own
+    // (persona-simulation, Running a probe 4); the set is respondent-personas'.
+    ...Object.fromEntries(Object.entries(PERSONAS).flatMap(([language, personas]) => personas.map((persona) => [`probe-${language}-${persona}`, {
+      role: 'respondent-personas',
+      skill: 'respondent-personas@draft',
+      content: { language },
+      accepts: [{ schema: 'translation-decision@1', status: 'done' }, { schema: 'translation-packet@1', status: 'ready' }],
+      produces: [{ schema: 'persona-report@1', status: 'done' }],
+    }]))),
     'check-rights': {
       role: 'scale-ip-guard',
       skill: 'scale-ip-guard@draft',
