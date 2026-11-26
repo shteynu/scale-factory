@@ -337,12 +337,12 @@
     - {id: respondent-picks, summary: 'Ask which form the respondent prefers to read', consequence: 'One more question; no third form'}
   evidence: [runs/supervisor-support/agent-output/questions-supervisor-support-v1.json, runs/supervisor-support/store/files/ss-q-gender@1.json]
   recommendation: {option: respondent-picks, by: phase-4 worker session, rationale: 'It needs no third form and no rejected wording; not checked against Hebrew or Russian survey practice. The question writer also took ss-q-gender to apply to Russian (its supervisor past verbs are gendered); dq-007 names only Hebrew.'}
-  provisional_choice: null
+  provisional_choice: respondent-picks
+  provisional_basis: 'The coordinating session''s provisional choice (dl-038 withdrew its delegated answer dl-023): ask the respondent which form to read; it covers the Russian forms too, since the Russian past verbs agree with the supervisor. The owner and the bilingual experts confirm it; not applied by the driver while waiting.'
   affects: [item-translation, bundle-assembly, ss-q-gender]
   owner: owner, with the bilingual experts
   opened_at: 2026-11-26
-  status: decided
-  decided_in: dl-023
+  status: waiting
 
 - id: dq-025
   kind: choose
@@ -358,7 +358,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-024
+  decided_in: dl-039
   driver_key: "ss-appreciation-b3|rework-cap"
 
 - id: dq-026
@@ -374,7 +374,7 @@
   owner: owner; human methodologist at audit
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-025
+  decided_in: dl-040
 
 - id: dq-027
   kind: choose
@@ -405,7 +405,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-027
+  decided_in: dl-041
   driver_key: "ss-appreciation-b5|rework-cap"
 
 - id: dq-029
@@ -452,7 +452,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-028
+  decided_in: dl-042
   driver_key: "ss-appreciation-a4|rework-cap"
 
 - id: dq-032
@@ -469,7 +469,7 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: decided
-  decided_in: dl-029
+  decided_in: dl-043
   driver_key: "ss-appreciation-a5|rework-cap"
 
 - id: dq-033

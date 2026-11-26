@@ -419,3 +419,90 @@
   scope_not_covered: Each later merge into main stays the coordinating session's on the owner's word; worker sessions do not push to main.
   overrides_provisional: false
   reopens: []
+
+- id: dl-038
+  queue_entry: dq-024
+  question: Which supervisor form do respondents see when they answer "Another gender" or "I prefer not to say"?
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
+  decided_at: 2026-11-26
+  option: withdrawn
+  withdraws: dl-023
+  basis: 'The coordinating session withdrew its delegated answer: dq-024 is co-owned by the bilingual experts ("owner, with the bilingual experts"), which the delegation (dl-009) does not cover; the code review of the dq-027 build (docs/reviews/phase-5-dq-027-review.md, blocking 1) found it. dq-024 returns to waiting with respondent-picks as the coordinating session''s provisional choice, for Russian as well; the owner and the bilingual experts confirm it.'
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-039
+  queue_entry: dq-025
+  question: ss-appreciation-b3 is still returned after 2 rework rounds - drop, rework or accept?
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
+  decided_at: 2026-11-26
+  option: rework
+  supersedes: dl-024
+  basis: 'One more round. Guidance for the rework packet: use a verb that carries recognition while staying factual, keeping the public setting (the reviewer''s fix in dq-025).'
+  provisional: true
+  audit: "methodologist's confirmation at audit: not yet"
+  scope_note: 'The coordinating session ruled that the delegation covers entries whose only co-owner is the human methodologist, who acts only at calibration and audit at the end (binding, Decisions and owners); the decision made now is the owner''s part and stays provisional until the audit. Restated from dl-024 with this mark; the decision itself is unchanged.'
+  overrides_provisional: false
+  reopens: [ss-appreciation-b3]
+
+- id: dl-040
+  queue_entry: dq-026
+  question: Let the round-2 and round-3 content reviews stand, or review the 17 items again blind?
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
+  decided_at: 2026-11-26
+  option: stand
+  supersedes: dl-025
+  basis: The coordinating session chose the provisional choice; the leak is recorded, and reviews stay provisional until the human audit.
+  provisional: true
+  audit: "methodologist's confirmation at audit: not yet"
+  scope_note: 'The coordinating session ruled that the delegation covers entries whose only co-owner is the human methodologist, who acts only at calibration and audit at the end (binding, Decisions and owners); the decision made now is the owner''s part and stays provisional until the audit. Restated from dl-025 with this mark; the decision itself is unchanged.'
+  overrides_provisional: false
+  reopens: []
+
+- id: dl-041
+  queue_entry: dq-028
+  question: ss-appreciation-b5 is still returned after 2 rework rounds - drop, rework or accept?
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
+  decided_at: 2026-11-26
+  option: rework
+  supersedes: dl-027
+  basis: 'One more round. Guidance for the rework packet: name whose work is meant, and keep the item distinct from ss-appreciation-a4 and from i-566254ab85b2 (the reconcilers'' remark in dq-028).'
+  provisional: true
+  audit: "methodologist's confirmation at audit: not yet"
+  scope_note: 'The coordinating session ruled that the delegation covers entries whose only co-owner is the human methodologist, who acts only at calibration and audit at the end (binding, Decisions and owners); the decision made now is the owner''s part and stays provisional until the audit. Restated from dl-027 with this mark; the decision itself is unchanged.'
+  overrides_provisional: false
+  reopens: [ss-appreciation-b5]
+
+- id: dl-042
+  queue_entry: dq-031
+  question: ss-appreciation-a4 is still returned after 2 rework rounds - drop, rework or accept?
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
+  decided_at: 2026-11-26
+  option: rework
+  supersedes: dl-028
+  basis: 'One more round. Guidance for the rework packet: name whose work is meant, and keep the item distinct from ss-appreciation-b5 and from i-566254ab85b2 (the reconcilers'' remarks in dq-031).'
+  provisional: true
+  audit: "methodologist's confirmation at audit: not yet"
+  scope_note: 'The coordinating session ruled that the delegation covers entries whose only co-owner is the human methodologist, who acts only at calibration and audit at the end (binding, Decisions and owners); the decision made now is the owner''s part and stays provisional until the audit. Restated from dl-028 with this mark; the decision itself is unchanged.'
+  overrides_provisional: false
+  reopens: [ss-appreciation-a4]
+
+- id: dl-043
+  queue_entry: dq-032
+  question: ss-appreciation-a5 is still returned after 2 rework rounds - drop, rework or accept?
+  decided_by: coordinating agent session under dl-009 (owner's delegation)
+  delegated_under: dl-009
+  decided_at: 2026-11-26
+  option: rework
+  supersedes: dl-029
+  basis: 'One more round. Guidance for the rework packet: say whether the item means work in general or one piece of work, and keep it distinct from i-a9faeff3070e (the reconciler''s remark in dq-032).'
+  provisional: true
+  audit: "methodologist's confirmation at audit: not yet"
+  scope_note: 'The coordinating session ruled that the delegation covers entries whose only co-owner is the human methodologist, who acts only at calibration and audit at the end (binding, Decisions and owners); the decision made now is the owner''s part and stays provisional until the audit. Restated from dl-029 with this mark; the decision itself is unchanged.'
+  overrides_provisional: false
+  reopens: [ss-appreciation-a5]
