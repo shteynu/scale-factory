@@ -270,3 +270,31 @@
   owner: human methodologist; owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-021
+  kind: choose
+  question: 'Bilingual experts (Hebrew, Russian) confirm or change the provisional translations of the supervisor-support scale: 19 items, the instruction, five anchors and the not-needed option (binding, Decisions and owners: choose a translation - the panel provisionally, bilingual experts confirm). Skills plan section 9, phase 3: the bilingual experts'' assessment.'
+  options:
+    - {id: confirm, summary: Confirm each language's final versions as they are, consequence: The translations keep their wording; they stay provisional until the human methodologist's audit and the cognitive interviews}
+    - {id: change, summary: Change some units, consequence: The changed units get a new decision version; the coordinator moves those items back to reviewed and through translation again}
+  evidence: [runs/supervisor-support/store/files/translation-decision-supervisor-support-he@1.json, runs/supervisor-support/store/files/translation-decision-supervisor-support-ru@1.json, runs/supervisor-support/store/files/reconciliation-supervisor-support-he@1.json, runs/supervisor-support/store/files/reconciliation-supervisor-support-ru@1.json, runs/supervisor-support/agent-output/]
+  recommendation: {option: change, by: phase-3 worker session, rationale: 'The open_for_expert lists hold 13 Hebrew and 12 Russian points no agent can settle: anchor spacing and spelling, the not-needed wording, the Russian feminine referent (руководительница or руководитель with a feminine verb), the Hebrew referent ממונה and the verb מפקח, one reconciler-written Hebrew item (i-d6821d8cf612), the terms for well-being, leader consideration and LMX. Deviation: each language was adjudicated by one panel instance (claude-opus-5-5), not by the panel with the cross-cultural panelist as the binding names; the experts'' confirmation covers that too.'}
+  provisional_choice: 'the panel''s versions (translation-decision-*@1), all 26 units per language; every Hebrew and Russian item depends on dq-007, the Russian instruction on dq-008'
+  affects: [supervisor-support items, item-translation, translation-reconciliation]
+  owner: bilingual experts (Hebrew, Russian); owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-022
+  kind: choose
+  question: 'The immediate-supervisor definition ("the one person who assigns and oversees most of your daily work") may not fit teachers, whose daily work is set by the timetable and the principal. Raised by the subject expert in panel round 3 (non-blocking) and by the simulated teacher persona on the Hebrew instruction (flag, return to writer). Keep the generic definition, or add a school-staff variant of the referent rule?'
+  options:
+    - {id: keep, summary: Keep one definition for both settings, consequence: Cognitive interviews with teachers test it; the no-supervisor screening rate is reported by role}
+    - {id: school-variant, summary: A school-staff variant naming the role (coordinator or principal) the teacher answers about, consequence: A new specification version and a panel round; the instruction is retranslated}
+  evidence: [runs/supervisor-support/store/files/spec-supervisor-support@4.json, runs/supervisor-support/agent-output/panel-subject-expert-v3.json, runs/supervisor-support/agent-output/personas-he-teacher.json]
+  recommendation: {option: keep, by: phase-3 worker session, rationale: 'One simulated persona is a filter, not evidence about teachers; the specification already sends the referent to cognitive interviews and records the role. Decide after the interviews.'}
+  provisional_choice: keep
+  affects: [spec-supervisor-support, item-writing, item-translation]
+  owner: human methodologist at audit; owner
+  opened_at: 2026-11-26
+  status: waiting

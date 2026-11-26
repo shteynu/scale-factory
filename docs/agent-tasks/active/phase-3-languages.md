@@ -5,8 +5,8 @@
 - Branch: phase-3-languages (cut from phase-2-pilot at 55c3f79)
 - Base branch: phase-2-pilot, then main once dq-013 is decided
 - Base commit: 55c3f79
-- Current HEAD: the commit that adds this file
-- Status: in progress
+- Current HEAD: the phase-3 close-out commit
+- Status: phase check met, provisionally (section 9: the same 19 items in Hebrew and Russian, translated and provisional; persona report, simulated; bilingual experts' assessment queued, dq-021). Owner- and person-gated items remain
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-2/3 worker session
 
@@ -104,16 +104,38 @@ coordinator's guard on `reviewed -> translated`; schemas for the new files.
   the bilingual expert: he 13, ru 12. `pilot-run.mjs adjudicate` moved all
   19 items to `translated` (provisional), each with he and ru forms and
   depends_on (dq-007 on every item; dq-008 on the Russian instruction).
+- Persona probe (P, simulated, haiku; set in `briefs/personas.json`): he
+  teacher (*/f) 23 understood, 3 uncertain, flag: instruction (referent
+  does not fit teachers -> dq-022); he sales-manager (*/m) 24/2, no flag; he
+  newcomer (*/m) 24/2, flag: ss-appreciation-b3 ("mentioned my contribution
+  to others": not observable, no not-needed option -> writer); ru immigrant
+  (*/f) 24/2, no flag; ru newcomer (*/m) 20/6 (anchors Редко/Иногда, vague
+  "это" after the need condition, «по силам»), no flag. No misunderstood
+  unit. Simulated: a filter before cognitive interviews, not data.
+- Queue: dq-021 (bilingual experts confirm the translations; records that
+  one panel instance adjudicated, not the panel with the cross-cultural
+  panelist), dq-022 (referent definition for teachers, provisional keep).
+- Phase check (section 9, phase 3): 19 items `translated` in he and ru, all
+  provisional, every Hebrew item names dq-007; five persona reports; the
+  bilingual experts' assessment is the queued person's task (dq-021).
 
 ## In progress
 
-- Persona probes (haiku): he teacher, sales-manager, newcomer; ru immigrant, newcomer.
+Nothing.
 
 ## Remaining
 
-4. Persona report per language.
-5. Queue entry for the bilingual experts; phase check; close-out.
-6. Gap found by the Hebrew adjudicator: the screening question (has an
+1. Person-gated: dq-021 (bilingual experts), dq-022, dq-007, dq-008; then
+   cognitive interviews with people (handoff notes in the specification).
+2. Back to the writers, through the rework step that does not exist yet
+   (phase 4): ss-appreciation-b3 (persona flag); ss-instrumental-a4
+   ("blocked" weakened in both languages); ss-instrumental-b2 ("manage"
+   ambiguous); ss-emotional-a2 ("how I was doing" ambiguous; it is the only
+   reviewed unconditioned emotional item); ss-informational-a2 (no need
+   condition but offers the not-needed option, which then reads "there
+   were no changes"); ss-appreciation-a5 ("something I did" forces
+   restructuring to avoid respondent-gendered verbs).
+3. Gap found by the Hebrew adjudicator: the screening question (has an
    immediate supervisor), the supervisor-role question and the
    supervisor-gender question (dq-007) are not in the translation packet.
    They need English source text (a writer and the reviewer, not the
@@ -130,6 +152,8 @@ coordinator's guard on `reviewed -> translated`; schemas for the new files.
 
 - `node --test scripts/*.test.mjs services/*/*.test.mjs && node scripts/check-skills.mjs`
   after the translation schemas and steps, 2026-11-26: 94 of 94 tests;
+  skills check passed.
+- Same command at the phase-3 close-out, 2026-11-26: 94 of 94 tests;
   skills check passed.
 
 ### Failed
@@ -150,6 +174,14 @@ None yet.
 
 ## Known risks
 
+- One opus instance adjudicated each language (dq-009), not the panel with
+  the cross-cultural panelist (binding); recorded in dq-021.
+- Hebrew respondent-neutral readings rely on unpointed spelling (he-a); if
+  the text is ever pointed or read aloud, those units need respondent
+  versions.
+- The persona model (haiku) read Hebrew and Russian; a weaker reader may
+  miss nuances a stronger one would catch, and the reverse.
+
 - Agents translate and adjudicate; no native speaker has read anything until
   the bilingual experts' assessment.
 
@@ -159,10 +191,13 @@ None yet.
 
 ## Questions requiring an owner decision
 
-- dq-007 (provisional here), dq-008, dq-018 to dq-020 from phase 2.
+- dq-007 (provisional here), dq-008, dq-021, dq-022; dq-018 to dq-020 from phase 2.
 
 ## Next concrete step
 
-When the five `agent-output/personas-<lang>-<persona>.json` exist:
-`pilot-run.mjs supervisor-support probe`; then the bilingual-expert queue
-entry and the phase check.
+Phase 4 (the service) in a fresh session on a new branch `phase-4-service`
+cut from this one, with its own task file: E1-E4, E6, E8 and the E9
+contract, so the coordinator carries an item from specification to
+`translated` with no manual steps except people's decisions. Natural first
+pieces: the rework step for returned items (Remaining 2) and the screening
+questions' translation (Remaining 3), both of which the run needed by hand.

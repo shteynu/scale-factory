@@ -1,0 +1,248 @@
+{
+  "id": "persona-report-supervisor-support-ru-newcomer",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-supervisor-support-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:50:02Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-supervisor-support-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "A recent immigrant three months into a job as a teaching assistant in a school, reading in Russian. Unsure who the immediate supervisor is: the class teacher they work with daily, or the principal. The class teacher is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "instruction",
+        "restatement": "The questions are about my immediate supervisor: the one person who gives me most of my daily work and checks it. I should think of the last three months and how often that person did each thing listed. If I have worked with them for less than three months, I count from when I started.",
+        "answer": "For a teaching assistant that is the class teacher I work with every day, who is a man, not the principal. I would answer every item about him.",
+        "unsure": "непосредственного руководителя",
+        "time_frame": "Yes. I started about three months ago, so the whole period is my time in the job, and the sentence about less than three months fits me exactly.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "anchor-1",
+        "restatement": "Never: the supervisor did not do this at all in the period.",
+        "answer": "I would pick it for something that did not happen in these three months.",
+        "unsure": "",
+        "time_frame": "Yes. It is a count over the same three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-2",
+        "restatement": "Rarely: the supervisor did it only a few times in the period.",
+        "answer": "I would think of the few occasions I can remember and then decide between this and Иногда, which is hard to do.",
+        "unsure": "Редко",
+        "time_frame": "Yes. Counting occasions works for three months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "anchor-3",
+        "restatement": "Sometimes: more than rarely, but not often; a middle frequency.",
+        "answer": "I would pick it for things that happened a few times a month, which is how my class teacher behaves on most items.",
+        "unsure": "Иногда",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "anchor-4",
+        "restatement": "Often: the supervisor did it many times, a frequent pattern.",
+        "answer": "I would pick it for the help he gives most days.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-5",
+        "restatement": "Always: every time the situation came up.",
+        "answer": "I would pick it only if it happened every single time, which I doubt.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "not-needed",
+        "restatement": "I did not need this, or there was no reason for it to happen.",
+        "answer": "I would pick it for any item where the situation never came up in the three months, for example when I had no question to ask.",
+        "unsure": "",
+        "time_frame": "Yes. It is about whether the situation came up in these three months.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "restatement": "My supervisor thanked me for the work I did.",
+        "answer": "The class teacher has thanked me a few times, so I would pick Иногда.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "restatement": "When I needed more time for a task, my supervisor gave me more time.",
+        "answer": "I have not needed extra time much in these three months, so I would pick the not-needed option or Никогда.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "restatement": "When I wanted to improve my work, my supervisor gave me advice I could apply.",
+        "answer": "He gave me tips a few times that I could use, so Иногда.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "restatement": "When I needed to know whether I was doing a task correctly, my supervisor told me.",
+        "answer": "I ask often and he answers, so Часто.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44043860b286",
+        "restatement": "When I needed it, my supervisor told me how to do a task better.",
+        "answer": "He has told me how to do things better several times, so Иногда. I read the 'it' as the feedback or the advice.",
+        "unsure": "когда мне это было нужно",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "restatement": "When I needed it, my supervisor took my problems at work seriously.",
+        "answer": "When I had a problem he listened, so Часто. I am not sure what 'it' refers to: the problem, or the need for support.",
+        "unsure": "когда мне это было нужно",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "restatement": "When something got in the way of my work, my supervisor helped remove it.",
+        "answer": "He helped with some obstacles, such as access or materials, so Иногда.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "restatement": "When I had more work than I could manage, my supervisor reduced my workload.",
+        "answer": "I felt overloaded only once or twice, and he changed my tasks then, so Редко, or the not-needed option.",
+        "unsure": "по силам",
+        "time_frame": "Yes.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "restatement": "My supervisor mentioned my contribution in front of other people.",
+        "answer": "I do not remember him doing this in front of others, so Редко.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "restatement": "When I lacked something necessary for work, my supervisor provided it.",
+        "answer": "I needed materials and access and he got them, so Иногда.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "restatement": "My supervisor told me early about changes affecting my work, in time to prepare.",
+        "answer": "I would think of recent schedule changes and whether I heard about them in time; I would pick Часто.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "restatement": "When I wanted to talk about a difficulty at work, my supervisor made time for me.",
+        "answer": "He is busy, but he has found a few moments for me, so Иногда.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "restatement": "My supervisor called something I did useful.",
+        "answer": "He once said that something I made was useful, so Редко.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "restatement": "My supervisor noticed the extra effort I put in.",
+        "answer": "He noticed when I stayed late for events, so Часто.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "restatement": "When I needed information for work, my supervisor gave it to me.",
+        "answer": "I ask about schedules and class needs and he gives them to me, so Часто.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c6f310892589",
+        "restatement": "When I had a work question, my supervisor gave me a clear answer.",
+        "answer": "Часто. Sometimes I wonder whether my question should go to the principal instead, but I answer for the class teacher.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "restatement": "My supervisor showed interest in how my work was going.",
+        "answer": "He asks how things are going, so Часто.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "restatement": "When work was hard for me, my supervisor showed care for me.",
+        "answer": "I have had no especially hard periods, so I would pick the not-needed option; if he showed some care, Иногда.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "restatement": "When I was not sure how to do a task, my supervisor explained it to me.",
+        "answer": "In my first weeks I was often unsure and he explained, so Часто.",
+        "unsure": "",
+        "time_frame": "Yes.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

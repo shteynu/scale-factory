@@ -35,3 +35,8 @@
 {"step":"adjudicate-he","key":"6a4cf220915c116ec1ab60292e7a2280","attempt":1,"ok":true,"outputs":["translation-decision-supervisor-support-he@1"],"at":"2026-11-26T10:49:08Z"}
 {"step":"adjudicate-he","key":"6a4cf220915c116ec1ab60292e7a2280","ok":true,"reused":true,"at":"2026-11-26T10:49:37Z"}
 {"step":"adjudicate-ru","key":"55a63f8288ccffe38420c1cd3e19d0fe","attempt":1,"ok":true,"outputs":["translation-decision-supervisor-support-ru@1"],"at":"2026-11-26T10:49:37Z"}
+{"step":"probe-he-teacher","key":"e106479cb287152d988d98e46ea51403","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-he-teacher@1"],"at":"2026-11-26T10:51:33Z"}
+{"step":"probe-he-sales-manager","key":"e291e1bf682d167ad6ae7f8a74684834","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-he-sales-manager@1"],"at":"2026-11-26T10:51:33Z"}
+{"step":"probe-he-newcomer","key":"953b7c82325734abaf17938cf2ccc1bb","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-he-newcomer@1"],"at":"2026-11-26T10:51:33Z"}
+{"step":"probe-ru-immigrant","key":"0e7d874af88bdccee237f2d2a3e19128","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-ru-immigrant@1"],"at":"2026-11-26T10:51:33Z"}
+{"step":"probe-ru-newcomer","key":"79c32eff65e4749099e660d4900389dc","attempt":1,"ok":true,"outputs":["persona-report-supervisor-support-ru-newcomer@1"],"at":"2026-11-26T10:51:33Z"}

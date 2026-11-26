@@ -1,0 +1,248 @@
+{
+  "id": "persona-report-supervisor-support-he-sales-manager",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:49:26Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "sales-manager",
+      "description": "A sales manager in a mid-size Israeli company, reading in Hebrew. Thinks in targets and quarterly numbers; reads quickly on a phone; may read 'support' as budget or resources. Reports to a regional director, a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "instruction",
+        "restatement": "The questions are about my direct manager, the one person who gives me most of my daily work and oversees it. Looking at the last three months, I should say how often this manager did each thing listed. If I started with this manager less than three months ago, I count from my start date.",
+        "answer": "Not a rating. It sets up the scale; I would answer about the person who sets my quarterly targets and reviews my numbers.",
+        "unsure": "",
+        "time_frame": "Yes. Three months is one quarter, which is how I already look at results.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-1",
+        "restatement": "The lowest frequency: my manager never did this.",
+        "answer": "Never. I would pick it only if it truly did not happen in the quarter.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter from the instruction applies to every scale point.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-2",
+        "restatement": "Rarely: a few times in the three months.",
+        "answer": "Rarely, which for me means once or twice in a quarter. I would compare it with how often I actually needed this.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter from the instruction applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-3",
+        "restatement": "Sometimes: now and then, neither often nor rarely.",
+        "answer": "Sometimes, the middle point. The scale gives no count, so I would have to guess how many times that is in a quarter.",
+        "unsure": "לפעמים",
+        "time_frame": "Yes, the quarter from the instruction applies.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "anchor-4",
+        "restatement": "Often: a lot of the time.",
+        "answer": "Often, which I would use if my manager does this most weeks.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter from the instruction applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "anchor-5",
+        "restatement": "Always: every time it came up.",
+        "answer": "Always, but only if every single time it came up.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter from the instruction applies.",
+        "severity": "understood"
+      },
+      {
+        "unit": "not-needed",
+        "restatement": "I did not need this, or no such case came up in the period.",
+        "answer": "I would pick this for a quarter with no such situation, for example no extra workload. I would not treat it as a low score.",
+        "unsure": "",
+        "time_frame": "Yes, it fits the same quarter.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "restatement": "My manager thanked me for work I did.",
+        "answer": "Often or always, if my manager thanks me after deals close. I would think of the last few wins.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "restatement": "When I needed more time for a task, my manager gave me more time.",
+        "answer": "Sometimes. I would think of a deadline that moved for a client or a target.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "restatement": "When I wanted to improve my work, my manager gave me advice I could use.",
+        "answer": "Sometimes. I would think of coaching on a pitch or a forecast.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "restatement": "When I needed to know whether I was doing a task right, my manager told me.",
+        "answer": "Often. Checking whether I am on track is part of every quarter.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44043860b286",
+        "restatement": "When I needed it, my manager told me how I could do a task better.",
+        "answer": "Sometimes. I would think of one or two pointers on a sales call.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "restatement": "When I needed it, my manager took my problems at work seriously.",
+        "answer": "Usually. I would think of a problem with a customer that was escalated.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "restatement": "When something blocked my work, my manager helped remove the obstacle.",
+        "answer": "Often. A blocked deal or a missing approval is a common case for me.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "restatement": "When I had more work than I could handle, my manager reduced my workload.",
+        "answer": "Sometimes. In a busy quarter my manager moves a target or takes a task off me.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "restatement": "My manager mentioned my contribution to other people.",
+        "answer": "Sometimes, for example in a team meeting or a regional call. I would think of a deal I closed.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "restatement": "When something I needed for my work was missing, my manager got it for me.",
+        "answer": "Sometimes. I would think of a sample, a price approval or a tool. I first read 'got it' as the manager procuring something, which is close to budget.",
+        "unsure": "השיג אותו בשבילי",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "restatement": "My manager told me early enough about changes that affected my work, so I could prepare.",
+        "answer": "Sometimes. Targets change mid-quarter, and I would think of the last time I heard late.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "restatement": "When I wanted to talk about a difficulty at work, my manager made time for me.",
+        "answer": "Sometimes. I would think of a one-on-one that was moved.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "restatement": "My manager said that something I did was useful.",
+        "answer": "Often. I would think of a report or a forecast that the director used.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "restatement": "My manager recognized the effort beyond the usual that I put in.",
+        "answer": "Sometimes. I would think of a weekend push before quarter end.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "restatement": "When I needed information for my work, my manager gave it to me.",
+        "answer": "Often. I would think of pricing or pipeline data.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c6f310892589",
+        "restatement": "When I had a question about my work, my manager gave me a clear answer.",
+        "answer": "Usually. I would think of a question about a target definition.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "restatement": "My manager showed that he cares how I am doing at work.",
+        "answer": "Sometimes. I would think of a check-in after a hard month.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "restatement": "When work was hard for me, my manager showed that he cared about me.",
+        "answer": "Sometimes. I would think of a hard quarter when a target was missed.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "restatement": "When it was not clear to me how to do a task, my manager explained it.",
+        "answer": "Sometimes. I would think of a new reporting tool or a new pricing rule.",
+        "unsure": "",
+        "time_frame": "Yes, the quarter fits.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}
