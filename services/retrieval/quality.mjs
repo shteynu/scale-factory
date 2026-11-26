@@ -1,4 +1,4 @@
-import { normalizeQuote } from './normalize.mjs';
+import { normalizeQuote, sourceText } from './interface.mjs';
 
 /**
  * Runs the retrieval quality set (ADR-E9 draft, section 5; retrieval-corpus,
@@ -17,10 +17,7 @@ import { normalizeQuote } from './normalize.mjs';
  * entry, 0 if none). The set's metrics are their means.
  */
 
-/** The full normalized text of a source, through `get` with unbounded context. */
-export function sourceText(retrieval, source) {
-  return retrieval.get({ fragment_id: `${source.source_id}@${source.version}:0-1`, context_chars: Number.MAX_SAFE_INTEGER }).text;
-}
+export { sourceText };
 
 function occurrences(text, quote) {
   const spans = [];

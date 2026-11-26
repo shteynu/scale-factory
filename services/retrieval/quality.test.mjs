@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRetrieval } from './retrieval.mjs';
+import { openRetrieval } from './interface.mjs';
 import { compareToBaseline, locateExpected, runQualitySet } from './quality.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -19,7 +19,7 @@ function fixture() {
   fs.writeFileSync(path.join(dir, 'a.txt'), 'Supervisor support is care shown by the supervisor. Unrelated sentence about lunch breaks and parking.');
   fs.writeFileSync(path.join(dir, 'b.json'), JSON.stringify(meta('b')));
   fs.writeFileSync(path.join(dir, 'b.txt'), 'Coworkers can be supportive too, in their own way, at work.');
-  return createRetrieval({ dir, chunkSize: 40 });
+  return openRetrieval({ dir, chunkSize: 40 });
 }
 
 test('quality: a question is scored by source and quote, not by fragment id', () => {
@@ -55,7 +55,7 @@ test('quality: the gate fails on a drop from the baseline, not on an absolute va
 
 const set = readJson('evals/retrieval/supervisor-support.json');
 const baseline = readJson('evals/retrieval/baseline-stub.json');
-const corpus = createRetrieval({ dir: path.join(root, 'corpus') });
+const corpus = openRetrieval({ dir: path.join(root, 'corpus') });
 
 test('quality set: every expected quote is verbatim in its source', () => {
   assert.deepEqual(locateExpected(corpus, set).problems, []);

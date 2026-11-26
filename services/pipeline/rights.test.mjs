@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRetrieval } from '../retrieval-stub/retrieval.mjs';
+import { openRetrieval } from '../retrieval/interface.mjs';
 import { loadComparisonSet, matchItems, rightsGuardRole, similarity } from './rights-guard.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const retrieval = createRetrieval({ dir: path.join(root, 'corpus') });
+const retrieval = openRetrieval({ dir: path.join(root, 'corpus') });
 const comparisonFile = path.join(root, 'corpus/comparison/comparison-set.json');
 
 test('rights: every comparison item is quoted verbatim from a corpus source', () => {

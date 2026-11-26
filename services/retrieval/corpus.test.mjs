@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRetrieval } from './retrieval.mjs';
+import { openRetrieval } from './interface.mjs';
 
-// The repository corpus (`corpus/`, binding Paths) must load in the stub, and
+// The repository corpus (`corpus/`, binding Paths) must load through the interface, and
 // every source must say where its text was opened (source-research).
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../corpus');
-const r = createRetrieval({ dir });
+const r = openRetrieval({ dir });
 const { sources } = r.list_sources();
 
 test('corpus: loads, and every .json has its .txt and the reverse', () => {

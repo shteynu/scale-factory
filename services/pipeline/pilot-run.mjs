@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRetrieval } from '../retrieval-stub/retrieval.mjs';
+import { connectRetrieval, openRetrieval } from '../retrieval/interface.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
 import { fileRole } from './file-roles.mjs';
@@ -26,10 +26,9 @@ import { rightsGuardRole } from './rights-guard.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-export function pilot(construct, { clock = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z') } = {}) {
+export function pilot(construct, { clock = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z'), retrieval = openRetrieval({ dir: path.join(root, 'corpus') }) } = {}) {
   const runDir = path.join(root, 'runs', construct);
   const out = (name) => path.join(runDir, 'agent-output', `${name}.json`);
-  const retrieval = createRetrieval({ dir: path.join(root, 'corpus') });
   const contentChecks = { 'construct-spec@1': citationCheck(retrieval), ...translationChecks };
   const dir = path.join(runDir, 'store');
   const specId = `spec-${construct}`;
@@ -248,7 +247,7 @@ export function pilot(construct, { clock = () => new Date().toISOString().replac
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [construct, command, ...args] = process.argv.slice(2);
-  const p = pilot(construct);
+  const p = pilot(construct, { retrieval: await connectRetrieval({ dir: path.join(root, 'corpus') }) });
   if (!p[command]) {
     console.error('usage: pilot-run.mjs <construct> spec|panel|revise|write|review|translationPacket|translate|reconcile|adjudicate|probe|translationKey|status');
     process.exit(2);

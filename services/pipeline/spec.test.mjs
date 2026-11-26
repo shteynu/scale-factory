@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRetrieval } from '../retrieval-stub/retrieval.mjs';
+import { openRetrieval } from '../retrieval/interface.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { checkCitations, citationCheck } from './citations.mjs';
 import { buildSpec } from './build-spec.mjs';
@@ -23,7 +23,7 @@ function corpus() {
   fs.writeFileSync(path.join(dir, 'v-src.txt'), 'Supervisor support is the care a supervisor shows for the work and well-being of staff.');
   fs.writeFileSync(path.join(dir, 'c-src.json'), JSON.stringify(meta('c-src', 'C')));
   fs.writeFileSync(path.join(dir, 'c-src.txt'), 'Colleagues also give support, but it is weaker than the support of supervisors.');
-  return createRetrieval({ dir });
+  return openRetrieval({ dir });
 }
 
 function specWith(retrieval, citations, extra = {}) {
@@ -165,7 +165,7 @@ test('the supervisor-support specification matches its schema and every citation
   const file = path.join(root, 'runs/supervisor-support/analysis/spec-supervisor-support@1.json');
   const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert.deepEqual(validateFile(spec, loadSchemas()), []);
-  const r = createRetrieval({ dir: path.join(root, 'corpus') });
+  const r = openRetrieval({ dir: path.join(root, 'corpus') });
   assert.deepEqual(checkCitations(spec, r), []);
   assert.equal(spec.provisional, true);
 });

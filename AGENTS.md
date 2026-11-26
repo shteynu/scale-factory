@@ -77,8 +77,16 @@ Routing by task:
 
 | Changed area | Command |
 | --- | --- |
-| Any skill, `AGENTS.md`, the binding or the kit pin | `node --test scripts/*.test.mjs && node scripts/check-skills.mjs` |
-| `schemas/` or `services/` | `node --test scripts/*.test.mjs services/*/*.test.mjs && node scripts/check-skills.mjs` |
+| Any skill, `AGENTS.md`, the binding or the kit pin | `node --test scripts/*.test.mjs && node scripts/check-skills.mjs && node scripts/check-boundaries.mjs` |
+| `schemas/`, `services/` or `scripts/` | `node --test scripts/*.test.mjs services/*/*.test.mjs && node scripts/check-skills.mjs && node scripts/check-boundaries.mjs` |
+
+Gates (gate-management, Inventory); each script's top comment states its
+rule and blind spots:
+
+| Gate | Refuses | Rule stated in |
+| --- | --- | --- |
+| `scripts/check-skills.mjs` | Kit-layer skills written here, a kit pin that differs from the binding, a project skill `AGENTS.md` does not route to, a missing path in the binding's `Paths` | the script; the binding's `Kit version` and `Paths` |
+| `scripts/check-boundaries.mjs` | An import of `services/retrieval-stub/` from outside `services/retrieval/` and the stub itself | the script; skills plan section 9, phase 4 (search through the E9 interface) |
 
 The kit's own gate runs from `.agents/skills/shared/` with
 `node --test scripts/*.test.mjs && node scripts/check-skill-tree.mjs`.

@@ -85,6 +85,7 @@ calibration, no panel decision leaves provisional status.
 | File schemas, one file per schema version (draft, ADR-001 proposed) | `schemas/` |
 | Coordinator and item pipeline (draft, ADR-001 proposed) | `services/pipeline/` |
 | Catalog | `catalog/` (planned) |
+| Retrieval interface (E9): the only way code reaches the corpus; contract tests; quality set runner | `services/retrieval/` |
 | Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
 | Corpus of source texts for the stub (supervisor support; rights provisional, dq-015) | `corpus/` |
 | Evaluation sets and baselines (E5 role sets, E9 quality set) | `evals/` |

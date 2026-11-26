@@ -1,6 +1,5 @@
 import fs from 'node:fs';
-import { normalizeQuote } from '../retrieval-stub/normalize.mjs';
-import { sourceText } from '../retrieval-stub/quality.mjs';
+import { normalizeQuote, sourceText } from '../retrieval/interface.mjs';
 
 /**
  * Role 4, the rights guard, as code (scale-ip-guard, Matching): similarity

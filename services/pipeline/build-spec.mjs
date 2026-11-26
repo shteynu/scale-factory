@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRetrieval } from '../retrieval-stub/retrieval.mjs';
+import { connectRetrieval } from '../retrieval/interface.mjs';
 import { checkCitations, findClaims } from './citations.mjs';
 
 /**
@@ -51,7 +51,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [draftPath, outPath] = process.argv.slice(2);
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const draft = JSON.parse(fs.readFileSync(draftPath, 'utf8'));
-  const retrieval = createRetrieval({ dir: path.join(root, 'corpus') });
+  const retrieval = await connectRetrieval({ dir: path.join(root, 'corpus') });
   const { file, errors } = buildSpec(draft, retrieval, draft.envelope);
   if (errors.length > 0) {
     console.error(`Specification not built:\n- ${errors.join('\n- ')}`);

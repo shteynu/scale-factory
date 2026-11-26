@@ -7,10 +7,10 @@ deliberate, recorded step.
 
 | Path | What | Run by |
 | --- | --- | --- |
-| `retrieval/supervisor-support.json` | E9 quality set: questions with expected evidence as source and verbatim quote | `services/retrieval-stub/quality.test.mjs` |
+| `retrieval/supervisor-support.json` | E9 quality set: questions with expected evidence as source and verbatim quote | `services/retrieval/quality.test.mjs` |
 | `retrieval/baseline-stub.json` | Its baseline on the lexical stub | same |
 
 When the owner's search replaces the stub, run the same set through
-`services/retrieval-stub/quality.mjs` (`runQualitySet`) against the new
-implementation and record its own baseline next to the stub's; the stub's
+`services/retrieval/quality.mjs` (`runQualitySet`) through the E9
+interface (`connectRetrieval` with the new implementation) and record its own baseline next to the stub's; the stub's
 numbers are not a target for it.

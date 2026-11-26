@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createRetrieval } from '../retrieval-stub/retrieval.mjs';
+import { openRetrieval } from '../retrieval/interface.mjs';
 import { rightsGuardRole } from '../pipeline/rights-guard.mjs';
 import { compareSetToBaseline, gradeSet } from './graders.mjs';
 
@@ -21,7 +21,7 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const rolesDir = path.join(root, 'evals', 'roles');
 
 export function context() {
-  const retrieval = createRetrieval({ dir: path.join(root, 'corpus') });
+  const retrieval = openRetrieval({ dir: path.join(root, 'corpus') });
   return { retrieval, comparisonFile: path.join(root, 'corpus', 'comparison', 'comparison-set.json') };
 }
 

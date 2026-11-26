@@ -1,9 +1,10 @@
 # Corpus of source texts (retrieval stub)
 
-Source texts that `services/retrieval-stub/` searches and agents cite from
+Source texts that the E9 interface (`services/retrieval/`, the stub until the
+owner's search replaces it) searches and agents cite from
 (binding `Paths`). One source is `<source_id>.json` (the stub's Source fields
 plus provenance) and `<source_id>.txt` (its text). The stub computes
-`version` and `ingested_at` at load; `services/retrieval-stub/corpus.test.mjs`
+`version` and `ingested_at` at load; `services/retrieval/corpus.test.mjs`
 checks that the corpus loads.
 
 Built 2026-11-26 for the first construct, supervisor support (dq-011,
