@@ -177,26 +177,31 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
 
 ## In progress
 
-- Translation round 2, step A: the six panel ratings (psychometrician
-  fable, subject expert sonnet, cross-cultural haiku, per language) and
-  writer-a's rework answer (sonnet) are dispatched; writer-a's answer is in, the Hebrew subject expert is blocked (Blocked), each to a fresh
-  subagent with the exact reading list of its order.
-- Done in this round: both a translations re-run with no refusal and
-  stored (afc1424); both reconciliations stored (42147f8). The reconcilers'
-  source feedback returned ss-appreciation-a4 and -a5 to writer-a (rework
-  packet `rework-supervisor-support-writer-a-r2`) and b5, at its cap, to a
-  person (dq-028, driver-written, c70573b). The items stay `reviewed`
-  while their rework is open.
+- Phase check met in the real run, provisionally (701776c): the reworked
+  items whose units both panels agreed on are `translated` (among them
+  ss-appreciation-a1@4, b5@5, ss-emotional-a2@6, ss-informational-a2@6,
+  a5@4, ss-instrumental-a4@6, a5@4, b2@7), as are the instruction,
+  screening and tenure questions. People's decisions only: the owner's two
+  re-run answers; every other step was code or a driver order.
+- Waiting for a person: the gender and role questions (split units, dq-029
+  Russian, dq-030 Hebrew); ss-emotional-b3 and -b4 (Russian split units,
+  dq-029). Applying a person's choice by code is dq-027.
+- Running: the five round-2 persona probes (haiku) and the six round-3
+  ratings (a4@5, a5@7). The round-3 reconcilers' source feedback put a4
+  and a5 at the rework cap (dq-031, dq-032).
+- The Hebrew subject-expert rating of round 2 was re-run on the owner's
+  answer with the fixed brief, with no refusal.
+- The driver test of round 2 ran on the live run and broke when the run
+  moved on; it now runs on the run as of 492a402 (65a7a01). Gate: 195
+  tests, 194 pass, 1 todo.
 
 ## Remaining
 
-1. Store the six ratings and the rework answer (driver), apply, then the
-   persona probes of round 2. The driver orders each step.
+1. Store the persona reports and the round-3 ratings (driver), apply.
 2. dq-027: if `build`, a person-side decision format the driver reads,
    person transitions for the expert choice and the caps, routing of
    question remarks.
-3. Phase check after round 2 is applied in the real run; a re-review of
-   the second round of fixes (not done).
+3. A re-review of the second round of fixes (not done).
 
 ## Changed files
 
@@ -296,7 +301,7 @@ macOS, Node 22, zsh.
 
 ## Questions requiring an owner decision
 
-- dq-007, dq-008, dq-013, dq-016 to dq-028. The permission question on the
+- dq-007, dq-008, dq-013, dq-016 to dq-032. The permission question on the
   round-2 a translators is answered (re-run).
 - From the Russian reconciler, for dq-024: the Russian items carry male and
   female supervisor forms, but the routing note asks the gender question
@@ -304,7 +309,6 @@ macOS, Node 22, zsh.
 
 ## Next concrete step
 
-When the six ratings and writer-a's rework answer have reported, run
-`node services/pipeline/run.mjs supervisor-support`, commit and push, then
-dispatch the persona orders it writes (haiku), and check which items and
-questions are `translated` in the real run (the phase check).
+When the five persona probes and the six round-3 ratings have reported, run
+`node services/pipeline/run.mjs supervisor-support`, commit and push, and
+report. Everything after that waits for people (queue) or for dq-027.
