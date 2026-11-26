@@ -1,0 +1,294 @@
+{
+  "id": "synthetic-model-supervisor-support-1",
+  "version": 1,
+  "schema": "synthetic-model@1",
+  "produced_by": {
+    "role": "implementer",
+    "skill": "psychometric-analysis@draft"
+  },
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-26T15:00:00Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "statement": "The true model for the synthetic recovery test of the analysis. Invented by the implementer as a test fixture: no number here is an estimate about real people or a property of the project items.",
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "seed": "phase-5-recovery-1",
+    "facets": [
+      {
+        "id": "emotional",
+        "offers_not_needed": true
+      },
+      {
+        "id": "instrumental",
+        "offers_not_needed": true
+      },
+      {
+        "id": "informational",
+        "offers_not_needed": true
+      },
+      {
+        "id": "appreciation",
+        "offers_not_needed": false
+      }
+    ],
+    "factor_correlation": 0.6,
+    "factor_correlations": {
+      "emotional|instrumental": 0.65,
+      "emotional|informational": 0.55,
+      "emotional|appreciation": 0.6,
+      "instrumental|informational": 0.62,
+      "instrumental|appreciation": 0.5,
+      "informational|appreciation": 0.58
+    },
+    "thresholds": [
+      -1.6,
+      -0.8,
+      0,
+      0.8
+    ],
+    "not_needed_rate": 0.01,
+    "skip_rate": 0.002,
+    "items": [
+      {
+        "id": "syn-emotional-1",
+        "facet": "emotional",
+        "loading": 0.78,
+        "intercept": 0.1,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-emotional-2",
+        "facet": "emotional",
+        "loading": 0.72,
+        "intercept": -0.05,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-emotional-3",
+        "facet": "emotional",
+        "loading": 0.7,
+        "intercept": 0,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-emotional-4",
+        "facet": "emotional",
+        "loading": 0.66,
+        "intercept": 0.15,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-emotional-5",
+        "facet": "emotional",
+        "loading": 0.62,
+        "intercept": -0.1,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-instrumental-1",
+        "facet": "instrumental",
+        "loading": 0.75,
+        "intercept": 0.1,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-instrumental-2",
+        "facet": "instrumental",
+        "loading": 0.7,
+        "intercept": -0.05,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-instrumental-3",
+        "facet": "instrumental",
+        "loading": 0.68,
+        "intercept": 0,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-instrumental-4",
+        "facet": "instrumental",
+        "loading": 0.64,
+        "intercept": 0.15,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-instrumental-5",
+        "facet": "instrumental",
+        "loading": 0.6,
+        "intercept": -0.1,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-informational-1",
+        "facet": "informational",
+        "loading": 0.76,
+        "intercept": 0.1,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-informational-2",
+        "facet": "informational",
+        "loading": 0.71,
+        "intercept": -0.05,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-informational-3",
+        "facet": "informational",
+        "loading": 0.67,
+        "intercept": 0,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-informational-4",
+        "facet": "informational",
+        "loading": 0.25,
+        "intercept": 0.15,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-informational-5",
+        "facet": "informational",
+        "loading": 0.63,
+        "intercept": -0.1,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-appreciation-1",
+        "facet": "appreciation",
+        "loading": 0.8,
+        "intercept": 0.1,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-appreciation-2",
+        "facet": "appreciation",
+        "loading": 0.74,
+        "intercept": -0.05,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-appreciation-3",
+        "facet": "appreciation",
+        "loading": 0.69,
+        "intercept": 0,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-appreciation-4",
+        "facet": "appreciation",
+        "loading": 0.65,
+        "intercept": 0.15,
+        "keying": "positive"
+      },
+      {
+        "id": "syn-appreciation-5",
+        "facet": "appreciation",
+        "loading": 0.61,
+        "intercept": -0.1,
+        "keying": "positive"
+      }
+    ],
+    "groups": [
+      {
+        "id": "en",
+        "language": "en",
+        "n": 500,
+        "roles": {
+          "principal": 80,
+          "coordinator": 80,
+          "teacher": 120,
+          "manager": 140,
+          "owner": 80,
+          "other": 0
+        }
+      },
+      {
+        "id": "he-m",
+        "language": "he",
+        "supervisor_form": "m",
+        "n": 250,
+        "roles": {
+          "principal": 40,
+          "coordinator": 40,
+          "teacher": 60,
+          "manager": 70,
+          "owner": 37,
+          "other": 3
+        }
+      },
+      {
+        "id": "he-f",
+        "language": "he",
+        "supervisor_form": "f",
+        "n": 250,
+        "roles": {
+          "principal": 40,
+          "coordinator": 40,
+          "teacher": 60,
+          "manager": 70,
+          "owner": 37,
+          "other": 3
+        }
+      },
+      {
+        "id": "ru",
+        "language": "ru",
+        "n": 500,
+        "roles": {
+          "principal": 80,
+          "coordinator": 80,
+          "teacher": 120,
+          "manager": 140,
+          "owner": 80,
+          "other": 0
+        }
+      }
+    ],
+    "planted": [
+      {
+        "kind": "weak_item",
+        "item": "syn-informational-4",
+        "note": "latent loading 0.25; the analysis must fail it on loading and item-total correlation"
+      },
+      {
+        "kind": "intercept_shift",
+        "item": "syn-instrumental-2",
+        "groups": [
+          "ru"
+        ],
+        "shift": 0.7,
+        "note": "non-invariant across languages: intercept higher in Russian"
+      },
+      {
+        "kind": "intercept_shift",
+        "item": "syn-emotional-3",
+        "groups": [
+          "he-f"
+        ],
+        "shift": -0.7,
+        "note": "non-invariant across the supervisor-gender versions (dq-007): intercept lower in the female-supervisor Hebrew form"
+      },
+      {
+        "kind": "small_group",
+        "item": null,
+        "note": "6 Hebrew respondents answer the role question with other (3 per version): below either option of dq-006, so suppressed at k = 10 and shown at k = 5"
+      }
+    ],
+    "notes": [
+      "Factor means and variances are equal across groups, so the planted shifts are the only differences.",
+      "Russian respondents carry no supervisor_form: the gender question is asked only in Hebrew (ss-q-gender routing), and the Russian forms wait on dq-024.",
+      "Role counts are fixed per group, so suppression tests are exact."
+    ]
+  }
+}

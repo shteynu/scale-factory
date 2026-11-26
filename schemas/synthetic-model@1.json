@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "synthetic-model@1",
+  "title": "True model for synthetic data",
+  "description": "A stated, seeded true model from which services/analysis/synthetic.mjs generates a dataset@1 of kind synthetic (psychometric-analysis, Testing the analysis). Invented test fixture: no number is about real people or project items.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "synthetic-model@1"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "statement",
+            "construct_spec",
+            "seed",
+            "facets",
+            "factor_correlation",
+            "thresholds",
+            "not_needed_rate",
+            "items",
+            "groups",
+            "planted"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "construct_spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "seed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facets": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "offers_not_needed"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "offers_not_needed": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "factor_correlation": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "factor_correlations": {
+              "type": "object"
+            },
+            "thresholds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            },
+            "not_needed_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "skip_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "facet",
+                  "loading"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "facet": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "loading": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "intercept": {
+                    "type": "number"
+                  },
+                  "keying": {
+                    "enum": [
+                      "positive",
+                      "reverse"
+                    ]
+                  }
+                }
+              }
+            },
+            "groups": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "language",
+                  "n"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "language": {
+                    "enum": [
+                      "en",
+                      "he",
+                      "ru"
+                    ]
+                  },
+                  "supervisor_form": {
+                    "enum": [
+                      "m",
+                      "f"
+                    ]
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "roles": {
+                    "type": "object"
+                  },
+                  "factor_means": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "planted": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "item",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "weak_item",
+                      "intercept_shift",
+                      "loading_shift",
+                      "small_group"
+                    ]
+                  },
+                  "item": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "groups": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "envelope@1#/$defs/id"
+                    }
+                  },
+                  "shift": {
+                    "type": "number"
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

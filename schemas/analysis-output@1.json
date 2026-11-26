@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-output@1",
+  "title": "Analysis output (code)",
+  "description": "Aggregates computed by services/analysis/analyze.mjs: descriptives, reliability, EFA, CFA, local dependence, method effects, invariance, criteria results, escalation signals. Group counts are suppressed below the minimum group size before writing; no respondent record appears. Read by the psychometrician agent (role 8), who computes nothing.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "analysis-output@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "data",
+            "estimator",
+            "minimum_group_size",
+            "criteria",
+            "group_counts",
+            "model_sample",
+            "descriptives",
+            "reliability",
+            "efa",
+            "cfa",
+            "local_dependence",
+            "method_effects",
+            "invariance",
+            "criteria_results",
+            "escalation_signals"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "type": "object",
+              "required": [
+                "kind",
+                "statement",
+                "dataset"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "synthetic",
+                    "pilot"
+                  ]
+                },
+                "statement": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "dataset": {
+                  "$ref": "envelope@1#/$defs/ref"
+                },
+                "model": {
+                  "$ref": "envelope@1#/$defs/ref"
+                },
+                "seed": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "estimator": {
+              "type": "object",
+              "required": [
+                "method",
+                "missing",
+                "limits"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "missing": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "limits": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minimum_group_size": {
+              "type": "object",
+              "required": [
+                "value",
+                "basis"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "basis": {
+                  "enum": [
+                    "decision",
+                    "test-value"
+                  ]
+                },
+                "decision": {
+                  "type": "string",
+                  "pattern": "^dl-[0-9]+$"
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "criteria": {
+              "type": "object",
+              "required": [
+                "id",
+                "version",
+                "status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "envelope@1#/$defs/id"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "status": {
+                  "enum": [
+                    "fixed",
+                    "test_only"
+                  ]
+                }
+              }
+            },
+            "group_counts": {
+              "type": "object"
+            },
+            "model_sample": {
+              "type": "object",
+              "required": [
+                "respondents",
+                "complete_cases"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "respondents": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "complete_cases": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              }
+            },
+            "descriptives": {
+              "type": "object",
+              "required": [
+                "pooled"
+              ]
+            },
+            "reliability": {
+              "type": "object",
+              "required": [
+                "pooled"
+              ]
+            },
+            "efa": {
+              "type": "object"
+            },
+            "cfa": {
+              "type": "object",
+              "required": [
+                "model",
+                "pooled"
+              ]
+            },
+            "local_dependence": {
+              "type": "object",
+              "required": [
+                "threshold",
+                "flagged"
+              ]
+            },
+            "method_effects": {
+              "type": "object",
+              "required": [
+                "applicable"
+              ]
+            },
+            "invariance": {
+              "type": "object"
+            },
+            "criteria_results": {
+              "type": "object",
+              "required": [
+                "failures",
+                "failing_items",
+                "fit_guides"
+              ]
+            },
+            "escalation_signals": {
+              "type": "object",
+              "required": [
+                "structure_differs_from_specification",
+                "invariance_not_reached",
+                "sample_short",
+                "parallel_analysis_differs"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "structure_differs_from_specification": {
+                  "type": "boolean"
+                },
+                "invariance_not_reached": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "sample_short": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "parallel_analysis_differs": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

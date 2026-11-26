@@ -300,7 +300,10 @@ export function analyze(dataset, criteria, { k, at, id = `analysis-output-${data
 
   out.criteria_results = applyCriteria(out, criteria, items);
   out.escalation_signals = {
-    structure_differs_from_specification: pa.factors !== facets.length || out.efa.items_off_their_facet.length > 0 || !Object.values(out.criteria_results.fit_guides).every((g) => g.within),
+    // Parallel analysis is reported apart: with facets correlated about .6 it
+    // often suggests fewer factors than the specification has (ADR-003).
+    structure_differs_from_specification: new Set(match.factorFacet).size !== facets.length || match.factorFacet.includes(null) || out.efa.items_off_their_facet.length > 0 || !Object.values(out.criteria_results.fit_guides).every((g) => g.within),
+    parallel_analysis_differs: pa.factors !== facets.length,
     invariance_not_reached: Object.entries(out.invariance).filter(([, v]) => !v.skipped && !v.scores_comparable).map(([key]) => key),
     sample_short: short,
   };

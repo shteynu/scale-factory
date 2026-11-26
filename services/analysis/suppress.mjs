@@ -80,7 +80,7 @@ export function decidedMinimumGroupSize(logFile, queueEntry = 'dq-006') {
   const decided = entries.filter((e) => /^ {2}decided_by:\s*owner\s*$/m.test(e));
   if (decided.length === 0) return { k: null, waiting: queueEntry };
   const option = decided.at(-1).match(/^ {2}option:\s*(.+)$/m)?.[1] ?? '';
-  const numbers = [...option.matchAll(/\d+/g)].map((x) => Number(x[0]));
+  const numbers = [...new Set([...option.matchAll(/\d+/g)].map((x) => Number(x[0])))];
   if (numbers.length !== 1) throw new Error(`the decision on ${queueEntry} does not state one group size: "${option}"`);
   return { k: numbers[0], decision: decided.at(-1).match(/^- id:\s*(\S+)/)[1] };
 }

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset@1",
+  "title": "Response dataset",
+  "description": "Answers to the scale items, one record per respondent under a pseudonymous sequence id (personal-data-handling, Minimum). kind synthetic: generated from a synthetic-model@1, never called pilot data; kind pilot: real answers, which stay with the analysis code and never go to a model. An answer is 1..points, nn (not needed) or null (skipped).",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "dataset@1"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "kind",
+            "statement",
+            "items",
+            "response_points",
+            "respondents"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "synthetic",
+                "pilot"
+              ]
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "seed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "construct_spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "response_points": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "facet",
+                  "keying"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "facet": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "keying": {
+                    "enum": [
+                      "positive",
+                      "reverse"
+                    ]
+                  }
+                }
+              }
+            },
+            "respondents": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "language",
+                  "supervisor_form",
+                  "role",
+                  "answers"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^r-[0-9]+$"
+                  },
+                  "language": {
+                    "enum": [
+                      "en",
+                      "he",
+                      "ru"
+                    ]
+                  },
+                  "supervisor_form": {
+                    "enum": [
+                      "m",
+                      "f",
+                      null
+                    ]
+                  },
+                  "role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "answers": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "integer",
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        "nn",
+                        null
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

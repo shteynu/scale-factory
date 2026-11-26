@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-criteria@1",
+  "title": "Acceptance criteria for the analysis",
+  "description": "Thresholds the analysis code applies (psychometric-analysis, Criteria come first). status fixed: fixed by the owner in the pilot protocol before data collection (no provisional); test_only: thresholds for synthetic tests, refused for pilot data.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "analysis-criteria@1"
+        },
+        "status": {
+          "enum": [
+            "fixed",
+            "test_only"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "statement",
+            "basis",
+            "thresholds"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "decision": {
+              "type": "string",
+              "pattern": "^dl-[0-9]+$"
+            },
+            "thresholds": {
+              "type": "object",
+              "required": [
+                "max_missing_share",
+                "max_extreme_share",
+                "min_item_total",
+                "min_std_loading",
+                "min_omega",
+                "max_residual_correlation",
+                "min_group_n",
+                "fit_guides",
+                "invariance"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "max_missing_share": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "max_extreme_share": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "min_item_total": {
+                  "type": "number"
+                },
+                "min_std_loading": {
+                  "type": "number"
+                },
+                "min_omega": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "max_residual_correlation": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "min_group_n": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "fit_guides": {
+                  "type": "object",
+                  "required": [
+                    "cfi_min",
+                    "tli_min",
+                    "rmsea_max",
+                    "srmr_max"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "cfi_min": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "tli_min": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "rmsea_max": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "srmr_max": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                },
+                "invariance": {
+                  "type": "object",
+                  "required": [
+                    "max_delta_cfi",
+                    "max_delta_rmsea",
+                    "item_alpha"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "max_delta_cfi": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "max_delta_rmsea": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "item_alpha": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
