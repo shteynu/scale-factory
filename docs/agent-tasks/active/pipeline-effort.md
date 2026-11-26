@@ -39,17 +39,16 @@ models: {source: "binding Models, development roles (dl-007)", conflicts: []}
     tests read stay valid.
 - `runs/supervisor-support/models.json`: every role at high except persona
   at medium. Pairs: reviewer ≥ writers, reconciler ≥ translators, each
-  panelist ≥ analyst and translators. All provisional (dq-044).
+  panelist ≥ analyst and translators. Confirmed by the owner (dq-044, dl-008).
 - `services/pipeline/service.test.mjs`: unit cases for the checks; the
   snapshot run's orders say `inherited`; a fresh run's order carries the
   analyst's model and effort.
 - Binding `Models` and `AGENTS.md`: orders are handed on their model and
   effort.
-- `decisions/queue.yaml`: dq-044, waiting for the owner.
+- `decisions/queue.yaml`: dq-044, decided; `decisions/log.yaml`: dl-008.
 
 ## Open
 
-- dq-044: the owner confirms or changes the levels.
 - Effort is not part of a stored file's envelope (schema `envelope@1`
   unchanged), so a stored file does not record the effort it was made at.
   The committed order file records it.

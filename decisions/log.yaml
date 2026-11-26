@@ -76,3 +76,14 @@
   scope_not_covered: Effort for the pipeline roles (runs/<construct>/models.json) is not set here; the pipeline roles' models stay with dq-009.
   overrides_provisional: false
   reopens: []
+
+- id: dl-008
+  queue_entry: dq-044
+  question: At which effort does each pipeline role run (runs/supervisor-support/models.json, `effort` and `effort_not_below`)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: confirm
+  basis: 'The owner wrote: "Подтверждаю dq-044" (I confirm dq-044).'
+  scope_not_covered: The pipeline roles' models stay provisional under dq-009; a change to the levels or pairs that the code review asks for goes back to the owner.
+  overrides_provisional: false
+  reopens: []

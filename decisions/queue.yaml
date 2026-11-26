@@ -518,4 +518,4 @@
   affects: [runs/supervisor-support/models.json]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
