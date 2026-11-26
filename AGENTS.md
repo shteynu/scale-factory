@@ -71,6 +71,10 @@ Routing by task:
   (ADR-002): it runs code steps, stores agent outputs, and writes an order
   per agent step to `runs/<construct>/orders/`; hand each order to a
   subagent on the order's model, then run it again.
+- Organising any substantial task: whether it needs more sessions,
+  subagents, parallel lines or new skills →
+  `.agents/skills/shared/development-factory/SKILL.md` (kit). Small tasks
+  leave its intake at once.
 - Coordinating sessions in an autonomous run →
   `.agents/skills/shared/session-management/SKILL.md` (kit); the project's
   values are in the binding's `Autonomous operation`, `Paths` and `Values`.
