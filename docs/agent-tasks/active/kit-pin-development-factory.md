@@ -5,7 +5,7 @@
 - Branch: kit-pin-development-factory
 - Base branch: phase-4-service (phases are not yet merged to main)
 - Base commit: 2fa47d9
-- Status: done
+- Status: done, closed by dl-005
 - Last updated: 2026-11-26
 
 ## Objective
@@ -27,15 +27,12 @@ its values for this project.
   - `Autonomous operation`: every substantial task passes the factory.
 - `AGENTS.md`: route to development-factory.
 
-## Open
+## Decided
 
-- The owner was asked in chat on 2026-11-26 whether new project skills may
-  be used provisionally before acceptance. Not put in
-  `decisions/queue.yaml` on this branch, because the phase-4 worker appends
-  to that file at the same place; the next session that holds
-  phase-4-service records it there.
+- 2026-11-26: the owner allowed provisional use of new or changed project
+  skills before acceptance (dl-005); the binding's `Decisions and owners`
+  and `Values` say so.
 
 ## Next concrete step
 
-Record the owner's answer on provisional project skills in the decision
-log, and the question in the queue if still open.
+None on this branch.

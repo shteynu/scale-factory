@@ -43,3 +43,14 @@
   scope_not_covered: The decisions the binding gives to people stay with people; merging to main stays the owner's; this grants no tool permissions.
   overrides_provisional: false
   reopens: []
+
+- id: dl-005
+  queue_entry: null
+  question: May a new or changed project skill be used provisionally before the owner accepts it (development-factory `Skill gaps`)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: Yes. A new or changed project skill (domain or binding layer) is used provisionally, marked as a draft, until the owner accepts it.
+  basis: 'Asked "Разрешить фабрике использовать новые проектные скиллы как provisional до вашего принятия?", the owner answered: "Да, разрешить".'
+  scope_not_covered: Accepting the skill stays the owner's, with the human methodologist's review of domain skills at audit; shared kit skills are only proposed upstream; no skill may widen a permission, loosen a gate or move a human decision to an agent.
+  overrides_provisional: false
+  reopens: []
