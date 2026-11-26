@@ -54,6 +54,14 @@ The same kit is enabled for Claude Code as the `agent-skills@shteynu`
 plugin in `.claude/settings.json`; the plugin tracks the kit's latest
 commit, so when they differ, the submodule is the version in force.
 
+Two kit skills have other names than in the skills plan, because they
+existed before the plan:
+
+| Plan | Kit skill |
+| --- | --- |
+| E0 `engineering-foundations` | `verification` |
+| E7 `task-handoff` | `task-tracker` |
+
 ## Panel calibration
 
 The human methodologist rates a code-drawn sample (proposed: 50 items and 2

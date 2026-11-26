@@ -1,12 +1,13 @@
 # Scale factory — staging research, 2026-11-26
 
-**Staging, not Shalomut product documentation.** This folder holds the first
-materials for a separate project: a catalog of workplace-wellbeing scales and an
+**The first research for this project.** This folder holds the founding
+materials of the scale factory: a catalog of workplace-wellbeing scales and an
 agent pipeline that writes and validates questionnaire items in Hebrew, English
-and Russian, for schools and businesses. It is committed here only so that it
-survives until that project has its own private repository, and it moves there
-as a whole. Nothing in Shalomut reads it, and nothing here may be implemented
-in Shalomut.
+and Russian, for schools and businesses. It was staged in the Shalomut
+repository (`shalomut-map-demo`, branch `claude/brave-lamport-j5pflg`) and
+moved here unchanged on 2026-11-26; this README is the only file edited since.
+The files keep their original wording, so "here" in older text may mean
+Shalomut.
 
 Written in Russian and English as produced; the scale cards are YAML.
 

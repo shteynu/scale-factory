@@ -1,0 +1,21 @@
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and build output
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+dist/
+coverage/
+
+# Local Claude Code settings (personal; the shared file is .claude/settings.json)
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
