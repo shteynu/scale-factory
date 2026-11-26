@@ -491,3 +491,17 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-043
+  kind: approve
+  question: "Which model and effort each development role runs on (binding, Models: product, architect, implementer, reviewer, QA, evals, read-only and mechanical work). The table was filled provisionally when the kit added model and effort per role (shteynu/agent-skills#5, 841b5da). Confirm or change it."
+  options:
+    - {id: confirm, summary: "Confirm the table as written", consequence: "Roles run on these values; the table is no longer provisional once logged"}
+    - {id: change, summary: "Change some rows", consequence: "The changed rows apply from the next run plan; plans already recorded keep their values"}
+  evidence: [.agents/skills/scale-factory-binding/SKILL.md, .agents/skills/shared/development-factory/SKILL.md, .agents/skills/shared/session-management/references/claude-code-desktop.md]
+  recommendation: {option: confirm, by: kit-pin-model-effort session, rationale: "The reviewer on fable matches the phase-4 code reviews; QA on sonnet differs from the implementer; nothing judging or feeding other work runs below the implementer's effort."}
+  provisional_choice: confirm
+  affects: [.agents/skills/scale-factory-binding/SKILL.md]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
