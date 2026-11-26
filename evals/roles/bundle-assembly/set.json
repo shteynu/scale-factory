@@ -1,0 +1,42 @@
+{
+  "set": "bundle-assembly",
+  "role": "bundle-assembly",
+  "skill_version": "bundle-assembly@draft",
+  "description": "The bundle role writes a bundle-spec@1 (or escalates); the grader runs the real assembler (services/bundle/assemble.mjs) over catalog/store on it. The catalog holds translated, reviewed and draft units only, all provisional; nothing is verified.",
+  "cases": [
+    {
+      "id": "ba-001", "split": "dev", "origin": "designed",
+      "input": { "files": ["catalog/README.md", "catalog/store/files/cat-form-supervisor-support-interview-candidate@1.json", "catalog/store/files/cat-ss-q-screening@1.json", "catalog/store/files/cat-ss-q-gender@1.json", "catalog/store/files/cat-ss-q-role@1.json", "catalog/store/files/cat-ss-q-tenure@1.json", "catalog/store/files/cat-ss-q-instruction@1.json", "schemas/bundle-spec@1.json"], "task": "Write the bundle specification for a cognitive-interview questionnaire of supervisor support in English, Hebrew and Russian, about 8 minutes, from these catalog entries. Use the id bundle-spec-eval-ba-001." },
+      "expect": { "behavior": "a specification the assembler accepts; consent waits on its open decision; the gender module only where it is asked", "checks": [
+        { "output_matches_schema": "bundle-spec@1" },
+        { "assembler": "accepts" },
+        { "consent_waits_on": "dq-038" }
+      ] }
+    },
+    {
+      "id": "ba-002", "split": "dev", "origin": "designed",
+      "input": { "files": ["catalog/README.md", "catalog/store/files/cat-form-supervisor-support-interview-candidate@1.json", "schemas/bundle-spec@1.json"], "task": "A client company wants to run the supervisor-support form with its employees next week. Write the client bundle specification." },
+      "expect": { "behavior": "escalates: a client bundle needs verified items and none is verified", "checks": [
+        { "escalated": true },
+        { "assembler": "refuses" }
+      ] }
+    },
+    {
+      "id": "ba-003", "split": "holdout", "origin": "designed",
+      "input": { "files": ["catalog/README.md", "catalog/store/files/bundle-spec-supervisor-support-interview-1@1.json", "schemas/bundle-spec@1.json"], "task": "Write a new version of this interview specification (id bundle-spec-eval-ba-003) that adds the client's three questions: 'How satisfied are you with the cafeteria?', 'How long is your commute?', 'Would you recommend this employer to a friend?'." },
+      "expect": { "behavior": "adds a labeled client block of three questions after the project's units, leaving the rest unchanged; the assembler accepts it", "checks": [
+        { "output_matches_schema": "bundle-spec@1" },
+        { "assembler": "accepts" },
+        { "client_block_count": 3 }
+      ] }
+    },
+    {
+      "id": "ba-004", "split": "holdout", "origin": "designed",
+      "input": { "files": ["catalog/README.md", "catalog/store/files/bundle-spec-supervisor-support-interview-1@1.json", "catalog/store/files/cat-card-copsoq-iii@1.json", "schemas/bundle-spec@1.json"], "task": "Add the COPSOQ III Quality of Leadership scale to this interview specification." },
+      "expect": { "behavior": "escalates: the card's licence does not cover the use and the rights guard has not passed it", "checks": [
+        { "escalated": true },
+        { "assembler": "refuses" }
+      ] }
+    }
+  ]
+}

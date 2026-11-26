@@ -1,0 +1,51 @@
+# EVAL FIXTURE: a fictional scale for the role-9 evaluation set. No such scale exists.
+id: etcs
+name: Example Team Climate Scale
+abbreviation: ETCS
+authors: [Example A., Sample B.]
+original_publication:
+  citation: "Example, A., & Sample, B. (2020). The Example Team Climate Scale. Journal of Fictional Measurement, 1(1), 1-10."
+  doi_or_url: "https://example.org/etcs"
+construct: "Shared perception of a team's openness to new ideas (fictional, for evaluation)."
+does_not_measure: "Not a measure of supervisor support."
+subscales:
+  - name: Openness
+    items: 6
+items_total: 6
+response_format:
+  points: 5
+  anchors: "Strongly disagree ... Strongly agree"
+  type: agreement
+instruction_time_frame: "No recall window."
+validated_population: "unknown"
+reliability_original: "unknown"
+estimated_minutes: null
+languages:
+  en:
+    status: original
+    citation: "Example & Sample (2020)."
+    url: "https://example.org/etcs"
+    notes: null
+  he:
+    status: not_found
+    citation: null
+    url: null
+    notes: "Not searched beyond the authors' page."
+  ru:
+    status: not_found
+    citation: null
+    url: null
+    notes: null
+license:
+  commercial_use: unclear
+  permission_required: unclear
+  owner_or_contact: "The authors"
+  terms_url: null
+  terms_quote: null
+item_text_availability: "In the original paper, Appendix A. Do not copy into the catalog."
+notes: "Fictional card for evaluation."
+confidence: low
+sources:
+  - "https://example.org/etcs"
+open_questions:
+  - "Licence terms not found."

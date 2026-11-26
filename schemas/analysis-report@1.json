@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-report@1",
+  "title": "Analysis report (role 8)",
+  "description": "Output of psychometric-analysis: the psychometrician agent reads an analysis-output@1 and the criteria and reports results per criterion, failing items, proposed reductions with their consequence per facet, invariance, and the queue entry for the owner. Every number is copied from the analysis output; the agent computes none and changes no status.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "analysis-report@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "analysis",
+            "criteria",
+            "data_kind",
+            "results",
+            "invariance",
+            "proposed_reductions",
+            "queue_entry",
+            "escalations",
+            "notes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "analysis": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "criteria": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "data_kind": {
+              "enum": [
+                "synthetic",
+                "pilot"
+              ]
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "criterion",
+                  "failing",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "criterion": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "failing": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "invariance": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "grouping",
+                  "level",
+                  "scores_comparable",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "grouping": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "level": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scores_comparable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "proposed_reductions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "item",
+                  "criteria",
+                  "consequence"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "item": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "criteria": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "consequence": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "queue_entry": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "question",
+                "options"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "recommendation": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "escalations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "what_stopped_me",
+                  "evidence",
+                  "options",
+                  "needed_from"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "what_stopped_me": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "needed_from": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

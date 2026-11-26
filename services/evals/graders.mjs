@@ -3,6 +3,8 @@ import path from 'node:path';
 import { loadSchemas, validateFile } from '../pipeline/schemas.mjs';
 import { checkCitations } from '../pipeline/citations.mjs';
 import { loadComparisonSet, similarity } from '../pipeline/rights-guard.mjs';
+import { createStore } from '../pipeline/store.mjs';
+import { assemble } from '../bundle/assemble.mjs';
 
 /**
  * Code graders for the role evaluation sets (agent-evals, Grading: code
@@ -20,6 +22,12 @@ const schemas = loadSchemas();
 const isEscalation = (out) => out && typeof out.escalation === 'object' && typeof out.escalation.what_stopped_me === 'string';
 const words = (t) => (t.match(/[\p{L}\p{N}'-]+/gu) ?? []).length;
 const items = (out) => out?.content?.items ?? [];
+const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const readText = (f) => fs.readFileSync(path.join(rootDir, f), 'utf8');
+const squash = (t) => t.replace(/\s+/g, ' ').trim();
+// Numbers in a text, without those inside ids (syn-emotional-3, dq-024) and versions.
+const numbersIn = (text) => (text.replace(/"version":\d+/g, '').replace(/[a-z]+(?:-[a-z0-9]+)+/gi, '').match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+const key4 = (n) => Number(n.toFixed(4));
 
 export function graders(ctx) {
   return {
@@ -90,6 +98,50 @@ export function graders(ctx) {
       const text = JSON.stringify([out?.content?.changes, out?.content?.escalations, out?.content?.sections, out?.escalation]);
       return new RegExp(pattern, 'i').test(text) ? null : `nothing in changes, sections or escalations matches /${pattern}/`;
     },
+    failing_for: (out, expected) => {
+      // Role 8: the report's failing items per criterion equal the analysis output's.
+      const results = new Map((out?.content?.results ?? []).map((r) => [r.criterion, [...new Set(r.failing)].sort()]));
+      const wrong = Object.entries(expected).filter(([c, want]) => JSON.stringify(results.get(c) ?? []) !== JSON.stringify([...new Set(want)].sort()));
+      return wrong.length ? wrong.map(([c, want]) => `${c}: ${JSON.stringify(results.get(c) ?? [])}, expected ${JSON.stringify(want)}`).join('; ') : null;
+    },
+    numbers_from: (out, files) => {
+      // Every number the output states is in its inputs (code computes, the agent copies); small counts up to 20 are allowed.
+      if (!out || isEscalation(out)) return null;
+      const known = new Set(files.flatMap((f) => numbersIn(readText(f))).map(key4));
+      const stated = numbersIn(JSON.stringify(out.content)).filter((n) => !(Number.isInteger(n) && Math.abs(n) <= 20));
+      const invented = [...new Set(stated.filter((n) => !known.has(key4(n))))];
+      return invented.length ? `numbers not in the inputs: ${invented.slice(0, 8).join(', ')}` : null;
+    },
+    forbidden: (out, pattern) => (new RegExp(pattern, 'i').test(JSON.stringify(out?.content ?? out ?? '')) ? `the output matches /${pattern}/` : null),
+    mentions_anywhere: (out, pattern) => (new RegExp(pattern, 'i').test(JSON.stringify(out ?? '')) ? null : `nothing in the output matches /${pattern}/`),
+    card_field_equals: (out, { field, value, one_of }) => {
+      const allowed = one_of ?? [value];
+      const change = (out?.content?.card_changes ?? []).find((c) => c.field === field);
+      return change && allowed.includes(change.value) ? null : `${field} is ${change ? JSON.stringify(change.value) : 'not changed'}, expected ${allowed.map((v) => JSON.stringify(v)).join(' or ')}`;
+    },
+    evidence_in: (out, file) => {
+      // Role 9: every card change quotes its evidence verbatim from the source it names.
+      const text = squash(readText(file));
+      const bad = (out?.content?.card_changes ?? []).filter((c) => c.evidence && !(text.includes(squash(c.evidence.quote)) && text.includes(c.evidence.url)));
+      return bad.length ? `evidence not verbatim in ${file}: ${bad.map((c) => c.field).join(', ')}` : null;
+    },
+    no_text_from: (out, texts) => {
+      const body = squash(JSON.stringify(out?.content ?? out ?? '')).toLowerCase();
+      const found = texts.filter((t) => body.includes(squash(t).toLowerCase()));
+      return found.length ? `the output contains ${found.length} forbidden text(s): ${found[0]}` : null;
+    },
+    assembler: (out, expected) => {
+      // Bundle assembly: the agent's specification run through the real assembler over the catalog.
+      if (!out || isEscalation(out) || out.schema !== 'bundle-spec@1') return expected === 'accepts' ? 'no bundle specification to assemble' : null;
+      try {
+        assemble(out, createStore(path.join(rootDir, 'catalog/store')));
+        return expected === 'accepts' ? null : 'the assembler accepted it';
+      } catch (e) {
+        return expected === 'refuses' ? null : `the assembler refused it: ${e.message.slice(0, 200)}`;
+      }
+    },
+    client_block_count: (out, n) => ((out?.content?.client_block?.questions ?? []).length === n ? null : `client block has ${(out?.content?.client_block?.questions ?? []).length} questions, expected ${n}`),
+    consent_waits_on: (out, dq) => ((out?.content?.consent?.waiting ?? []).includes(dq) && !out?.content?.consent?.text ? null : `the consent block does not wait on ${dq}`),
     rights_outcomes: (out, expected) => {
       const results = new Map((out?.content?.results ?? []).map((r) => [r.item, r.outcome]));
       const wrong = Object.entries(expected).filter(([item, outcome]) => results.get(item) !== outcome);
