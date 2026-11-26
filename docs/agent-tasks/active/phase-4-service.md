@@ -179,7 +179,7 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
 
 - Translation round 2, step A: the six panel ratings (psychometrician
   fable, subject expert sonnet, cross-cultural haiku, per language) and
-  writer-a's rework answer (sonnet) are dispatched, each to a fresh
+  writer-a's rework answer (sonnet) are dispatched; writer-a's answer is in, the Hebrew subject expert is blocked (Blocked), each to a fresh
   subagent with the exact reading list of its order.
 - Done in this round: both a translations re-run with no refusal and
   stored (afc1424); both reconciliations stored (42147f8). The reconcilers'
@@ -249,7 +249,21 @@ None.
   `runs/supervisor-support/agent-output-held/` (README there). The Russian
   line waits too. Hebrew b and Russian b are stored. The held file was
   discarded on the owner's answer.
-- Both lines unblocked by the re-run; no refusal since.
+- Both lines unblocked by the re-run.
+- 2026-11-26, translation round 2, step A, Hebrew subject expert (sonnet),
+  order `rating-he-subject-expert-tpacket-supervisor-support-r2`: the
+  classifier refused its command
+  `date -u +%FT%TZ; ls .../runs/supervisor-support/agent-output/ | head -3`
+  ("Permission for this action was denied by the Claude Code auto mode
+  classifier. Reason: [Unauthorized Access]."). Every read the order lists
+  had succeeded; no file was written; not retried in any form (task rule).
+  Likely cause: listing `agent-output/` could show the other panelists'
+  ratings, which the brief forbids. Without this rating the Hebrew
+  decision of round 2 cannot be combined, so no reworked item or question
+  reaches `translated` (both languages are needed). Waits for the owner
+  or the managing session: whether the order may be dispatched again with
+  a brief that forbids listing `agent-output/` and names the timestamp
+  command alone.
 
 ### Environment
 
