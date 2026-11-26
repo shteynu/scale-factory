@@ -1,0 +1,247 @@
+{
+  "id": "translation-decision-tpacket-supervisor-support-r4-he",
+  "version": 1,
+  "schema": "translation-decision@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "rating-he-psychometrician-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "rating-he-subject-expert-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "rating-he-cross-cultural-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:19:55Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "he",
+    "ratings": [
+      {
+        "id": "rating-he-psychometrician-tpacket-supervisor-support-r4",
+        "version": 1
+      },
+      {
+        "id": "rating-he-subject-expert-tpacket-supervisor-support-r4",
+        "version": 1
+      },
+      {
+        "id": "rating-he-cross-cultural-tpacket-supervisor-support-r4",
+        "version": 1
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-168200303e07",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד יחד איתי על המשימה.",
+          "*/f": "כשנזקקתי לעזרה במשימה, הממונה שלי עבדה יחד איתי על המשימה."
+        },
+        "reasons": {
+          "psychometrician": "Proposed (a's wording): repeating על המשימה leaves no pronoun to resolve and removes the momentary slang reading of עבד/עבדה ... עליה (fooled) that translator a notes, so the item has one reading in both supervisor forms. The need condition כשנזקקתי לעזרה במשימה is identical in all versions and matches the round-1 pattern and the not-needed option (לא נזקקתי לכך). יחד איתי states joint work, which is what 'worked on it with me' says and what the instrumental facet needs (hands-on help with the task, not working together in general). Cost: the sentence is longer and repeats משימה; I judge that smaller than the cost of a second reading, and round-1 final i-1da599e66fb9 repeats a noun the same way. Whether יחד makes the item slightly stronger than the English is left open for the expert.",
+          "subject-expert": "a's עבד יחד איתי על המשימה states the joint work plainly and avoids the slang 'fooled' reading of עבד עליה that school and office staff may hear; the repetition of המשימה is a little heavy but not harder than the source. b is shorter and also keeps the meaning, so this is a close call; I prefer clarity for a help item.",
+          "cross-cultural": "Proposed (translator a's עבד יחד איתי על המשימה). Both versions keep the need condition (כשנזקקתי לעזרה), the practical joint work on the task, and the supervisor as the subject of the past verb only. a avoids עבד עליה, which next to a feminine referent can be heard for a moment as the slang 'fooled her', a reading the English does not have. The repeated noun is a small cost in style, and round-1 finals repeat a noun in the same way. Directness is the same as the English."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדיש לי תשומת לב.",
+          "*/f": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדישה לי תשומת לב."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that wording. כשהיה לי צורך לדבר keeps the need condition in the round-1 pattern (כשהיה לי צורך לדעת) without agreeing with the respondent, and keeps 'needed' apart from the round-1 final i-9d8cfdc76037 (כשרציתי לדבר, wanted). הקדיש לי תשומת לב is as open as 'gave me their attention' and adds no intensifier, so the item is not made harder to endorse. Supervisor gender shows only in the verb (dq-007). Concern outside the choice: this item and i-9d8cfdc76037 share the stem לדבר על קושי בעבודה, so correlated residuals between them are likely in every language; that is a matter for the pilot models, not a translation defect.",
+          "subject-expert": "The translations are identical; the wording keeps 'needed to talk' (כשהיה לי צורך), the open sense of 'gave me their attention' and avoids respondent-gendered forms. Only the supervisor's verb varies (dq-007).",
+          "cross-cultural": "Identical in both translations, so the reconciler's proposal is taken. It keeps the need condition (כשהיה לי צורך לדבר), the difficulty at work (קושי בעבודה), and the supervisor giving attention (הקדיש לי תשומת לב). The English 'their attention' is open between listening, giving time and full attention, and the Hebrew collocation stays open in the same range. No meaning is lost, and the item stays apart from the round-1 final with כשרציתי לדבר. Directness is the same."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-96715348e54d",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שאני עושה חשובה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שאני עושה חשובה."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that wording. It reports one concrete behaviour (the supervisor said the work is important), keeps the present tense of 'the work I do', carries no need condition, as the appreciation facet requires, and is written the same for a male and a female respondent without vowel points (the device of round-1 i-37a00a8d9dc7). Two supervisor forms by the past verb (dq-007).",
+          "subject-expert": "The translations are identical and keep the source's present tense and meaning; שאני עושה is written the same for both respondent genders when unpointed. Only the supervisor's verb varies (dq-007).",
+          "cross-cultural": "Identical in both translations, so the reconciler's proposal is taken. It keeps the present tense of 'the work I do' (העבודה שאני עושה), the claim that the work is important (חשובה), and the supervisor as the subject of the past verb only (dq-007). No need condition is added, as the source has none. Directness is the same."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b74474997367",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "מה המגדר של הממונה שלך?"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (a's מה): same meaning as b's מהו; מה is the plainer question word and matches the register of the round-1 instruction, so the routing question reads no harder than the items. One form with no word agreeing in writing with the supervisor or the respondent, which a question that collects the supervisor's gender and selects the item form must have. The difference between the versions is minor and I see no measurement consequence in it.",
+          "subject-expert": "Both keep the source; מה המגדר של הממונה שלך is the plain register of the rest of the questionnaire, and מהו is only marginally more formal. One form, no word agreeing with the supervisor, which a question that collects the supervisor's gender needs. The difference is minor.",
+          "cross-cultural": "Proposed (translator a's מה המגדר של הממונה שלך?). Both versions ask the same question about the supervisor's gender with מגדר, and both have one form with no word that agrees with the supervisor, which a question that collects that gender needs. a's מה is the plain register of the round-1 instruction; b's מהו is slightly more formal. The difference is minor and either serves; the plain form is chosen for consistency with the rest of the packet."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "גבר"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that wording. גבר pairs with אישה and answers a question worded with מגדר; the answer categories stay distinct and the option has one form. It is 'man' rather than the literal 'male' (זכר); both translators give the same reason, that זכר belongs with a question about מין and reads as clinical about a person.",
+          "subject-expert": "The translations are identical; גבר pairs with אישה under a question worded with מגדר.",
+          "cross-cultural": "Identical in both translations: גבר. It is the usual option under a question worded with מגדר, and matches the question's term. זכר would fit a question about מין (sex), which the question does not ask. Same meaning as 'Male'; directness is the same."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "אישה"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that wording: אישה, paired with גבר, one form, the standard unvocalized spelling.",
+          "subject-expert": "The translations are identical; אישה is the standard spelling and pairs with גבר.",
+          "cross-cultural": "Identical in both translations: אישה, the standard spelling, paired with גבר. Same meaning as 'Female'; directness is the same."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "מגדר אחר"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that wording: מגדר אחר repeats the question's term as the English repeats 'gender', is clearly a third category after גבר and אישה, and has no word that agrees with a person.",
+          "subject-expert": "The translations are identical; מגדר אחר repeats the question's term as the English repeats 'gender'.",
+          "cross-cultural": "Identical in both translations: מגדר אחר. It repeats the question's term, as the English repeats 'gender', and names a category without an adjective that agrees with the respondent. Same meaning as 'Another gender'; directness is the same."
+        },
+        "depends_on": []
+      }
+    ],
+    "split": [
+      {
+        "unit": "i-0642c8e0f564",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "proposed"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (a's wording): דיבר טובות על states only that what was said was favourable, which is the single behaviour the appreciation item asks about. b's דיבר יפה על may also be read as speaking nicely or politely, a reading about manner (the reconciler's inference, not checked by a native speaker); an item with two readings adds variance unrelated to the facet. Proposed also keeps the verb distinct from the round-1 final i-566254ab85b2 (הזכיר, mentioned), as the English keeps 'spoke well of' apart from 'mentioned', which matters because the two items share בפני אנשים אחרים and התרומה שלי. Round-1 terms are kept and nothing agrees with the respondent; two supervisor forms by the past verb (dq-007). This is an agent panelist's judgment, not a native reading.",
+          "subject-expert": "דיבר יפה על is the ordinary workplace way to say 'spoke well of' and has the same directness as the English; דיבר טובות על is less usual in speech and in forms and reads a little stilted to a staff reader, though it is understood. Both keep the meaning, the opening בפני אנשים אחרים and the round-1 terms. The 'spoke politely' reading of דיבר יפה is unlikely before על plus an object. Inference, not tested with Hebrew readers.",
+          "cross-cultural": "Proposed (translator a's דיבר טובות על התרומה שלי). Both versions keep the favourable content of 'spoke well of' and the opening 'in front of other people' (בפני אנשים אחרים). a's wording says only that the supervisor said good things about the contribution, which is what the appreciation facet asks for. b's דיבר יפה על is idiomatic but can also be heard as 'spoke politely' (manner), a reading the English does not carry. The round-1 terms are kept, and the item stays distinct from the round-1 final with הזכיר (mentioned). Directness is the same as the English."
+        }
+      },
+      {
+        "unit": "i-335bbea015db",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "proposed"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (a's לומר): closest to 'say'; b's לציין (state) means the same act of declining. Both use the first-person future אעדיף, which keeps one form with no respondent gender, as dq-007 asks. The option is not scored and only affects routing (dq-024), so I see no measurement consequence in the difference; I follow the version nearest the source and leave to the expert which verb Israeli respondents expect.",
+          "subject-expert": "אעדיף שלא לציין is the wording Israeli forms usually use to decline an answer; לומר is closer to 'say' but is more spoken. Both avoid the respondent-gendered מעדיף/ה and keep the meaning at the same directness, so the difference is minor. Inference from usual form wording, not checked by a native speaker.",
+          "cross-cultural": "Proposed (translator a's אעדיף שלא לומר). Both versions keep the meaning of declining to give the answer, and both use the first-person future אעדיף, which is one form for both respondent genders (the usual מעדיף/ה would need respondent versions or a slash form, which dq-007 does not allow). לומר is the closer match to 'say'; b's לציין (state) is a common alternative with the same meaning. The future form is slightly more tentative than 'I prefer', which the reconciler also notes; this is a small difference in directness, not in meaning."
+        }
+      }
+    ],
+    "open_for_expert": [
+      "psychometrician: Status: every choice here is one agent panelist's provisional choice (psychometrician), made without a native reading aloud and without pretesting; not verified.",
+      "psychometrician: i-0642c8e0f564: confirm that דיבר טובות על reads as everyday workplace Hebrew and not as elevated, and whether דיבר יפה על is in fact heard as 'spoke politely'. Confirm that this item and round-1 i-566254ab85b2 (הזכיר את התרומה שלי בפני אנשים אחרים) are read as two different behaviours and not as one item asked twice.",
+      "psychometrician: i-168200303e07: confirm that במשימה ... על המשימה does not read heavy, that יחד איתי is no stronger than 'with me', whether the 'fooled' reading of עבד/עבדה ... עליה is a real risk (if it is not, b is the shorter option), and whether עזרה is the right register for 'assistance' against סיוע.",
+      "psychometrician: i-29d65556ce8c: confirm that הקדיש לי תשומת לב is as strong as 'gave me their attention' and not weaker, and that the item is read as different from round-1 i-9d8cfdc76037 (כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי). The two share a stem; flagged for the pilot protocol as a likely correlated residual, in all three languages.",
+      "psychometrician: i-96715348e54d: עושה is pronounced differently by men and women; if the items are ever read aloud or vowel-pointed, this unit needs respondent forms.",
+      "psychometrician: i-b74474997367: confirm מגדר against מין for all respondents, including school support staff (the options גבר / אישה / מגדר אחר change with the term); whether the unvocalized ממונה is read as masculine by habit, so that the question presupposes a male supervisor; and מה against מהו.",
+      "psychometrician: i-b74474997367, placement: the round-1 instruction has a male-supervisor and a female-supervisor form (הישיר / הישירה), so this question has to be shown before the instruction, yet without הישיר it relies on the definition of the immediate supervisor that the instruction gives. The order of the question and the instruction is not part of this packet and needs a decision.",
+      "psychometrician: i-335bbea015db: לומר or לציין, and whether the future אעדיף reads natural or stiff; the other way is two respondent forms (אני מעדיף / אני מעדיפה שלא לומר), which would make this the only unit that needs the respondent's gender.",
+      "psychometrician: Routing for the answers מגדר אחר and אעדיף שלא לומר waits on dq-024 (no provisional choice), and all item forms depend on dq-007, which is still waiting. Scores from the male-supervisor and female-supervisor forms can be compared only after invariance by form is tested in the pilot.",
+      "subject-expert: Status: provisional choice of one agent panelist; nothing was read aloud by a native speaker or pretested.",
+      "subject-expert: i-0642c8e0f564: confirm that דיבר יפה על reads as 'spoke well of' and not 'spoke politely', and that דיבר טובות על is not the more natural form in a questionnaire; also whether this item and round-1 i-566254ab85b2 (הזכיר ... בפני אנשים אחרים) read as different enough.",
+      "subject-expert: i-168200303e07: confirm whether עבד איתי עליה (b) really risks the slang reading 'fooled' for school and business staff; if not, b is shorter and a's repetition במשימה ... על המשימה is unnecessary. Also whether עזרה or the more official סיוע fits.",
+      "subject-expert: i-29d65556ce8c: confirm that הקדיש לי תשומת לב is as strong as 'gave me their attention', and that it differs enough from round-1 i-9d8cfdc76037 (מצא זמן בשבילי).",
+      "subject-expert: i-96715348e54d: שאני עושה is spelled the same for men and women only when unpointed; if the text is pointed or read aloud, respondent forms are needed.",
+      "subject-expert: i-b74474997367 and options: confirm that מגדר is understood by all staff, including school support staff, or whether מין is more familiar (the options would change with it); that גבר / אישה / מגדר אחר are the expected wording; and that the unvocalized ממונה is not heard as presupposing a male supervisor (dq-007 rejects slash forms).",
+      "subject-expert: i-335bbea015db: confirm לציין versus לומר, and that the future אעדיף reads as natural and not stiff; the other way is two respondent forms (מעדיף / מעדיפה), which would make this the only unit needing the respondent's gender.",
+      "subject-expert: Routing for 'Another gender' and 'I prefer not to say' waits on dq-024 and is not part of the text rated here.",
+      "cross-cultural: Status: this is one panelist's provisional choice. No native speaker has read the text, and the panel's other choices are not known to this rating; the coordinator combines them.",
+      "cross-cultural: Unit i-0642c8e0f564: confirm that דיבר טובות על reads as natural written Hebrew for 'spoke well of' and is not elevated. The alternative דיבר יפה על is idiomatic but can be heard as 'spoke politely'. Confirm also that the opening בפני אנשים אחרים keeps both readings of the English.",
+      "cross-cultural: Unit i-168200303e07: confirm that the repeated noun (עבד יחד איתי על המשימה) reads acceptably, and that עזרה is the right register for 'assistance' (סיוע is the more official alternative).",
+      "cross-cultural: Unit i-29d65556ce8c: confirm that הקדיש לי תשומת לב keeps the English range of 'gave me their attention' (listening, giving time, full attention).",
+      "cross-cultural: Unit i-96715348e54d: עושה is pronounced differently by men and women and is unpointed here, so one written form serves both respondent genders. If the items are ever read aloud or pointed, this unit needs respondent forms. Confirm that the supervisor-gendered forms and this device read naturally under dq-007.",
+      "cross-cultural: Unit i-b74474997367: the unvocalized ממונה may be read as masculine by habit, so the question may seem to presuppose a male supervisor. dq-007 allows no slash form and the text has no vowel points. Confirm whether this matters, and whether מגדר (gender) or מין (sex) is the term respondents, including school support staff, expect.",
+      "cross-cultural: Units i-4153ba18c926 and i-0050620f8b84: confirm that גבר and אישה are the expected answers to a question worded with מגדר, and not זכר and נקבה.",
+      "cross-cultural: Unit i-eadce80c1b6e: confirm that מגדר אחר is the wording Israeli respondents expect for 'Another gender'.",
+      "cross-cultural: Unit i-335bbea015db: confirm that the first-person future אעדיף reads as natural and not stiff in a questionnaire, and whether לומר (chosen here) or לציין is expected. The usual respondent-gendered form is not used under dq-007.",
+      "cross-cultural: Routing, not translation: the wording of 'Another gender' and 'I prefer not to say' is settled by this rating, but what a respondent who picks either of them sees is open under dq-024 and is not decided here."
+    ],
+    "queue_entry": "dq-049"
+  }
+}

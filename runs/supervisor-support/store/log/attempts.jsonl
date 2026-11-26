@@ -150,3 +150,18 @@
 {"step":"reconcile-ru","key":"0be724f71c6e46ead77a0a38881a203f","attempt":1,"ok":true,"outputs":["reconciliation-ru-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:16:49Z"}
 {"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-b-r5@1"],"at":"2026-11-26T23:16:54Z"}
 {"step":"intake","ok":true,"outputs":["qrework-supervisor-support-r2@1"],"at":"2026-11-26T23:16:55Z"}
+{"step":"rework-items-b","key":"a0be8e89214482db2917b96aa3644bf9","attempt":1,"ok":true,"outputs":["rework-supervisor-support-writer-b-r5-answer@1"],"at":"2026-11-26T23:19:53Z"}
+{"step":"code:apply-rework","key":"rework-supervisor-support-writer-b-r5-answer@1","ok":true,"result":{"returned":["ss-emotional-b1"],"kept":[],"refused":[],"stale":[]},"at":"2026-11-26T23:19:53Z"}
+{"step":"rework-questions","key":"87ac0fbbd20285e52afc991dcd80e74e","attempt":1,"ok":true,"outputs":["questions-supervisor-support@5"],"at":"2026-11-26T23:19:53Z"}
+{"step":"rate-translation-he-psychometrician","key":"cbd1dcaa99ff15ec7f20fa6868f9357a","attempt":1,"ok":true,"outputs":["rating-he-psychometrician-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:19:55Z"}
+{"step":"rate-translation-he-subject-expert","key":"e7aa7fea21fc99716eda5ca2e04e05d6","attempt":1,"ok":true,"outputs":["rating-he-subject-expert-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:19:55Z"}
+{"step":"rate-translation-he-cross-cultural","key":"fa9d8160d3c2cce682deb8778db5b7e2","attempt":1,"ok":true,"outputs":["rating-he-cross-cultural-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:19:55Z"}
+{"step":"intake","ok":true,"outputs":["translation-decision-tpacket-supervisor-support-r4-he@1"],"at":"2026-11-26T23:19:55Z"}
+{"step":"rate-translation-ru-psychometrician","key":"ad0d85a870467fc4ea12e86fdc21e5ad","attempt":1,"ok":true,"outputs":["rating-ru-psychometrician-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:19:55Z"}
+{"step":"rate-translation-ru-subject-expert","key":"7435138905f5777dc9da79288cbbaa34","attempt":1,"ok":true,"outputs":["rating-ru-subject-expert-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:19:56Z"}
+{"step":"rate-translation-ru-cross-cultural","key":"8f7b4e485e6ba1198c2dab395e677899","attempt":1,"ok":true,"outputs":["rating-ru-cross-cultural-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:19:56Z"}
+{"step":"intake","ok":true,"outputs":["translation-decision-tpacket-supervisor-support-r4-ru@1"],"at":"2026-11-26T23:19:56Z"}
+{"step":"code:apply-translations","key":"tpacket-supervisor-support-r4@1|translation-decision-tpacket-supervisor-support-r4-he@1,translation-decision-tpacket-supervisor-support-r4-ru@1","ok":true,"result":{"moved":["ss-appreciation-b2","ss-instrumental-b1"],"held":["ss-appreciation-b3: ss-appreciation-b3: the he decision is split on this unit; a person decides"]},"at":"2026-11-26T23:19:56Z"}
+{"step":"intake","ok":true,"outputs":["packet-supervisor-support-r6@1"],"at":"2026-11-26T23:19:56Z"}
+{"step":"check-rights","key":"e54f60f878e7ab7958319b2a7a74df5d","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support-r6@1"],"at":"2026-11-26T23:19:57Z"}
+{"step":"code:create-questions","key":"questions-supervisor-support@5","ok":true,"result":{"changed":["ss-q-gender"]},"at":"2026-11-26T23:20:02Z"}

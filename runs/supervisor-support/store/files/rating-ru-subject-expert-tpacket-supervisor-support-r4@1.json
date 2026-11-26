@@ -1,0 +1,100 @@
+{
+  "id": "rating-ru-subject-expert-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:18:20Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "choice": "proposed",
+        "reason": "The two translations and the proposal are identical. «хорошо отзывался о моём вкладе» is as strong as 'spoke well of' (not «хвалил»), «в присутствии других людей» and «вклад» are the round-1 terms, and the supervisor-gender forms agree fully. Nothing agrees with the respondent. A manager in a school or a business would read it as the same remark made before others."
+      },
+      {
+        "unit": "i-168200303e07",
+        "choice": "proposed",
+        "reason": "The two translations and the proposal are identical. The need condition stays in the item, as in the source and the not-needed option. «работал над ней вместе со мной» keeps hands-on joint work at the source's level, not doing the task for the respondent. «помощь с задачей» is plain workplace speech; the lost formality of 'assistance' does not change what the item asks."
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "choice": "proposed",
+        "reason": "The two translations and the proposal are identical. «мне нужно было поговорить» keeps a need, kept apart from round-1 «мне хотелось» ('wanted'). «уделял мне внимание» has the breadth of 'gave me their attention' without narrowing it to listening, which fits the emotional facet. Need clause and not-needed option match the packet."
+      },
+      {
+        "unit": "i-96715348e54d",
+        "choice": "proposed",
+        "reason": "The two translations and the proposal are identical. No need clause, as for every appreciation item. Imperfective «говорил» fits the frequency anchors; «работа, которую я делаю» avoids reading as 'my job'; «важна» is no stronger than 'important'. Supervisor forms follow round 1."
+      },
+      {
+        "unit": "i-b74474997367",
+        "choice": "proposed",
+        "reason": "«Какого пола ваш руководитель?» keeps the source, which says only 'your supervisor'. Version b adds «непосредственный», which the English does not say; whether the English should say 'immediate' is a source question, already passed to source_feedback, and not for the Russian alone. The generic masculine «руководитель» is unavoidable before the gender is known. Formal «ваш» follows dq-008. The question is in the case pattern the proposed options answer."
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "choice": "proposed",
+        "reason": "«Мужского» answers the proposed question «Какого пола …?» in the case it asks for, so question and options form one pattern. b's «Мужской» agrees only with a form-label question («Пол …:»), not with the question as worded. It is the same meaning and difficulty either way; I choose by coherence with the question and the other options."
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "choice": "proposed",
+        "reason": "Parallel with «Мужского» and in the case the proposed question asks for; the two options must not differ in pattern. b's «Женский» belongs with the form-label question and nominative options throughout."
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "choice": "proposed",
+        "reason": "«Другого пола» is in the genitive like the other options and names the noun in this option only, as 'Another gender' does against 'Male' and 'Female'; bare «Другого» would be hard to read. Mixing it with b's nominative «Другой» would break the pattern. The concept risk (below, open_for_expert) lies with «пол» in both versions and not with one wording, so it does not make the choice 'none'."
+      },
+      {
+        "unit": "i-335bbea015db",
+        "choice": "proposed",
+        "reason": "The two translations and the proposal are identical. First-person present without a pronoun, so no agreement with the respondent's gender; «не отвечать» fits 'not to say' on a form. It works with either case pattern of the question."
+      }
+    ],
+    "open_for_expert": [
+      "i-eadce80c1b6e (with i-b74474997367): 'Another gender' under «пол». Russian forms use «пол», read by many as one of two, so «Другого пола» may puzzle or read as marked, while «гендер» is a less familiar loanword. A bilingual expert and the Russian cognitive interviews should say whether the option carries as the English does; this bears on dq-024 (which item form the answer shows), which is not decided here.",
+      "i-4153ba18c926, i-0050620f8b84, i-eadce80c1b6e, i-b74474997367: whether genitive options standing alone («Мужского», «Женского», «Другого пола») look natural on a Russian form, or whether the familiar pattern «Пол вашего руководителя:» with «Мужской / Женский / Другой» reads better. The case of all four options and the question wording must be decided together, not option by option.",
+      "i-b74474997367: whether «ваш руководитель» (proposed) is enough where the question is shown before the instruction that defines the immediate supervisor, for respondents with more than one person over them (matrix or project work); the Russian cannot settle this without the source question of whether the English says 'immediate'.",
+      "i-0642c8e0f564: whether «хорошо отзывался о моём вкладе» is a natural collocation with a bare «вклад» (people more often say «вклад в работу»), and «в присутствии других людей» against the plainer «при других людях».",
+      "i-168200303e07: whether «помощь с задачей» is natural on a workplace form, and whether the lost formality of 'assistance' (both 'assistance' and 'help' become «помощь») matters.",
+      "i-29d65556ce8c: whether «уделял мне внимание» after a need clause reads as attention given on those occasions (the English sense) and not as general attentiveness; also «о трудности» (singular, as the source and round 1) against the more idiomatic plural «о трудностях».",
+      "i-96715348e54d: whether «работа, которую я делаю» sounds natural or heavy to a native speaker, against the shorter «моя работа» that both translators avoided because of the 'my job' reading.",
+      "i-335bbea015db: «не отвечать» against «не указывать» as the usual wording of this option."
+    ]
+  }
+}

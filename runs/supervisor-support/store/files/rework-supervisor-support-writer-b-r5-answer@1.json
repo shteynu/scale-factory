@@ -1,0 +1,36 @@
+{
+  "id": "rework-supervisor-support-writer-b-r5-answer",
+  "version": 1,
+  "schema": "item-rework@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-b-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:18:36Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "rework-supervisor-support-writer-b-r5",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "items": [
+      {
+        "id": "ss-emotional-b1",
+        "action": "revise",
+        "text_en": "When I needed to talk about a difficulty at work, my supervisor listened to me.",
+        "rationale": "Covers the 'listens to the employee's problems at work' part of the facet definition as one received behaviour: the supervisor listened to the respondent when the respondent needed to talk about a difficulty that arose at work ('at work' belongs to 'a difficulty'); the need condition is in the item.",
+        "close_to_existing": "COPSOQ III, Social Support from Supervisor: its item on how often the immediate superior is willing to listen to the respondent's problems at work, if needed. Recalled from memory, not checked against the source (the scale's item texts are not among my inputs); the specification's existing_scales entry names this scale as three items with an if-needed condition. The resemblance is in content (listening, problems at work, need condition); this item is a statement about listening received, not a question about willingness.",
+        "note": "Revised. Both reconcilers' remarks (he and ru, unit i-29d65556ce8c) are right that 'gave me their attention' is open in English. The reading meant is listening to the respondent, as the facet definition says ('listens to the employee's problems at work'), not giving time and not attention to the difficulty itself, so 'gave me their attention' is replaced by 'listened to me'. This also drops the singular 'their', which the translations had to resolve. Answer to the ru remark on 'at work': it attaches to 'a difficulty' (a difficulty at work), not to 'talk'; I left the phrase as it is because the alternatives I considered either need a first-person past verb that takes gender in Russian ('a difficulty I faced at work') or narrow the content to the task ('a difficulty in my work'), and the rationale now states the reading. Answer to the he remark on the round-1 emotional item: that item's English text is not in my packet, so I did not compare the two English texts; judged only from what the remark reports ('wanted to talk', Hebrew final 'found time for me'), the revision separates the two by what is received, being listened to here against time being found there, while the opening clauses stay similar. Whether both stay in the pool is for review and selection, not for me. Because the revision names listening to problems at work under a need condition, it reminds me of a COPSOQ III supervisor support item; flagged in close_to_existing for the rights guard instead of rewording."
+      }
+    ]
+  }
+}

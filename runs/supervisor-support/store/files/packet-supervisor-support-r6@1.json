@@ -1,0 +1,33 @@
+{
+  "id": "packet-supervisor-support-r6",
+  "version": 1,
+  "schema": "review-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-emotional-b1",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-26T23:19:56Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "items": [
+      {
+        "id": "i-27b6eec3be19",
+        "facet": "emotional",
+        "text_en": "When I needed to talk about a difficulty at work, my supervisor listened to me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      }
+    ]
+  }
+}
