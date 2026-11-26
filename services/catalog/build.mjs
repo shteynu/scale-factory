@@ -29,5 +29,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const construct = args.find((a, i) => !a.startsWith('--') && i !== atIdx + 1) ?? 'supervisor-support';
   const report = buildCatalog({ ...paths(construct), at, decisions: loadDecisionLog(path.join(root, 'decisions/log.yaml')) });
   const count = (a) => report.filter((r) => r.action === a).length;
-  console.log(JSON.stringify({ created: count('created'), updated: count('updated'), unchanged: count('unchanged'), held: report.filter((r) => r.action === 'held') }, null, 2));
+  console.log(JSON.stringify({ created: count('created'), updated: count('updated'), unchanged: count('unchanged'), held: report.filter((r) => r.action === 'held'), live_fields_stale: report.filter((r) => r.action === 'live_fields_stale') }, null, 2));
 }

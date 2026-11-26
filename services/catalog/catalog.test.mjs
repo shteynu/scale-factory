@@ -178,3 +178,26 @@ test('catalog: on a published entry, a change of open decisions only is reported
   assert.equal(r.action, 'live_fields_stale');
   assert.ok(!report.some((x) => x.action === 'held'));
 });
+
+test('catalog (re-review, test gap): an entry version a stored bundle used is marked for revisiting when its source changes, whatever the bundle\'s newest version', () => {
+  const catalogDir = tmp();
+  fs.cpSync(path.join(p.root, 'catalog/store'), path.join(catalogDir, 'store'), { recursive: true });
+  const bundleFile = fs.readdirSync(path.join(catalogDir, 'store/files')).find((f) => f.startsWith('bundle-bundle-spec-'));
+  const bundle = JSON.parse(fs.readFileSync(path.join(catalogDir, 'store/files', bundleFile), 'utf8'));
+  const used = bundle.inputs.find((r) => r.id.startsWith('cat-ss-') && !r.id.startsWith('cat-ss-q-'));
+  // A later bundle version that no longer uses the entry: the earlier version still counts.
+  createStore(path.join(catalogDir, 'store')).put({ ...bundle, version: bundle.version + 1, inputs: bundle.inputs.filter((r) => r.id !== used.id) });
+  const s = createStore(path.join(catalogDir, 'store'));
+  const sourceId = s.get(used.id, used.version).content.source.id;
+  const runDir = copyRunWithNewVersion(sourceId, {
+    transition: { from: 'translated', to: 'translated', by: { kind: 'code', name: 'coordinator' }, at: '2026-11-26T16:30:00Z', evidence: [], remarks: 'test change' },
+    content: { text_en: 'Changed for the revisit test.' },
+  });
+  const report = buildCatalog({ ...p, runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at: '2026-11-26T16:40:00Z' });
+  const updated = report.find((r) => r.action === 'updated' && r.entry.startsWith(`${used.id}@`));
+  assert.ok(updated, JSON.stringify(report.filter((r) => r.action !== 'unchanged')));
+  const entry = createStore(path.join(catalogDir, 'store')).latest(used.id);
+  assert.match(entry.content.changelog.at(-1).revisit_earlier_results, new RegExp(`^yes: ${used.id}@${used.version} was used by ${bundle.id}@${bundle.version}\\b`));
+  const unusedEntry = report.find((r) => r.action === 'updated' && r.entry.startsWith('cat-form-'));
+  assert.ok(unusedEntry, 'the form follows its member');
+});

@@ -309,9 +309,10 @@ export function buildCatalog({ catalogDir, runDir, runLabel, cardsDir, queueFile
   const report = [];
   const latestUnits = run.store.ids().map((id) => run.store.latest(id)).filter((f) => ['item@1', 'question@1'].includes(f.schema));
   const entries = new Map();
-  // Which bundles in the catalog used an entry version (for the change log's revisit field).
-  const catalogStore = createStore(path.join(catalogDir, 'store'));
-  const bundles = catalogStore.ids().map((id) => catalogStore.latest(id)).filter((f) => f?.schema === 'bundle@1');
+  // Which bundles in the catalog used an entry version (for the change log's revisit field): every version of every bundle.
+  const filesDir = path.join(catalogDir, 'store', 'files');
+  const bundles = (fs.existsSync(filesDir) ? fs.readdirSync(filesDir) : []).filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(filesDir, f), 'utf8'))).filter((f) => f.schema === 'bundle@1');
   const usedBy = (ref) => bundles.filter((b) => b.inputs.some((r) => `${r.id}@${r.version}` === ref)).map((b) => `${b.id}@${b.version}`);
   const held = new Set();
   for (const unit of latestUnits) {
@@ -365,7 +366,7 @@ export function buildCatalog({ catalogDir, runDir, runLabel, cardsDir, queueFile
     const content = cardEntryContent(path.join(cardsDir, f), root, comparison);
     const entryId = `cat-card-${content.card}`;
     const prev = coordinators['catalog-card@1'].unit(entryId);
-    report.push(upsert(coordinators, 'catalog-card@1', entryId, content, { why: prev ? 'the card file changed (new content hash)' : 'card indexed', at }));
+    report.push(upsert(coordinators, 'catalog-card@1', entryId, content, { why: prev ? 'the card file changed (new content hash)' : 'card indexed', at, usedBy }));
   }
   return report;
 }

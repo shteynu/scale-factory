@@ -1,0 +1,2524 @@
+{
+  "id": "analysis-output-dataset-synthetic-model-supervisor-support-1",
+  "version": 3,
+  "schema": "analysis-output@1",
+  "produced_by": {
+    "role": "analysis",
+    "skill": "psychometric-analysis@draft"
+  },
+  "inputs": [
+    {
+      "id": "dataset-synthetic-model-supervisor-support-1",
+      "version": 1
+    },
+    {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T15:00:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "data": {
+      "kind": "synthetic",
+      "statement": "Synthetic data from a stated model and seed. Not pilot data; nothing here describes real people or the project items.",
+      "dataset": {
+        "id": "dataset-synthetic-model-supervisor-support-1",
+        "version": 1
+      },
+      "model": {
+        "id": "synthetic-model-supervisor-support-1",
+        "version": 1
+      },
+      "seed": "phase-5-recovery-1"
+    },
+    "estimator": {
+      "method": "ML on 1-5 scores treated as continuous, with a mean structure",
+      "missing": "listwise deletion over the scale items: not-needed and skipped answers drop the respondent from the models",
+      "limits": "ML on ordinal 5-point scores underestimates loadings compared with polychoric (WLSMV) estimation; listwise deletion assumes answers are missing completely at random. The protocol chooses the estimator for real data (dq-037).",
+      "keying": "reverse-keyed items are recoded (points + 1 - answer) before every statistic",
+      "status": "provisional: ADR-003 is proposed (dq-036) and the estimator is the owner's decision (dq-037); no output of this code is presented as settled"
+    },
+    "minimum_group_size": {
+      "value": 10,
+      "basis": "test-value",
+      "note": "dq-006 is waiting; this value is declared for the synthetic test only and is not the project's minimum group size"
+    },
+    "criteria": {
+      "id": "analysis-criteria-test-only",
+      "version": 1,
+      "status": "test_only"
+    },
+    "group_counts": {
+      "language_by_role": {
+        "rows": [
+          "en",
+          "he",
+          "ru"
+        ],
+        "columns": [
+          "coordinator",
+          "manager",
+          "other",
+          "owner",
+          "principal",
+          "teacher"
+        ],
+        "cells": [
+          {
+            "id": "en|coordinator",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "en|manager",
+            "suppressed": false,
+            "n": 140
+          },
+          {
+            "id": "en|other",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "en|owner",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "en|principal",
+            "suppressed": false,
+            "n": 80
+          },
+          {
+            "id": "en|teacher",
+            "suppressed": false,
+            "n": 120
+          },
+          {
+            "id": "en|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "he|coordinator",
+            "suppressed": false,
+            "n": 80
+          },
+          {
+            "id": "he|manager",
+            "suppressed": false,
+            "n": 140
+          },
+          {
+            "id": "he|other",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "he|owner",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "he|principal",
+            "suppressed": false,
+            "n": 80
+          },
+          {
+            "id": "he|teacher",
+            "suppressed": false,
+            "n": 120
+          },
+          {
+            "id": "he|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "ru|coordinator",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "ru|manager",
+            "suppressed": false,
+            "n": 140
+          },
+          {
+            "id": "ru|other",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "ru|owner",
+            "suppressed": false,
+            "n": 80
+          },
+          {
+            "id": "ru|principal",
+            "suppressed": false,
+            "n": 80
+          },
+          {
+            "id": "ru|teacher",
+            "suppressed": false,
+            "n": 120
+          },
+          {
+            "id": "ru|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "*|coordinator",
+            "suppressed": false,
+            "n": 240
+          },
+          {
+            "id": "*|manager",
+            "suppressed": false,
+            "n": 420
+          },
+          {
+            "id": "*|other",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "*|owner",
+            "suppressed": true,
+            "shown": "suppressed"
+          },
+          {
+            "id": "*|principal",
+            "suppressed": false,
+            "n": 240
+          },
+          {
+            "id": "*|teacher",
+            "suppressed": false,
+            "n": 360
+          },
+          {
+            "id": "*|*",
+            "suppressed": false,
+            "n": 1500
+          }
+        ]
+      },
+      "language_by_supervisor_form": {
+        "rows": [
+          "he"
+        ],
+        "columns": [
+          "f",
+          "m"
+        ],
+        "cells": [
+          {
+            "id": "he|f",
+            "suppressed": false,
+            "n": 250
+          },
+          {
+            "id": "he|m",
+            "suppressed": false,
+            "n": 250
+          },
+          {
+            "id": "he|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "*|f",
+            "suppressed": false,
+            "n": 250
+          },
+          {
+            "id": "*|m",
+            "suppressed": false,
+            "n": 250
+          },
+          {
+            "id": "*|*",
+            "suppressed": false,
+            "n": 500
+          }
+        ]
+      },
+      "language_by_completeness": {
+        "rows": [
+          "en",
+          "he",
+          "ru"
+        ],
+        "columns": [
+          "complete",
+          "incomplete"
+        ],
+        "cells": [
+          {
+            "id": "en|complete",
+            "suppressed": false,
+            "n": 418
+          },
+          {
+            "id": "en|incomplete",
+            "suppressed": false,
+            "n": 82
+          },
+          {
+            "id": "en|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "he|complete",
+            "suppressed": false,
+            "n": 414
+          },
+          {
+            "id": "he|incomplete",
+            "suppressed": false,
+            "n": 86
+          },
+          {
+            "id": "he|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "ru|complete",
+            "suppressed": false,
+            "n": 406
+          },
+          {
+            "id": "ru|incomplete",
+            "suppressed": false,
+            "n": 94
+          },
+          {
+            "id": "ru|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "*|complete",
+            "suppressed": false,
+            "n": 1238
+          },
+          {
+            "id": "*|incomplete",
+            "suppressed": false,
+            "n": 262
+          },
+          {
+            "id": "*|*",
+            "suppressed": false,
+            "n": 1500
+          }
+        ]
+      }
+    },
+    "model_sample": {
+      "respondents": 1500,
+      "complete_cases": 1238
+    },
+    "descriptives": {
+      "pooled": [
+        {
+          "item": "syn-emotional-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0467,
+            0.1367,
+            0.2907,
+            0.2827,
+            0.2313
+          ],
+          "floor_share": 0.0467,
+          "ceiling_share": 0.2313
+        },
+        {
+          "item": "syn-emotional-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.058,
+            0.1707,
+            0.294,
+            0.2827,
+            0.186
+          ],
+          "floor_share": 0.058,
+          "ceiling_share": 0.186
+        },
+        {
+          "item": "syn-emotional-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.086,
+            0.1827,
+            0.294,
+            0.2527,
+            0.1747
+          ],
+          "floor_share": 0.086,
+          "ceiling_share": 0.1747
+        },
+        {
+          "item": "syn-emotional-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0467,
+            0.1373,
+            0.2513,
+            0.306,
+            0.2447
+          ],
+          "floor_share": 0.0467,
+          "ceiling_share": 0.2447
+        },
+        {
+          "item": "syn-emotional-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0647,
+            0.1813,
+            0.298,
+            0.2727,
+            0.1747
+          ],
+          "floor_share": 0.0647,
+          "ceiling_share": 0.1747
+        },
+        {
+          "item": "syn-instrumental-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0307,
+            0.1413,
+            0.284,
+            0.2987,
+            0.2333
+          ],
+          "floor_share": 0.0307,
+          "ceiling_share": 0.2333
+        },
+        {
+          "item": "syn-instrumental-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0367,
+            0.1227,
+            0.2687,
+            0.2887,
+            0.274
+          ],
+          "floor_share": 0.0367,
+          "ceiling_share": 0.274
+        },
+        {
+          "item": "syn-instrumental-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0513,
+            0.1747,
+            0.2887,
+            0.2727,
+            0.2007
+          ],
+          "floor_share": 0.0513,
+          "ceiling_share": 0.2007
+        },
+        {
+          "item": "syn-instrumental-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0353,
+            0.132,
+            0.2667,
+            0.2913,
+            0.26
+          ],
+          "floor_share": 0.0353,
+          "ceiling_share": 0.26
+        },
+        {
+          "item": "syn-instrumental-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0647,
+            0.1713,
+            0.302,
+            0.2667,
+            0.178
+          ],
+          "floor_share": 0.0647,
+          "ceiling_share": 0.178
+        },
+        {
+          "item": "syn-informational-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.038,
+            0.1393,
+            0.2813,
+            0.2893,
+            0.2367
+          ],
+          "floor_share": 0.038,
+          "ceiling_share": 0.2367
+        },
+        {
+          "item": "syn-informational-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.0493,
+            0.1773,
+            0.2793,
+            0.2913,
+            0.1907
+          ],
+          "floor_share": 0.0493,
+          "ceiling_share": 0.1907
+        },
+        {
+          "item": "syn-informational-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.056,
+            0.1427,
+            0.296,
+            0.2927,
+            0.202
+          ],
+          "floor_share": 0.056,
+          "ceiling_share": 0.202
+        },
+        {
+          "item": "syn-informational-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.036,
+            0.104,
+            0.2953,
+            0.3,
+            0.25
+          ],
+          "floor_share": 0.036,
+          "ceiling_share": 0.25
+        },
+        {
+          "item": "syn-informational-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.076,
+            0.164,
+            0.2733,
+            0.2813,
+            0.196
+          ],
+          "floor_share": 0.076,
+          "ceiling_share": 0.196
+        },
+        {
+          "item": "syn-appreciation-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.156,
+            0.2653,
+            0.3,
+            0.2407
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2407
+        },
+        {
+          "item": "syn-appreciation-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.17,
+            0.29,
+            0.2913,
+            0.198
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.198
+        },
+        {
+          "item": "syn-appreciation-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.152,
+            0.308,
+            0.2813,
+            0.206
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.206
+        },
+        {
+          "item": "syn-appreciation-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.134,
+            0.2633,
+            0.3093,
+            0.2473
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2473
+        },
+        {
+          "item": "syn-appreciation-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.1933,
+            0.2867,
+            0.2673,
+            0.1793
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.1793
+        }
+      ],
+      "en": [
+        {
+          "item": "syn-emotional-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.132,
+            0.298,
+            0.276,
+            0.24
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
+        },
+        {
+          "item": "syn-emotional-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.154,
+            0.302,
+            0.286,
+            0.202
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.202
+        },
+        {
+          "item": "syn-emotional-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.152,
+            0.298,
+            0.286,
+            "suppressed"
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": "suppressed"
+        },
+        {
+          "item": "syn-emotional-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.148,
+            0.23,
+            0.296,
+            0.27
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.27
+        },
+        {
+          "item": "syn-emotional-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.168,
+            0.3,
+            0.27,
+            0.184
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.184
+        },
+        {
+          "item": "syn-instrumental-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.146,
+            0.26,
+            0.318,
+            0.232
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.232
+        },
+        {
+          "item": "syn-instrumental-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.146,
+            0.308,
+            0.31,
+            0.19
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.19
+        },
+        {
+          "item": "syn-instrumental-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.154,
+            0.31,
+            0.266,
+            0.208
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.208
+        },
+        {
+          "item": "syn-instrumental-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.038,
+            0.124,
+            0.232,
+            0.322,
+            0.264
+          ],
+          "floor_share": 0.038,
+          "ceiling_share": 0.264
+        },
+        {
+          "item": "syn-instrumental-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.054,
+            0.162,
+            0.294,
+            0.272,
+            0.196
+          ],
+          "floor_share": 0.054,
+          "ceiling_share": 0.196
+        },
+        {
+          "item": "syn-informational-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.126,
+            0.252,
+            0.298,
+            0.264
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.264
+        },
+        {
+          "item": "syn-informational-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.17,
+            0.29,
+            0.294,
+            0.176
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.176
+        },
+        {
+          "item": "syn-informational-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.11,
+            0.284,
+            0.306,
+            0.216
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.216
+        },
+        {
+          "item": "syn-informational-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.108,
+            0.282,
+            0.302,
+            0.25
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.25
+        },
+        {
+          "item": "syn-informational-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.156,
+            0.27,
+            0.29,
+            0.216
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.216
+        },
+        {
+          "item": "syn-appreciation-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.144,
+            0.274,
+            0.308,
+            0.234
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.234
+        },
+        {
+          "item": "syn-appreciation-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.172,
+            0.288,
+            0.3,
+            0.198
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.198
+        },
+        {
+          "item": "syn-appreciation-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.14,
+            0.282,
+            0.282,
+            0.228
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.228
+        },
+        {
+          "item": "syn-appreciation-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.132,
+            0.254,
+            0.304,
+            0.256
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.256
+        },
+        {
+          "item": "syn-appreciation-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.238,
+            0.278,
+            0.262,
+            0.152
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.152
+        }
+      ],
+      "he": [
+        {
+          "item": "syn-emotional-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.122,
+            0.34,
+            0.272,
+            0.206
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.206
+        },
+        {
+          "item": "syn-emotional-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.178,
+            0.28,
+            0.278,
+            0.186
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.186
+        },
+        {
+          "item": "syn-emotional-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.13,
+            0.254,
+            0.288,
+            0.188,
+            "suppressed"
+          ],
+          "floor_share": 0.13,
+          "ceiling_share": "suppressed"
+        },
+        {
+          "item": "syn-emotional-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.136,
+            0.272,
+            0.304,
+            0.24
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
+        },
+        {
+          "item": "syn-emotional-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.2,
+            0.28,
+            0.264,
+            0.18
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.18
+        },
+        {
+          "item": "syn-instrumental-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.142,
+            0.284,
+            0.284,
+            0.24
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
+        },
+        {
+          "item": "syn-instrumental-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.162,
+            0.314,
+            0.254,
+            0.2
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2
+        },
+        {
+          "item": "syn-instrumental-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.19,
+            0.28,
+            0.262,
+            0.208
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.208
+        },
+        {
+          "item": "syn-instrumental-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.13,
+            0.328,
+            0.256,
+            0.242
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.242
+        },
+        {
+          "item": "syn-instrumental-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.19,
+            0.314,
+            0.252,
+            0.17
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.17
+        },
+        {
+          "item": "syn-informational-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.15,
+            0.282,
+            0.27,
+            0.252
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.252
+        },
+        {
+          "item": "syn-informational-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.194,
+            0.25,
+            0.288,
+            0.212
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.212
+        },
+        {
+          "item": "syn-informational-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.138,
+            0.342,
+            0.268,
+            0.198
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.198
+        },
+        {
+          "item": "syn-informational-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.092,
+            0.306,
+            0.294,
+            0.258
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.258
+        },
+        {
+          "item": "syn-informational-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.16,
+            0.274,
+            0.286,
+            0.182
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.182
+        },
+        {
+          "item": "syn-appreciation-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.154,
+            0.246,
+            0.332,
+            0.234
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.234
+        },
+        {
+          "item": "syn-appreciation-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.178,
+            0.278,
+            0.302,
+            0.188
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.188
+        },
+        {
+          "item": "syn-appreciation-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.16,
+            0.326,
+            0.288,
+            0.19
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.19
+        },
+        {
+          "item": "syn-appreciation-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.14,
+            0.258,
+            0.324,
+            0.24
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
+        },
+        {
+          "item": "syn-appreciation-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.174,
+            0.286,
+            0.258,
+            0.204
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.204
+        }
+      ],
+      "ru": [
+        {
+          "item": "syn-emotional-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.156,
+            0.234,
+            0.3,
+            0.248
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.248
+        },
+        {
+          "item": "syn-emotional-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.18,
+            0.3,
+            0.284,
+            0.17
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.17
+        },
+        {
+          "item": "syn-emotional-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.142,
+            0.296,
+            0.284,
+            0.206
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.206
+        },
+        {
+          "item": "syn-emotional-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.056,
+            0.128,
+            0.252,
+            0.318,
+            0.224
+          ],
+          "floor_share": 0.056,
+          "ceiling_share": 0.224
+        },
+        {
+          "item": "syn-emotional-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.176,
+            0.314,
+            0.284,
+            0.16
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.16
+        },
+        {
+          "item": "syn-instrumental-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.136,
+            0.308,
+            0.294,
+            0.228
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.228
+        },
+        {
+          "item": "syn-instrumental-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.06,
+            0.184,
+            0.302,
+            0.432
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.432
+        },
+        {
+          "item": "syn-instrumental-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.18,
+            0.276,
+            0.29,
+            0.186
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.186
+        },
+        {
+          "item": "syn-instrumental-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.142,
+            0.24,
+            0.296,
+            0.274
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.274
+        },
+        {
+          "item": "syn-instrumental-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.162,
+            0.298,
+            0.276,
+            0.168
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.168
+        },
+        {
+          "item": "syn-informational-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.034,
+            0.142,
+            0.31,
+            0.3,
+            0.194
+          ],
+          "floor_share": 0.034,
+          "ceiling_share": 0.194
+        },
+        {
+          "item": "syn-informational-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.168,
+            0.298,
+            0.292,
+            0.184
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.184
+        },
+        {
+          "item": "syn-informational-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.18,
+            0.262,
+            0.304,
+            0.192
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.192
+        },
+        {
+          "item": "syn-informational-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.112,
+            0.298,
+            0.304,
+            0.242
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.242
+        },
+        {
+          "item": "syn-informational-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.176,
+            0.276,
+            0.268,
+            0.19
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.19
+        },
+        {
+          "item": "syn-appreciation-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.17,
+            0.276,
+            0.26,
+            0.254
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.254
+        },
+        {
+          "item": "syn-appreciation-2",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.16,
+            0.304,
+            0.272,
+            0.208
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.208
+        },
+        {
+          "item": "syn-appreciation-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.156,
+            0.316,
+            0.274,
+            0.2
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2
+        },
+        {
+          "item": "syn-appreciation-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.13,
+            0.278,
+            0.3,
+            0.246
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.246
+        },
+        {
+          "item": "syn-appreciation-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.168,
+            0.296,
+            0.282,
+            0.182
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.182
+        }
+      ]
+    },
+    "reliability": {
+      "pooled": {
+        "emotional": {
+          "alpha": 0.8082,
+          "corrected_item_total": {
+            "syn-emotional-1": 0.6449,
+            "syn-emotional-2": 0.6278,
+            "syn-emotional-3": 0.5653,
+            "syn-emotional-4": 0.602,
+            "syn-emotional-5": 0.5338
+          }
+        },
+        "instrumental": {
+          "alpha": 0.7751,
+          "corrected_item_total": {
+            "syn-instrumental-1": 0.6109,
+            "syn-instrumental-2": 0.5206,
+            "syn-instrumental-3": 0.5504,
+            "syn-instrumental-4": 0.5409,
+            "syn-instrumental-5": 0.5166
+          }
+        },
+        "informational": {
+          "alpha": 0.7058,
+          "corrected_item_total": {
+            "syn-informational-1": 0.5683,
+            "syn-informational-2": 0.5541,
+            "syn-informational-3": 0.5079,
+            "syn-informational-4": 0.22,
+            "syn-informational-5": 0.4797
+          }
+        },
+        "appreciation": {
+          "alpha": 0.7903,
+          "corrected_item_total": {
+            "syn-appreciation-1": 0.6395,
+            "syn-appreciation-2": 0.605,
+            "syn-appreciation-3": 0.5534,
+            "syn-appreciation-4": 0.558,
+            "syn-appreciation-5": 0.4916
+          }
+        }
+      },
+      "en": {
+        "emotional": {
+          "alpha": 0.8183,
+          "corrected_item_total": {
+            "syn-emotional-1": 0.6574,
+            "syn-emotional-2": 0.6279,
+            "syn-emotional-3": 0.5753,
+            "syn-emotional-4": 0.6493,
+            "syn-emotional-5": 0.5394
+          }
+        },
+        "instrumental": {
+          "alpha": 0.7577,
+          "corrected_item_total": {
+            "syn-instrumental-1": 0.6105,
+            "syn-instrumental-2": 0.5034,
+            "syn-instrumental-3": 0.5557,
+            "syn-instrumental-4": 0.5067,
+            "syn-instrumental-5": 0.4518
+          }
+        },
+        "informational": {
+          "alpha": 0.7532,
+          "corrected_item_total": {
+            "syn-informational-1": 0.6357,
+            "syn-informational-2": 0.5888,
+            "syn-informational-3": 0.5611,
+            "syn-informational-4": 0.3088,
+            "syn-informational-5": 0.5148
+          }
+        },
+        "appreciation": {
+          "alpha": 0.8079,
+          "corrected_item_total": {
+            "syn-appreciation-1": 0.6631,
+            "syn-appreciation-2": 0.6216,
+            "syn-appreciation-3": 0.5988,
+            "syn-appreciation-4": 0.5888,
+            "syn-appreciation-5": 0.503
+          }
+        }
+      },
+      "he": {
+        "emotional": {
+          "alpha": 0.7954,
+          "corrected_item_total": {
+            "syn-emotional-1": 0.638,
+            "syn-emotional-2": 0.629,
+            "syn-emotional-3": 0.529,
+            "syn-emotional-4": 0.5534,
+            "syn-emotional-5": 0.5365
+          }
+        },
+        "instrumental": {
+          "alpha": 0.7963,
+          "corrected_item_total": {
+            "syn-instrumental-1": 0.6109,
+            "syn-instrumental-2": 0.5908,
+            "syn-instrumental-3": 0.5771,
+            "syn-instrumental-4": 0.5312,
+            "syn-instrumental-5": 0.574
+          }
+        },
+        "informational": {
+          "alpha": 0.668,
+          "corrected_item_total": {
+            "syn-informational-1": 0.5333,
+            "syn-informational-2": 0.5239,
+            "syn-informational-3": 0.4484,
+            "syn-informational-4": 0.1758,
+            "syn-informational-5": 0.4471
+          }
+        },
+        "appreciation": {
+          "alpha": 0.7769,
+          "corrected_item_total": {
+            "syn-appreciation-1": 0.5962,
+            "syn-appreciation-2": 0.5693,
+            "syn-appreciation-3": 0.5209,
+            "syn-appreciation-4": 0.5587,
+            "syn-appreciation-5": 0.5079
+          }
+        }
+      },
+      "ru": {
+        "emotional": {
+          "alpha": 0.8165,
+          "corrected_item_total": {
+            "syn-emotional-1": 0.6395,
+            "syn-emotional-2": 0.6319,
+            "syn-emotional-3": 0.625,
+            "syn-emotional-4": 0.6074,
+            "syn-emotional-5": 0.5294
+          }
+        },
+        "instrumental": {
+          "alpha": 0.7865,
+          "corrected_item_total": {
+            "syn-instrumental-1": 0.6206,
+            "syn-instrumental-2": 0.5467,
+            "syn-instrumental-3": 0.5358,
+            "syn-instrumental-4": 0.5872,
+            "syn-instrumental-5": 0.5365
+          }
+        },
+        "informational": {
+          "alpha": 0.6852,
+          "corrected_item_total": {
+            "syn-informational-1": 0.5251,
+            "syn-informational-2": 0.549,
+            "syn-informational-3": 0.5056,
+            "syn-informational-4": 0.1636,
+            "syn-informational-5": 0.4759
+          }
+        },
+        "appreciation": {
+          "alpha": 0.7851,
+          "corrected_item_total": {
+            "syn-appreciation-1": 0.6576,
+            "syn-appreciation-2": 0.6254,
+            "syn-appreciation-3": 0.536,
+            "syn-appreciation-4": 0.525,
+            "syn-appreciation-5": 0.4682
+          }
+        }
+      }
+    },
+    "efa": {
+      "eigenvalues": [
+        6.2856,
+        1.6346,
+        1.5731,
+        1.147,
+        0.9255,
+        0.7446,
+        0.6843,
+        0.6612,
+        0.6187,
+        0.6131,
+        0.5848,
+        0.5747,
+        0.5554,
+        0.5358,
+        0.5229,
+        0.4952,
+        0.488,
+        0.4708,
+        0.4486,
+        0.436
+      ],
+      "parallel_analysis": {
+        "random_95th": [
+          1.2545,
+          1.2125,
+          1.1798,
+          1.1481,
+          1.1247,
+          1.0958,
+          1.0725,
+          1.0599,
+          1.0398,
+          1.022,
+          1.008,
+          0.9819,
+          0.9708,
+          0.9465,
+          0.9243,
+          0.9094,
+          0.8926,
+          0.8737,
+          0.8429,
+          0.8206
+        ],
+        "suggested_factors": 3
+      },
+      "extracted_factors": 4,
+      "rotation": "promax (power 4) after varimax, principal-axis factoring",
+      "factor_facets": [
+        "instrumental",
+        "appreciation",
+        "emotional",
+        "informational"
+      ],
+      "primary_factor": {
+        "syn-emotional-1": 2,
+        "syn-emotional-2": 2,
+        "syn-emotional-3": 2,
+        "syn-emotional-4": 2,
+        "syn-emotional-5": 2,
+        "syn-instrumental-1": 0,
+        "syn-instrumental-2": 0,
+        "syn-instrumental-3": 0,
+        "syn-instrumental-4": 0,
+        "syn-instrumental-5": 0,
+        "syn-informational-1": 3,
+        "syn-informational-2": 3,
+        "syn-informational-3": 3,
+        "syn-informational-4": 3,
+        "syn-informational-5": 3,
+        "syn-appreciation-1": 1,
+        "syn-appreciation-2": 1,
+        "syn-appreciation-3": 1,
+        "syn-appreciation-4": 1,
+        "syn-appreciation-5": 1
+      },
+      "pattern": {
+        "syn-emotional-1": [
+          0.0171,
+          0.0038,
+          -0.7294,
+          0.0092
+        ],
+        "syn-emotional-2": [
+          -0.0025,
+          0.0856,
+          -0.6739,
+          0.0036
+        ],
+        "syn-emotional-3": [
+          0.0936,
+          0.0047,
+          -0.6024,
+          0.0421
+        ],
+        "syn-emotional-4": [
+          -0.0113,
+          -0.0193,
+          -0.6763,
+          -0.0587
+        ],
+        "syn-emotional-5": [
+          -0.0182,
+          0.0123,
+          -0.6074,
+          -0.0004
+        ],
+        "syn-instrumental-1": [
+          0.6257,
+          0.0268,
+          -0.0251,
+          -0.1083
+        ],
+        "syn-instrumental-2": [
+          0.5983,
+          -0.017,
+          -0.0073,
+          -0.017
+        ],
+        "syn-instrumental-3": [
+          0.6393,
+          -0.0092,
+          -0.0138,
+          0.0005
+        ],
+        "syn-instrumental-4": [
+          0.6419,
+          0.0256,
+          0.0116,
+          0.0257
+        ],
+        "syn-instrumental-5": [
+          0.6324,
+          -0.0467,
+          -0.0119,
+          0.0274
+        ],
+        "syn-informational-1": [
+          -0.018,
+          0.0327,
+          -0.0148,
+          -0.6988
+        ],
+        "syn-informational-2": [
+          0.042,
+          -0.0167,
+          0.013,
+          -0.681
+        ],
+        "syn-informational-3": [
+          0.0765,
+          0.0288,
+          0.0102,
+          -0.5631
+        ],
+        "syn-informational-4": [
+          0.027,
+          0.0325,
+          0.0314,
+          -0.2316
+        ],
+        "syn-informational-5": [
+          -0.018,
+          -0.0192,
+          -0.0196,
+          -0.6006
+        ],
+        "syn-appreciation-1": [
+          -0.0776,
+          0.6989,
+          -0.1064,
+          -0.0552
+        ],
+        "syn-appreciation-2": [
+          0.0602,
+          0.6791,
+          -0.0248,
+          0.0446
+        ],
+        "syn-appreciation-3": [
+          -0.0169,
+          0.6056,
+          -0.016,
+          -0.0517
+        ],
+        "syn-appreciation-4": [
+          0.0419,
+          0.6654,
+          0.0736,
+          -0.0002
+        ],
+        "syn-appreciation-5": [
+          0.0148,
+          0.5944,
+          0.0354,
+          0.0376
+        ]
+      },
+      "items_off_their_facet": []
+    },
+    "cfa": {
+      "model": "correlated facets, each item on the facet the specification gives it",
+      "pooled": {
+        "fit": {
+          "chisq": 166.02,
+          "df": 164,
+          "p_value": 0.4413,
+          "cfi": 0.9997,
+          "tli": 0.9997,
+          "rmsea": 0.0032,
+          "srmr": 0.0189
+        },
+        "converged": true,
+        "standardized_loadings": {
+          "syn-emotional-1": 0.7351,
+          "syn-emotional-2": 0.724,
+          "syn-emotional-3": 0.6463,
+          "syn-emotional-4": 0.6838,
+          "syn-emotional-5": 0.5972,
+          "syn-instrumental-1": 0.7474,
+          "syn-instrumental-2": 0.6022,
+          "syn-instrumental-3": 0.6337,
+          "syn-instrumental-4": 0.6219,
+          "syn-instrumental-5": 0.5836,
+          "syn-informational-1": 0.7118,
+          "syn-informational-2": 0.6895,
+          "syn-informational-3": 0.6336,
+          "syn-informational-4": 0.2551,
+          "syn-informational-5": 0.5783,
+          "syn-appreciation-1": 0.7548,
+          "syn-appreciation-2": 0.695,
+          "syn-appreciation-3": 0.6397,
+          "syn-appreciation-4": 0.638,
+          "syn-appreciation-5": 0.5542
+        },
+        "factor_correlations": {
+          "emotional|instrumental": 0.6383,
+          "emotional|informational": 0.5128,
+          "emotional|appreciation": 0.5963,
+          "instrumental|informational": 0.6665,
+          "instrumental|appreciation": 0.5222,
+          "informational|appreciation": 0.5919
+        },
+        "omega": {
+          "emotional": 0.8091,
+          "instrumental": 0.7742,
+          "informational": 0.7217,
+          "appreciation": 0.7909
+        }
+      },
+      "en": {
+        "fit": {
+          "chisq": 183.84,
+          "df": 164,
+          "p_value": 0.1377,
+          "cfi": 0.9925,
+          "tli": 0.9913,
+          "rmsea": 0.017,
+          "srmr": 0.032
+        },
+        "converged": true,
+        "standardized_loadings": {
+          "syn-emotional-1": 0.7397,
+          "syn-emotional-2": 0.7199,
+          "syn-emotional-3": 0.6485,
+          "syn-emotional-4": 0.7302,
+          "syn-emotional-5": 0.6089,
+          "syn-instrumental-1": 0.7437,
+          "syn-instrumental-2": 0.602,
+          "syn-instrumental-3": 0.6631,
+          "syn-instrumental-4": 0.5932,
+          "syn-instrumental-5": 0.4999,
+          "syn-informational-1": 0.7691,
+          "syn-informational-2": 0.7001,
+          "syn-informational-3": 0.6693,
+          "syn-informational-4": 0.3482,
+          "syn-informational-5": 0.6073,
+          "syn-appreciation-1": 0.7614,
+          "syn-appreciation-2": 0.7086,
+          "syn-appreciation-3": 0.6888,
+          "syn-appreciation-4": 0.665,
+          "syn-appreciation-5": 0.5619
+        },
+        "factor_correlations": {
+          "emotional|instrumental": 0.6219,
+          "emotional|informational": 0.5556,
+          "emotional|appreciation": 0.603,
+          "instrumental|informational": 0.6431,
+          "instrumental|appreciation": 0.52,
+          "informational|appreciation": 0.6224
+        },
+        "omega": {
+          "emotional": 0.8196,
+          "instrumental": 0.7588,
+          "informational": 0.7648,
+          "appreciation": 0.8088
+        }
+      },
+      "he": {
+        "fit": {
+          "chisq": 181.7,
+          "df": 164,
+          "p_value": 0.1633,
+          "cfi": 0.9923,
+          "tli": 0.9911,
+          "rmsea": 0.0162,
+          "srmr": 0.0362
+        },
+        "converged": true,
+        "standardized_loadings": {
+          "syn-emotional-1": 0.7359,
+          "syn-emotional-2": 0.7283,
+          "syn-emotional-3": 0.616,
+          "syn-emotional-4": 0.6441,
+          "syn-emotional-5": 0.597,
+          "syn-instrumental-1": 0.7649,
+          "syn-instrumental-2": 0.6603,
+          "syn-instrumental-3": 0.6289,
+          "syn-instrumental-4": 0.5889,
+          "syn-instrumental-5": 0.645,
+          "syn-informational-1": 0.6779,
+          "syn-informational-2": 0.6742,
+          "syn-informational-3": 0.5983,
+          "syn-informational-4": 0.2211,
+          "syn-informational-5": 0.5421,
+          "syn-appreciation-1": 0.7231,
+          "syn-appreciation-2": 0.6627,
+          "syn-appreciation-3": 0.6062,
+          "syn-appreciation-4": 0.6485,
+          "syn-appreciation-5": 0.559
+        },
+        "factor_correlations": {
+          "emotional|instrumental": 0.6254,
+          "emotional|informational": 0.5359,
+          "emotional|appreciation": 0.5623,
+          "instrumental|informational": 0.7271,
+          "instrumental|appreciation": 0.4874,
+          "informational|appreciation": 0.5976
+        },
+        "omega": {
+          "emotional": 0.797,
+          "instrumental": 0.7934,
+          "informational": 0.687,
+          "appreciation": 0.7754
+        }
+      },
+      "ru": {
+        "fit": {
+          "chisq": 129.68,
+          "df": 164,
+          "p_value": 0.9777,
+          "cfi": 1,
+          "tli": 1.0169,
+          "rmsea": 0,
+          "srmr": 0.0261
+        },
+        "converged": true,
+        "standardized_loadings": {
+          "syn-emotional-1": 0.7252,
+          "syn-emotional-2": 0.728,
+          "syn-emotional-3": 0.7102,
+          "syn-emotional-4": 0.68,
+          "syn-emotional-5": 0.5856,
+          "syn-instrumental-1": 0.7332,
+          "syn-instrumental-2": 0.6236,
+          "syn-instrumental-3": 0.6176,
+          "syn-instrumental-4": 0.6826,
+          "syn-instrumental-5": 0.6107,
+          "syn-informational-1": 0.68,
+          "syn-informational-2": 0.7003,
+          "syn-informational-3": 0.6277,
+          "syn-informational-4": 0.1808,
+          "syn-informational-5": 0.5809,
+          "syn-appreciation-1": 0.78,
+          "syn-appreciation-2": 0.7143,
+          "syn-appreciation-3": 0.6207,
+          "syn-appreciation-4": 0.6007,
+          "syn-appreciation-5": 0.5438
+        },
+        "factor_correlations": {
+          "emotional|instrumental": 0.666,
+          "emotional|informational": 0.4428,
+          "emotional|appreciation": 0.6173,
+          "instrumental|informational": 0.6421,
+          "instrumental|appreciation": 0.5613,
+          "informational|appreciation": 0.5473
+        },
+        "omega": {
+          "emotional": 0.8176,
+          "instrumental": 0.7878,
+          "informational": 0.7054,
+          "appreciation": 0.7889
+        }
+      }
+    },
+    "local_dependence": {
+      "threshold": 0.1,
+      "flagged": []
+    },
+    "method_effects": {
+      "reverse_keyed_items": [],
+      "applicable": false,
+      "note": "fewer than two reverse-keyed items: no method factor can be estimated"
+    },
+    "invariance": {
+      "languages": {
+        "groups": [
+          {
+            "id": "en",
+            "n_model": 418
+          },
+          {
+            "id": "he",
+            "n_model": 414
+          },
+          {
+            "id": "ru",
+            "n_model": 406
+          }
+        ],
+        "models": {
+          "configural": {
+            "chisq": 495.22,
+            "df": 492,
+            "cfi": 0.9996,
+            "tli": 0.9995,
+            "rmsea": 0.004,
+            "srmr": 0.0315,
+            "converged": true
+          },
+          "metric": {
+            "chisq": 533.53,
+            "df": 524,
+            "cfi": 0.9987,
+            "tli": 0.9986,
+            "rmsea": 0.0066,
+            "srmr": 0.0352,
+            "converged": true
+          },
+          "scalar": {
+            "chisq": 770.02,
+            "df": 556,
+            "cfi": 0.9707,
+            "tli": 0.9699,
+            "rmsea": 0.0306,
+            "srmr": 0.0352,
+            "converged": true
+          },
+          "partial_metric": {
+            "chisq": 533.53,
+            "df": 524,
+            "cfi": 0.9987,
+            "tli": 0.9986,
+            "rmsea": 0.0066,
+            "srmr": 0.0352,
+            "converged": true
+          },
+          "partial_scalar": {
+            "chisq": 568.7,
+            "df": 552,
+            "cfi": 0.9977,
+            "tli": 0.9976,
+            "rmsea": 0.0086,
+            "srmr": 0.0352,
+            "converged": true
+          }
+        },
+        "steps": {
+          "metric": {
+            "delta_cfi": 0.0009,
+            "delta_rmsea": 0.0027,
+            "holds": true
+          },
+          "scalar": {
+            "delta_cfi": 0.028,
+            "delta_rmsea": 0.0239,
+            "holds": false
+          },
+          "partial_metric": {
+            "delta_cfi": 0.0009,
+            "delta_rmsea": 0.0027,
+            "holds": true
+          },
+          "partial_scalar": {
+            "delta_cfi": 0.001,
+            "delta_rmsea": 0.0019,
+            "holds": true
+          }
+        },
+        "non_invariant": [
+          {
+            "item": "syn-instrumental-2",
+            "parameter": "intercept",
+            "delta_chisq": 149.24,
+            "delta_df": 2,
+            "p_value": 0,
+            "by_group": {
+              "en": 3.488,
+              "he": 3.4145,
+              "ru": 4.123
+            }
+          },
+          {
+            "item": "syn-emotional-3",
+            "parameter": "intercept",
+            "delta_chisq": 52.08,
+            "delta_df": 2,
+            "p_value": 0,
+            "by_group": {
+              "en": 3.3469,
+              "he": 2.9983,
+              "ru": 3.4936
+            }
+          }
+        ],
+        "level": "partial_scalar",
+        "scores_comparable": true,
+        "partial_scalar_standardized_loadings": {
+          "syn-emotional-1": 0.7413,
+          "syn-emotional-2": 0.7316,
+          "syn-emotional-3": 0.6705,
+          "syn-emotional-4": 0.6987,
+          "syn-emotional-5": 0.6022,
+          "syn-instrumental-1": 0.7328,
+          "syn-instrumental-2": 0.6042,
+          "syn-instrumental-3": 0.6324,
+          "syn-instrumental-4": 0.6,
+          "syn-instrumental-5": 0.5577,
+          "syn-informational-1": 0.7512,
+          "syn-informational-2": 0.7218,
+          "syn-informational-3": 0.6688,
+          "syn-informational-4": 0.2727,
+          "syn-informational-5": 0.6186,
+          "syn-appreciation-1": 0.7745,
+          "syn-appreciation-2": 0.7191,
+          "syn-appreciation-3": 0.6502,
+          "syn-appreciation-4": 0.6553,
+          "syn-appreciation-5": 0.5695
+        }
+      },
+      "supervisor_form_he": {
+        "groups": [
+          {
+            "id": "he-f",
+            "n_model": 204
+          },
+          {
+            "id": "he-m",
+            "n_model": 210
+          }
+        ],
+        "models": {
+          "configural": {
+            "chisq": 400.07,
+            "df": 328,
+            "cfi": 0.9699,
+            "tli": 0.9651,
+            "rmsea": 0.0327,
+            "srmr": 0.0525,
+            "converged": true
+          },
+          "metric": {
+            "chisq": 413.29,
+            "df": 344,
+            "cfi": 0.971,
+            "tli": 0.968,
+            "rmsea": 0.0313,
+            "srmr": 0.0522,
+            "converged": true
+          },
+          "scalar": {
+            "chisq": 486.4,
+            "df": 360,
+            "cfi": 0.9471,
+            "tli": 0.9442,
+            "rmsea": 0.0413,
+            "srmr": 0.0525,
+            "converged": true
+          },
+          "partial_metric": {
+            "chisq": 413.29,
+            "df": 344,
+            "cfi": 0.971,
+            "tli": 0.968,
+            "rmsea": 0.0313,
+            "srmr": 0.0522,
+            "converged": true
+          },
+          "partial_scalar": {
+            "chisq": 429.34,
+            "df": 359,
+            "cfi": 0.9706,
+            "tli": 0.9689,
+            "rmsea": 0.0308,
+            "srmr": 0.0522,
+            "converged": true
+          }
+        },
+        "steps": {
+          "metric": {
+            "delta_cfi": -0.0012,
+            "delta_rmsea": -0.0014,
+            "holds": true
+          },
+          "scalar": {
+            "delta_cfi": 0.0239,
+            "delta_rmsea": 0.01,
+            "holds": false
+          },
+          "partial_metric": {
+            "delta_cfi": -0.0012,
+            "delta_rmsea": -0.0014,
+            "holds": true
+          },
+          "partial_scalar": {
+            "delta_cfi": 0.0004,
+            "delta_rmsea": -0.0004,
+            "holds": true
+          }
+        },
+        "non_invariant": [
+          {
+            "item": "syn-emotional-3",
+            "parameter": "intercept",
+            "delta_chisq": 57.06,
+            "delta_df": 1,
+            "p_value": 0,
+            "by_group": {
+              "he-f": 2.6078,
+              "he-m": 3.3538
+            }
+          }
+        ],
+        "level": "partial_scalar",
+        "scores_comparable": true,
+        "partial_scalar_standardized_loadings": {
+          "syn-emotional-1": 0.7117,
+          "syn-emotional-2": 0.7053,
+          "syn-emotional-3": 0.6539,
+          "syn-emotional-4": 0.6635,
+          "syn-emotional-5": 0.5719,
+          "syn-instrumental-1": 0.7434,
+          "syn-instrumental-2": 0.6363,
+          "syn-instrumental-3": 0.6196,
+          "syn-instrumental-4": 0.5487,
+          "syn-instrumental-5": 0.6278,
+          "syn-informational-1": 0.6523,
+          "syn-informational-2": 0.6529,
+          "syn-informational-3": 0.5731,
+          "syn-informational-4": 0.2142,
+          "syn-informational-5": 0.5202,
+          "syn-appreciation-1": 0.7064,
+          "syn-appreciation-2": 0.6386,
+          "syn-appreciation-3": 0.6057,
+          "syn-appreciation-4": 0.6387,
+          "syn-appreciation-5": 0.5682
+        }
+      }
+    },
+    "criteria_results": {
+      "failures": [
+        {
+          "item": "syn-informational-4",
+          "criterion": "min_item_total",
+          "value": 0.22,
+          "threshold": 0.3,
+          "scope": "pooled"
+        },
+        {
+          "item": "syn-informational-4",
+          "criterion": "min_std_loading",
+          "value": 0.2551,
+          "threshold": 0.4,
+          "scope": "pooled"
+        },
+        {
+          "item": "syn-instrumental-2",
+          "criterion": "invariance_intercept",
+          "value": 0,
+          "threshold": 0.001,
+          "scope": "across languages"
+        },
+        {
+          "item": "syn-emotional-3",
+          "criterion": "invariance_intercept",
+          "value": 0,
+          "threshold": 0.001,
+          "scope": "across languages"
+        },
+        {
+          "item": "syn-emotional-3",
+          "criterion": "invariance_intercept",
+          "value": 0,
+          "threshold": 0.001,
+          "scope": "across supervisor_form_he"
+        }
+      ],
+      "failing_items": [
+        "syn-emotional-3",
+        "syn-informational-4",
+        "syn-instrumental-2"
+      ],
+      "fit_guides": {
+        "cfi": {
+          "value": 0.9997,
+          "guide": ">= 0.95",
+          "within": true
+        },
+        "tli": {
+          "value": 0.9997,
+          "guide": ">= 0.95",
+          "within": true
+        },
+        "rmsea": {
+          "value": 0.0032,
+          "guide": "<= 0.06",
+          "within": true
+        },
+        "srmr": {
+          "value": 0.0189,
+          "guide": "<= 0.08",
+          "within": true
+        }
+      }
+    },
+    "escalation_signals": {
+      "structure_differs_from_specification": false,
+      "parallel_analysis_differs": true,
+      "invariance_not_reached": [],
+      "sample_short": []
+    }
+  }
+}
