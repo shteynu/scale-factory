@@ -61,3 +61,7 @@
 {"step":"revise-questions","key":"59681151a857d2964a4476277dbfe711","attempt":1,"ok":true,"outputs":["questions-supervisor-support@2"],"at":"2026-11-26T11:35:11Z"}
 {"step":"intake","ok":true,"outputs":["packet-supervisor-support-r3@1"],"at":"2026-11-26T11:35:12Z"}
 {"step":"check-rights","key":"060a91239f05b61ade9f8af3b11d5912","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support-r3@1"],"at":"2026-11-26T11:35:12Z"}
+{"step":"review-items","key":"f447280267d98043edbd70e7854ac008","attempt":1,"ok":true,"outputs":["review-packet-supervisor-support-r3-v1@1"],"at":"2026-11-26T11:39:01Z"}
+{"step":"code:advance-reviewed","key":"packet-supervisor-support-r3@1","ok":true,"at":"2026-11-26T11:39:01Z"}
+{"step":"review-questions","key":"90672d2c75b0d3784e88a48d978c0d95","attempt":1,"ok":true,"outputs":["review-questions-supervisor-support-v2@1"],"at":"2026-11-26T11:39:01Z"}
+{"step":"code:advance-questions-reviewed","key":"review-questions-supervisor-support-v2@1","ok":true,"at":"2026-11-26T11:39:01Z"}

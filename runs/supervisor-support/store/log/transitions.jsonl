@@ -113,3 +113,9 @@
 {"unit":"ss-q-role","version":2,"from":"draft","to":"draft","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:35:12Z","evidence":["questions-supervisor-support@2"]}
 {"unit":"ss-q-tenure","version":1,"from":null,"to":"draft","by":{"kind":"role","name":"item-writing"},"at":"2026-11-26T11:35:12Z","evidence":[]}
 {"unit":"ss-q-gender","version":2,"from":"draft","to":"draft","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:35:12Z","evidence":["questions-supervisor-support@2"]}
+{"unit":"ss-appreciation-b5","version":4,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-packet-supervisor-support-r3-v1@1","rights-packet-supervisor-support-r3@1"]}
+{"unit":"ss-emotional-b3","version":4,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-packet-supervisor-support-r3-v1@1","rights-packet-supervisor-support-r3@1"]}
+{"unit":"ss-instrumental-b2","version":6,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-packet-supervisor-support-r3-v1@1","rights-packet-supervisor-support-r3@1"]}
+{"unit":"ss-q-screening","version":4,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-questions-supervisor-support-v2@1"]}
+{"unit":"ss-q-role","version":3,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-questions-supervisor-support-v2@1"]}
+{"unit":"ss-q-gender","version":3,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-questions-supervisor-support-v2@1"]}

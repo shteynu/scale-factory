@@ -39,6 +39,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const BRIEFS = path.join(root, 'services', 'pipeline', 'briefs');
 /** Rework rounds per item before further remarks go to a person instead of the writer (run budget). */
 export const MAX_REWORK_ROUNDS = 2;
+
+/** Packets an agent reads blind: their provenance (`inputs`, `produced_by`) names the items and so the writers. */
+export const BLIND_SCHEMAS = ['review-packet@1', 'translation-packet@1', 'translation-packet@2'];
+
+/** What an agent may see of a blind packet: its ref, schema, status, provisional flag and content. */
+export function blindView(file) {
+  const { id, version, schema, status, provisional, content } = file;
+  return { id, version, schema, status, provisional, content, note: 'Blind view: the packet\'s provenance is withheld from the agent; its ref is the one to name.' };
+}
 const LANGUAGE_NAMES = { he: 'Hebrew', ru: 'Russian' };
 
 const ref = (f) => ({ id: f.id, version: f.version });
@@ -101,6 +110,15 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
    * the step contract; else an order. Returns the stored output ref or null.
    */
   const failed = new Set();
+  /** The path an agent is given for a stored file: a blind view for a packet read blind, else the store file. */
+  function agentPath(r) {
+    const file = store.get(r.id, r.version);
+    if (!BLIND_SCHEMAS.includes(file?.schema)) return storePath(r);
+    const view = path.join(runDir, 'orders', 'views', `${key(r)}.json`);
+    fs.mkdirSync(path.dirname(view), { recursive: true });
+    fs.writeFileSync(view, `${JSON.stringify(blindView(file), null, 2)}\n`);
+    return rel(view);
+  }
   async function agentStep({ pipeline, step, inputs, name, brief, modelOf, values = {}, contentHint = '', fileId = name, fileVersion = 1 }) {
     const [definition, coordinator] = pipelines[pipeline];
     const s = definition.steps[step];
@@ -126,10 +144,12 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       inputs, produced_at: '<UTC now, from `date -u +%FT%TZ`>', status: produces.status,
       provisional: inputs.some((r) => coordinator.file(r).provisional), content: contentHint || `<per schemas/${produces.schema}.json>`,
     };
+    const orderDir = path.join(runDir, 'orders');
+    fs.mkdirSync(orderDir, { recursive: true });
     const text = render(fs.readFileSync(path.join(BRIEFS, `${brief}.md`), 'utf8'), {
       CONSTRUCT: construct, MODEL: models.roles[modelOf], OUTPUT: rel(out), ORDER: name,
       SPEC_FILE: store.latest(`spec-${construct}`) ? storePath(ref(store.latest(`spec-${construct}`))) : '(no specification yet)',
-      INPUT_FILES: inputs.map((r) => `- \`${storePath(r)}\``).join('\n'), ...values,
+      INPUT_FILES: inputs.map((r) => `- \`${agentPath(r)}\``).join('\n'), ...values,
     });
     const footer = [
       '', '## Output', '',
@@ -138,8 +158,6 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       `Check it with \`node services/pipeline/run.mjs ${construct} --check ${name}\`; it must print \`[]\`.`,
       'Do not edit any other file. Reply with a short summary and any escalation.',
     ].join('\n');
-    const orderDir = path.join(runDir, 'orders');
-    fs.mkdirSync(orderDir, { recursive: true });
     fs.writeFileSync(path.join(orderDir, `${name}.md`), `${text.trimEnd()}\n${footer}\n`);
     fs.writeFileSync(path.join(orderDir, `${name}.json`), `${JSON.stringify({ pipeline, step, inputs, output: rel(out), model: models.roles[modelOf], role: modelOf }, null, 2)}\n`);
     report.orders.push({ order: name, step, role: modelOf, model: models.roles[modelOf], brief: rel(path.join(orderDir, `${name}.md`)) });
@@ -325,7 +343,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
         const legacy = all('translation-decision@1').find((d) => sameRef(d.content.packet, pRef) && d.content.language === language);
         if (legacy) { decisions.push(ref(legacy)); continue; }
         const context = round1Decisions[language] ? `\`${storePath(round1Decisions[language])}\` (round 1, the panel's choices: keep its terms, anchors and not-needed wording)` : 'none';
-        const lv = { LANGUAGE: language, LANGUAGE_NAME: LANGUAGE_NAMES[language], CONTEXT_DECISION: context, PACKET_FILE: storePath(pRef) };
+        const lv = { LANGUAGE: language, LANGUAGE_NAME: LANGUAGE_NAMES[language], CONTEXT_DECISION: context, PACKET_FILE: agentPath(pRef) };
         const translations = {};
         for (const t of TRANSLATORS) {
           const stored = all('translation@1').find((f) => sameRef(f.content.packet, pRef) && f.content.language === language && f.content.translator === `translator-${t}`);

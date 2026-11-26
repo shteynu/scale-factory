@@ -10,7 +10,7 @@ import { blindId, itemPipeline, reworkCoverage } from './item-pipeline.mjs';
 import { combineTranslationRatings } from './panel-translation.mjs';
 import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, optionKey, questionPipeline, setProblems } from './questions.mjs';
 import { applyRework, buildReworkPackets, buildRoundReviewPacket, itemsNeedingReview, openRemarks } from './rework.mjs';
-import { checkModels, drive, render } from './run.mjs';
+import { BLIND_SCHEMAS, blindView, checkModels, drive, render } from './run.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
 import { buildRoundTranslationPacket, translationChecks } from './translation.mjs';
 import { openRetrieval } from '../retrieval/interface.mjs';
@@ -246,4 +246,21 @@ test('the driver resumes the supervisor-support run from its store: rework order
   assert.deepEqual(second.done, [], 'a second run finds nothing new to do');
   assert.deepEqual(second.orders.map((o) => o.order), first.orders.map((o) => o.order));
   if (first.orders.length) assert.ok(fs.readFileSync(path.join(runsDir, 'supervisor-support/orders', `${first.orders[0].order}.md`), 'utf8').includes('"model": "claude-'));
+  // Blinding: no order names a packet's store file; the agent gets its blind view.
+  const storeDir = path.join(runsDir, 'supervisor-support/store/files');
+  for (const o of first.orders) {
+    const text = fs.readFileSync(path.join(runsDir, 'supervisor-support/orders', `${o.order}.md`), 'utf8');
+    for (const [, file] of text.matchAll(/store\/files\/([^`\s]+\.json)/g)) {
+      assert.ok(!BLIND_SCHEMAS.includes(JSON.parse(fs.readFileSync(path.join(storeDir, file), 'utf8')).schema), `${o.order} names ${file}`);
+    }
+  }
+});
+
+test('a blind view of a packet keeps its ref and content and withholds its provenance', () => {
+  const packet = env('packet-x-r2', 'review-packet@1', 'ready', [{ id: 'x-writer-a-item', version: 2 }], { construct_spec: { id: 's', version: 1 }, items: [] });
+  const view = blindView(packet);
+  assert.deepEqual([view.id, view.version, view.schema, view.content], [packet.id, packet.version, packet.schema, packet.content]);
+  assert.equal(view.inputs, undefined);
+  assert.equal(view.produced_by, undefined);
+  assert.ok(!JSON.stringify(view).includes('writer-a'));
 });

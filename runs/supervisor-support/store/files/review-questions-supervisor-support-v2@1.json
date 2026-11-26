@@ -1,0 +1,95 @@
+{
+  "id": "review-questions-supervisor-support-v2",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T11:37:08Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "questions-supervisor-support",
+      "version": 2
+    },
+    "ratings": [
+      {
+        "item": "ss-q-instruction",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "worked with this supervisor",
+          "since you started working with them"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "The referent and the three-month window match spec-supervisor-support@4 (population, time_frame). The short-tenure sentence counts time worked with the person, not time as the supervisor: a respondent whose colleague became the supervisor two months ago has worked with them for years and would use the full three months, part of it before the person supervised them, while the spec's time_frame speaks of time with the current supervisor. Fix: word it by time as supervisor, for example \"If this person has been your supervisor for less than three months, think about the time since they became your supervisor\", and keep it the same as the tenure question's wording (see ss-q-tenure)."
+      },
+      {
+        "item": "ss-q-screening",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Text is the spec's referent definition; yes/no are exhaustive; the no route skips everything and counts the respondent, as the spec says. \"Continue to the gender question\" is read with the gender question's own condition (asked only in the versions that vary by supervisor gender), so English goes straight to the role question; the Russian case is open in dq-024."
+      },
+      {
+        "item": "ss-q-role",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Covers the spec's school roles (principal, coordinator, teacher, other) and business roles; Other with a specification makes the list exhaustive. \"Reached after the gender question\" holds only where the gender question is asked; in English it follows the screening question directly, which the gender question's condition already implies. The Hebrew option forms for Another gender and I prefer not to say wait on dq-024, which is not a defect of this question."
+      },
+      {
+        "item": "ss-q-tenure",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "worked with this supervisor"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "Options are exhaustive and do not overlap (exactly 4 weeks and exactly 3 months both fall in the middle option), and the routing applies the spec's under-four-weeks flag and short-tenure rule. The question, though, asks how long the respondent has worked with the person, not how long the person has been their supervisor; someone who worked for years beside a colleague recently made coordinator or team leader would answer More than 3 months, and the flag and the window would be wrong for them. Fix: ask the time in the supervisor relation, for example \"How long has this person been your supervisor?\", with the same options, and use the same wording in the instruction's short-tenure sentence."
+      },
+      {
+        "item": "ss-q-gender",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Gives the supervisor form that dq-007's provisional choice needs, is limited to Hebrew where the items vary, and has both Another gender and I prefer not to say. The routing for those two answers, and whether Russian asks the question, are open in dq-024 (owner, with the bilingual experts); that is a pending decision, not a defect the writer can fix, so this question stays provisional on dq-007 and dq-024."
+      }
+    ],
+    "patterns": []
+  }
+}

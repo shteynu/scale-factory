@@ -1,0 +1,79 @@
+{
+  "id": "review-packet-supervisor-support-r3-v1",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:36:57Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support-r3",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "item": "i-54f4df432382",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Concrete, tangible help within the supervisor's reach (taking on part of the workload); the 'when I had more work than I had time for' clause carries the need condition, so 'no occasion' fits respondents without overload. For cognitive interviews: check that teachers see a principal or coordinator taking on part of their work as a realistic behaviour, not only business staff."
+      },
+      {
+        "item": "i-781ccd634302",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Observable expression of concern about the employee's problems at work, addressed to the respondent (not a general style, so not leader consideration). Works with or without the need condition from the instructions."
+      },
+      {
+        "item": "i-ae1b6c350de1",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "mentioned"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "'Mentioned my contribution' does not say the contribution was valued: a supervisor can mention it neutrally or critically, and the plain Hebrew and Russian renderings of 'mention' are just as neutral, so the item may not measure appreciation. Fix: use a verb that carries recognition while staying factual (for example 'acknowledged' or 'spoke well of'), keeping the public setting."
+      },
+      {
+        "item": "i-d1b86742eab3",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Direct, received recognition of the respondent's contribution, without a need condition as the facet requires; distinct from i-ae1b6c350de1 (private versus in front of others), not a duplicate. Minor note for translation: 'our work' should stay neutral about whose work (the respondent's unit), not read as the organization."
+      }
+    ],
+    "patterns": []
+  }
+}

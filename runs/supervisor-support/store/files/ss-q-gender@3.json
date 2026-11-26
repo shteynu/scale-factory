@@ -1,0 +1,98 @@
+{
+  "id": "ss-q-gender",
+  "version": 3,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-gender",
+      "version": 2
+    },
+    {
+      "id": "review-questions-supervisor-support-v2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:39:01Z",
+  "status": "reviewed",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:12Z",
+      "evidence": [
+        "questions-supervisor-support@2"
+      ]
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:39:01Z",
+      "evidence": [
+        "review-questions-supervisor-support-v2@1"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "referent-gender",
+    "text_en": "What is your supervisor's gender?",
+    "options": [
+      {
+        "id": "male",
+        "text_en": "Male"
+      },
+      {
+        "id": "female",
+        "text_en": "Female"
+      },
+      {
+        "id": "other",
+        "text_en": "Another gender"
+      },
+      {
+        "id": "nosay",
+        "text_en": "I prefer not to say"
+      }
+    ],
+    "routing": "Asked only in the language versions whose items vary by the supervisor's gender: Hebrew (dq-007, provisional choice). Not asked in English, whose items do not change. Russian: dq-007 names only Hebrew, so whether the Russian version asks it and has supervisor-gender forms is not decided here and is raised in dq-024. male: the male-supervisor form of the Hebrew items. female: the female-supervisor form. other or nosay: the form to show is queue entry dq-024 (owner, with the bilingual experts); there is no provisional choice, so these two answers wait on that decision. Continue to the role question on any answer.",
+    "rationale": "Changed as the review returned: the routing for the two answers names dq-024 instead of a form that does not exist, the question is limited to the language versions that need it, and it is placed before the role question.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 2
+    },
+    "writer": "writer-q",
+    "evidence": [
+      {
+        "id": "questions-supervisor-support",
+        "version": 2
+      },
+      {
+        "id": "review-questions-supervisor-support-v2",
+        "version": 1
+      }
+    ]
+  }
+}
