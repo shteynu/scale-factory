@@ -84,7 +84,8 @@ calibration, no panel decision leaves provisional status.
 | File schemas, one file per schema version (draft, ADR-001 proposed) | `schemas/` |
 | Coordinator and item pipeline (draft, ADR-001 proposed) | `services/pipeline/` |
 | Catalog | `catalog/` (planned) |
-| Corpus | through the retrieval interface; the stub lives in `services/retrieval-stub/` (planned) |
+| Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
+| Corpus of source texts for the stub | `corpus/` (planned) |
 
 ## Models
 
