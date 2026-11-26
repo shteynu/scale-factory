@@ -72,8 +72,8 @@ Routing by task:
   per agent step to `runs/<construct>/orders/`; hand each order to a
   subagent on the order's model, then run it again.
 - Coordinating sessions in an autonomous run →
-  `.agents/skills/shared/session-management/SKILL.md` (kit, from the next
-  pin; until then the binding's `Autonomous operation`).
+  `.agents/skills/shared/session-management/SKILL.md` (kit); the project's
+  values are in the binding's `Autonomous operation`, `Paths` and `Values`.
 - Verifying a change → `.agents/skills/shared/verification/SKILL.md`; the
   project matrix is below.
 
