@@ -65,3 +65,14 @@
   scope_not_covered: Adding CI, and choosing a licence for the kit, are not decided here.
   overrides_provisional: false
   reopens: []
+
+- id: dl-007
+  queue_entry: dq-043
+  question: Which model and effort each development role runs on (binding, Models).
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: confirm
+  basis: 'The owner wrote: "Подтверждаю таблицу dq-043" (I confirm the dq-043 table).'
+  scope_not_covered: Effort for the pipeline roles (runs/<construct>/models.json) is not set here; the pipeline roles' models stay with dq-009.
+  overrides_provisional: false
+  reopens: []

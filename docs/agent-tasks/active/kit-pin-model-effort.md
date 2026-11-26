@@ -31,7 +31,6 @@ the binding its table of models and efforts.
 
 ## Open
 
-- dq-043: the owner confirms or changes the table.
 - Effort for the pipeline roles (an `effort` field in `models.json` and in
   the orders) is not added; a later step if the owner wants it.
 
@@ -43,9 +42,9 @@ the binding its table of models and efforts.
   («Восстанови и мерджи»); merged as a285961. The PR had closed twice when
   its branch was deleted before the merge; the branch was pushed again
   from the local commit 4883373 each time. The pin worktree is removed.
+- 2026-11-26: the owner confirmed the table (dq-043 decided, dl-007); the
+  binding no longer marks it provisional. The remote branches are deleted.
 
 ## Next concrete step
 
-None on this branch. The owner deletes the remote branches
-kit-pin-model-effort (scale-factory) and factory-model-effort
-(agent-skills); dq-043 stays open for the owner.
+None on this branch.

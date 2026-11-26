@@ -109,9 +109,9 @@ effort.
 
 Development roles (`Autonomous operation`) take their model and effort from
 this table; development-factory `Where each role runs` and
-session-management `Choosing the worker` apply them. **The whole table is
-provisional (dq-043)** until the owner confirms it; it is the field the
-run plan's `models.source` names.
+session-management `Choosing the worker` apply them. The owner confirmed
+the table on 2026-11-26 (dl-007); it is the field the run plan's
+`models.source` names.
 
 | Work | Model | Effort |
 | --- | --- | --- |
@@ -193,9 +193,9 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   evals `agent-evals`. A change to a pipeline role skill is a role-change
   line, checked against that role's set in `evals/`. Specs and decision
   records are approved by the owner, never provisionally (`Decisions and
-  owners`). Their models and efforts are in `Models`, provisional
-  (dq-043); the reviewer's and QA's fresh context is required whatever the
-  model.
+  owners`). Their models and efforts are in `Models`, confirmed by the
+  owner (dl-007); the reviewer's and QA's fresh context is required
+  whatever the model.
 - A worker goes step after step without waiting for the owner, and commits
   and pushes its branch after every step. Pushing covers branches only:
   merging to `main` and force-pushing are not covered.
