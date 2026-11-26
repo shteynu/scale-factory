@@ -174,13 +174,24 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   through round 2 on a temp copy with fabricated agent files: the reworked
   items and the questions reach `translated`, provisional, with a split
   waiting under its entry. That is a test, not the real run.
+- Third E3 review (fable, `docs/reviews/phase-4-code-review-3.md`,
+  04c0d20) of the second round of fixes (a5dd7b7..9785804): returned, no
+  blocking, 5 important, 7 minor; 11 of 22 mutations survived. Fixed or put
+  to the owner (db215f1; `phase-4-review-response.md`, `Third review`):
+  the empty-output crash, returned items reported as rejected, the rights
+  entry lookup, the task file's phase-check wording, tests for all eleven
+  survivors (18 of 18 mutations now fail the gate), and the minors except
+  the snapshot commits' reachability (dq-035). Not re-reviewed.
 
 ## In progress
 
 - Nothing running. The run has converged (84312cf): no order, nothing
   held, a rerun does nothing. Everything left waits on people.
-- Phase check met in the real run, provisionally (701776c, 5899d8f): the
-  reworked items whose units both panels agreed on are `translated`
+- The main path reached `translated` in the real run with no manual step
+  except people's decisions (701776c, 5899d8f); whether that meets the
+  phase check, with no code yet that applies a person's answer, is dq-027
+  (no provisional choice). The reworked items whose units both panels
+  agreed on are `translated`
   (ss-appreciation-a1@4, a4@6, b5@5, ss-emotional-a2@6,
   ss-informational-a2@6, a5@4, ss-instrumental-a4@6, a5@4, b2@7), and so
   are the instruction, screening and tenure questions. The only people's
@@ -196,15 +207,16 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   school-only role option for a hospital reader. Escalations: whether
   workplaces outside schools and businesses are covered (owner); who the
   immediate supervisor is for a newcomer (methodologist).
-- The driver test of round 2 runs on the run as of 492a402 (65a7a01).
-  Gate: 195 tests, 194 pass, 1 todo.
+- The driver tests run on the run as of 492a402 and db56b9b (65a7a01,
+  db215f1); dq-035 asks how the gate keeps those commits reachable.
+  Gate: 202 tests, 201 pass, 1 todo.
 
 ## Remaining
 
 1. dq-027: if `build`, a person-side decision format the driver reads,
    person transitions for the expert choice and the caps, routing of
    question remarks.
-2. A re-review of the second round of fixes (not done).
+2. The third round of fixes (db215f1) is not re-reviewed.
 
 ## Changed files
 
@@ -304,7 +316,7 @@ macOS, Node 22, zsh.
 
 ## Questions requiring an owner decision
 
-- dq-007, dq-008, dq-013, dq-016 to dq-034. The permission question on the
+- dq-007, dq-008, dq-013, dq-016 to dq-035. The permission question on the
   round-2 a translators is answered (re-run).
 - From the Russian reconciler, for dq-024: the Russian items carry male and
   female supervisor forms, but the routing note asks the gender question
@@ -314,4 +326,4 @@ macOS, Node 22, zsh.
 
 Nothing an agent can do moves the run. Next: the owner's answers in the
 queue, above all dq-027 (whether to build the code that applies a
-person's choice), then the re-review of the second round of fixes.
+person's choice, and whether the phase check is met without it).
