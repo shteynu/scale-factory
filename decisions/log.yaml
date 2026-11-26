@@ -11,3 +11,14 @@
   basis: The owner asked to put the universal skills in the skills repository, then to create a Git repository for this project and enable the universal and project skills there.
   overrides_provisional: false
   reopens: []
+
+- id: dl-002
+  queue_entry: null
+  question: Does the owner allow autonomous work (skills plan, section 13, "what is needed from the owner at the start", item 3)?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: Autonomous work is allowed, as the plan defines it - multi-agent workflows according to the plan, and continuation on a schedule until the plan is finished.
+  basis: 'The owner wrote: "даю согласие на автономную работу, запиши в журнал" (I consent to autonomous work, record it in the log).'
+  scope_not_covered: This does not change who owns any human decision in the binding, and it grants no tool permissions; git push still needs the owner's allow rule.
+  overrides_provisional: false
+  reopens: []
