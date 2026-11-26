@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { loadSchemas, validateFile } from '../pipeline/schemas.mjs';
-import { analyze } from './analyze.mjs';
+import { analyze, recodeReverse } from './analyze.mjs';
 import { decidedMinimumGroupSize, suppressCrossTab, suppressTable } from './suppress.mjs';
 import { generate, trueOmega } from './synthetic.mjs';
 import { AT, defaultModel, knownAnswer, root, runSynthetic, testCriteria } from './run-synthetic.mjs';
@@ -228,4 +228,117 @@ test('analysis: a language below k is hidden with a complement, and its size can
   assert.doesNotMatch(JSON.stringify(out), /"n_answered"/);
   // No language block states a count at all.
   for (const [l, r] of Object.entries(out.reliability)) if (l !== 'pooled') for (const f of Object.values(r)) assert.equal(f.n, undefined);
+});
+
+// Added after code review 2: tests that fail when the disclosure rules or the new sample rules are broken.
+function rankOf(M) {
+  const A = M.map((r) => [...r]);
+  const n = A[0]?.length ?? 0;
+  let r = 0;
+  for (let col = 0; col < n && r < A.length; col++) {
+    let p = -1;
+    for (let i = r; i < A.length; i++) if (Math.abs(A[i][col]) > 1e-9 && (p < 0 || Math.abs(A[i][col]) > Math.abs(A[p][col]))) p = i;
+    if (p < 0) continue;
+    [A[r], A[p]] = [A[p], A[r]];
+    for (let i = 0; i < A.length; i++) if (i !== r) { const f = A[i][col] / A[r][col]; for (let j = col; j < n; j++) A[i][j] -= f * A[r][j]; }
+    r++;
+  }
+  return r;
+}
+
+test('disclosure: from the output alone, every shown answer count is at least k and no hidden one can be solved for', () => {
+  const k = 10;
+  const m = variant((cc) => { cc.not_needed_rate = 0.018; });
+  const out = runSynthetic(m, { k }).output.content;
+  const groups = Object.fromEntries(out.group_counts.language_by_role.cells.map((x) => [x.id, x]));
+  const N = groups['*|*'].n;
+  const langs = ['en', 'he', 'ru'];
+  for (let i = 0; i < out.descriptives.pooled.length; i++) {
+    const rows = { '*': { total: N, d: out.descriptives.pooled[i] } };
+    for (const l of langs) if (out.descriptives[l]) rows[l] = { total: groups[`${l}|*`].n, d: out.descriptives[l][i] };
+    const cats = (d) => [...d.distribution, d.skipped_share, d.not_needed_share];
+    // Shown shares times their shown totals: true counts of at least k.
+    for (const [key, { total, d }] of Object.entries(rows)) {
+      for (const sh of cats(d)) if (sh !== 'suppressed') assert.ok(Math.round(sh * total) >= k, `${d.item} ${key}: a shown share is ${Math.round(sh * total)} people`);
+      if (cats(d).includes('suppressed')) assert.equal(d.mean, 'suppressed', `${d.item} ${key}: mean shown next to hidden counts`);
+    }
+    // Unknowns: hidden cells of shown rows, and every cell of the languages without a block.
+    const unknown = [];
+    const idx = (key, c) => { const id = `${key}|${c}`; if (!unknown.includes(id)) unknown.push(id); return unknown.indexOf(id); };
+    const C = 7;
+    const eqs = [];
+    const lineOver = (keys, c) => { const row = []; for (const key of keys) { const sh = rows[key] ? cats(rows[key].d)[c] : 'suppressed'; if (sh === 'suppressed') row.push(idx(key, c)); } return row; };
+    for (let c = 0; c < C; c++) {
+      const pooledHidden = cats(rows['*'].d)[c] === 'suppressed';
+      const parts = lineOver(langs, c);
+      const vec = new Array(64).fill(0);
+      for (const j of parts) vec[j] -= 1;
+      if (pooledHidden) vec[idx('*', c)] += 1;
+      eqs.push(vec);
+    }
+    for (const key of Object.keys(rows)) {
+      const vec = new Array(64).fill(0);
+      for (let c = 0; c < C; c++) if (cats(rows[key].d)[c] === 'suppressed') vec[idx(key, c)] += 1;
+      eqs.push(vec);
+    }
+    for (const l of langs.filter((x) => !rows[x])) {
+      const vec = new Array(64).fill(0);
+      for (let c = 0; c < C; c++) vec[idx(l, c)] += 1;
+      if (!groups[`${l}|*`].suppressed) eqs.push(vec);
+    }
+    const A = eqs.map((e) => e.slice(0, unknown.length)).filter((e) => e.some((v) => v !== 0));
+    if (!A.length) continue;
+    const base = rankOf(A);
+    for (let u = 0; u < unknown.length; u++) {
+      const e = new Array(unknown.length).fill(0);
+      e[u] = 1;
+      assert.notEqual(rankOf([...A, e]), base, `${out.descriptives.pooled[i].item}: ${unknown[u]} can be solved for`);
+    }
+  }
+  // Complete-case counts come only from the suppressed completeness table.
+  const complete = Object.fromEntries(out.group_counts.language_by_completeness.cells.map((x) => [x.id, x]));
+  assert.equal(out.model_sample.complete_cases, complete['*|complete'].suppressed ? 'suppressed' : complete['*|complete'].n);
+  for (const g of out.invariance.supervisor_form_he.groups ?? []) assert.ok(g.n_model === 'suppressed' || g.n_model >= k);
+});
+
+test('sample rules: version groups need the criteria\'s full minimum; complete cases gate the per-language reliability', () => {
+  const strict = structuredClone(criteria);
+  strict.content.thresholds.min_group_n = 215; // the Hebrew version groups have 204 and 210 complete cases
+  const out = analyze(dataset, strict, { k: { value: 10, basis: 'test-value' }, at: AT }).content;
+  assert.equal(out.invariance.supervisor_form_he.skipped, true);
+  assert.ok(out.escalation_signals.sample_short.includes('supervisor_form_he'));
+  // A k between a language's complete cases and its rows: no reliability block for it.
+  const skipping = variant((cc) => { cc.skip_rate = 0.03; });
+  const ds = generate(skipping, { at: AT });
+  const he = ds.content.respondents.filter((r) => r.language === 'he');
+  const heComplete = he.filter((r) => r.answers.every(Number.isInteger)).length;
+  const kMid = heComplete + 1;
+  assert.ok(kMid <= he.length && kMid <= 500);
+  const o2 = analyze(ds, criteria, { k: { value: kMid, basis: 'test-value' }, at: AT }).content;
+  assert.equal(o2.reliability.he, undefined);
+});
+
+test('reverse keying: recoding uses the response scale\'s points, and the method-effects flag reads the residuals', () => {
+  const ds = structuredClone(dataset);
+  const flip = ['syn-emotional-1', 'syn-emotional-2'];
+  ds.content.response_points = 7;
+  ds.content.items = ds.content.items.map((it) => (flip.includes(it.id) ? { ...it, keying: 'reverse' } : it));
+  const idx = ds.content.items.map((it, i) => (flip.includes(it.id) ? i : -1)).filter((i) => i >= 0);
+  ds.content.respondents = ds.content.respondents.map((r) => ({ ...r, answers: r.answers.map((a, i) => (Number.isInteger(a) && idx.includes(i) ? 8 - a : a)) }));
+  const out = analyze(ds, criteria, { k: { value: 10, basis: 'test-value' }, at: AT }).content;
+  assert.equal(out.cfa.pooled.omega.emotional, c.cfa.pooled.omega.emotional);
+  assert.equal(out.method_effects.applicable, true);
+  assert.equal(out.method_effects.flagged, false, 'the recoded items share no method residual in data generated without one');
+  assert.ok(out.descriptives.pooled.filter((d) => flip.includes(d.item)).every((d) => d.recoded === true));
+});
+
+test('reverse keying: the recoding maps 1..points onto points..1 and leaves skips and not-needed alone', () => {
+  for (const points of [4, 5, 7]) {
+    const items = [{ id: 'a', facet: 'f', keying: 'reverse' }, { id: 'b', facet: 'f', keying: 'positive' }];
+    const answers = Array.from({ length: points }, (_, i) => i + 1);
+    const respondents = [...answers.map((a) => ({ answers: [a, a] })), { answers: [null, 'nn'] }, { answers: ['nn', null] }];
+    const out = recodeReverse({ items, respondents, response_points: points });
+    assert.deepEqual(out.slice(0, points).map((r) => r.answers), answers.map((a) => [points + 1 - a, a]), `points ${points}`);
+    assert.deepEqual(out.slice(points).map((r) => r.answers), [[null, 'nn'], ['nn', null]]);
+  }
 });

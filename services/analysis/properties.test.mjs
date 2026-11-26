@@ -59,7 +59,7 @@ const FIXED = (c) => { const f = structuredClone(c); return { ...f, status: 'fix
 // After E3/QA D3, pilot data read k and the criteria decision from the decision log; the caller passes neither.
 const PILOT_LOG = () => {
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sf-qa-log-')), 'log.yaml');
-  fs.writeFileSync(file, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k5\n- id: dl-200\n  queue_entry: null\n  decided_by: owner\n  option: fix the pilot criteria\n');
+  fs.writeFileSync(file, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k5\n- id: dl-200\n  queue_entry: dq-037\n  decided_by: owner\n  option: fix the pilot criteria\n');
   return file;
 };
 const asPilot = (ds) => ({ ...structuredClone(ds), content: { ...structuredClone(ds.content), kind: 'pilot' } });
@@ -392,9 +392,12 @@ test('analysis A3: pilot data need the minimum group size from the owner\'s deci
   assert.throws(() => analyze(pilot, fixed, { k: TEST_K(), at: AT }), /dq-006/);
   assert.throws(() => analyze(pilot, fixed, { k: { value: 5, basis: 'default' }, at: AT }), /dq-006|unknown basis/);
   assert.throws(() => analyze(pilot, fixed, { k: { value: 5 }, at: AT }), /dq-006|unknown basis/);
-  // Changed after E3: for pilot data k is never passed; without the log the analysis waits.
-  assert.throws(() => analyze(pilot, fixed, { at: AT }), /decision log/);
-  assert.throws(() => analyze(pilot, fixed, { k: null, at: AT }), /decision log/);
+  // Changed after E3: for pilot data k is never passed. Changed after the
+  // re-review: with no log named, the repository's log is read, where dq-006
+  // and dl-200 are not owner decisions, so the analysis waits.
+  assert.throws(() => analyze(pilot, fixed, { at: AT }), /dq-006|dq-037/);
+  assert.throws(() => analyze(pilot, fixed, { k: null, at: AT }), /dq-006|dq-037/);
+  assert.throws(() => analyze(pilot, fixed, { at: AT, decisionLog: null }), /decision log/);
   assert.throws(() => analyze(pilot, fixed, { at: AT, decisionLog: path.join(tmp(), 'none.yaml') }), /dq-006, which is not made/);
 });
 
@@ -404,7 +407,7 @@ test('analysis A4: a minimum group size that is missing, not an integer, or belo
   }
   assert.throws(() => analyze(asPilot(dataset), FIXED(criteria), { k: { value: 1, basis: 'decision', decision: 'dl-1' }, at: AT }), /minimum group size/);
   const one = path.join(tmp(), 'log.yaml');
-  fs.writeFileSync(one, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k1\n- id: dl-200\n  queue_entry: null\n  decided_by: owner\n  option: fix\n');
+  fs.writeFileSync(one, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k1\n- id: dl-200\n  queue_entry: dq-037\n  decided_by: owner\n  option: fix\n');
   assert.throws(() => analyze(asPilot(dataset), FIXED(criteria), { at: AT, decisionLog: one }), /minimum group size/);
 });
 
@@ -500,8 +503,14 @@ test('analysis A13: group counts pass through suppression - no line has one hidd
     }
     for (const [total, parts] of crossLines(out)) assert.notEqual([total, ...parts].filter((id) => v[id].suppressed).length, 1, `k=${k} ${total}`);
   }
+  // Changed after review 2: the supervisor-form table covers only the respondents who were asked (elsewhere its
+  // cells are structural zeros); a form group below k is still hidden.
+  const asked = [...new Set(dataset.content.respondents.filter((r) => r.supervisor_form).map((r) => r.language))].sort();
+  const smallestForm = Math.min(...Object.values(dataset.content.respondents.filter((r) => r.supervisor_form).reduce((a, r) => ({ ...a, [`${r.language}-${r.supervisor_form}`]: (a[`${r.language}-${r.supervisor_form}`] ?? 0) + 1 }), {})));
   const forms = analyze(dataset, criteria, { k: TEST_K(25), at: AT }).content.group_counts.language_by_supervisor_form;
-  assert.ok(forms.cells.some((c) => c.suppressed));
+  assert.deepEqual(forms.rows, asked);
+  const above = analyze(dataset, criteria, { k: TEST_K(smallestForm + 1), at: AT }).content.group_counts.language_by_supervisor_form;
+  assert.ok(above.cells.some((c) => c.suppressed), `k = ${smallestForm + 1} hides the smallest form group`);
 });
 
 test('analysis A14: a language group smaller than k gets no language-level statistics', () => {
@@ -595,4 +604,13 @@ test('analysis A22: a dataset with an unknown group basis is refused whatever th
   for (const basis of ['guess', 'default', '', undefined, 'Decision', 'test_value']) {
     assert.throws(() => analyze(dataset, criteria, { k: { value: 10, basis }, at: AT }), /unknown basis/, String(basis));
   }
+});
+
+test('analysis A19 (re-review, fixed): pilot criteria fixed by an owner decision on another queue entry are refused', () => {
+  const other = path.join(tmp(), 'log.yaml');
+  fs.writeFileSync(other, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k5\n- id: dl-200\n  queue_entry: dq-041\n  decided_by: owner\n  option: role and tenure after the scale\n');
+  assert.throws(() => analyze(asPilot(dataset), FIXED(criteria), { at: AT, decisionLog: other }), /not the owner's decision on dq-037/);
+  const none = path.join(tmp(), 'log2.yaml');
+  fs.writeFileSync(none, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k5\n- id: dl-200\n  queue_entry: null\n  decided_by: owner\n  option: fix\n');
+  assert.throws(() => analyze(asPilot(dataset), FIXED(criteria), { at: AT, decisionLog: none }), /not the owner's decision on dq-037/);
 });

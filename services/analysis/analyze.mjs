@@ -61,13 +61,24 @@ const pearson = (x, y) => {
   return sxy / Math.sqrt(sxx * syy);
 };
 
+// The queue entry on which the owner fixes the pilot criteria and the estimator.
+export const CRITERIA_ENTRY = 'dq-037';
+const REPOSITORY_LOG = new URL('../../decisions/log.yaml', import.meta.url).pathname;
+
+/** Answers of reverse-keyed items recoded to points + 1 - answer; other answers, skips and not-needed unchanged. */
+export function recodeReverse({ items, respondents, response_points: points }) {
+  const reverse = new Set(items.map((it, i) => (it.keying === 'reverse' ? i : -1)).filter((i) => i >= 0));
+  if (!reverse.size) return respondents;
+  return respondents.map((r) => ({ ...r, answers: r.answers.map((a, i) => (isAnswer(a) && reverse.has(i) ? points + 1 - a : a)) }));
+}
+
 function checkInputs(dataset, criteria, k, decisionLog) {
   if (dataset?.schema !== 'dataset@1') throw new Error(`not a dataset: ${dataset?.schema ?? 'no schema'} (persona reports and other files are not data)`);
   const kind = dataset.content?.kind;
   if (!['synthetic', 'pilot'].includes(kind)) throw new Error(`dataset kind ${kind} is not analysed`);
   if (criteria?.schema !== 'analysis-criteria@1') throw new Error('the criteria must be an analysis-criteria@1 file');
   if (kind === 'synthetic') {
-    if (!dataset.content.model || !dataset.content.seed) throw new Error('synthetic data must name the model and seed it was generated from');
+    if (!dataset.content.model || dataset.content.seed == null || dataset.content.seed === '') throw new Error('synthetic data must name the model and seed it was generated from');
     if (!k || !Number.isInteger(k.value)) throw new Error('the minimum group size is required (binding, Values; dq-006)');
     if (!['decision', 'test-value'].includes(k.basis)) throw new Error(`unknown basis ${k.basis} for the minimum group size`);
     if (k.basis !== 'test-value') throw new Error('synthetic data use a declared test value for the minimum group size, never a decision');
@@ -78,31 +89,61 @@ function checkInputs(dataset, criteria, k, decisionLog) {
   const decided = decidedMinimumGroupSize(decisionLog);
   if (decided.k === null) throw new Error('for pilot data the minimum group size comes from the owner\'s decision on dq-006, which is not made');
   const log = loadDecisionLog(decisionLog);
-  if (criteria.status !== 'fixed' || !criteria.content.decision || log.get(criteria.content.decision)?.decided_by !== 'owner') throw new Error(`pilot data are analysed only against criteria the owner fixed by a decision in the log; these are ${criteria.status}${criteria.content.decision ? ` (${criteria.content.decision} is not the owner's decision in the log)` : ', with no decision named'}`);
+  const d = criteria.content.decision ? log.get(criteria.content.decision) : null;
+  const ok = criteria.status === 'fixed' && d?.decided_by === 'owner' && d.queue_entry === CRITERIA_ENTRY;
+  if (!ok) throw new Error(`pilot data are analysed only against criteria the owner fixed by a decision on ${CRITERIA_ENTRY} in the log; these are ${criteria.status}${criteria.content.decision ? ` (${criteria.content.decision} is not the owner's decision on ${CRITERIA_ENTRY})` : ', with no decision named'}`);
   return { value: decided.k, basis: 'decision', decision: decided.decision };
 }
 
-/** Per-item descriptives. A share whose numerator is below `k` (zero included) is `suppressed`; no count is stated. */
-function itemStats(rows, items, points, k) {
-  const share = (count, of) => (count < k ? 'suppressed' : round(count / of));
-  return items.map((item, i) => {
-    const vals = rows.map((r) => r.answers[i]);
-    const answered = vals.filter(isAnswer);
-    const counts = Array.from({ length: points }, (_, c) => answered.filter((v) => v === c + 1).length);
-    const of = Math.max(answered.length, 1);
-    return {
-      item: item.id,
-      mean: round(mean(answered)),
-      sd: round(sd(answered)),
-      skipped_share: share(vals.filter((v) => v === null).length, vals.length),
-      not_needed_share: share(vals.filter((v) => v === 'nn').length, vals.length),
-      distribution: counts.map((n) => share(n, of)),
-      floor_share: share(counts[0], of),
-      ceiling_share: share(counts[points - 1], of),
-      // For the criteria only; removed before the output is written.
-      _raw: { skipped: vals.filter((v) => v === null).length / vals.length, floor: counts[0] / of, ceiling: counts[points - 1] / of },
+/**
+ * Per-item descriptives, disclosure-controlled (personal-data-handling). For
+ * each item the answer categories (1..points, skipped, not needed) form a
+ * language x category count table that passes through suppression, with
+ * the rows of languages the group table hides forced hidden, so pooled minus
+ * the shown languages recovers nothing. Shares are of the group's
+ * respondents (answered, skipped and not needed together) and come only from
+ * visible cells; mean and sd are shown only for a row with no hidden cell
+ * (they would otherwise give an equation on the hidden counts). `_raw` holds
+ * the unrounded shares for the criteria and is removed before output.
+ */
+function itemDescriptives(respondents, items, points, k, { languages, hiddenLanguages, shownLanguages }) {
+  const categories = [...Array.from({ length: points }, (_, c) => String(c + 1)), 'skipped', 'not_needed'];
+  const cat = (a) => (a === null ? 'skipped' : a === 'nn' ? 'not_needed' : String(a));
+  const out = { pooled: [] };
+  for (const lang of shownLanguages) out[lang] = [];
+  items.forEach((item, i) => {
+    const counts = Object.fromEntries(languages.map((l) => [l, Object.fromEntries(categories.map((c) => [c, 0]))]));
+    for (const r of respondents) counts[r.language][cat(r.answers[i])] += 1;
+    const table = suppressCrossTab(counts, k, { forcedRows: hiddenLanguages, columns: categories });
+    const cell = Object.fromEntries(table.cells.map((x) => [x.id, x]));
+    const row = (key, rows) => {
+      const total = cell[`${key}|*`];
+      const share = (c) => (cell[`${key}|${c}`].suppressed || total.suppressed ? 'suppressed' : round(cell[`${key}|${c}`].n / total.n));
+      const complete = categories.every((c) => !cell[`${key}|${c}`].suppressed) && !total.suppressed;
+      const answered = rows.map((r) => r.answers[i]).filter(isAnswer);
+      const distribution = categories.slice(0, points).map(share);
+      return {
+        item: item.id,
+        ...(item.keying === 'reverse' ? { recoded: true } : {}),
+        mean: complete && answered.length ? round(mean(answered)) : 'suppressed',
+        sd: complete && answered.length > 1 ? round(sd(answered)) : 'suppressed',
+        skipped_share: share('skipped'),
+        not_needed_share: share('not_needed'),
+        distribution,
+        floor_share: distribution[0],
+        ceiling_share: distribution[points - 1],
+      };
     };
+    const raw = (() => {
+      const vals = respondents.map((r) => r.answers[i]);
+      const answered = vals.filter(isAnswer);
+      const of = Math.max(answered.length, 1);
+      return { skipped: vals.filter((v) => v === null).length / vals.length, floor: answered.filter((v) => v === 1).length / of, ceiling: answered.filter((v) => v === points).length / of };
+    })();
+    out.pooled.push({ ...row('*', respondents), _raw: raw });
+    for (const lang of shownLanguages) out[lang].push(row(lang, respondents.filter((r) => r.language === lang)));
   });
+  return out;
 }
 
 function facetStats(rows, items, facets, { withCount = true } = {}) {
@@ -145,7 +186,7 @@ function cfaSummary(fit, items, facets) {
   };
 }
 
-function invarianceAcross(groupRows, items, facets, criteria) {
+function invarianceAcross(groupRows, items, facets, criteria, nShown) {
   const facetOf = items.map((it) => facets.indexOf(it.facet));
   const data = groupRows.map(({ rows }) => moments(rows.map((r) => r.answers)));
   const m = facets.length;
@@ -178,7 +219,7 @@ function invarianceAcross(groupRows, items, facets, criteria) {
   else if (partialMetricStep.holds) level = partialScalarStep.holds ? 'partial_scalar' : 'partial_metric';
   else level = 'configural';
   return {
-    groups: groupRows.map(({ id, rows }) => ({ id, n_model: rows.length })),
+    groups: groupRows.map(({ id }) => ({ id, n_model: nShown(id) })),
     models: { configural: fitOf(configural), metric: fitOf(metric), scalar: fitOf(scalar), partial_metric: fitOf(loadings.model), partial_scalar: fitOf(intercepts.model) },
     steps: { metric: metricStep, scalar: scalarStep, partial_metric: partialMetricStep, partial_scalar: partialScalarStep },
     non_invariant: [...located(loadings, 'loading'), ...located(intercepts, 'intercept')],
@@ -194,7 +235,8 @@ function applyCriteria(out, criteria, items) {
   const failures = [];
   const fail = (item, criterion, value, threshold, scope) => failures.push({ item, criterion, value, threshold, scope });
   for (const s of out.descriptives.pooled) {
-    // Decided on the unrounded shares; the value shown is the output's (suppressed if its numerator is below k).
+    // Decided on the unrounded shares (of answered for floor and ceiling); the value shown is the output's, which is a
+    // share of all respondents and is suppressed where its cell is.
     if (s._raw.skipped > t.max_missing_share) fail(s.item, 'max_missing_share', s.skipped_share, t.max_missing_share, 'pooled');
     const extreme = s._raw.floor >= s._raw.ceiling ? 'floor_share' : 'ceiling_share';
     if (Math.max(s._raw.floor, s._raw.ceiling) > t.max_extreme_share) fail(s.item, 'max_extreme_share', s[extreme], t.max_extreme_share, 'pooled');
@@ -226,14 +268,13 @@ function applyCriteria(out, criteria, items) {
  * Returns an `analysis-output@1` file (not stored; the caller stores it
  * through the coordinator).
  */
-export function analyze(dataset, criteria, { k: given, at, id = `analysis-output-${dataset?.id}`, version = 1, decisionLog = null } = {}) {
+export function analyze(dataset, criteria, { k: given, at, id = `analysis-output-${dataset?.id}`, version = 1, decisionLog = REPOSITORY_LOG } = {}) {
   const k = checkInputs(dataset, criteria, given, decisionLog);
   const c = dataset.content;
   const t = criteria.content.thresholds;
   const items = c.items;
   const facets = [...new Set(items.map((i) => i.facet))];
-  const reverseIdx = items.map((it, i) => (it.keying === 'reverse' ? i : -1)).filter((i) => i >= 0);
-  const respondents = c.respondents.map((r) => (reverseIdx.length ? { ...r, answers: r.answers.map((a, i) => (isAnswer(a) && reverseIdx.includes(i) ? c.response_points + 1 - a : a)) } : r));
+  const respondents = recodeReverse(c);
   try {
     return run({ dataset, criteria, k, at, id, version, c, t, items, facets, respondents });
   } catch (e) {
@@ -246,22 +287,31 @@ function run({ dataset, criteria, k, at, id, version, c, t, items, facets, respo
   const languages = [...new Set(respondents.map((r) => r.language))].sort();
 
   // Group counts, suppressed before anything else is written.
-  const count = (key) => {
+  const count = (key, rows) => {
     const table = {};
-    for (const r of respondents) {
-      const col = r[key] ?? 'not asked';
+    for (const r of rows) {
       table[r.language] ??= {};
-      table[r.language][col] = (table[r.language][col] ?? 0) + 1;
+      table[r.language][r[key]] = (table[r.language][r[key]] ?? 0) + 1;
     }
     return suppressCrossTab(table, k.value);
   };
-  const groupCounts = { language_by_role: count('role'), language_by_supervisor_form: count('supervisor_form') };
+  // The supervisor-form table covers only the respondents who were asked: elsewhere its cells are structural zeros.
+  const groupCounts = { language_by_role: count('role', respondents), language_by_supervisor_form: count('supervisor_form', respondents.filter((r) => r.supervisor_form)) };
 
   const eligible = (rows) => rows.length >= k.value;
   const complete = respondents.filter((r) => r.answers.every(isAnswer));
   if (!eligible(respondents) || !eligible(complete)) throw new Error('the sample, or its complete cases, is below the minimum group size: nothing is reported');
   // A language's own block only where its row total is visible in the suppressed table.
   const visibleLanguage = (lang) => groupCounts.language_by_role.cells.some((x) => x.id === `${lang}|*` && !x.suppressed);
+  const hiddenLanguages = languages.filter((l) => !visibleLanguage(l));
+  // Complete cases per language, suppressed like the group counts; complete-case sizes are shown only from here.
+  const completeness = suppressCrossTab(Object.fromEntries(languages.map((l) => {
+    const rows = respondents.filter((r) => r.language === l);
+    const n = rows.filter((r) => r.answers.every(isAnswer)).length;
+    return [l, { complete: n, incomplete: rows.length - n }];
+  })), k.value, { forcedRows: hiddenLanguages, columns: ['complete', 'incomplete'] });
+  groupCounts.language_by_completeness = completeness;
+  const shownCount = (table, id) => { const x = table.cells.find((c) => c.id === id); return x && !x.suppressed ? x.n : 'suppressed'; };
   const out = {
     data: {
       kind: c.kind,
@@ -273,14 +323,13 @@ function run({ dataset, criteria, k, at, id, version, c, t, items, facets, respo
     minimum_group_size: { value: k.value, basis: k.basis, ...(k.decision ? { decision: k.decision } : { note: 'dq-006 is waiting; this value is declared for the synthetic test only and is not the project\'s minimum group size' }) },
     criteria: { id: criteria.id, version: criteria.version, status: criteria.status },
     group_counts: groupCounts,
-    model_sample: { respondents: respondents.length, complete_cases: complete.length },
-    descriptives: { pooled: itemStats(respondents, items, c.response_points, k.value) },
-    reliability: { pooled: facetStats(respondents, items, facets) },
+    model_sample: { respondents: shownCount(groupCounts.language_by_role, '*|*'), complete_cases: shownCount(completeness, '*|complete') },
+    descriptives: itemDescriptives(respondents, items, c.response_points, k.value, { languages, hiddenLanguages, shownLanguages: languages.filter((l) => visibleLanguage(l) && eligible(respondents.filter((r) => r.language === l))) }),
+    reliability: { pooled: facetStats(respondents, items, facets, { withCount: false }) },
   };
   for (const lang of languages) {
     const rows = respondents.filter((r) => r.language === lang);
     if (!visibleLanguage(lang) || !eligible(rows)) continue;
-    out.descriptives[lang] = itemStats(rows, items, c.response_points, k.value);
     if (eligible(rows.filter((r) => r.answers.every(isAnswer)))) out.reliability[lang] = facetStats(rows, items, facets, { withCount: false });
   }
 
@@ -330,7 +379,7 @@ function run({ dataset, criteria, k, at, id, version, c, t, items, facets, respo
   out.invariance = {};
   const short = [];
   const langGroups = languages.map((lang) => ({ id: lang, rows: complete.filter((r) => r.language === lang) }));
-  if (langGroups.length >= 2 && langGroups.every((g) => g.rows.length >= Math.max(t.min_group_n, k.value))) out.invariance.languages = invarianceAcross(langGroups, items, facets, criteria);
+  if (langGroups.length >= 2 && langGroups.every((g) => g.rows.length >= Math.max(t.min_group_n, k.value))) out.invariance.languages = invarianceAcross(langGroups, items, facets, criteria, (id) => shownCount(completeness, `${id}|complete`));
   else {
     out.invariance.languages = { skipped: true, reason: `a language group has fewer complete cases than the criteria's minimum of ${t.min_group_n}` };
     short.push('languages');
@@ -340,7 +389,12 @@ function run({ dataset, criteria, k, at, id, version, c, t, items, facets, respo
     if (forms.length < 2) continue;
     const formGroups = forms.map((f) => ({ id: `${lang}-${f}`, rows: complete.filter((r) => r.language === lang && r.supervisor_form === f) }));
     const key = `supervisor_form_${lang}`;
-    if (formGroups.every((g) => g.rows.length >= Math.max(t.min_group_n, k.value))) out.invariance[key] = invarianceAcross(formGroups, items, facets, criteria);
+    const formCompleteness = suppressCrossTab(Object.fromEntries(forms.map((f) => {
+      const rows = respondents.filter((r) => r.language === lang && r.supervisor_form === f);
+      const n = rows.filter((r) => r.answers.every(isAnswer)).length;
+      return [`${lang}-${f}`, { complete: n, incomplete: rows.length - n }];
+    })), k.value, { columns: ['complete', 'incomplete'] });
+    if (formGroups.every((g) => g.rows.length >= Math.max(t.min_group_n, k.value))) out.invariance[key] = invarianceAcross(formGroups, items, facets, criteria, (id) => shownCount(formCompleteness, `${id}|complete`));
     else {
       out.invariance[key] = { skipped: true, reason: `a version group has fewer complete cases than the criteria's minimum of ${t.min_group_n}` };
       short.push(key);

@@ -15,24 +15,29 @@ import fs from 'node:fs';
  *    two parts must be hidden and their sum must be at least `k`; when the
  *    total is hidden, at least one part must be hidden with it. Otherwise
  *    the smallest visible part is hidden (or, with none left, the total).
- * 3. Audit across sums: a hidden cell whose value follows exactly from the
- *    visible cells and all the sums together (linear recovery) makes the
- *    smallest visible cell of one of its lines hidden too, and the rules run
- *    again. This is not a full linear-programming audit: bounds narrower
- *    than the cell (for example "at most 3") are not searched beyond rule 2.
+ * 3. Audit across sums, as an attacker would: (a) a hidden cell whose value
+ *    follows exactly from the visible cells and all the sums together
+ *    (linear recovery), or (b) whose feasible range, from bound propagation
+ *    over all sums with every count at least zero, is narrower than `k`
+ *    (so a zero, or "at most 2", can no longer be pinned), makes the
+ *    smallest visible cell of one of its lines hidden too, and the rules
+ *    run again. Bound propagation is the interval relaxation, not a full
+ *    integer program: a range it leaves at least `k` wide may still be
+ *    narrower in integers.
  * 4. A hidden cell shows `suppressed`, never its size; nothing tells a
  *    primary from a complementary suppression.
  *
  * Differencing across reports over time is out of this function's reach;
  * the caller keeps groupings fixed between releases.
  */
-export function suppressTable({ cells, sums = [] }, k) {
+export function suppressTable({ cells, sums = [] }, k, { forced = [] } = {}) {
   if (!Number.isInteger(k) || k < 2) throw new Error(`minimum group size must be an integer of at least 2, got ${k}`);
   const byId = new Map(cells.map((c) => [c.id, c]));
   for (const s of sums) for (const id of [s.total, ...s.parts]) if (!byId.has(id)) throw new Error(`sum refers to an unknown cell ${id}`);
   const n = (id) => byId.get(id).n;
   const smallest = (ids) => [...ids].sort((a, b) => n(a) - n(b) || a.localeCompare(b))[0];
-  const hidden = new Set(cells.filter((c) => c.n < k).map((c) => c.id));
+  // `forced`: cells hidden because another table of the same output hides them.
+  const hidden = new Set([...cells.filter((c) => c.n < k).map((c) => c.id), ...forced.filter((id) => byId.has(id))]);
   const hide = (id) => { if (!hidden.has(id)) { hidden.add(id); return true; } return false; };
 
   const lineRule = () => {
@@ -73,9 +78,31 @@ export function suppressTable({ cells, sums = [] }, k) {
     });
   };
 
+  // Rule 3b: interval propagation over all sums, counts non-negative.
+  const narrow = () => {
+    const lo = new Map(), hi = new Map();
+    for (const c of cells) {
+      if (hidden.has(c.id)) { lo.set(c.id, 0); hi.set(c.id, Infinity); } else { lo.set(c.id, c.n); hi.set(c.id, c.n); }
+    }
+    for (let pass = 0, changed = true; changed && pass < 200; pass++) {
+      changed = false;
+      const tighten = (id, l, h) => {
+        if (l > lo.get(id)) { lo.set(id, l); changed = true; }
+        if (h < hi.get(id)) { hi.set(id, h); changed = true; }
+      };
+      for (const sum of sums) {
+        const sumLo = sum.parts.reduce((t, id) => t + lo.get(id), 0);
+        const sumHi = sum.parts.reduce((t, id) => t + hi.get(id), 0);
+        tighten(sum.total, sumLo, sumHi);
+        for (const id of sum.parts) tighten(id, lo.get(sum.total) - (sumHi - hi.get(id)), hi.get(sum.total) - (sumLo - lo.get(id)));
+      }
+    }
+    return cells.map((c) => c.id).filter((id) => hidden.has(id) && hi.get(id) - lo.get(id) < k);
+  };
+
   for (;;) {
     while (lineRule());
-    const exposed = inferable();
+    const exposed = [...new Set([...inferable(), ...narrow()])];
     if (exposed.length === 0) break;
     let widened = false;
     for (const id of exposed) {
@@ -95,9 +122,9 @@ export function suppressTable({ cells, sums = [] }, k) {
 }
 
 /** A two-way count table (rows x columns) with row, column and grand totals, suppressed. */
-export function suppressCrossTab(counts, k) {
+export function suppressCrossTab(counts, k, { forcedRows = [], columns } = {}) {
   const rows = Object.keys(counts).sort();
-  const cols = [...new Set(rows.flatMap((r) => Object.keys(counts[r])))].sort();
+  const cols = columns ?? [...new Set(rows.flatMap((r) => Object.keys(counts[r])))].sort();
   const cells = [];
   const sums = [];
   const id = (r, c) => `${r}|${c}`;
@@ -113,7 +140,8 @@ export function suppressCrossTab(counts, k) {
   cells.push({ id: id('*', '*'), n: rows.reduce((s, r) => s + cols.reduce((t, c) => t + (counts[r][c] ?? 0), 0), 0) });
   sums.push({ total: id('*', '*'), parts: rows.map((r) => id(r, '*')) });
   sums.push({ total: id('*', '*'), parts: cols.map((c) => id('*', c)) });
-  return { rows, columns: cols, cells: suppressTable({ cells, sums }, k) };
+  const forced = forcedRows.flatMap((r) => [id(r, '*'), ...cols.map((c) => id(r, c))]);
+  return { rows, columns: cols, cells: suppressTable({ cells, sums }, k, { forced }) };
 }
 
 /**

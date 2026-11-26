@@ -122,7 +122,7 @@ test('bundle: a published scale needs a covering licence and the owner\'s rights
     const ps = { published_scales: [{ card: { id: free.id, version: free.version }, rights_decision: 'dl-999' }] };
     assert.throws(() => assemble(withContent(ps), catalog), /decision log was not given/);
     assert.throws(() => assemble(withContent(ps), catalog, { decisions: new Map([['dl-999', { decided_by: 'agent' }]]) }), /not the owner's decision/);
-    const b = assemble(withContent(ps), catalog, { decisions: new Map([['dl-999', { decided_by: 'owner' }]]) }).bundle;
+    const b = assemble(withContent(ps), catalog, { decisions: new Map([['dl-999', { decided_by: 'owner', text: `rights to use ${free.content.card}` }]]) }).bundle;
     assert.ok(b.inputs.some((r) => r.id === free.id), 'the card is in the bundle inputs');
     assert.equal(b.content.fieldable, false);
   }

@@ -140,6 +140,7 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = sp
     if (!p.rights_decision) problems.push(`${refKey(p.card)}: no owner's rights decision (rights questions are the owner's)`);
     else if (!decisions) problems.push(`${refKey(p.card)}: the decision log was not given, so the rights decision ${p.rights_decision} cannot be checked`);
     else if (decisions.get(p.rights_decision)?.decided_by !== 'owner') problems.push(`${refKey(p.card)}: ${p.rights_decision} is not the owner's decision in the log`);
+    else if (card && !new RegExp(`(?<![\\w-])${card.content.card.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(decisions.get(p.rights_decision).text ?? '')) problems.push(`${refKey(p.card)}: ${p.rights_decision} does not name the scale ${card.content.card}, so it is not a rights decision about it`);
   }
   if (problems.length) throw new AssemblyRefused(problems);
 

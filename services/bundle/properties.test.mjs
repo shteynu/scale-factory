@@ -300,7 +300,7 @@ test('bundle S6: published scales need a free, no-permission card, a decision, a
   const card = cardEntry('cat-card-free');
   const catalog = (extra) => asCatalog([...f.entries, ...extra]);
   const spec = (ps) => withContent(f.spec, { published_scales: ps });
-  assert.ok(assemble(spec([{ card: ref(card), rights_decision: 'dl-1' }]), catalog([card]), { decisions: new Map([['dl-1', { decided_by: 'owner' }]]) }).bundle, 'control: a free card with the owner\'s logged decision is accepted');
+  assert.ok(assemble(spec([{ card: ref(card), rights_decision: 'dl-1' }]), catalog([card]), { decisions: new Map([['dl-1', { decided_by: 'owner', text: 'rights to use cat-card-free' }]]) }).bundle, 'control: a free card with the owner\'s logged decision is accepted');
   for (const rights_decision of [null, undefined, '', 0]) assert.match(refused(spec([{ card: ref(card), rights_decision }]), catalog([card])).join(), /rights decision/, String(rights_decision));
   for (const [commercial, permission] of [['no', 'false'], ['free', 'true'], ['not stated on the card', 'not stated on the card'], ['unknown', 'unknown'], ['free', 'not stated on the card'], ['restricted', 'true']]) {
     assert.match(refused(spec([{ card: ref(cardEntry('cat-card-r', { commercial, permission })), rights_decision: 'dl-1' }]), catalog([cardEntry('cat-card-r', { commercial, permission })])).join(), /does not cover/, `${commercial}/${permission}`);
@@ -314,7 +314,7 @@ test('bundle S7 (D10, fixed): a rights decision that is not in the owner\'s log 
   const card = cardEntry('cat-card-free');
   const spec = withContent(f.spec, { published_scales: [{ card: ref(card), rights_decision: 'dl-does-not-exist' }] });
   assert.ok(refused(spec, asCatalog([...f.entries, card])), 'refused without a log');
-  const problems = (() => { try { assemble(spec, asCatalog([...f.entries, card]), { decisions: new Map([['dl-1', { decided_by: 'owner' }]]) }); return null; } catch (e) { return e.problems; } })();
+  const problems = (() => { try { assemble(spec, asCatalog([...f.entries, card]), { decisions: new Map([['dl-1', { decided_by: 'owner', text: 'rights to use cat-card-free' }]]) }); return null; } catch (e) { return e.problems; } })();
   assert.ok(problems?.some((p) => /not the owner's decision/.test(p)), 'refused with a log that lacks it');
 });
 
@@ -606,4 +606,14 @@ test('bundle F2 (D11, fixed): a new version of a specification can be built into
   buildBundle(f1, { catalogDir: dir });
   const second = buildBundle(f2, { catalogDir: dir });
   assert.ok(second.bundle.version === 2 || second.bundle.id !== 'bundle-bundle-spec-qa-two');
+});
+
+test('bundle S7b (re-review, fixed): an owner decision that does not name the card\'s scale is not a rights decision about it', () => {
+  const f = fixture();
+  const card = cardEntry('cat-card-free');
+  const spec = withContent(f.spec, { published_scales: [{ card: ref(card), rights_decision: 'dl-1' }] });
+  for (const text of ['- id: dl-1\n  option: approve the budget', 'rights to use cat-card-free-two', undefined]) {
+    const problems = (() => { try { assemble(spec, asCatalog([...f.entries, card]), { decisions: new Map([['dl-1', { decided_by: 'owner', text }]]) }); return null; } catch (e) { return e.problems; } })();
+    assert.ok(problems?.some((p) => /does not name the scale/.test(p)), String(text));
+  }
 });
