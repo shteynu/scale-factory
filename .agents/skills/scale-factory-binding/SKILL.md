@@ -4,7 +4,7 @@ description: Project binding of the scale factory - who owns each human decision
 metadata:
   tree-code: P1
   depends-on: scale-domain-foundations, human-gates, orchestration, retrieval-corpus
-  kit-commit: dc32fd9
+  kit-commit: 4ade577
 ---
 
 # Scale Factory Binding
@@ -37,6 +37,7 @@ without the owner present.
 | Architecture records, merges to `main` | approve | owner | no |
 | Send letters to rights holders | admit | owner sends; agents draft | no |
 | Rights questions | approve | owner | no |
+| Approve a development spec (product-spec `Approval and versions`) | approve | owner | no |
 | Accept a new or changed project skill (development-factory `Skill gaps`) | approve | owner; domain skills are also reviewed by the human methodologist at audit | yes (dl-005) |
 
 "Owner" is the project owner. The human methodologist has two one-time
@@ -94,6 +95,7 @@ calibration, no panel decision leaves provisional status.
 | Pipeline runs: analyst drafts, agent outputs, coordinator stores | `runs/` |
 | Run registers of autonomous runs, one file per run, written by the managing session (session-management `The run register`) | `docs/agent-tasks/runs/` (planned) |
 | Skill gap log, kept across runs (development-factory `Skill gaps`) | `docs/agent-tasks/skill-gaps.md` (planned) |
+| Development specs, one per line, next to its task file and named after its branch with the ending .spec.md (product-spec) | `docs/agent-tasks/active/` |
 | Rights-guard comparison set (published items quoted from the corpus) | `corpus/comparison/` |
 
 ## Models
@@ -153,11 +155,23 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   register is `docs/agent-tasks/runs/<run-id>.md` (`Paths`); its limits
   are in `Values`.
 - Every substantial task first passes the kit's `development-factory`
-  (E11), in force from kit commit dc32fd9. It chooses the topology with
-  recorded reasons, staffs lines with skills and keeps the gap log
+  (E11), in force from kit commit dc32fd9, with development roles from
+  4ade577. It chooses the topology with recorded reasons, gives each line
+  its chain of roles, staffs them with skills and keeps the gap log
   (`Paths`). Consent to multi-agent work is given (dl-002, dl-004). Its
   thresholds are in `Values`; accepting a skill is in `Decisions and
   owners`.
+- Development roles (development-factory `Roles`) are for work on this
+  repository: specs, services, schemas, scripts and skills. They are not
+  the pipeline roles 1 to 9 and M (construct analysis to the catalog),
+  which the driver orders for a construct. The kit's role skills serve
+  them: product `product-spec`, architect `architecture-decisions`,
+  implementer `implementation`, reviewer `code-review`, QA `qa-testing`,
+  evals `agent-evals`. A change to a pipeline role skill is a role-change
+  line, checked against that role's set in `evals/`. Specs and decision
+  records are approved by the owner, never provisionally (`Decisions and
+  owners`). No other model is named for the reviewer and QA; their fresh
+  context is required all the same.
 - A worker goes step after step without waiting for the owner, and commits
   and pushes its branch after every step. Pushing covers branches only:
   merging to `main` and force-pushing are not covered.
