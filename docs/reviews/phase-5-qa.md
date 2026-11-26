@@ -72,7 +72,7 @@ Test names begin with the id below.
 | Code computes; criteria are fixed outside | `A19` (deep-frozen inputs, criteria and data unchanged, failures cite the file's thresholds), `A20` (a stricter and a laxer threshold change what fails), `A21` (estimator limits stated) |
 | Language groups below k get no language-level statistics | `A14` |
 | Pilot path works with the owner's decision | `A17` |
-| Entries mirror the source | `C1` (valid, all drafts, all transitions by code), `C2` (eight statuses from draft to rejected, provisional on and off), `C3` (the run store is not touched), `C4` (no text invented for draft/reviewed units; English is the source's), `C5` (missing TRAPD pieces listed), `C6` (licence reads "terms not set (dq-037)") |
+| Entries mirror the source | `C1` (valid, all drafts, all transitions by code), `C2` (eight statuses from draft to rejected, provisional on and off), `C3` (the run store is not touched), `C4` (no text invented for draft/reviewed units; English is the source's), `C5` (missing TRAPD pieces listed), `C6` (licence reads "terms not set (dq-038)") |
 | Rebuild is idempotent; changes make versions | `C8` (three later builds, byte-identical store), `C9` (two fresh builds identical), `C10` (two changes: versions 1-3, change log 1-3, why from the transition's remark, `approved_by` null, earlier version untouched), `C11` (status change alone), `C12` (the form follows its members' statuses) |
 | Only the owner with a logged decision publishes | `P1` (code, coordinator, driver, seven roles, three other persons x publish and deprecate x four decision variants x item, form and card: 312 refusals, each logged, store unchanged), `P2` (no, unknown and non-owner decision refused; owner's decision publishes and deprecates), `P3` (no way back to draft, no second publication) |
 | A published entry is never rewritten | `I1` (held on a changed source, on two later builds, store byte-identical), `I2` (unchanged source is not held), `I3` (deprecated: items, forms, cards), `I4` (published form and card held while draft entries beside them update), `I5` (no overwrite of a stored version) |
@@ -80,7 +80,7 @@ Test names begin with the id below.
 | Lineage both ways | `L1` (40 random graphs over two stores: `madeFrom` and `usedBy` equal a brute-force closure and are inverse of each other, unknown keys), `L2` (every entry: source, and the source's ancestors, both ways, up to the specification), `L3` (a new entry version from the old one and the new source) |
 | Bundle is deterministic | `D1` (five repeats with pauses; stamped with the specification's time), `D2` (key order of the specification), `D3` (the committed specification and catalog give the committed files), `D7` (schemas, sorted inputs) |
 | A different seed changes only the order | `D4` (seven seeds: permutation only, same order in he, ru, en, everything else equal, estimate and fieldable equal, at least four distinct orders), `D5` (catalog order ignores the seed), `D6` (the committed catalog) |
-| Purpose and status rules | `S1` (three purposes x seven statuses incl. `rejected` x pending decision or not: placed, waiting with its entry, or refused naming the unit), `S2` (dq-037 alone is not a pending person's decision), `S3` (unknown purpose), `S4` (questions and the instruction follow the same rule), `S5` (missing and deprecated entries, all problems listed), `S6` (published scales: licence, rights decision, deprecated card) |
+| Purpose and status rules | `S1` (three purposes x seven statuses incl. `rejected` x pending decision or not: placed, waiting with its entry, or refused naming the unit), `S2` (dq-038 alone is not a pending person's decision), `S3` (unknown purpose), `S4` (questions and the instruction follow the same rule), `S5` (missing and deprecated entries, all problems listed), `S6` (published scales: licence, rights decision, deprecated card) |
 | Waiting and fieldable | `W1` (a ready bundle is fieldable), `W2` (`fieldable` is false exactly when something waits; `waiting_on` equals the queue entries found by walking the bundle; four causes), `W3` (no text in a waiting unit's language, no English fallback, rendering says WAITING), `W4` (consent text only as given), `G1`-`G3` (dq-007 branches, dq-024 waiting, language lists) |
 | Client block | `B1` (last, labelled, marked unvalidated, own order and wording, no invented translation), `B2` (project blocks identical with and without it, three seeds, rendering identical up to the client heading), `B3` (counted in the estimate, not as items), `B4` |
 | Consent first, instruction before items | `O1` (five configurations, rendering order), `O2` |
@@ -123,8 +123,8 @@ Each is a `todo` test that fails now; the failing input is given.
   `descriptives.pooled[i].n_answered` is 180. Test `A16`.
 - **D7 (spec owner to confirm) A pilot output can be non-provisional.**
   Pilot data, owner-fixed non-provisional criteria and a decided k give
-  `output.provisional === false`, while ADR-003 is proposed (dq-035) and the
-  estimator is open (dq-036). Test `A18`.
+  `output.provisional === false`, while ADR-003 is proposed (dq-036) and the
+  estimator is open (dq-037). Test `A18`.
 - **D8 A rejected item's reason is not kept.** A unit moved to `rejected`
   by the owner with remarks "dropped: double-barrelled in Russian" is
   catalogued with its status but not the remark (`status_history` holds
@@ -190,7 +190,7 @@ refused with a TypeError from a default parameter, not the refusal message
 - **Rendering.** Only the properties that follow from the bundle's JSON
   (order, WAITING marks, client heading) are checked, not prose.
 - **Hebrew and Russian text quality, consent text, the demographic
-  questions:** people's work (dq-038, dq-024).
+  questions:** people's work (dq-039, dq-024).
 - **`catalog-update@1` and `analysis-report@1`** (agent outputs, role 8 and
   9): the evaluation sets in `evals/roles/` own them.
 - **Concurrent builds** writing the same catalog.

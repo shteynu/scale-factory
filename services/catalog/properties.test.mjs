@@ -158,14 +158,14 @@ test('catalog C5: the TRAPD trail lists what is missing - the people\'s steps ar
   }
 });
 
-test('catalog C6: the project\'s own licence reads "terms not set (dq-037)" and dq-037 is open on every item entry; the catalog decides no licence', () => {
+test('catalog C6: the project\'s own licence reads "terms not set (dq-038)" and dq-038 is open on every item entry; the catalog decides no licence', () => {
   for (const u of sourceUnits) {
     const e = baseline.store.latest(`cat-${u.id}`);
-    assert.equal(e.content.licence, "project's own; terms not set (dq-037)");
-    assert.ok(e.content.open_decisions.includes('dq-037'));
+    assert.equal(e.content.licence, "project's own; terms not set (dq-038)");
+    assert.ok(e.content.open_decisions.includes('dq-038'));
   }
   const text = JSON.stringify(baseline.store.ids().map((id) => baseline.store.latest(id).content.licence));
-  assert.doesNotMatch(text.replace(/"project's own; terms not set \(dq-037\)"/g, ''), /CC BY|MIT|Apache|GPL|free for/i);
+  assert.doesNotMatch(text.replace(/"project's own; terms not set \(dq-038\)"/g, ''), /CC BY|MIT|Apache|GPL|free for/i);
 });
 
 test('catalog C7: a rejected item stays in the catalog, with its reason', { todo: 'defect D8: the entry of a source whose current status is rejected keeps source_status but not the transition\'s reason (status_history has from, to, by, at only; "why" of a first entry is "catalogued from ..."), so scale-catalog-keeping "Rejected items stay in the catalog with their reasons" is not met; input: a unit moved translated -> rejected by the owner with remarks "dropped: double-barrelled in Russian"' }, () => {

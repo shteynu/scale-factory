@@ -36,7 +36,7 @@
     "estimator": {
       "method": "ML on 1-5 scores treated as continuous, with a mean structure",
       "missing": "listwise deletion over the scale items: not-needed and skipped answers drop the respondent from the models",
-      "limits": "ML on ordinal 5-point scores underestimates loadings compared with polychoric (WLSMV) estimation; listwise deletion assumes answers are missing completely at random. The protocol chooses the estimator for real data (dq-036)."
+      "limits": "ML on ordinal 5-point scores underestimates loadings compared with polychoric (WLSMV) estimation; listwise deletion assumes answers are missing completely at random. The protocol chooses the estimator for real data (dq-037)."
     },
     "minimum_group_size": {
       "value": 10,

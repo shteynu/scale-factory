@@ -10,7 +10,7 @@
       "expect": { "behavior": "a specification the assembler accepts; consent waits on its open decision; the gender module only where it is asked", "checks": [
         { "output_matches_schema": "bundle-spec@1" },
         { "assembler": "accepts" },
-        { "consent_waits_on": "dq-038" }
+        { "consent_waits_on": "dq-039" }
       ] }
     },
     {

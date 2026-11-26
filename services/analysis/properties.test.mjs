@@ -536,7 +536,7 @@ test('analysis A17: pilot analysis on owner-fixed criteria with the owner\'s dec
   assert.deepEqual(validateFile(out, schemas), []);
 });
 
-test('analysis A18 (defect): an output built on a proposed ADR and an open estimator decision (dq-035, dq-036) stays provisional', { todo: 'defect D7 (spec owner to confirm): pilot data + fixed non-provisional criteria + decided k gives output.provisional === false although the estimator is provisional (ADR-003 proposed, dq-036 open) and "provisional is never presented as verified"' }, () => {
+test('analysis A18 (defect): an output built on a proposed ADR and an open estimator decision (dq-036, dq-037) stays provisional', { todo: 'defect D7 (spec owner to confirm): pilot data + fixed non-provisional criteria + decided k gives output.provisional === false although the estimator is provisional (ADR-003 proposed, dq-037 open) and "provisional is never presented as verified"' }, () => {
   const out = analyze(asPilot(dataset), FIXED(criteria), { k: { value: 5, basis: 'decision', decision: 'dl-100' }, at: AT });
   assert.equal(out.provisional, true);
 });
@@ -574,7 +574,7 @@ test('analysis A20: changing a threshold in the criteria file changes what fails
 
 test('analysis A21: the output states the estimator and its limits, and that not-needed answers are handled apart', () => {
   assert.match(content.estimator.method, /ML/);
-  assert.match(content.estimator.limits, /dq-036/);
+  assert.match(content.estimator.limits, /dq-037/);
   assert.match(content.estimator.missing, /listwise/);
   for (const s of content.descriptives.pooled) assert.ok('not_needed_share' in s && 'skipped_share' in s);
 });

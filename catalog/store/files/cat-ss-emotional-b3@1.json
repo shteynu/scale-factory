@@ -141,9 +141,9 @@
     "open_decisions": [
       "dq-029",
       "dq-030",
-      "dq-037"
+      "dq-038"
     ],
-    "licence": "project's own; terms not set (dq-037)",
+    "licence": "project's own; terms not set (dq-038)",
     "changelog": [
       {
         "entry_version": 1,

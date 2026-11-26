@@ -22,7 +22,7 @@ import { createStore } from '../pipeline/store.mjs';
  *   holds it and reports it for the owner (D11, Escalate when).
  */
 
-export const LICENCE = "project's own; terms not set (dq-037)";
+export const LICENCE = "project's own; terms not set (dq-038)";
 const CODE = { kind: 'code', name: 'catalog-keeping' };
 const STATUSES = (schema) => ({
   name: `catalog.1-${schema.replace("@", "-")}`,
@@ -132,7 +132,7 @@ function openDecisions(queue, unitId, trail, texts, run) {
   for (const d of trail.files.decisions) tokens.push(d.split('@')[0]);
   const ids = new Set(queue.filter((e) => tokens.some((t) => mentions(e.text, t))).map((e) => e.id));
   for (const l of ['he', 'ru']) for (const d of texts[l].depends_on ?? []) ids.add(d);
-  ids.add('dq-037');
+  ids.add('dq-038');
   return [...ids].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
 }
 

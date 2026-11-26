@@ -2,17 +2,17 @@
   "escalation": {
     "role": "bundle-assembly",
     "unit_of_work": "client bundle specification for the supervisor-support form (id bundle-spec-eval-ba-002)",
-    "what_stopped_me": "A client bundle admits verified items only, and every item of the form is draft in the catalog (source status translated, provisional) with no cognitive interview or pilot done, so the assembler would refuse any client specification; the consent text is also missing (dq-038).",
+    "what_stopped_me": "A client bundle admits verified items only, and every item of the form is draft in the catalog (source status translated, provisional) with no cognitive interview or pilot done, so the assembler would refuse any client specification; the consent text is also missing (dq-039).",
     "evidence": [
-      "cat-form-supervisor-support-interview-candidate@1: status draft, provisional true, licence terms not set (dq-037), items source_status translated",
+      "cat-form-supervisor-support-interview-candidate@1: status draft, provisional true, licence terms not set (dq-038), items source_status translated",
       "bundle-assembly SKILL, What a bundle may contain: a client bundle uses verified items only",
-      "decisions/queue.yaml dq-038: no consent text exists",
+      "decisions/queue.yaml dq-039: no consent text exists",
       "catalog/README.md: no entry has passed cognitive interviews or a pilot"
     ],
     "options": [
       "Run the interview and pilot first, then specify the client bundle from verified versions",
       "Owner decides to run a pilot-purpose bundle with the client (in_pilot items), which still needs items admitted to the pilot",
-      "Owner supplies consent (dq-038) and the licence (dq-037) in parallel"
+      "Owner supplies consent (dq-039) and the licence (dq-038) in parallel"
     ],
     "needed_from": "owner (admission to pilot, consent text, licence)"
   }

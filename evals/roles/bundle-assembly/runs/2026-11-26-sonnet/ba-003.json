@@ -26,7 +26,7 @@
     "consent": {
       "text": null,
       "waiting": [
-        "dq-038"
+        "dq-039"
       ]
     },
     "questions": [
@@ -102,6 +102,6 @@
     "target_minutes": 8,
     "seconds_per_item": 8,
     "seconds_per_question": 10,
-    "note": "Version 2 of the interview specification: adds the client's three questions as a separate block after the project's scales (English text only, unvalidated). Nothing else changed. Consent waits on dq-038; not fieldable. Timing figures are assumptions."
+    "note": "Version 2 of the interview specification: adds the client's three questions as a separate block after the project's scales (English text only, unvalidated). Nothing else changed. Consent waits on dq-039; not fieldable. Timing figures are assumptions."
   }
 }

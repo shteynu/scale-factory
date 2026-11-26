@@ -1,6 +1,6 @@
 # ADR-003: Pilot analysis as code, the catalog as a store, a deterministic assembler
 
-- **Status:** proposed, waiting for the owner (dq-035). Code built on it in
+- **Status:** proposed, waiting for the owner (dq-036). Code built on it in
   branch `claude/phase-5-data-aaef82` is provisional.
 - **Date:** 2026-11-26.
 - **Builds on:** ADR-001 (proposed, dq-013): files with an envelope, schemas
@@ -145,11 +145,11 @@ Option 1, with the limits of the estimator recorded in every output.
 
 1. Estimator and missing-data method for the real pilot (ML on scores and
    listwise deletion here; WLSMV and FIML are the usual alternatives):
-   the pilot protocol's choice, the owner's (dq-036).
+   the pilot protocol's choice, the owner's (dq-037).
 2. Licence of the project's own items: the catalog writes "project's own,
-   terms not set" until the owner sets them (dq-037).
+   terms not set" until the owner sets them (dq-038).
 3. Consent text and the demographic questions a bundle may carry (D12
    `Order`): none exist and the binding allows none, so a bundle carries
-   a waiting consent block (dq-038).
+   a waiting consent block (dq-039).
 4. The `interview` purpose is an addition to bundle-assembly; it is a
    change to a project skill (provisional, dl-005).

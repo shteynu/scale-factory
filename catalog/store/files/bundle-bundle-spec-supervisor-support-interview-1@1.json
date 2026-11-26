@@ -155,7 +155,7 @@
       "dq-032",
       "dq-033",
       "dq-034",
-      "dq-038"
+      "dq-039"
     ],
     "languages": {
       "en": {
@@ -164,7 +164,7 @@
             "id": "consent",
             "kind": "consent",
             "waiting": [
-              "dq-038"
+              "dq-039"
             ],
             "reason": "no consent text exists; it is not an agent's text to write"
           },
@@ -187,7 +187,7 @@
                   "dq-008",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "Do you have an immediate supervisor, that is, one person who assigns and oversees most of your daily work?",
                 "options": {
@@ -213,7 +213,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "Which of these best describes your supervisor's role?",
                 "options": {
@@ -257,7 +257,7 @@
                   "dq-008",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "How long has this person been your supervisor?",
                 "options": {
@@ -297,7 +297,7 @@
                 "dq-008",
                 "dq-029",
                 "dq-030",
-                "dq-037"
+                "dq-038"
               ],
               "text": "The questions below are about your immediate supervisor: the one person who assigns and oversees most of your daily work. Thinking about the past three months, how often did your supervisor do each of the following? If this person has been your supervisor for less than three months, think about the time since they became your supervisor."
             },
@@ -347,7 +347,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I had a hard time at work, my supervisor showed concern for me."
               },
@@ -366,7 +366,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor asked me whether anything at work was troubling me.",
                 "waiting_in_other_languages": [
@@ -389,7 +389,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor thanked me for work I did."
               },
@@ -408,7 +408,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I needed it, my supervisor took my work problems seriously."
               },
@@ -427,7 +427,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I lacked something I needed for my work, my supervisor got it for me."
               },
@@ -446,7 +446,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I was unsure how to do a task, my supervisor explained it to me."
               },
@@ -469,7 +469,7 @@
                   "dq-032",
                   "dq-033",
                   "dq-034",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor told me that my work was useful.",
                 "waiting_in_other_languages": [
@@ -496,7 +496,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor acknowledged extra effort I had made."
               },
@@ -515,7 +515,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I wanted to talk about a difficulty at work, my supervisor found time for me."
               },
@@ -534,7 +534,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I needed information for my work, my supervisor gave it to me."
               },
@@ -554,7 +554,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I needed it, my supervisor told me which parts of my work were going well."
               },
@@ -577,7 +577,7 @@
                   "dq-031",
                   "dq-033",
                   "dq-034",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor acknowledged my contribution to the work."
               },
@@ -596,7 +596,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I had a question about my work, my supervisor gave me a clear answer."
               },
@@ -615,7 +615,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I needed it, my supervisor told me how I could do a task better."
               },
@@ -635,7 +635,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I needed it, my supervisor worked together with me on a task."
               },
@@ -656,7 +656,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor showed concern for my well-being at work."
               },
@@ -675,7 +675,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I wanted to improve my work, my supervisor gave me advice I could use."
               },
@@ -696,7 +696,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When something stopped me from doing my work, my supervisor helped to remove the obstacle."
               },
@@ -715,7 +715,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I needed more time for a task, my supervisor gave me more time."
               },
@@ -736,7 +736,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When changes to my work were coming, my supervisor told me early enough for me to prepare."
               },
@@ -757,7 +757,7 @@
                   "dq-028",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor told me that my contribution was valuable for our work."
               },
@@ -778,7 +778,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I had more work than I had time for, my supervisor took on part of it."
               },
@@ -797,7 +797,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor asked me whether my work was causing me stress.",
                 "waiting_in_other_languages": [
@@ -820,7 +820,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "When I needed to know whether I was doing a task correctly, my supervisor told me."
               },
@@ -840,7 +840,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "My supervisor let me know that they valued my work."
               }
@@ -854,7 +854,7 @@
             "id": "consent",
             "kind": "consent",
             "waiting": [
-              "dq-038"
+              "dq-039"
             ],
             "reason": "no consent text exists; it is not an agent's text to write"
           },
@@ -877,7 +877,7 @@
                   "dq-008",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "האם יש מי שממונה עליך ישירות, כלומר אדם אחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה?",
                 "options": {
@@ -905,7 +905,7 @@
                   "dq-024",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-024",
@@ -928,7 +928,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-029",
@@ -952,7 +952,7 @@
                   "dq-008",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "כמה זמן האדם הזה ממונה עליך?",
                 "options": {
@@ -993,7 +993,7 @@
                 "dq-008",
                 "dq-029",
                 "dq-030",
-                "dq-037"
+                "dq-038"
               ],
               "branches": {
                 "male": {
@@ -1063,7 +1063,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1102,7 +1102,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-029",
@@ -1125,7 +1125,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1164,7 +1164,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1203,7 +1203,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1242,7 +1242,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1285,7 +1285,7 @@
                   "dq-032",
                   "dq-033",
                   "dq-034",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-021",
@@ -1312,7 +1312,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1351,7 +1351,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1390,7 +1390,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1430,7 +1430,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1473,7 +1473,7 @@
                   "dq-031",
                   "dq-033",
                   "dq-034",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1512,7 +1512,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1551,7 +1551,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1591,7 +1591,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1632,7 +1632,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1671,7 +1671,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1712,7 +1712,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1751,7 +1751,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1792,7 +1792,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1833,7 +1833,7 @@
                   "dq-028",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1874,7 +1874,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1913,7 +1913,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-029",
@@ -1936,7 +1936,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -1976,7 +1976,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2010,7 +2010,7 @@
             "id": "consent",
             "kind": "consent",
             "waiting": [
-              "dq-038"
+              "dq-039"
             ],
             "reason": "no consent text exists; it is not an agent's text to write"
           },
@@ -2033,7 +2033,7 @@
                   "dq-008",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "Есть ли у вас непосредственный руководитель, то есть один человек, который даёт вам большую часть вашей повседневной работы и следит за её выполнением?",
                 "options": {
@@ -2062,7 +2062,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-029",
@@ -2086,7 +2086,7 @@
                   "dq-008",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "text": "Как давно этот человек руководит вами?",
                 "options": {
@@ -2130,7 +2130,7 @@
                 "dq-008",
                 "dq-029",
                 "dq-030",
-                "dq-037"
+                "dq-038"
               ],
               "branches": {
                 "male": {
@@ -2207,7 +2207,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2252,7 +2252,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-029",
@@ -2275,7 +2275,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2320,7 +2320,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2365,7 +2365,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2410,7 +2410,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2459,7 +2459,7 @@
                   "dq-032",
                   "dq-033",
                   "dq-034",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-021",
@@ -2486,7 +2486,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2531,7 +2531,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2576,7 +2576,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2622,7 +2622,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2671,7 +2671,7 @@
                   "dq-031",
                   "dq-033",
                   "dq-034",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2716,7 +2716,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2761,7 +2761,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2807,7 +2807,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2854,7 +2854,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2899,7 +2899,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2946,7 +2946,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -2991,7 +2991,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -3038,7 +3038,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -3085,7 +3085,7 @@
                   "dq-028",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -3132,7 +3132,7 @@
                   "dq-021",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -3177,7 +3177,7 @@
                 "open_decisions": [
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "waiting": [
                   "dq-029",
@@ -3200,7 +3200,7 @@
                 "open_decisions": [
                   "dq-007",
                   "dq-021",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {
@@ -3246,7 +3246,7 @@
                   "dq-007",
                   "dq-029",
                   "dq-030",
-                  "dq-037"
+                  "dq-038"
                 ],
                 "branches": {
                   "male": {

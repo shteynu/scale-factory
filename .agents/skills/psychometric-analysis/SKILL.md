@@ -63,14 +63,14 @@ participants' data never appear in tests.
 
 ## The analysis code
 
-The code is `services/analysis/` (ADR-003, proposed, dq-035): `analyze.mjs`
+The code is `services/analysis/` (ADR-003, proposed, dq-036): `analyze.mjs`
 writes an `analysis-output@1` from a `dataset@1` and an
 `analysis-criteria@1`; `synthetic.mjs` generates data from a
 `synthetic-model@1` (`services/analysis/models/`); `run-synthetic.mjs` stores
 the synthetic run in `runs/synthetic-supervisor-support/store/`. The method
 (ML confirmatory factor analysis with a mean structure on 1-5 scores, multi-
 group invariance with stepwise freeing, EFA with parallel analysis, omega and
-alpha) is provisional: the estimator is the owner's (dq-036). The output's
+alpha) is provisional: the estimator is the owner's (dq-037). The output's
 `escalation_signals` name the cases this skill escalates; the agent reads
 them and also judges partial invariance that frees many parameters, which
 the signals do not flag. The thresholds in

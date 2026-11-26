@@ -4,7 +4,7 @@
   evals/roles/psychometric-analysis evals/roles/scale-catalog-keeping
   evals/roles/bundle-assembly` (branch `claude/phase-5-data-aaef82`).
 - **Commit reviewed:** `81c60d7432a3910b9244f2752c485cf74ccc0d74`.
-- **Read against:** ADR-003 (proposed, dq-035), agent-foundations,
+- **Read against:** ADR-003 (proposed, dq-036), agent-foundations,
   code-review, personal-data-handling, provenance-versioning,
   psychometric-analysis, scale-catalog-keeping, bundle-assembly, the binding
   (`Decisions and owners`, `Values`), `decisions/queue.yaml` (dq-006).
@@ -62,8 +62,8 @@ finding 3, which is that file's example, checked by hand.
 - Severity: important
   Where: `services/analysis/synthetic.mjs:94`, `services/analysis/analyze.mjs:319`
   What: The provisional flag is dropped on the way down: a dataset generated from a provisional model is written `provisional: false`, and an output's flag looks only at the dataset, the criteria and `k`, not at the method.
-  Failure scenario: `generate(defaultModel())` returns `provisional: false` although the model file has `provisional: true`. Pilot data with fixed, non-provisional criteria and a decided `k` give `status: "done", provisional: false`, while ADR-003 is proposed (dq-035) and the estimator is an open decision (dq-036): a provisional method's numbers presented as settled.
-  Suggested fix: Carry the model's flag into the dataset; keep every analysis output provisional while dq-035 or dq-036 is open (read from the queue, as the catalog does).
+  Failure scenario: `generate(defaultModel())` returns `provisional: false` although the model file has `provisional: true`. Pilot data with fixed, non-provisional criteria and a decided `k` give `status: "done", provisional: false`, while ADR-003 is proposed (dq-036) and the estimator is an open decision (dq-037): a provisional method's numbers presented as settled.
+  Suggested fix: Carry the model's flag into the dataset; keep every analysis output provisional while dq-036 or dq-037 is open (read from the queue, as the catalog does).
   Status: confirmed (scratch run)
 
 - Severity: important
@@ -131,7 +131,7 @@ finding 3, which is that file's example, checked by hand.
 
 - Severity: minor
   Where: `services/catalog/catalog.mjs:134-135`, `:183`
-  What: `open_decisions` adds each translation's `depends_on` and dq-037 whether or not they are still waiting in the queue; the entry's `provisional` flag copies the source's alone.
+  What: `open_decisions` adds each translation's `depends_on` and dq-038 whether or not they are still waiting in the queue; the entry's `provisional` flag copies the source's alone.
   Failure scenario: After dq-007 is decided, entries still list it, and the assembler still counts it as "a person's decision pending" when choosing `waiting` over a refusal; an entry of a non-provisional source would be `provisional: false` while its licence is unset.
   Status: plausible
 

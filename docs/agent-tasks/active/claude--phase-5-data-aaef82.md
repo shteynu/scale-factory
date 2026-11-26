@@ -103,7 +103,7 @@ if a new folder pattern), `decisions/queue.yaml`.
 ## Completed
 
 - Task file (5e3fb81).
-- ADR-003 proposed, dq-035 to dq-038 queued (b8df634).
+- ADR-003 proposed, dq-036 to dq-039 queued (b8df634).
 - Analysis service code (bef7c0e): `services/analysis/` numeric, cfa
   (ML CFA with means; configural/metric/scalar; stepwise freeing at
   alpha .001), efa (parallel analysis, PAF, varimax/promax), suppress
@@ -191,7 +191,7 @@ macOS, Node 22, zsh.
 
 - Inherited: one panel instance adjudicated the 19 phase-3 items (dq-021);
   translation panelists share models with translators (dq-009).
-- The estimator treats 1-5 answers as continuous (ADR-003; dq-036 is the
+- The estimator treats 1-5 answers as continuous (ADR-003; dq-037 is the
   owner's).
 
 ## Approval gates
@@ -200,8 +200,8 @@ macOS, Node 22, zsh.
 
 ## Questions requiring an owner decision
 
-- dq-035 (approve ADR-003), dq-036 (criteria and estimator), dq-037
-  (licence of the project's items), dq-038 (consent and demographics).
+- dq-036 (approve ADR-003), dq-037 (criteria and estimator), dq-038
+  (licence of the project's items), dq-039 (consent and demographics).
 
 ## Next concrete step
 

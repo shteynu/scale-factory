@@ -2,7 +2,7 @@
 
 ## consent
 
-WAITING (dq-038): no consent text exists; it is not an agent's text to write
+WAITING (dq-039): no consent text exists; it is not an agent's text to write
 
 
 ## questions

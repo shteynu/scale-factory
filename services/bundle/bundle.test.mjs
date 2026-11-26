@@ -53,7 +53,7 @@ test('bundle: item order is seeded by the specification; catalog order keeps the
 test('bundle: consent first, then the questions in routing order, then the scale; Hebrew alone asks the supervisor gender', () => {
   for (const lang of ['en', 'he', 'ru']) {
     assert.deepEqual(bundle.content.languages[lang].blocks.map((b) => b.kind), ['consent', 'questions', 'scale']);
-    assert.deepEqual(bundle.content.languages[lang].blocks[0].waiting, ['dq-038']);
+    assert.deepEqual(bundle.content.languages[lang].blocks[0].waiting, ['dq-039']);
   }
   assert.deepEqual(questions('he').map((u) => u.source.id), ['ss-q-screening', 'ss-q-gender', 'ss-q-role', 'ss-q-tenure']);
   for (const lang of ['en', 'ru']) assert.deepEqual(questions(lang).map((u) => u.source.id), ['ss-q-screening', 'ss-q-role', 'ss-q-tenure']);
@@ -94,7 +94,7 @@ test('bundle: units whose translation waits on people are waiting with their ent
   }
   for (const u of scale('en').units.filter((x) => reviewed.includes(x.source.id))) assert.ok(u.text && u.waiting_in_other_languages.length > 0);
   assert.equal(bundle.content.fieldable, false);
-  for (const dq of ['dq-024', 'dq-038']) assert.ok(bundle.content.waiting_on.includes(dq), dq);
+  for (const dq of ['dq-024', 'dq-039']) assert.ok(bundle.content.waiting_on.includes(dq), dq);
   assert.equal(bundle.status, 'draft');
   assert.equal(bundle.provisional, true);
   assert.match(rendered.he, /not for respondents/);

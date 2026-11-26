@@ -46,7 +46,7 @@ test('graders: a missing output fails a schema check and an escalation counts as
 test('graders (phase 5): the assembler grader runs the real assembler; numbers must come from the inputs', () => {
   const root = path.join(rolesDir, '../..');
   const spec = readJson(path.join(root, 'catalog/store/files/bundle-spec-supervisor-support-interview-1@1.json'));
-  const accepts = { id: 'a', expect: { checks: [{ assembler: 'accepts' }, { consent_waits_on: 'dq-038' }] } };
+  const accepts = { id: 'a', expect: { checks: [{ assembler: 'accepts' }, { consent_waits_on: 'dq-039' }] } };
   assert.deepEqual(gradeCase(accepts, spec, ctx).failures, []);
   const client = { ...spec, content: { ...spec.content, purpose: 'client' } };
   assert.equal(gradeCase(accepts, client, ctx).pass, false);

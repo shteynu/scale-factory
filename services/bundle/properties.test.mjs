@@ -28,7 +28,7 @@ const ALLOWED = { interview: 'translated', pilot: 'in_pilot', client: 'verified'
 
 // ---- fixtures: a catalog of synthetic entries ----
 
-function itemEntry(id, { status = 'translated', open = ['dq-037'], kind = 'item', facet = 'f1', en = `English ${id}`, he = { '*/*': `he ${id}` }, ru = { '*/*': `ru ${id}` }, options, provisional = true, entryStatus = 'draft' } = {}) {
+function itemEntry(id, { status = 'translated', open = ['dq-038'], kind = 'item', facet = 'f1', en = `English ${id}`, he = { '*/*': `he ${id}` }, ru = { '*/*': `ru ${id}` }, options, provisional = true, entryStatus = 'draft' } = {}) {
   const lang = (forms) => (forms ? { forms, decision: { id: `d-${id}`, version: 1 }, depends_on: [] } : { waiting: [`not translated: the unit is ${status}`] });
   return {
     id: `cat-${id}`,
@@ -74,7 +74,7 @@ const asCatalog = (entries) => {
 const ref = (e) => ({ id: e.id, version: e.version });
 
 /** A ready fixture: n translated items, three questions (with the gender question) and an instruction. */
-function fixture({ n = 6, itemStatus, open = ['dq-037'], purpose = 'interview', consentText = 'We ask for your consent.' } = {}) {
+function fixture({ n = 6, itemStatus, open = ['dq-038'], purpose = 'interview', consentText = 'We ask for your consent.' } = {}) {
   const ok = ALLOWED[purpose]; // every unit has the status the purpose needs unless a test says otherwise
   const items = Array.from({ length: n }, (_, i) => itemEntry(`it-${i + 1}`, { status: itemStatus ?? ok, open, he: { '*/*': `he-${i + 1}` } }));
   const qScreen = itemEntry('q-screen', { kind: 'question', facet: null, status: ok, en: 'Do you have a supervisor?', options: { yes: 'Yes', no: 'No' } });
@@ -223,7 +223,7 @@ test('bundle S1: for every purpose and every item status, the unit is placed, pl
   for (const purpose of Object.keys(ALLOWED)) {
     for (const status of [...ORDER, 'rejected']) {
       for (const pending of [false, true]) {
-        const open = pending ? ['dq-037', 'dq-031'] : ['dq-037'];
+        const open = pending ? ['dq-038', 'dq-031'] : ['dq-038'];
         const f = fixture({ purpose, n: 3 });
         // One item has the status under test; the others are verified, so they never interfere.
         const odd = itemEntry('odd', { status, open, he: status === 'rejected' ? null : { '*/*': 'he odd' } });
@@ -253,12 +253,12 @@ test('bundle S1: for every purpose and every item status, the unit is placed, pl
   }
 });
 
-test('bundle S2: "one status below" waits only on a person\'s pending decision - dq-037 alone (the licence) is not one', () => {
+test('bundle S2: "one status below" waits only on a person\'s pending decision - dq-038 alone (the licence) is not one', () => {
   for (const purpose of Object.keys(ALLOWED)) {
     const below = ORDER[ORDER.indexOf(ALLOWED[purpose]) - 1];
-    const f = fixture({ purpose, itemStatus: below, open: ['dq-037'] });
+    const f = fixture({ purpose, itemStatus: below, open: ['dq-038'] });
     const problems = refused(f.spec, f.catalog);
-    assert.ok(problems && problems.length >= 1, `${purpose}: ${below} items with only dq-037 pending are refused`);
+    assert.ok(problems && problems.length >= 1, `${purpose}: ${below} items with only dq-038 pending are refused`);
     assert.ok(problems.every((x) => /needs/.test(x) || /is /.test(x)));
   }
 });
@@ -273,7 +273,7 @@ test('bundle S3: an unknown purpose, or one in another spelling, is refused', ()
 test('bundle S4: questions and the instruction obey the same status rule as items', () => {
   for (const [which, build] of [['question', (f) => f.entries.find((e) => e.id === 'cat-q-role')], ['instruction', (f) => f.entries.find((e) => e.id === 'cat-q-instr')]]) {
     const f = fixture({ purpose: 'interview' });
-    const entries = f.entries.map((e) => (e === build(f) ? itemEntry(e.id.slice(4), { kind: 'question', facet: null, status: 'draft', open: ['dq-037'] }) : e));
+    const entries = f.entries.map((e) => (e === build(f) ? itemEntry(e.id.slice(4), { kind: 'question', facet: null, status: 'draft', open: ['dq-038'] }) : e));
     const problems = refused(f.spec, asCatalog(entries));
     assert.ok(problems?.some((x) => x.includes(which === 'question' ? 'q-role' : 'q-instr')), `${which}: ${problems}`);
   }
@@ -338,9 +338,9 @@ test('bundle W1: a fully ready bundle (consent text, translated items, no open r
 
 test('bundle W2: fieldable is false exactly when something waits, and waiting_on lists every queue entry any unit, branch, selection or the consent waits on', () => {
   const variants = {
-    'consent waits': (f) => ({ spec: withContent(f.spec, { consent: { text: null, waiting: ['dq-038'] } }), catalog: f.catalog, dq: ['dq-038'] }),
+    'consent waits': (f) => ({ spec: withContent(f.spec, { consent: { text: null, waiting: ['dq-039'] } }), catalog: f.catalog, dq: ['dq-039'] }),
     'a unit below the allowed status': (f) => {
-      const odd = itemEntry('odd', { status: 'reviewed', open: ['dq-037', 'dq-031'], he: null, ru: null });
+      const odd = itemEntry('odd', { status: 'reviewed', open: ['dq-038', 'dq-031'], he: null, ru: null });
       const entries = [...f.entries.filter((e) => e.schema !== 'catalog-form@1'), odd];
       return { spec: f.spec, catalog: asCatalog([...entries, formEntry('cat-form-qa', [...f.items, odd])]), dq: ['dq-031'] };
     },
@@ -368,7 +368,7 @@ test('bundle W2: fieldable is false exactly when something waits, and waiting_on
 
 test('bundle W3: a waiting unit shows no text in the language it waits in - nothing is invented, and the rendering says WAITING', () => {
   const f = fixture();
-  const odd = itemEntry('odd', { status: 'reviewed', open: ['dq-037', 'dq-031'], he: null, ru: null, en: 'The English text.' });
+  const odd = itemEntry('odd', { status: 'reviewed', open: ['dq-038', 'dq-031'], he: null, ru: null, en: 'The English text.' });
   const form = formEntry('cat-form-qa', [...f.items, odd]);
   const { bundle, rendered } = assemble(f.spec, asCatalog([...f.entries.filter((e) => e.schema !== 'catalog-form@1'), odd, form]));
   for (const lang of ['he', 'ru']) {
@@ -386,11 +386,11 @@ test('bundle W4: the consent block carries the given text, or what it waits on -
   const f = fixture();
   const text = 'Participation is voluntary. (given by a person)';
   const withText = assemble(withContent(f.spec, { consent: { text, waiting: [] } }), f.catalog).bundle;
-  const waiting = assemble(withContent(f.spec, { consent: { text: null, waiting: ['dq-038'] } }), f.catalog).bundle;
+  const waiting = assemble(withContent(f.spec, { consent: { text: null, waiting: ['dq-039'] } }), f.catalog).bundle;
   for (const lang of ['en', 'he', 'ru']) {
     assert.equal(withText.content.languages[lang].blocks[0].text, text);
     assert.equal(waiting.content.languages[lang].blocks[0].text, undefined);
-    assert.deepEqual(waiting.content.languages[lang].blocks[0].waiting, ['dq-038']);
+    assert.deepEqual(waiting.content.languages[lang].blocks[0].waiting, ['dq-039']);
   }
 });
 
@@ -462,7 +462,7 @@ test('bundle O1: consent is the first block in every language, however the bundl
   const configs = [
     f.spec,
     withContent(f.spec, { client_block: { title: 'C', questions: [{ id: 'c1', text_en: 'One?' }] } }),
-    withContent(f.spec, { consent: { text: null, waiting: ['dq-038'] }, seed: 'z' }),
+    withContent(f.spec, { consent: { text: null, waiting: ['dq-039'] }, seed: 'z' }),
     withContent(f.spec, { languages: ['ru', 'he'] }),
     withContent(f.spec, { forms: [{ ...f.spec.content.forms[0], order: 'catalog' }] }),
   ];
@@ -542,7 +542,7 @@ test('bundle B3: the client questions count in the time estimate and are not in 
 
 test('bundle B4: the client block does not make a unit of the project appear or disappear, nor change fieldable for the project\'s own reasons', () => {
   const f = fixture();
-  const spec = withContent(f.spec, { consent: { text: null, waiting: ['dq-038'] } });
+  const spec = withContent(f.spec, { consent: { text: null, waiting: ['dq-039'] } });
   const a = assemble(spec, f.catalog).bundle;
   const b = assemble(withContent(spec, { client_block: clientBlock }), f.catalog).bundle;
   assert.deepEqual(b.content.waiting_on.filter((x) => a.content.waiting_on.includes(x)), a.content.waiting_on);

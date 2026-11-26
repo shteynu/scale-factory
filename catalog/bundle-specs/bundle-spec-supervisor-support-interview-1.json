@@ -17,7 +17,7 @@
   "content": {
     "purpose": "interview",
     "languages": ["en", "he", "ru"],
-    "consent": { "text": null, "waiting": ["dq-038"] },
+    "consent": { "text": null, "waiting": ["dq-039"] },
     "questions": [
       { "entry": { "id": "cat-ss-q-screening", "version": 1 } },
       { "entry": { "id": "cat-ss-q-gender", "version": 1 } },

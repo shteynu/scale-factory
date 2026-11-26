@@ -2,7 +2,7 @@
 
 The catalog of the project's items, questions, scale forms and the index of
 published scales' cards (scale-catalog-keeping, D11; ADR-003, proposed,
-dq-035). A coordinator store: `store/files/<entry>@<version>.json`, never
+dq-036). A coordinator store: `store/files/<entry>@<version>.json`, never
 overwritten, with the transitions and attempts logs.
 
 - Built by code: `node services/catalog/build.mjs [construct]`. A rebuild
@@ -13,4 +13,4 @@ overwritten, with the transitions and attempts logs.
   cognitive interviews or a pilot, and no entry is evidence of validity.
 - `draft -> published` and `published -> deprecated` are the owner's; a
   published entry is never rewritten.
-- Licence of the project's own items: not set (dq-037).
+- Licence of the project's own items: not set (dq-038).

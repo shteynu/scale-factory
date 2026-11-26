@@ -46,7 +46,7 @@
     "consent": {
       "text": null,
       "waiting": [
-        "dq-038"
+        "dq-039"
       ]
     },
     "questions": [
@@ -106,6 +106,6 @@
     "target_minutes": 8,
     "seconds_per_item": 8,
     "seconds_per_question": 10,
-    "note": "Cognitive-interview bundle (interview purpose, ADR-003; provisional). Consent waits on dq-038 and Russian gender question on dq-024, so the bundle is not fieldable. seconds_per_item, seconds_per_question and target_minutes are assumptions, not measured."
+    "note": "Cognitive-interview bundle (interview purpose, ADR-003; provisional). Consent waits on dq-039 and Russian gender question on dq-024, so the bundle is not fieldable. seconds_per_item, seconds_per_question and target_minutes are assumptions, not measured."
   }
 }

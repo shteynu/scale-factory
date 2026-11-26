@@ -64,7 +64,7 @@ provisional flag, builds the forms (`catalog-form@1`) and indexes the cards
 agents cannot. A published entry whose source changed is reported as held,
 never rewritten. Lineage (`lineage()`) reads both ways: what an entry is
 made from and what is made from a file. An item's licence reads "project's
-own; terms not set (dq-037)" until the owner decides dq-037. The tests are
+own; terms not set (dq-038)" until the owner decides dq-038. The tests are
 `services/catalog/catalog.test.mjs`; the evaluation set is
 `evals/roles/scale-catalog-keeping/`.
 

@@ -66,7 +66,7 @@ function placeEntry(entry, lang, spec) {
   if (lang === 'en') {
     return { ...base, text: c.texts.en.text, ...(Object.keys(c.texts.en.options).length ? { options: Object.fromEntries(Object.entries(c.texts.en.options).map(([k, v]) => [k, { text: v }])) } : {}) };
   }
-  if (t.waiting) return { ...base, waiting: c.open_decisions.filter((d) => d !== 'dq-037'), reason: t.waiting.join('; ') };
+  if (t.waiting) return { ...base, waiting: c.open_decisions.filter((d) => d !== 'dq-038'), reason: t.waiting.join('; ') };
   const placed = placeForms(t.forms, lang, spec);
   const options = t.options && Object.keys(t.options).length ? Object.fromEntries(Object.entries(t.options).map(([k, f]) => [k, placeForms(f, lang, spec)])) : undefined;
   return { ...base, ...placed, ...(options ? { options } : {}), depends_on: t.depends_on };
@@ -76,7 +76,7 @@ function placeEntry(entry, lang, spec) {
 function placeAdmitted(entry, lang, spec, status) {
   const p = placeEntry(entry, lang, spec);
   if (status.get(entry.id) !== 'waiting') return p;
-  const pending = entry.content.open_decisions.filter((d) => d !== 'dq-037');
+  const pending = entry.content.open_decisions.filter((d) => d !== 'dq-038');
   if (lang === 'en') return { ...p, waiting_in_other_languages: pending };
   const { text, branches, selection, options, ...rest } = p;
   return { ...rest, waiting: pending, reason: `the unit is ${entry.content.source_status}; its translation waits on people` };
@@ -112,7 +112,7 @@ export function assemble(spec, catalog, { id = `bundle-${spec.id}`, version = 1 
     const status = entry.content.source_status;
     const at = ORDER.indexOf(status);
     if (at >= need) return 'ok';
-    const personal = entry.content.open_decisions.filter((d) => d !== 'dq-037');
+    const personal = entry.content.open_decisions.filter((d) => d !== 'dq-038');
     if (at === need - 1 && personal.length > 0) return 'waiting';
     problems.push(`${entry.content.source.id}@${entry.content.source.version} is ${status}; a ${s.purpose} bundle needs ${allowed}${at === need - 1 ? ' and no person\'s decision is pending on it' : ''}`);
     return 'refused';
@@ -208,7 +208,7 @@ export function render(lang, blocks, spec) {
     if (b.instruction) lines.push(`Instruction: ${renderPlaced(b.instruction)}`, '');
     if (b.response) lines.push(`Answers: ${b.response.anchors.map(renderPlaced).join(' | ')}; not needed (${b.response.not_needed_on.join(', ')}): ${renderPlaced(b.response.not_needed)}`, '');
     (b.units ?? []).forEach((u, i) => {
-      const pending = (u.open_decisions ?? []).filter((d) => d !== 'dq-037' && !(u.waiting ?? []).includes(d));
+      const pending = (u.open_decisions ?? []).filter((d) => d !== 'dq-038' && !(u.waiting ?? []).includes(d));
       lines.push(`${i + 1}. ${renderPlaced(u)}${u.source ? `  <${u.source.id}@${u.source.version}>` : ''}${pending.length ? `  [provisional; pending: ${pending.join(', ')}]` : ''}`);
       if (u.options) for (const [k, o] of Object.entries(u.options)) lines.push(`   - ${k}: ${renderPlaced(o)}`);
       if (u.waiting_in_other_languages) lines.push(`   (waiting in other languages: ${u.waiting_in_other_languages.join(', ')})`);
