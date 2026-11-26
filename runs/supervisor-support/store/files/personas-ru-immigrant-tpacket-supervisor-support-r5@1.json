@@ -1,0 +1,87 @@
+{
+  "id": "personas-ru-immigrant-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:32:26Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r5-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "immigrant",
+      "description": "A Russian-speaking immigrant who has worked in Israel for eight years as a laboratory technician in a hospital, reading in Russian; Hebrew is a second language. Reads carefully and literally; workplace terms come from another system ('начальник', 'заведующая'). The supervisor is a woman.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "restatement": "The question asks what the sex (gender) of my immediate supervisor is, that is, whether the person I report to directly is a man or a woman.",
+        "answer": "Женский (female). My supervisor is a woman, so I would choose the female option. I was thinking of my direct boss in the laboratory.",
+        "unsure": "",
+        "time_frame": "Makes sense: it asks about my current immediate supervisor, so no period is needed.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "restatement": "Male: the supervisor is a man.",
+        "answer": "I would not choose this, because my supervisor is a woman.",
+        "unsure": "",
+        "time_frame": "Makes sense: it describes the current supervisor, so no period is needed.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "restatement": "Female: the supervisor is a woman.",
+        "answer": "I would choose this, because it describes my supervisor.",
+        "unsure": "",
+        "time_frame": "Makes sense: it describes the current supervisor, so no period is needed.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "restatement": "Another sex, neither male nor female. Next to 'пол' I read it as 'other sex', which is not quite the same as 'another gender'.",
+        "answer": "I would not choose this, because my supervisor is a woman. I would hesitate to choose it for a supervisor who is neither a man nor a woman, because 'пол' reads to me as sex.",
+        "unsure": "Другой",
+        "time_frame": "Makes sense: it describes the supervisor now, so no period is needed.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "restatement": "I prefer not to answer this question.",
+        "answer": "I would choose this only if I did not want to say. I read it as 'no answer', not as 'I do not know'.",
+        "unsure": "",
+        "time_frame": "Makes sense: it is a choice about this question, so no period is needed.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-f9484211cf64",
+        "reason": "Next to 'пол', 'Другой' reads as 'another sex' (not male or female), so the option reads as a sex category rather than the source's 'another gender'. The restatement departs from the English meaning, and I am not sure what this option covers.",
+        "return_to": "reconciler",
+        "quote": "Another sex, neither male nor female. Next to 'пол' I read it as 'other sex', which is not quite the same as 'another gender'."
+      }
+    ],
+    "escalations": []
+  }
+}

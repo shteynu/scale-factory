@@ -1,0 +1,87 @@
+{
+  "id": "personas-ru-newcomer-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:32:21Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r5-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "A recent immigrant three months into a job as a teaching assistant in a school, reading in Russian. Unsure who the immediate supervisor is: the class teacher they work with daily, or the principal. The class teacher is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "restatement": "Simulated reader: the question asks whether my direct boss is a man or a woman.",
+        "answer": "Мужской, because I think of the class teacher I work with every day as my direct boss.",
+        "unsure": "непосредственного руководителя",
+        "time_frame": "Does not apply: the unit has no time frame.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "restatement": "Simulated reader: the option means the supervisor is a man.",
+        "answer": "I would tick this for the class teacher.",
+        "unsure": "",
+        "time_frame": "Does not apply: the unit has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "restatement": "Simulated reader: the option means the supervisor is a woman.",
+        "answer": "I would tick this only if I thought my supervisor was a woman, for example the principal, whom I do not know well.",
+        "unsure": "",
+        "time_frame": "Does not apply: the unit has no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "restatement": "Simulated reader: next to пол, the option reads as 'another sex', which is odd because there are only two sexes, so I do not know what it is meant to cover.",
+        "answer": "I would not know what to tick. I would probably leave it or choose Мужской or Женский by guessing.",
+        "unsure": "Другой",
+        "time_frame": "Does not apply: the unit has no time frame.",
+        "severity": "misunderstood"
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "restatement": "Simulated reader: I can decline to answer this question.",
+        "answer": "I would be tempted to choose this because I am not sure who my supervisor is, but it reads as 'I do not want to say', not as 'I do not know'.",
+        "unsure": "Предпочитаю не отвечать",
+        "time_frame": "Does not apply: the unit has no time frame.",
+        "severity": "uncertain"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-f9484211cf64",
+        "return_to": "reconciler",
+        "quote": "Другой",
+        "reason": "Simulated reader reads the option next to пол as 'another sex', not as a third gender category as in the English 'Another gender'. Translation problem; the restatement departs from the source meaning."
+      }
+    ],
+    "escalations": []
+  }
+}
