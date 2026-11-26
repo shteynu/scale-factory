@@ -72,9 +72,12 @@ Routing by task:
   per agent step to `runs/<construct>/orders/`; hand each order to a
   subagent on the order's model, then run it again.
 - Organising any substantial task: whether it needs more sessions,
-  subagents, parallel lines or new skills →
+  subagents, parallel lines or new skills, and which development roles
+  (product, architect, implementer, reviewer, QA, evals) each line needs →
   `.agents/skills/shared/development-factory/SKILL.md` (kit). Small tasks
-  leave its intake at once.
+  leave its intake at once. The product role's skill is
+  `.agents/skills/shared/product-spec/SKILL.md` (kit); the project's role
+  assignments are in the binding's `Autonomous operation`.
 - Coordinating sessions in an autonomous run →
   `.agents/skills/shared/session-management/SKILL.md` (kit); the project's
   values are in the binding's `Autonomous operation`, `Paths` and `Values`.
