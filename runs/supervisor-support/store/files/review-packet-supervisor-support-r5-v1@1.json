@@ -1,0 +1,131 @@
+{
+  "id": "review-packet-supervisor-support-r5-v1",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:08:56Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support-r5",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "item": "i-011feb95b084",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Recognition of the respondent's contribution, with no need condition, as the appreciation facet requires. Rated 3 rather than 4 because 'in front of other people' narrows it to public occasions; respondents with little contact with the supervisor (spec, population) may answer 'never' for lack of occasion rather than lack of appreciation. Worth a probe in cognitive interviews with teachers; no rule is broken."
+      },
+      {
+        "item": "i-1c90401d8dc1",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "for the work of our team"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: it applies to everyone in the population. 'Our team' presumes the respondent works in a team; the spec notes that teachers are mostly isolated from colleagues, and some business staff work alone.",
+        "verdict": "return",
+        "remark": "Remove the team reference so the item asks only whether the supervisor told the respondent their contribution was valuable (for example, valuable to the work, without naming a team). The team frame also brings colleagues into a supervisor-only item."
+      },
+      {
+        "item": "i-30248526b8b4",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "acknowledged",
+          "our shared work"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Content: it applies to everyone in the population. 'Our shared work' presumes work shared with the supervisor or a team, which not every respondent has.",
+        "verdict": "return",
+        "remark": "'Our shared work' is unclear (shared with the supervisor, or with a team?) and does not fit respondents who work alone; drop it and refer to the respondent's contribution only. 'Acknowledged' can be read as merely confirming or noting receipt rather than recognising value, which also makes the Hebrew and Russian renderings uncertain; a verb that plainly means recognising the contribution as valuable would fix it."
+      },
+      {
+        "item": "i-505442d9159b",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Supervisor's expressed valuing of the respondent's work, no need condition. Rated 3 rather than 4 because 'the work I do is important' can be heard as a remark on the importance of the role rather than on the respondent's own contribution; no rule is broken."
+      },
+      {
+        "item": "i-753e9399c37e",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Concrete, observable practical help with a task, within the supervisor's reach, carrying the need condition in the item."
+      },
+      {
+        "item": "i-7786f122cf99",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Listening to the respondent's problems at work, as the emotional facet defines it, with the need condition in the item; asks about attention, not practical help or information. The singular 'their' is gender-neutral in English; its Hebrew form follows the open gender strategy (dq-007)."
+      },
+      {
+        "item": "i-9a021710506d",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "as a whole",
+          "useful"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "reject",
+        "remark": "Duplicate of i-505442d9159b in this packet: both ask whether the supervisor told the respondent that their work in general is worthwhile ('important' there, 'useful as a whole' here). i-505442d9159b is the plainer of the two; 'as a whole' and 'useful' add vagueness and a weaker sense of valuing."
+      }
+    ],
+    "patterns": [
+      {
+        "description": "Appreciation items framed by a team or shared work ('our team', 'our shared work') presume the respondent works with others, which the spec's population (teachers mostly isolated, little contact) does not guarantee; the frame also brings colleagues into a supervisor-only construct. Referring to the respondent's own contribution alone would fix both.",
+        "items": [
+          "i-1c90401d8dc1",
+          "i-30248526b8b4"
+        ]
+      }
+    ]
+  }
+}

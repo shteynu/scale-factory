@@ -57,3 +57,6 @@
 {"unit":"ss-q-gender","to":"translated","actor":{"kind":"role","name":"methodologist-panel"},"reason":"guard_failed","detail":"ss-q-gender: the ru decision is split on this unit; a person decides","at":"2026-11-26T12:40:44Z"}
 {"unit":"ss-q-role","to":"translated","actor":{"kind":"role","name":"methodologist-panel"},"reason":"guard_failed","detail":"ss-q-role: the he decision is split on ss-q-role--manager; a person decides","at":"2026-11-26T12:40:44Z"}
 {"unit":"ss-appreciation-a5","to":"translated","actor":{"kind":"role","name":"methodologist-panel"},"reason":"guard_failed","detail":"ss-appreciation-a5: the he decision is split on this unit; a person decides","at":"2026-11-26T12:44:14Z"}
+{"unit":"ss-appreciation-a4","to":"reviewed","actor":{"kind":"code","name":"coordinator"},"reason":"guard_failed","detail":"ss-appreciation-a4: the content review did not accept it","at":"2026-11-26T23:09:47Z"}
+{"unit":"ss-appreciation-a5","to":"reviewed","actor":{"kind":"code","name":"coordinator"},"reason":"guard_failed","detail":"ss-appreciation-a5: the content review did not accept it","at":"2026-11-26T23:09:47Z"}
+{"unit":"ss-appreciation-b5","to":"reviewed","actor":{"kind":"code","name":"coordinator"},"reason":"guard_failed","detail":"ss-appreciation-b5: the content review did not accept it","at":"2026-11-26T23:09:47Z"}

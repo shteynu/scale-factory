@@ -678,3 +678,35 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-047
+  kind: choose
+  question: "ss-appreciation-a4@7 (\"My supervisor acknowledged my contribution to our shared work.\") is still returned after 3 rework rounds (run budget): 'Our shared work' is unclear (shared with the supervisor, or with a team?) and does not fit respondents who work alone; drop it and refer to the respondent's contribution only. 'Acknowledged' can be read as merely confirming or noting receipt rather than recognising value, which also makes the Hebrew and Russian renderings uncertain; a verb that plainly means recognising the contribution as valuable would fix it.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-a4@7.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r5-v1@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-a4]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-a4|rework-cap|2"
+
+- id: dq-048
+  kind: choose
+  question: "ss-appreciation-b5@6 (\"My supervisor told me that my contribution was valuable for the work of our team.\") is still returned after 3 rework rounds (run budget): Remove the team reference so the item asks only whether the supervisor told the respondent their contribution was valuable (for example, valuable to the work, without naming a team). The team frame also brings colleagues into a supervisor-only item.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-b5@6.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r5-v1@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-b5]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-b5|rework-cap|2"

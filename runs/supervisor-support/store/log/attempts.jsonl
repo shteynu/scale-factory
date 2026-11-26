@@ -136,3 +136,9 @@
 {"step":"intake","ok":true,"outputs":["packet-supervisor-support-r5@1"],"at":"2026-11-26T23:07:35Z"}
 {"step":"check-rights","key":"f633c2f0558b27ed8594b01a788df756","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support-r5@1"],"at":"2026-11-26T23:07:35Z"}
 {"step":"code:create-questions","key":"questions-supervisor-support@4","ok":true,"result":{"changed":["ss-q-gender"]},"at":"2026-11-26T23:07:40Z"}
+{"step":"review-items","key":"646bdf908fc3a51660ff37d08905c2d7","attempt":1,"ok":true,"outputs":["review-packet-supervisor-support-r5-v1@1"],"at":"2026-11-26T23:09:47Z"}
+{"step":"code:advance-reviewed","key":"packet-supervisor-support-r5@1","ok":true,"result":{"moved":["ss-appreciation-b2","ss-appreciation-b3","ss-emotional-b1","ss-instrumental-b1"],"held":["ss-appreciation-a4","ss-appreciation-a5","ss-appreciation-b5"]},"at":"2026-11-26T23:09:47Z"}
+{"step":"review-questions","key":"de5499cdc945a9dc572e70b41291aa23","attempt":1,"ok":true,"outputs":["review-questions-supervisor-support-v4@1"],"at":"2026-11-26T23:09:51Z"}
+{"step":"code:advance-questions-reviewed","key":"review-questions-supervisor-support-v4@1","ok":true,"result":{"moved":["ss-q-gender"],"held":[]},"at":"2026-11-26T23:09:51Z"}
+{"step":"intake","ok":true,"outputs":["tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:09:51Z"}
+{"step":"code:apply-translation-choices","key":"tpacket-supervisor-support-r2@1|translation-decision-tpacket-supervisor-support-r2-he@1,translation-decision-tpacket-supervisor-support-r2-ru@1,translation-choice-tpacket-supervisor-support-r2-he@1,translation-choice-tpacket-supervisor-support-r2-ru@1|ss-q-gender","ok":true,"result":{"moved":["ss-q-gender"],"held":[]},"at":"2026-11-26T23:09:52Z"}
