@@ -54,3 +54,14 @@
   scope_not_covered: Accepting the skill stays the owner's, with the human methodologist's review of domain skills at audit; shared kit skills are only proposed upstream; no skill may widen a permission, loosen a gate or move a human decision to an agent.
   overrides_provisional: false
   reopens: []
+
+- id: dl-006
+  queue_entry: dq-012
+  question: CI for this repository needs read access to the kit submodule. Add a read-only token as a secret, make the kit public, or keep gates local?
+  decided_by: owner
+  decided_at: 2026-11-26
+  option: public
+  basis: 'The owner asked "давай проверим что репозиторий скилов публичный", then "Проверь историю, потом сделаем публичным". The history check found no secrets and reported the owner''s email in commit authors and the missing licence; the owner answered "Да, публичным". shteynu/agent-skills was made public the same day.'
+  scope_not_covered: Adding CI, and choosing a licence for the kit, are not decided here.
+  overrides_provisional: false
+  reopens: []

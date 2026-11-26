@@ -161,7 +161,7 @@
   affects: [scripts/check-skills.mjs]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
 
 - id: dq-013
   kind: approve
