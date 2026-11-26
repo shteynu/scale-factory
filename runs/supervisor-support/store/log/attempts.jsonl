@@ -72,3 +72,5 @@
 {"step":"intake","ok":true,"outputs":["tpacket-supervisor-support-r2@1"],"at":"2026-11-26T11:50:41Z"}
 {"step":"translate-he-b","key":"ddc5fbb0ed938afaefbcba0b5b93bcfd","attempt":1,"ok":true,"outputs":["translation-he-b-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T11:54:15Z"}
 {"step":"translate-ru-b","key":"1a0354aa955099ebbc2405d2eb6e4ed9","attempt":1,"ok":true,"outputs":["translation-ru-b-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T11:54:15Z"}
+{"step":"translate-he-a","key":"266a595dd35e3d55d204fb25465ed7ff","attempt":1,"ok":true,"outputs":["translation-he-a-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:21:52Z"}
+{"step":"translate-ru-a","key":"e4dd34061ce883c6b231c1d8e9f073bc","attempt":1,"ok":true,"outputs":["translation-ru-a-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:21:52Z"}
