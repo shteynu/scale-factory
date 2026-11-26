@@ -4,7 +4,7 @@ description: Project binding of the scale factory - who owns each human decision
 metadata:
   tree-code: P1
   depends-on: scale-domain-foundations, human-gates, orchestration, retrieval-corpus
-  kit-commit: db02090
+  kit-commit: 4460584
 ---
 
 # Scale Factory Binding
@@ -91,6 +91,7 @@ calibration, no panel decision leaves provisional status.
 | Corpus of source texts for the stub (supervisor support; rights provisional, dq-015) | `corpus/` |
 | Evaluation sets and baselines (E5 role sets, E9 quality set) | `evals/` |
 | Pipeline runs: analyst drafts, agent outputs, coordinator stores | `runs/` |
+| Run registers of autonomous runs, one file per run, written by the managing session (session-management `The run register`) | `docs/agent-tasks/runs/` (planned) |
 | Rights-guard comparison set (published items quoted from the corpus) | `corpus/comparison/` |
 
 ## Models
@@ -109,6 +110,8 @@ concrete assignment is `open` (dq-009); a run's provisional assignment is
 | Rights-guard similarity threshold | `open`; 0.6 provisional (dq-016) |
 | Item pool size per facet | three to five times the target |
 | Pilot sample | hundreds per language; exact size set in the pilot protocol |
+| Worker sessions writing at once in an autonomous run | `open`; the kit default of two applies until the owner sets one |
+| Automatic turns without an owner message | the client's own limit; none set here |
 
 ## Languages
 
@@ -141,7 +144,9 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
 
 - One coordinating session manages worker sessions: it opens, briefs,
   checks, continues and replaces them. The mechanism is the kit's
-  `session-management` (E10), proposed in shteynu/agent-skills#2.
+  `session-management` (E10), in force from kit commit 4460584. Its
+  register is `docs/agent-tasks/runs/<run-id>.md` (`Paths`); its limits
+  are in `Values`.
 - A worker goes step after step without waiting for the owner, and commits
   and pushes its branch after every step. Pushing covers branches only:
   merging to `main` and force-pushing are not covered.
