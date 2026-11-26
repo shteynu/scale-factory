@@ -416,6 +416,7 @@
   evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r2@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
   provisional_choice: proposed
+  provisional_by: dl-009
   provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r2]
   owner: bilingual experts; owner
@@ -431,6 +432,7 @@
   evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r2@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
   provisional_choice: proposed
+  provisional_by: dl-009
   provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r2]
   owner: bilingual experts; owner
@@ -480,6 +482,7 @@
   evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r3@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
   provisional_choice: proposed
+  provisional_by: dl-009
   provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-033 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r3]
   owner: bilingual experts; owner

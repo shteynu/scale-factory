@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { connectRetrieval } from '../retrieval/interface.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
-import { acceptDecision, AUDIT_MARK, decisionMark, decisionRecord, loadDecisionLog, loadQueue, provisionalAuthority } from './decisions.mjs';
+import { acceptDecision, decisionMark, decisionRecord, loadDecisionLog, loadQueue, provisionalAuthority, supersedeProblem } from './decisions.mjs';
 import { fileRole } from './file-roles.mjs';
 import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, reviewVerdicts, TRANSLATION_PANELISTS, whyNotReviewed } from './item-pipeline.mjs';
 import { combineTranslationRatings, recordTranslationChoice, recordTranslationDecision } from './panel-translation.mjs';
@@ -146,7 +146,8 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   const personas = JSON.parse(fs.readFileSync(path.join(runDir, 'briefs', 'personas.json'), 'utf8')).personas;
   const contentChecks = { 'construct-spec@1': citationCheck(retrieval), ...translationChecks, ...packetChecks };
   // The decision log and queue (ADR-004): a person's decided answer, or a provisional choice the binding allows, is applied.
-  const log = loadDecisionLog(logFile);
+  // An entry it cannot read is held, not the whole run (decisions.mjs, strict: false).
+  const log = loadDecisionLog(logFile, { strict: false });
   const queueMap = () => loadQueue(queueFile);
   const base = { dir, clock, contentChecks, maxAttempts: 1, decisions: log, queue: queueMap };
   const spec = createCoordinator({ ...base, definition: specPipeline });
@@ -610,9 +611,9 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
   /**
    * A choice for the split units of a packet (ADR-004): per language whose decision@2 is split, the person's
    * decided answer in the log (`unit_choices`), else the queue entry's provisional choice (`proposed`, the
-   * reconciliation's proposed forms: the binding allows a provisional choice of a translation), applied only
-   * when the entry's provisional_basis cites the owner's delegation or the driver wrote it (decisions.mjs,
-   * provisionalAuthority). A delegated answer is never applied here: a translation entry is the bilingual
+   * reconciliation's proposed forms), applied only on a waiting entry set under the owner's delegation in a fixed
+   * form (decisions.mjs, provisionalAuthority). It rests on the binding's provisional allowance for a translation
+   * choice, not on the delegated-answer scope (delegationScope is not asked). A delegated answer is never applied here: a translation entry is the bilingual
    * experts' (review of dq-027, B1). Stored as translation-choice@1, with the panelists who chose otherwise; then
    * the split units' items and questions move to translated, by the person, or by code provisionally, as the
    * agreed units do (the packet must hold their current English text). Units whose source is with its writer
@@ -705,7 +706,8 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
    */
   function reopening(unitId) {
     const queue = queueMap();
-    const superseded = new Set([...log.values()].map((e) => e.supersedes).filter(Boolean));
+    // Only a supersede that stands takes the old entry out (decisions.mjs, supersedeProblem); one that does not is held.
+    const superseded = new Set([...log].filter(([lid, e]) => e.supersedes && !supersedeProblem(lid, log, queue)).map(([, e]) => e.supersedes));
     const out = [];
     for (const [id, logged] of log) {
       if (!logged.reopens.includes(unitId) || superseded.has(id)) continue;
@@ -864,7 +866,13 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
         const keys = [id, ...(u.schema === 'question@1' ? u.content.options.map((o) => optionKey(id, o.id)) : [])];
         for (const d of decisions.map((r) => items.file(r))) {
           if ((d.content.split ?? []).some((x) => keys.some((k) => x.unit === blindId(packet.id, k)))) {
-            report.waiting.push({ on: 'person', queue: d.content.queue_entry, what: `${id}: the ${d.content.language} panel split on it; a person chooses` });
+            // A choice is stored, but its source is with its writer: say so, not that a person still chooses.
+            const choice = store.latest(`translation-choice-${packet.id}-${d.content.language}`);
+            const chosen = choice && keys.some((k) => choice.content.units.some((x) => x.unit === blindId(packet.id, k)));
+            const what = chosen && withWriter(u)
+              ? `${id}: a ${choice.content.basis.kind === 'provisional' ? 'provisional ' : ''}${d.content.language} choice is stored (${key(ref(choice))}); it waits for its writer's answer to the rework packet that holds it`
+              : `${id}: the ${d.content.language} panel split on it; a person chooses`;
+            report.waiting.push({ on: 'person', queue: d.content.queue_entry, what });
           }
         }
       }
@@ -909,6 +917,13 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       const id = h.split(':')[0];
       if (store.latest(id)?.status === 'reviewed') hold({ step: 'apply-translation-choices', unit: id, failure: 'not_moved', cause: h });
     }
+  }
+  // Log entries the driver could not read, and supersedes that do not stand: held by name, the rest goes on.
+  for (const p of log.problems) hold({ step: 'decision-log', decision: p.id, failure: 'unreadable', cause: p.reason });
+  for (const [lid, e] of log) {
+    if (!e.supersedes) continue;
+    const problem = supersedeProblem(lid, log, queueMap());
+    if (problem) hold({ step: 'decision-log', decision: lid, failure: 'supersede_not_accepted', cause: problem });
   }
   // Decisions applied in earlier runs, from the store, so that every run shows them (review of dq-027, I4, I6): a
   // rights question decided independent (and a refusal of its move), and a rewrite after a rights question.

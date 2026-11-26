@@ -13,10 +13,15 @@ import { loadSchemas } from './schemas.mjs';
 const ROLE = (name) => ({ kind: 'role', name });
 const CODE = { kind: 'code', name: 'coordinator' };
 const OWNER = { kind: 'person', name: 'owner' };
-/** The owner's own decision; a delegated answer does not perform it (a rights clearance: binding, rights questions, owner). */
-const OWNER_OWN = { ...OWNER, delegable: false };
+/**
+ * Person rules take no delegated answer unless they opt in (`delegable: true`; coordinator.mjs, personProblem).
+ * None does: the answers ADR-004 lets a delegate give (a rework-cap answer, a rights `paraphrase` or `drop`) perform
+ * no person transition, and the only delegated input the choosers' rule could take, a delegated `unit_choices`, is
+ * refused. The rights clearance is the owner's own (binding, rights questions, owner).
+ */
+const OWNER_OWN = OWNER;
 /** A person's choice of a translation (binding: the bilingual experts confirm or choose; the owner); never a delegated answer. */
-export const TRANSLATION_CHOOSERS = { kind: 'person', name: 'bilingual experts', names: ['bilingual experts', 'owner'], delegable: false };
+export const TRANSLATION_CHOOSERS = { kind: 'person', name: 'bilingual experts', names: ['bilingual experts', 'owner'] };
 /** The rework packets the item writers read: @2 adds a person's decision per item (ADR-004). */
 export const REWORK_PACKETS = [{ schema: 'rework-packet@1', status: 'ready' }, { schema: 'rework-packet@2', status: 'ready' }];
 

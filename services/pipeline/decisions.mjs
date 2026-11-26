@@ -18,28 +18,43 @@ import fs from 'node:fs';
  * rather than guessing: a folded or literal value (`>`, `|`) and a field it
  * reads that is left empty with its value on the lines below. A missing
  * file is an empty log.
+ *
+ * With `{ strict: false }` (the driver) an entry it cannot read is left out
+ * and listed in the map's `problems` (`[{ id, reason }]`), so that one
+ * unreadable entry holds that entry only; by default it throws.
  */
 const FIELDS = ['decided_by', 'decided_at', 'option', 'queue_entry', 'delegated_under', 'delegates_to', 'basis', 'reopens', 'unit_choices', 'supersedes', 'provisional', 'audit'];
 
-export function loadDecisionLog(file) {
+export function loadDecisionLog(file, { strict = true } = {}) {
   const entries = new Map();
+  const problems = [];
+  Object.defineProperty(entries, 'problems', { value: problems, enumerable: false });
   if (!fs.existsSync(file)) return entries;
+  const done = (entry) => {
+    try {
+      if (entry.problem) throw new Error(entry.problem);
+      finish(entry, entries);
+    } catch (error) {
+      if (strict) throw error;
+      problems.push({ id: entry.id, reason: error.message });
+    }
+  };
   let current = null;
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
     const start = line.match(/^- id:\s*(\S+)\s*$/);
     if (start) {
-      if (current) finish(current, entries);
+      if (current) done(current);
       current = { id: start[1], lines: [line] };
       continue;
     }
     if (current) current.lines.push(line);
     const field = line.match(new RegExp(`^ {2}(${FIELDS.join('|')}):\\s*(.*?)\\s*$`));
     if (current && field) {
-      if (field[2] === '' || /^[>|][-+0-9]*$/.test(field[2])) throw new Error(`decision log entry ${current.id}: ${field[1]} is not a single-line value; the reader does not guess at block values`);
-      current[field[1]] = field[2];
+      if (field[2] === '' || /^[>|][-+0-9]*$/.test(field[2])) current.problem ??= `decision log entry ${current.id}: ${field[1]} is not a single-line value; the reader does not guess at block values`;
+      else current[field[1]] = field[2];
     }
   }
-  if (current) finish(current, entries);
+  if (current) done(current);
   return entries;
 }
 
@@ -172,6 +187,8 @@ export const CO_OWNED_REFUSAL = "waiting: delegated answer on a co-owned entry; 
  * the owner's own answer, or a wider scope ruling).
  */
 export function delegationScope(entry) {
+  // A parenthesis may hide a co-owner ("owner (with the bilingual experts)"): such a field is read closed.
+  if (/[()]/.test(String(entry?.owner ?? ''))) return { ok: false, reason: `${CO_OWNED_REFUSAL} (${entry.id}: ${entry.owner}; an owner field with parentheses is read as co-owned)` };
   const roles = ownerRoles(entry?.owner);
   if (!roles.includes('owner')) return { ok: false, reason: `${entry?.id ?? 'the entry'} belongs to ${entry?.owner ?? 'nobody'}, not the owner; the owner's delegation does not reach it` };
   const others = roles.filter((r) => r !== 'owner');
@@ -179,10 +196,54 @@ export function delegationScope(entry) {
   return { ok: false, reason: `${CO_OWNED_REFUSAL} (${entry.id}: ${entry.owner})` };
 }
 
-/** A log entry and the entries it supersedes, newest first (`supersedes: dl-N`). */
+/** How much a log entry's own authority weighs: a person's own decision over a delegated one. */
+const weight = (logged) => (logged.delegated_under ? 1 : 2);
+
+/**
+ * Why `logged`'s `supersedes` may not stand (null when it may, or when it
+ * supersedes nothing): the superseded entry is in the log, answers the same
+ * queue entry, and was not decided with more authority (a person's own
+ * decision is not narrowed or cancelled by a delegated one). Whether the
+ * superseding entry is itself accepted is checked by its user
+ * (acceptDecision, supersedeProblem).
+ */
+export function supersedeTargetProblem(logged, log) {
+  if (!logged?.supersedes) return null;
+  const old = log.get(logged.supersedes);
+  if (!old) return `it supersedes ${logged.supersedes}, which is not in the log`;
+  if (old.queue_entry !== logged.queue_entry) return `it supersedes ${logged.supersedes}, which answers ${old.queue_entry ?? 'no queue entry'}, not ${logged.queue_entry ?? 'no queue entry'}`;
+  if (weight(logged) < weight(old)) return `it is a delegated answer and supersedes ${logged.supersedes}, ${old.decided_by}'s own decision`;
+  return null;
+}
+
+/**
+ * Whether log entry `id`'s `supersedes` stands (null when it does): its
+ * target passes supersedeTargetProblem, and the entry itself is accepted:
+ * its queue entry is decided in it, or in an entry that validly supersedes
+ * it (acceptDecision), or, with no queue entry, it is the owner's own
+ * decision.
+ */
+export function supersedeProblem(id, log, queue) {
+  const logged = log.get(id);
+  const target = supersedeTargetProblem(logged, log);
+  if (target) return `${id}: ${target}`;
+  if (logged.queue_entry) {
+    const acc = acceptDecision(queue?.get(logged.queue_entry), log);
+    if (!acc.ok) return `${id} is not accepted: ${acc.reason}`;
+    // Decided in it, or in a later entry that validly supersedes it.
+    if (!acc.lineage.includes(id)) return `${id} is not accepted: ${logged.queue_entry} is decided in ${acc.id}`;
+    return null;
+  }
+  return logged.decided_by === 'owner' && !logged.delegated_under ? null : `${id} has no queue entry and is not the owner's own decision`;
+}
+
+/** A log entry and the entries it validly supersedes, newest first (`supersedes: dl-N`; supersedeTargetProblem). */
 export function lineage(log, id) {
   const out = [];
-  for (let cur = id; cur && !out.includes(cur); cur = log.get(cur)?.supersedes) out.push(cur);
+  for (let cur = id; cur && !out.includes(cur); cur = log.get(cur)?.supersedes) {
+    out.push(cur);
+    if (!log.get(cur) || supersedeTargetProblem(log.get(cur), log)) break;
+  }
   return out;
 }
 
@@ -210,8 +271,11 @@ export function acceptDecision(entry, log) {
   const id = entry.decided_in;
   if (!id || !/^dl-\d+$/.test(id)) return { ok: false, reason: `${entry.id} is decided but names no decided_in` };
   const logged = log.get(id);
-  if (!logged) return { ok: false, reason: `${entry.id}: ${id} is not in the decision log` };
+  const unreadable = log.problems?.find((p) => p.id === id);
+  if (!logged) return { ok: false, reason: unreadable ? `${entry.id}: ${unreadable.reason}` : `${entry.id}: ${id} is not in the decision log` };
   if (logged.queue_entry !== entry.id) return { ok: false, reason: `${id} answers ${logged.queue_entry ?? 'no queue entry'}, not ${entry.id}` };
+  const superseding = supersedeTargetProblem(logged, log);
+  if (superseding) return { ok: false, reason: `${id}: ${superseding}` };
   let audit = false;
   if (!logged.delegated_under) {
     if (!ownerRoles(entry.owner).includes(logged.decided_by)) return { ok: false, reason: `${id} is decided by ${logged.decided_by}; ${entry.id} belongs to ${entry.owner}` };
@@ -252,21 +316,23 @@ export function decisionRecord(d) {
 }
 
 /**
- * Who stands behind a queue entry's provisional choice (review of dq-027,
- * I2): its `provisional_basis` names a log entry that is the owner's
- * delegation (decided by the owner, with `delegates_to`), or the driver
- * wrote the choice itself (its recommendation is the driver's and names the
- * same option). Returns `{ ok: true, by }` (`by`: the log id, or `driver`)
- * or `{ ok: false, reason }`.
+ * Who stands behind a queue entry's provisional choice of a translation
+ * (review of dq-027, I2; re-review, important 3). The choice rests on the
+ * binding's provisional allowance ("Choose a translation - panel; bilingual
+ * experts confirm - provisional allowed: yes"), not on the delegated-answer
+ * scope (delegationScope is not asked); what this checks is who set it, in
+ * a fixed form: the entry's `provisional_by: dl-N`, else the first `dl-N`
+ * of its `provisional_basis`, must be a log entry decided by the owner
+ * with `delegates_to` (the owner's delegation, under which the coordinating
+ * session ordered the choice). A mention of a delegation later in the text
+ * does not count. Returns `{ ok: true, by }` or `{ ok: false, reason }`.
  */
 export function provisionalAuthority(entry, log) {
   const token = entry?.provisional_choice;
   if (!token) return { ok: false, reason: `${entry?.id} names no provisional choice` };
-  for (const id of String(entry.provisional_basis ?? '').match(/dl-\d+/g) ?? []) {
-    const d = log.get(id);
-    if (d && d.decided_by === 'owner' && d.delegates_to) return { ok: true, by: id };
-  }
-  const rec = String(entry.recommendation ?? '');
-  if (/by: "?pipeline driver \(code\)"?/.test(rec) && rec.match(/option: ([^,}\s]+)/)?.[1] === token) return { ok: true, by: 'driver' };
-  return { ok: false, reason: `${entry.id}'s provisional choice ${token} names no owner's delegation in its provisional_basis and was not written by the driver; it is not applied` };
+  const by = entry.provisional_by ?? String(entry.provisional_basis ?? '').match(/dl-\d+/)?.[0];
+  if (!by) return { ok: false, reason: `${entry.id}'s provisional choice ${token} names no log entry (provisional_by, or the first dl-N of provisional_basis); it is not applied` };
+  const d = log.get(by);
+  if (!d || d.decided_by !== 'owner' || !d.delegates_to) return { ok: false, reason: `${entry.id}'s provisional choice ${token} is set under ${by}, which is not the owner's delegation; it is not applied` };
+  return { ok: true, by };
 }

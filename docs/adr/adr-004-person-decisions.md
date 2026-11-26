@@ -58,8 +58,10 @@ Option 1.
   list) and `unit_choices` (a flow map: split unit's blind id ->
   `proposed`, `alternative`, `a` or `b`). Single-line values, plain or
   quoted; a folded or block value, or a read field left empty with its
-  value below, is refused. The queue reader returns each entry's top-level
-  fields.
+  value below, is refused. The driver reads the log leniently: an entry it
+  cannot read is held by name (`unreadable`) and the run goes on; other
+  readers still refuse the whole file. The queue reader returns each
+  entry's top-level fields.
 - A queue entry's answer is **accepted** when the entry is `status:
   decided` with `decided_in: dl-N`, dl-N is in the log with `queue_entry`
   that entry, and either:
@@ -78,16 +80,21 @@ Option 1.
   owner alone, or the owner with the human methodologist as the only
   co-owner (`owner; human methodologist`, `... at audit`: the methodologist
   acts only at calibration and the audit at the end). Any other co-owner
-  (the bilingual experts, for example) leaves the entry waiting: "waiting:
+  (the bilingual experts, for example), and any owner field with
+  parentheses (which may hide one), leaves the entry waiting: "waiting:
   delegated answer on a co-owned entry; needs the owner's own answer or a
   scope ruling". On an entry the methodologist co-owns, the applied
   decision stays **provisional**, marked "methodologist's confirmation at
   audit: not yet" (`provisional`, `audit`) in every file and report line
   made from it; so does a log entry that says `audit: not yet`.
-- A log entry that `supersedes` another is the same decision for what was
-  already carried (`lineage`): a rework round or a reopen carried under the
-  old entry is not sent again under the new one; a superseded entry
-  reopens nothing.
+- A log entry that `supersedes` another stands only when the old entry is
+  in the log, answers the same queue entry, and was not decided with more
+  authority (a delegated answer does not narrow or cancel a person's own
+  decision), and when the new entry is itself accepted (its queue entry is
+  decided in it or in a valid successor; with no queue entry, it is the
+  owner's own decision). Then it is the same decision for what was already
+  carried (`lineage`), and the old entry reopens nothing. A supersede that
+  does not stand is held (`supersede_not_accepted`) and changes nothing.
 - A delegated answer is accepted as such and marked everywhere it is used:
   files record `{ id, queue_entry, option, decided_by, delegated_under }`
   (plus `provisional`, `audit`); report lines (`report.decisions`) carry
@@ -95,11 +102,16 @@ Option 1.
   (`by.name` is `decided_by`), cites the log id, and its remarks say
   "Delegated decision ... not the owner's own judgement".
 - **Provisional choices** are applied only where the binding allows one:
-  a translation choice (token `proposed` on a translation-decision entry,
-  the only token built), on an entry that is `waiting`, and only when its
-  `provisional_basis` names a log entry that is the owner's delegation, or
-  the driver wrote the choice itself (`provisionalAuthority`); else it is
-  held (`provisional_without_authority`). A provisional token on a rights
+  a translation choice ("Choose a translation - panel; bilingual experts
+  confirm - provisional allowed: yes"; token `proposed` on a
+  translation-decision entry, the only token built), on an entry that is
+  `waiting`. It rests on that allowance, not on the delegated-answer scope:
+  the scope function is not asked, so it stands on the experts' entries.
+  Who set it is checked in a fixed form (`provisionalAuthority`): the
+  entry's `provisional_by: dl-N`, else the first `dl-N` of its
+  `provisional_basis`, must be the owner's delegation (decided by the
+  owner, with `delegates_to`); else it is held
+  (`provisional_without_authority`). A provisional token on a rights
   or rework-cap entry is refused and held (`provisional_not_allowed`).
 
 ### The coordinator
@@ -109,13 +121,17 @@ Option 1.
   perform it (`names`, default `[name]`).
 - A person's transition needs a log entry decided by one of the rule's
   persons, or a delegated one (as above) where the rule's persons include
-  `owner` and the rule takes delegated answers; when the coordinator is
-  given the queue, the entry must be decided in that log entry, and a
-  delegated decision always needs it, within the delegation's scope. Two
-  rules take no delegated answer (`by.delegable: false`): the owner's
-  rights clearance `draft -> reviewed` and the translation choosers'
-  `reviewed -> translated`. A transition on a decision that waits for the
-  audit is provisional and its remarks say so.
+  `owner` and the rule opts in to delegated answers (`by.delegable:
+  true`); when the coordinator is given the queue, the entry must be
+  decided in that log entry, and a delegated decision always needs it,
+  within the delegation's scope. No rule opts in: the answers a delegate
+  may give here (a rework-cap answer, a rights `paraphrase` or `drop`)
+  perform no person transition, and a delegated `unit_choices`, the only
+  delegated input the choosers' rule could take, is refused. The owner's
+  later transitions (`translated -> interviewed`, `-> in_pilot`,
+  `-> verified`) and the rights clearance stay the owner's own. A
+  transition on a decision that waits for the audit is provisional and its
+  remarks say so.
 
 ### Person transitions and what each answer does
 
@@ -253,3 +269,7 @@ Option 1.
    cross-cultural panelist chose otherwise (methodologist-panel: "Split:
    no decision")? It is applied, shown per unit (`panel_otherwise`), and
    waits for the bilingual experts.
+7. No path clears a rights mark: nothing records that the owner looked at
+   a rewritten text, so the item and its catalog entry keep the mark and
+   the rights entry stays among the open decisions. Should the owner's
+   confirmation be a decision the driver reads?

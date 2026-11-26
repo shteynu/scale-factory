@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createCoordinator } from './coordinator.mjs';
-import { acceptDecision, AUDIT_MARK, delegationScope, lineage, loadDecisionLog, loadQueue, ownerRoles, provisionalAuthority } from './decisions.mjs';
+import { acceptDecision, AUDIT_MARK, delegationScope, lineage, loadDecisionLog, loadQueue, ownerRoles, provisionalAuthority, supersedeProblem } from './decisions.mjs';
 import { itemEntryContent, readQueue, readRunStore } from '../catalog/catalog.mjs';
 import { fixedClock, runDryRun } from './dry-run.mjs';
 import { blindId, itemPipeline } from './item-pipeline.mjs';
@@ -142,6 +142,11 @@ test('the log reader reads delegated_under, basis, reopens and unit_choices; exi
   for (const bad of [["  basis: >-", "    folded text"], ['  reopens:', '    - ss-q-gender']]) {
     fs.writeFileSync(file, `${DELEGATION}\n- id: dl-903\n  queue_entry: dq-1\n  decided_by: owner\n  option: x\n${bad.join('\n')}\n`);
     assert.throws(() => loadDecisionLog(file), /not a single-line value/, bad[0]);
+    // Not strict (the driver): that entry is left out and listed; the others are read.
+    const tolerant = loadDecisionLog(file, { strict: false });
+    assert.equal(tolerant.has('dl-903'), false);
+    assert.ok(tolerant.has('dl-900'));
+    assert.match(tolerant.problems[0].reason, /dl-903: .* not a single-line value/);
   }
   // The real log reads (shape only; its ids are not assumed).
   const real = loadDecisionLog(path.join(root, 'decisions/log.yaml'));
@@ -162,7 +167,7 @@ test('the scope of the owner\'s delegation: the owner alone, or with the human m
   assert.deepEqual(delegationScope(e('owner')), { ok: true, audit: false });
   assert.deepEqual(delegationScope(e('owner; human methodologist')), { ok: true, audit: true });
   assert.deepEqual(delegationScope(e('owner; human methodologist at audit')), { ok: true, audit: true });
-  for (const owner of ['owner, with the bilingual experts', 'bilingual experts; owner', 'owner; responsible researcher', 'owner; human methodologist; bilingual experts']) {
+  for (const owner of ['owner, with the bilingual experts', 'bilingual experts; owner', 'owner; responsible researcher', 'owner; human methodologist; bilingual experts', 'owner (with the bilingual experts)', 'owner; human methodologist (panel calibration)']) {
     const r = delegationScope(e(owner));
     assert.equal(r.ok, false, owner);
     assert.match(r.reason, /^waiting: delegated answer on a co-owned entry; needs the owner's own answer or a scope ruling/);
@@ -187,6 +192,13 @@ test('a decision is accepted when its entry is decided in it and it is by an own
     logEntry({ id: 'dl-910', queue: 'dq-10', by: 'owner', option: 'rework', delegated: 'dl-900' }),
     logEntry({ id: 'dl-911', queue: 'dq-11', option: 'rework', at: '2026-11-25' }),
     logEntry({ id: 'dl-912', queue: 'dq-12', by: 'Owner', option: 'rework' }),
+    logEntry({ id: 'dl-920', queue: 'dq-20', by: 'owner', option: 'rework' }),
+    logEntry({ id: 'dl-921', queue: 'dq-20', option: 'drop', extra: ['  supersedes: dl-920'] }),
+    logEntry({ id: 'dl-922', queue: 'dq-22', option: 'drop', extra: ['  supersedes: dl-901'] }),
+    logEntry({ id: 'dl-923', queue: 'dq-1', option: 'drop', extra: ['  supersedes: dl-999'] }),
+    logEntry({ id: 'dl-924', queue: 'dq-1', option: 'drop', extra: ['  supersedes: dl-901'] }),
+    logEntry({ id: 'dl-925', by: 'owner', option: 'reopen', reopens: ['q'] }),
+    logEntry({ id: 'dl-926', by: 'writer-b', delegated: null, option: 'never mind', extra: ['  supersedes: dl-925'] }),
   ].join('\n'));
   const log = loadDecisionLog(file);
   const entry = (id, owner, decidedIn, status = 'decided') => ({ id, owner, status, decided_in: decidedIn });
@@ -212,17 +224,28 @@ test('a decision is accepted when its entry is decided in it and it is by an own
     [entry('dq-10', 'owner', 'dl-910'), /decided by owner, not by the delegate/],
     [entry('dq-11', 'owner', 'dl-911'), /before its delegation/],
     [entry('dq-12', 'owner', 'dl-912'), /decided by Owner/],
+    [entry('dq-20', 'owner', 'dl-921'), /delegated answer and supersedes dl-920, owner's own decision/],
+    [entry('dq-22', 'owner', 'dl-922'), /supersedes dl-901, which answers dq-1, not dq-22/],
+    [entry('dq-1', 'owner', 'dl-923'), /supersedes dl-999, which is not in the log/],
   ];
   for (const [e, why] of refusals) {
     const r = acceptDecision(e, log);
     assert.equal(r.ok, false, `${e.id} ${e.decided_in}`);
     assert.match(r.reason, why);
   }
-  // A provisional choice stands on the owner's delegation its basis cites, or on the driver's own recommendation.
+  // A valid supersede: same queue entry, no more authority below; its lineage counts what the old one carried.
+  const sup = acceptDecision(entry('dq-1', 'owner', 'dl-924'), log);
+  assert.deepEqual([sup.ok, sup.lineage], [true, ['dl-924', 'dl-901']]);
+  assert.deepEqual(lineage(log, 'dl-922'), ['dl-922'], 'an invalid supersede carries nothing over');
+  const queue = new Map([['dq-1', entry('dq-1', 'owner', 'dl-924')], ['dq-20', entry('dq-20', 'owner', 'dl-921')]]);
+  assert.equal(supersedeProblem('dl-924', log, queue), null);
+  assert.match(supersedeProblem('dl-921', log, queue), /owner's own decision/);
+  assert.match(supersedeProblem('dl-926', log, queue), /no queue entry and is not the owner's own decision/, 'a writer cannot cancel the owner\'s reopening');
+  // A provisional choice is set under the owner's delegation, named in a fixed form: provisional_by, else the first dl-N.
   const pa = (fields) => provisionalAuthority({ id: 'dq-1', provisional_choice: 'proposed', ...fields }, log);
   assert.deepEqual(pa({ provisional_basis: 'Under dl-900.' }), { ok: true, by: 'dl-900' });
-  assert.deepEqual(pa({ recommendation: '{option: proposed, by: "pipeline driver (code)", rationale: "r"}' }), { ok: true, by: 'driver' });
-  for (const fields of [{}, { provisional_basis: 'Under dl-901.' }, { provisional_basis: 'Under dl-904.' }, { recommendation: '{option: proposed, by: some session, rationale: r}' }, { recommendation: '{option: a, by: "pipeline driver (code)", rationale: r}' }]) {
+  assert.deepEqual(pa({ provisional_by: 'dl-900', provisional_basis: 'See dl-901.' }), { ok: true, by: 'dl-900' });
+  for (const fields of [{}, { provisional_basis: 'Under dl-901.' }, { provisional_basis: 'Under dl-904.' }, { provisional_basis: 'See dl-901, under dl-900.' }, { provisional_by: 'dl-901', provisional_basis: 'Under dl-900.' }, { recommendation: '{option: proposed, by: "pipeline driver (code)", rationale: r}' }]) {
     assert.equal(pa(fields).ok, false, JSON.stringify(fields));
   }
 });
@@ -231,12 +254,14 @@ test('a decision is accepted when its entry is decided in it and it is by an own
 // The coordinator: a person's transition on a delegated decision
 // ----------------------------------------------------------------------
 
-async function dryCoordinator(log, queue) {
+async function dryCoordinator(log, queue, definition = itemPipeline) {
   const dir = tmp();
   const clock = fixedClock();
   await runDryRun({ dir, clock });
-  return createCoordinator({ dir, definition: itemPipeline, clock, contentChecks: translationChecks, decisions: log, queue });
+  return createCoordinator({ dir, definition, clock, contentChecks: translationChecks, decisions: log, queue });
 }
+/** The item pipeline with `translated -> interviewed` opted in to delegated answers: the mechanism, not a rule the project has. */
+const OPT_IN = { ...itemPipeline, transitions: itemPipeline.transitions.map((t) => (t.from === 'translated' && t.to === 'interviewed' ? { ...t, by: { ...t.by, delegable: true } } : t)) };
 const delegatedLog = (extra = []) => {
   const dir = tmp();
   const file = path.join(dir, 'log.yaml');
@@ -244,28 +269,35 @@ const delegatedLog = (extra = []) => {
   return loadDecisionLog(file);
 };
 
-test('a delegated decision performs a person\'s transition in the delegate\'s name, marked; it is refused without its queue entry, on an entry the owner does not own, or with a broken delegation', async () => {
+test('person rules take no delegated answer unless they opt in; where one does, a delegated decision performs it in the delegate\'s name, marked, and is refused without its queue entry, out of scope, or with a broken delegation', async () => {
   const log = delegatedLog();
   const queue = new Map([['dq-1', { id: 'dq-1', owner: 'owner', status: 'decided', decided_in: 'dl-901' }], ['dq-2', { id: 'dq-2', owner: 'owner', status: 'decided', decided_in: 'dl-902' }]]);
-  const c = await dryCoordinator(log, queue);
-  const id = c.store.ids().map((x) => c.store.latest(x)).find((u) => u.schema === 'item@1' && u.status === 'translated').id;
   const delegate = { kind: 'person', name: DELEGATE };
+  // The project's rules: the owner's later transitions are the owner's own.
+  const own = await dryCoordinator(log, queue);
+  const translated = own.store.ids().map((x) => own.store.latest(x)).find((u) => u.schema === 'item@1' && u.status === 'translated').id;
+  const refused = own.transition(translated, 'interviewed', delegate, { decision: 'dl-901' });
+  assert.equal(refused.ok, false);
+  assert.match(refused.refusal.detail, /takes no delegated answer \(not delegable\)/);
+  for (const t of [...itemPipeline.transitions, ...questionPipeline.transitions].filter((r) => r.by.kind === 'person')) assert.notEqual(t.by.delegable, true, `${t.from} -> ${t.to}`);
+  const c = await dryCoordinator(log, queue, OPT_IN);
+  const id = c.store.ids().map((x) => c.store.latest(x)).find((u) => u.schema === 'item@1' && u.status === 'translated').id;
   assert.equal(c.transition(id, 'interviewed', { kind: 'person', name: 'owner' }, { decision: 'dl-901' }).refusal.reason, 'no_decision', 'the delegate\'s decision is not the owner\'s');
   assert.equal(c.transition(id, 'interviewed', delegate, { decision: 'dl-902' }).refusal.reason, 'no_decision', 'a delegation not in the log');
-  const noQueue = await dryCoordinator(log, null);
+  const noQueue = await dryCoordinator(log, null, OPT_IN);
   assert.match(noQueue.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /needs its queue entry/);
-  const notOwners = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'bilingual experts', status: 'decided', decided_in: 'dl-901' }]]));
+  const notOwners = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'bilingual experts', status: 'decided', decided_in: 'dl-901' }]]), OPT_IN);
   assert.match(notOwners.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /belongs to bilingual experts, not the owner/);
-  const coOwned = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner, with the bilingual experts', status: 'decided', decided_in: 'dl-901' }]]));
+  const coOwned = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner, with the bilingual experts', status: 'decided', decided_in: 'dl-901' }]]), OPT_IN);
   assert.match(coOwned.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /waiting: delegated answer on a co-owned entry/);
   // Beside the methodologist: performed, provisional, and marked as waiting for the audit.
-  const audited = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner; human methodologist', status: 'decided', decided_in: 'dl-901' }]]));
+  const audited = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner; human methodologist', status: 'decided', decided_in: 'dl-901' }]]), OPT_IN);
   const a = audited.transition(id, 'interviewed', delegate, { decision: 'dl-901' });
   assert.equal(a.ok, true, a.refusal?.detail);
   assert.equal(a.unit.transitions.at(-1).provisional, true);
   assert.equal(a.unit.provisional, true);
   assert.match(a.unit.transitions.at(-1).remarks, new RegExp(`Provisional: ${AUDIT_MARK}\\.`));
-  const notDecided = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner', status: 'waiting' }]]));
+  const notDecided = await dryCoordinator(log, new Map([['dq-1', { id: 'dq-1', owner: 'owner', status: 'waiting' }]]), OPT_IN);
   assert.match(notDecided.transition(id, 'interviewed', delegate, { decision: 'dl-901' }).refusal.detail, /not decided in dl-901/);
   const done = c.transition(id, 'interviewed', delegate, { decision: 'dl-901', remarks: 'Fixture.' });
   assert.equal(done.ok, true);
@@ -326,8 +358,8 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
   test('a rework cap decided rework (delegated, beside the methodologist): one more round, provisional until the audit; counted by the rounds given; a superseding entry is not carried again; then a second cap entry', async () => {
     const basis = 'Guidance: use a verb that carries recognition.';
     const fx = fixture({
-      entries: [logEntry({ id: 'dl-901', queue: 'dq-025', option: 'rework', basis }), logEntry({ id: 'dl-902', queue: 'dq-031', option: 'rework', basis: 'Once more.' })],
-      queue: { 'dq-025': { status: 'decided', decided_in: 'dl-901' }, 'dq-031': { status: 'decided', decided_in: 'dl-902' } },
+      entries: [logEntry({ id: 'dl-901', queue: 'dq-025', option: 'rework', basis }), logEntry({ id: 'dl-902', queue: 'dq-031', option: 'rework', basis: 'Once more.' }), logEntry({ id: 'dl-904', queue: 'dq-032', option: 'rework', basis: 'Once more.' })],
+      queue: { 'dq-025': { status: 'decided', decided_in: 'dl-901' }, 'dq-031': { status: 'decided', decided_in: 'dl-902' }, 'dq-032': { status: 'decided', decided_in: 'dl-904' }, 'dq-033': { provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION } },
     });
     const queueBefore = queueText(fx);
     let report = await drive('supervisor-support', fx.options);
@@ -338,7 +370,11 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.equal(packet.schema, 'rework-packet@2');
     assert.deepEqual(validateFile(packet, schemas), []);
     assert.deepEqual(packet.content.items.map((i) => i.id), ['ss-appreciation-b3'], 'only the decided item; the others stay capped');
-    assert.deepEqual(packetA.content.items.map((i) => i.id), ['ss-appreciation-a4']);
+    assert.deepEqual(packetA.content.items.map((i) => i.id), ['ss-appreciation-a4', 'ss-appreciation-a5']);
+    // ss-appreciation-a5 is a split unit with a stored provisional choice, held back while its text is with its writer: the line says so.
+    assert.equal(fx.latest('ss-appreciation-a5').status, 'reviewed');
+    assert.ok(report.waiting.some((w) => w.what.startsWith('ss-appreciation-a5:') && /provisional he choice is stored .* waits for its writer's answer/.test(w.what)));
+    assert.ok(!report.waiting.some((w) => w.what.startsWith('ss-appreciation-a5:') && /a person chooses/.test(w.what)));
     const item = packet.content.items[0];
     assert.deepEqual(item.person_decision, { id: 'dl-901', queue_entry: 'dq-025', option: 'rework', decided_by: DELEGATE, delegated_under: 'dl-900', provisional: true, audit: AUDIT_MARK, basis });
     assert.equal(packet.provisional, true);
@@ -356,11 +392,12 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.equal(queueText(fx), queueBefore);
     assert.equal(newPackets(fx).length, 2);
     // ss-appreciation-a4 is translated: its writer keeps it, which adds no rework note; the round is still used up.
-    answer(fx, `${packetA.id}-answer`, { packet: { id: packetA.id, version: 1 }, writer: 'writer-a', items: [{ id: 'ss-appreciation-a4', action: 'keep', note: 'The fixture keeps it.' }] });
+    answer(fx, `${packetA.id}-answer`, { packet: { id: packetA.id, version: 1 }, writer: 'writer-a', items: ['ss-appreciation-a4', 'ss-appreciation-a5'].map((id) => ({ id, action: 'keep', note: 'The fixture keeps it.' })) });
     // The writer keeps b3's text; it is reviewed again and returned again: the run budget, raised by one round, is spent.
     answer(fx, `${packet.id}-answer`, { packet: { id: packet.id, version: 1 }, writer: 'writer-b', items: [{ id: 'ss-appreciation-b3', action: 'keep', note: 'The fixture keeps it.' }] });
     report = await drive('supervisor-support', fx.options);
     assert.equal(fx.latest('ss-appreciation-a4').content.rework_notes.length, 2, 'a keep on a translated item adds no note');
+    assert.equal(fx.latest('ss-appreciation-a5').status, 'translated', 'once its writer answered, the stored choice moves it');
     assert.match(report.decisions.find((d) => d.queue === 'dq-031').applied, /in rework-supervisor-support-writer-a-r\d+@1; answered by its writer/);
     assert.ok(!report.decisions.some((d) => d.queue === 'dq-031' && /packet quotes/.test(d.applied)), 'the round is not reported as given again');
     const reviewOrder = report.orders.find((o) => o.step === 'review-items');
@@ -526,7 +563,7 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.ok(held('dq-028', 'decision_not_accepted', /decided by owner, not by the delegate/), 'decided_by owner with a delegation is not the owner\'s own');
     assert.ok(held('dq-029', 'decision_not_accepted', /waiting: delegated answer on a co-owned entry/));
     assert.equal(choiceFile(fx, 'translation-choice-tpacket-supervisor-support-r2-ru'), null, 'a decided entry\'s provisional choice is not applied');
-    assert.ok(held('dq-033', 'provisional_without_authority', /names no owner's delegation/));
+    assert.ok(held('dq-033', 'provisional_without_authority', /names no log entry/));
     assert.equal(choiceFile(fx, 'translation-choice-tpacket-supervisor-support-r3-he'), null);
     assert.ok(report.held.some((h) => h.step === 'reopen' && h.decision === 'dl-905' && /co-owned/.test(h.cause)));
     const q = choiceFile(fx, 'qrework-supervisor-support-r1');
@@ -641,7 +678,17 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
   });
 
   test('a decision that reopens a question while its entry waits (a provisional choice named, not applied) is not routed; remarks from the translation stage still go to the question writer', async () => {
-    const fx = fixture({ entries: [logEntry({ id: 'dl-901', queue: 'dq-024', option: 'respondent-picks', reopens: ['ss-q-gender'] })], queue: { 'dq-024': { provisional_choice: 'respondent-picks' } } });
+    const fx = fixture({
+      entries: [
+        logEntry({ id: 'dl-901', queue: 'dq-024', option: 'respondent-picks', reopens: ['ss-q-gender'] }),
+        // The owner's own reopening, and a writer's entry that claims to supersede it: the supersede does not stand.
+        logEntry({ id: 'dl-902', by: 'owner', option: 'reopen', basis: 'Look at the question again.', reopens: ['ss-q-role'] }),
+        logEntry({ id: 'dl-903', by: 'writer-b', delegated: null, option: 'never mind', extra: ['  supersedes: dl-902'] }),
+        // An entry the reader cannot read: held by itself, the run goes on.
+        '- id: dl-904\n  queue_entry: null\n  decided_by: owner\n  option: x\n  basis: >-\n    folded text\n',
+      ],
+      queue: { 'dq-024': { provisional_choice: 'respondent-picks' } },
+    });
     const report = await drive('supervisor-support', fx.options);
     const packet = fx.storeFile('qrework-supervisor-support-r1', 1);
     const gender = packet.content.questions.find((q) => q.id === 'ss-q-gender');
@@ -649,6 +696,10 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.ok(!gender.remarks.some((r) => r.from === 'decision'), 'the reopen waits with its entry');
     assert.ok(report.notes.some((n) => /dl-901 reopens ss-q-gender, but dq-024 is waiting \(provisional choice respondent-picks, not applied\): not routed/.test(n)));
     assert.ok(!report.held.some((h) => h.step === 'reopen'));
+    const role = packet.content.questions.find((q) => q.id === 'ss-q-role');
+    assert.ok(role.remarks.some((r) => r.from === 'decision' && r.decision.id === 'dl-902'), 'the owner\'s reopening stands');
+    assert.ok(report.held.some((h) => h.decision === 'dl-903' && h.failure === 'supersede_not_accepted' && /not the owner's own decision/.test(h.cause)));
+    assert.ok(report.held.some((h) => h.decision === 'dl-904' && h.failure === 'unreadable'));
     assert.ok(!report.decisions.some((d) => d.queue === 'dq-024'));
   });
 

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
-import { AUDIT_MARK, delegationProblem, delegationScope, ownerRoles } from './decisions.mjs';
+import { AUDIT_MARK, delegationProblem, delegationScope, ownerRoles, supersedeTargetProblem } from './decisions.mjs';
 
 /**
  * The coordinator of a pipeline, as code (orchestration skill).
@@ -45,7 +45,8 @@ import { AUDIT_MARK, delegationProblem, delegationScope, ownerRoles } from './de
  * decisions.mjs, loadQueue). A person's transition cites a log entry that
  * is either decided by one of the rule's persons, or delegated: its
  * `delegated_under` is a delegation by the owner, the rule's persons
- * include `owner`, the rule takes delegated answers, the delegate is the one
+ * include `owner`, the rule opts in to delegated answers (`by.delegable:
+ * true`; no rule does by default), the delegate is the one
  * the delegation names, and its queue entry (the queue is needed) is decided
  * in it and within the delegation's scope (decisions.mjs, delegationScope;
  * ADR-004). A delegated transition
@@ -268,9 +269,10 @@ export function createCoordinator({
 
   /**
    * Why a person's decision may not perform `rule` (null when it may), whether it is delegated, and whether it
-   * waits for the methodologist's audit. A delegated decision passes only on a rule that does not refuse
-   * delegation (`by.delegable: false`: a rights clearance, a translation choice), with a valid delegation by the
-   * decision's own delegate, on a queue entry in the delegation's scope (decisions.mjs, delegationScope).
+   * waits for the methodologist's audit. Person rules take no delegated answer unless they say so
+   * (`by.delegable: true`, opt-in); there a delegated decision passes with a valid delegation by the decision's own
+   * delegate, on a queue entry in the delegation's scope (decisions.mjs, delegationScope). A decision whose
+   * `supersedes` may not stand is refused.
    */
   function personProblem(rule, actor, decision) {
     const names = rule.by.names ?? [rule.by.name];
@@ -283,13 +285,15 @@ export function createCoordinator({
     if (logged.queue_entry && q && (!entry || entry.status !== 'decided' || entry.decided_in !== decision)) {
       return { problem: `${need}; its queue entry ${logged.queue_entry} is not decided in ${decision}` };
     }
+    const superseding = supersedeTargetProblem(logged, decisions);
+    if (superseding) return { problem: `${need}; ${decision}: ${superseding}` };
     const audit = /not yet/i.test(logged.audit ?? '');
     if (!logged.delegated_under) {
       if (!names.includes(logged.decided_by)) return { problem: need };
       if (entry && !ownerRoles(entry.owner).includes(logged.decided_by)) return { problem: `${need}; ${logged.queue_entry} belongs to ${entry.owner}` };
       return { delegated: null, audit };
     }
-    if (rule.by.delegable === false) return { problem: `${need}; ${decision} is delegated, and this transition takes no delegated answer` };
+    if (rule.by.delegable !== true) return { problem: `${need}; ${decision} is delegated, and this transition takes no delegated answer (not delegable)` };
     const bad = delegationProblem(logged, decisions);
     if (bad) return { problem: `${need}; ${decision} is delegated, but ${bad}` };
     if (!names.includes('owner')) return { problem: `${need}; a delegation by the owner does not reach it` };
