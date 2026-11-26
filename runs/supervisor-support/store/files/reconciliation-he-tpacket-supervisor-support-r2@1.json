@@ -1,0 +1,716 @@
+{
+  "id": "reconciliation-he-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:26:06Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "he",
+    "translations": {
+      "a": {
+        "id": "translation-he-a-tpacket-supervisor-support-r2",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-he-b-tpacket-supervisor-support-r2",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "\"doing my work\": a לעשות את העבודה שלי, b לבצע את העבודה שלי (carry out). Same meaning; לבצע is a little more formal than the English \"doing\"."
+          }
+        ],
+        "proposed": {
+          "*/m": "כשמשהו מנע ממני לעשות את העבודה שלי, הממונה שלי עזר להסיר את המכשול.",
+          "*/f": "כשמשהו מנע ממני לעשות את העבודה שלי, הממונה שלי עזרה להסיר את המכשול."
+        },
+        "proposed_from": "a",
+        "reason": "The plainer verb matches the English \"doing\"; the rest is identical in a and b and keeps round 1's עזר להסיר את המכשול. Gender: supervisor forms only, as dq-007 and round 1.",
+        "alternative": {
+          "*/m": "כשמשהו מנע ממני לבצע את העבודה שלי, הממונה שלי עזר להסיר את המכשול.",
+          "*/f": "כשמשהו מנע ממני לבצע את העבודה שלי, הממונה שלי עזרה להסיר את המכשול."
+        },
+        "open_points": [],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "differences": [],
+        "proposed": {
+          "*/m": "הממונה שלי שאל אותי אם משהו בעבודה מטריד אותי.",
+          "*/f": "הממונה שלי שאלה אותי אם משהו בעבודה מטריד אותי."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical. Present tense in the reported question follows Hebrew reported speech, as a notes.",
+        "open_points": [
+          "מטריד can also carry the legal sense of harassment (הטרדה); with the subject משהו that reading is unlikely (translator a). For the cognitive interviews."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1169bca27700",
+        "differences": [
+          {
+            "kind": "meaning",
+            "description": "\"was valuable\": a שהתרומה שלי בעלת ערך (nominal, present: the supervisor said the contribution is valuable), b שהתרומה שלי הייתה בעלת ערך (past: a past contribution was valuable). The English backshifted \"was\" allows both readings, so neither drops the source; a follows the Hebrew reported-speech rule that both translators applied in i-021e7817d52a (מטריד), b follows the past tense both used in i-f1cf847050cd (הייתה מועילה).",
+            "keeps_source": "both"
+          }
+        ],
+        "proposed": {
+          "*/m": "הממונה שלי אמר לי שהתרומה שלי בעלת ערך לעבודה שלנו.",
+          "*/f": "הממונה שלי אמרה לי שהתרומה שלי בעלת ערך לעבודה שלנו."
+        },
+        "proposed_from": "a",
+        "reason": "Hebrew reported speech keeps the tense of the original utterance, and \"your contribution is valuable to our work\" is the likelier original; the nominal sentence also reads more naturally than הייתה בעלת ערך. בעלת ערך (not חשובה) is shared by both and keeps the root of מעריך in i-a60a2e8ddb71.",
+        "alternative": {
+          "*/m": "הממונה שלי אמר לי שהתרומה שלי הייתה בעלת ערך לעבודה שלנו.",
+          "*/f": "הממונה שלי אמרה לי שהתרומה שלי הייתה בעלת ערך לעבודה שלנו."
+        },
+        "open_points": [
+          "Present (בעלת ערך) or past (הייתה בעלת ערך): whether a native reader hears a difference between a general statement and one about a specific past contribution.",
+          "העבודה שלנו is as open as the English \"our work\" (the respondent and the supervisor, or the whole team); see source_feedback."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "differences": [],
+        "proposed": {
+          "*/m": "כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקח על עצמו חלק ממנה.",
+          "*/f": "כשהייתה לי יותר עבודה ממה שהיה לי זמן לעשות, הממונה שלי לקחה על עצמה חלק ממנה."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; the reflexive עצמו / עצמה agrees with the supervisor in each form, as dq-007 requires.",
+        "open_points": [],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-2872910d5278",
+        "differences": [],
+        "proposed": {
+          "*/m": "הממונה שלי הכיר בתרומה האישית שלי בעבודה.",
+          "*/f": "הממונה שלי הכירה בתרומה האישית שלי בעבודה."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical, with the round-1 verb הכיר ב.",
+        "open_points": [
+          "התרומה האישית שלי for \"my own contribution\": translator a says it leans to \"mine as distinct from the team's\", translator b that it keeps both readings. A native speaker should judge which reading האישית carries, against plain התרומה שלי; see source_feedback.",
+          "\"at work\" can attach to the contribution or to the acknowledging, in Hebrew as in English (translator a)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "Word order: a עבד יחד איתי, b עבד איתי יחד. Same meaning."
+          }
+        ],
+        "proposed": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי עבד יחד איתי על משימה.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי עבדה יחד איתי על משימה."
+        },
+        "proposed_from": "a",
+        "reason": "יחד איתי is the more common order; the need condition כשנזקקתי לכך is the round-1 wording in both.",
+        "alternative": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי עבד איתי יחד על משימה.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי עבדה איתי יחד על משימה."
+        },
+        "open_points": [
+          "\"it\" in \"When I needed it\" points forward to the joint work; לכך is equally open (translator b)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "\"my work\": a העבודה שלי, b העבודה. In this context העבודה is read as the respondent's work, but it could also be taken as the workplace in general; a keeps the source's \"my\"."
+          },
+          {
+            "kind": "wording",
+            "description": "a גורמת לי לחץ (the caused thing as direct object), b גורמת לי ללחץ (two ל- phrases, common in speech)."
+          }
+        ],
+        "proposed": {
+          "*/m": "הממונה שלי שאל אותי אם העבודה שלי גורמת לי לחץ.",
+          "*/f": "הממונה שלי שאלה אותי אם העבודה שלי גורמת לי לחץ."
+        },
+        "proposed_from": "a",
+        "reason": "Keeps \"my work\" as in the source and as in the other items (העבודה שלי), and avoids the double ל-. Both translators chose לחץ for \"stress\".",
+        "alternative": {
+          "*/m": "הממונה שלי שאל אותי אם העבודה גורמת לי ללחץ.",
+          "*/f": "הממונה שלי שאלה אותי אם העבודה גורמת לי ללחץ."
+        },
+        "open_points": [
+          "לחץ also means \"pressure\" (for example time pressure), so it is a little broader than \"stress\" (translator a); a native speaker should judge whether that changes the answer.",
+          "A more idiomatic option a native speaker may prefer: אם העבודה שלי מלחיצה אותי (not proposed by either translator)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8125756890b5",
+        "differences": [],
+        "proposed": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי אמר לי אילו חלקים בעבודה שלי הולכים טוב.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי אמרה לי אילו חלקים בעבודה שלי הולכים טוב."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; הולכים טוב is at the level of the English and in line with round 1's איך הולך לי בעבודה.",
+        "open_points": [
+          "\"it\" in \"When I needed it\" has no antecedent before it; לכך is equally open (translator a)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "\"showed concern\": a גילה דאגה, b הראה דאגה. Same meaning; גילה דאגה is the established collocation, while round 1 used הראה only with a clause (הראה שאכפת לו)."
+          },
+          {
+            "kind": "register",
+            "description": "\"my well-being\": a לרווחה שלי (analytic possessive, as in העבודה שלי elsewhere), b לרווחתי (suffixed possessive, more formal). The term רווחה is the same in both."
+          }
+        ],
+        "proposed": {
+          "*/m": "הממונה שלי גילה דאגה לרווחה שלי בעבודה.",
+          "*/f": "הממונה שלי גילתה דאגה לרווחה שלי בעבודה."
+        },
+        "proposed_from": "a",
+        "reason": "The idiomatic verb, and the analytic possessive that every other item uses (העבודה שלי, התרומה שלי), so the item does not stand out in register.",
+        "alternative": {
+          "*/m": "הממונה שלי הראה דאגה לרווחתי בעבודה.",
+          "*/f": "הממונה שלי הראתה דאגה לרווחתי בעבודה."
+        },
+        "open_points": [
+          "רווחה is the proposed single term for \"well-being\" that the specification asks for (both translators); no round-1 final form contains the word. It can suggest welfare services (translator a). For bilingual confirmation.",
+          "לרווחה שלי or לרווחתי: a native speaker may find the suffixed form more natural with this noun even in a plain form."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "differences": [
+          {
+            "kind": "meaning",
+            "description": "\"let me know\": a נתן לי לדעת, which like the English leaves open whether it was in words; b הודיע לי (informed, announced), which narrows it to an explicit, somewhat formal message.",
+            "keeps_source": "a"
+          },
+          {
+            "kind": "register",
+            "description": "הודיע is more formal than \"let me know\"."
+          }
+        ],
+        "proposed": {
+          "*/m": "הממונה שלי נתן לי לדעת שהוא מעריך את העבודה שלי.",
+          "*/f": "הממונה שלי נתנה לי לדעת שהיא מעריכה את העבודה שלי."
+        },
+        "proposed_from": "a",
+        "reason": "Keeps the indirectness of \"let me know\"; the pronoun and participle (הוא מעריך / היא מעריכה) agree with the supervisor in both versions, as dq-007 requires.",
+        "alternative": {
+          "*/m": "הממונה שלי הודיע לי שהוא מעריך את העבודה שלי.",
+          "*/f": "הממונה שלי הודיעה לי שהיא מעריכה את העבודה שלי."
+        },
+        "open_points": [
+          "מעריך (both translators) also means \"evaluates\", and formal evaluation is outside the construct (specification, boundaries); with את העבודה שלי \"appreciates\" is the usual reading (translator a). For the cognitive interviews.",
+          "Whether נתן לי לדעת sounds natural or slightly literary to a native speaker; a plainer option that also allows non-verbal signs is הראה לי (not proposed by either translator)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "\"told me\": a אמר לי על כך, b הודיע לי על כך. Same meaning here; הודיע is the usual collocation for advance notice of changes and a little more formal, אמר maps \"told\" the same way as in the other items."
+          },
+          {
+            "kind": "wording",
+            "description": "Word order: a מספיק מוקדם (as in round 1), b מוקדם מספיק."
+          }
+        ],
+        "proposed": {
+          "*/m": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיע לי על כך מספיק מוקדם כדי שאוכל להתכונן.",
+          "*/f": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי הודיעה לי על כך מספיק מוקדם כדי שאוכל להתכונן."
+        },
+        "proposed_from": "combined",
+        "reason": "b's verb, because הודיע על שינויים is how Hebrew speaks of advance notice and the round-1 final form about advance notice of changes uses הודיע לי מספיק מוקדם; a's word order, which is round 1's. Inference: the two items are about the same kind of event; I did not see the round-1 English.",
+        "alternative": {
+          "*/m": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי אמר לי על כך מספיק מוקדם כדי שאוכל להתכונן.",
+          "*/f": "כשהיו צפויים שינויים בעבודה שלי, הממונה שלי אמרה לי על כך מספיק מוקדם כדי שאוכל להתכונן."
+        },
+        "open_points": [
+          "Whether \"told\" should map to אמר in every item (translator a's principle) or to the verb Hebrew uses for the event (הודיע here).",
+          "If the round-1 item with הודיע לי מספיק מוקדם על שינויים is in the same scale, the two Hebrew items will read as near-duplicates; whether that matters is for the panel."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "differences": [],
+        "proposed": {
+          "*/m": "הממונה שלי אמר שהעבודה שלי על משימה הייתה מועילה.",
+          "*/f": "הממונה שלי אמרה שהעבודה שלי על משימה הייתה מועילה."
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; מועילה is the round-1 word, and \"said\" stays without an addressee as in the English.",
+        "open_points": [
+          "העבודה שלי על משימה reads a little bare (translator a); על משימה מסוימת would be smoother but adds a word. See source_feedback."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "differences": [],
+        "proposed": {
+          "*/*": "מה המגדר של הממונה שלך?"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; nothing agrees with the supervisor (unknown yet) or the respondent (שלך unmarked in writing), as dq-007 requires for a unit shown before the supervisor form is known.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "differences": [
+          {
+            "kind": "register",
+            "description": "a גבר (man), b זכר (male, the form-field label usually paired with מין, sex). Respondents would answer the same; זכר reads as biological sex next to a question that says מגדר."
+          }
+        ],
+        "proposed": {
+          "*/*": "גבר"
+        },
+        "proposed_from": "a",
+        "reason": "Decided together with i-a2e4c257d294: גבר / אישה fit the question's מגדר and the third option מגדר אחר, and avoid נקבה about a person, which can sound impolite.",
+        "alternative": {
+          "*/*": "זכר"
+        },
+        "open_points": [
+          "גבר / אישה or זכר / נקבה: current Israeli survey practice for a question about gender (both translators disagree; neither checked practice)."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "differences": [
+          {
+            "kind": "register",
+            "description": "a אישה (woman), b נקבה (female, the form-field label paired with זכר). Respondents would answer the same; נקבה about a person can sound impolite (translator a)."
+          }
+        ],
+        "proposed": {
+          "*/*": "אישה"
+        },
+        "proposed_from": "a",
+        "reason": "Pairs with גבר (i-ddd7447ffbe1); the two options must come from the same translation.",
+        "alternative": {
+          "*/*": "נקבה"
+        },
+        "open_points": [
+          "As for i-ddd7447ffbe1: the pair is one choice."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "differences": [],
+        "proposed": {
+          "*/*": "מגדר אחר"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "differences": [
+          {
+            "kind": "register",
+            "description": "a אעדיף לא לומר (first-person future, \"I'd prefer not to say\"), b מעדיפים שלא לציין (impersonal plural, \"(one) prefers not to state\"). Both avoid a respondent-gendered form (dq-007). a keeps the English first person; b's plural is the respondent's own answer in a plural voice."
+          },
+          {
+            "kind": "wording",
+            "description": "\"say\": a לומר, b לציין (state, specify, the usual form-field verb)."
+          }
+        ],
+        "proposed": {
+          "*/*": "אעדיף לא לומר"
+        },
+        "proposed_from": "a",
+        "reason": "Keeps the first-person voice of the English and of the items (נזקקתי, אוכל), which dq-007's provisional choice relies on for ungendered respondent forms; the plural answer reads as if someone else were answering.",
+        "alternative": {
+          "*/*": "מעדיפים שלא לציין"
+        },
+        "open_points": [
+          "לומר or לציין: a native speaker may prefer אעדיף לא לציין, closer to the usual form wording while keeping the first person."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "First sentence: a keeps the round-1 final wording שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה; b changes it to שמקצה לך את רוב העבודה היומיומית ומפקח עליה (allocates, without שלך), although its note says the terms follow round 1."
+          },
+          {
+            "kind": "wording",
+            "description": "Last sentence, \"If this person has been your supervisor for less than three months\": a אם האדם הזה ממונה עליך פחות משלושה חודשים (this person is in charge of you, the same wording as a's tenure question); b אם הממונה הזה הוא הממונה שלך פחות משלושה חודשים (\"this supervisor is your supervisor\"), which repeats the noun and drops \"this person\"."
+          },
+          {
+            "kind": "wording",
+            "description": "\"since they became your supervisor\": a התקופה שמאז שנעשה / שנעשתה הממונה שלך (two ש in a row), b התקופה מאז שהפך / שהפכה לממונה שלך (smoother)."
+          }
+        ],
+        "proposed": {
+          "*/m": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפך לממונה שלך.",
+          "*/f": "השאלות שלהלן עוסקות בממונה הישירה שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשתה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפכה לממונה שלך."
+        },
+        "proposed_from": "combined",
+        "reason": "a's first two sentences, which are the round-1 final instruction word for word (the order keeps the round-1 instruction wording), and a's condition clause, which matches the proposed tenure question (i-d31926100d22); b's smoother \"since they became\" clause. Respondent address stays impersonal (כשחושבים, יש לחשוב) and the supervisor axis has two forms, as dq-007 and round 1.",
+        "alternative": {
+          "*/m": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה שמאז שנעשה הממונה שלך.",
+          "*/f": "השאלות שלהלן עוסקות בממונה הישירה שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשתה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה שמאז שנעשתה הממונה שלך."
+        },
+        "open_points": [
+          "In the female form the clause agrees first with האדם (masculine noun) and then with the supervisor (שהפכה), as translator a notes; a native speaker should judge whether this reads naturally or whether a pronoun (אם היא ממונה עליך...) is better, which would also change the male form.",
+          "ממונה עליך פחות משלושה חודשים (present for a state lasting until now): whether מזה פחות משלושה חודשים reads more naturally.",
+          "The round-1 last sentence (אם התחלת לעבוד עם הממונה הזה...) answered a different English sentence; round 2 replaces it, so the round-1 wording is not kept there."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "\"Which of these\": a איזו מהאפשרויות הבאות מתארת (which of the following options describes), b איזה מהתיאורים הבאים מתאר (which of the following descriptions describes). Same meaning; b repeats the root (תיאורים ... מתאר)."
+          }
+        ],
+        "proposed": {
+          "*/*": "איזו מהאפשרויות הבאות מתארת בצורה הטובה ביותר את התפקיד של הממונה שלך?"
+        },
+        "proposed_from": "a",
+        "reason": "The common survey phrasing without the repeated root; neither version agrees with the supervisor or the respondent.",
+        "alternative": {
+          "*/*": "איזה מהתיאורים הבאים מתאר בצורה הטובה ביותר את התפקיד של הממונה שלך?"
+        },
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "differences": [],
+        "proposed": {
+          "*/m": "מנהל בית ספר או סגן מנהל",
+          "*/f": "מנהלת בית ספר או סגנית מנהלת"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; the role nouns agree with the supervisor form chosen at the gender question.",
+        "open_points": [
+          "In the female form סגנית מנהלת makes the principal she deputizes for feminine too, and in the male form סגן מנהל makes that principal masculine; neither is neutral (translator a). Whether סגנית מנהל, or another wording, is more usual."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "differences": [],
+        "proposed": {
+          "*/m": "רכז",
+          "*/f": "רכזת"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; רכז / רכזת is the school title (both translators).",
+        "open_points": [],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a gives one form */* with no dependency; b gives */m and */f, both מורה, and names dq-007. The displayed text is the same.",
+            "keeps_source": "both"
+          }
+        ],
+        "proposed": {
+          "*/*": "מורה"
+        },
+        "proposed_from": "a",
+        "reason": "The text does not vary, so the unit has no gendered form; dq-007 asks for depends_on only where a unit has gendered forms, and a single form also needs nothing from the open dq-024 (the form for the Another gender and I prefer not to say answers). b's two identical forms (*/m and */f, both מורה, with dq-007) are the only other option and display the same text, so no alternative is listed.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "Female form: a מנהלת או ראשת צוות, b מנהלת או ראש צוות. Both translators say ראש צוות is also said of women; a marks the feminine as in the other options, b keeps the more frequent form."
+          }
+        ],
+        "proposed": {
+          "*/m": "מנהל או ראש צוות",
+          "*/f": "מנהלת או ראשת צוות"
+        },
+        "proposed_from": "a",
+        "reason": "The female form marks the feminine throughout, as in מנהלת, רכזת and סגנית; a masculine noun inside the female form would read as the default dq-007 rejected.",
+        "alternative": {
+          "*/m": "מנהל או ראש צוות",
+          "*/f": "מנהלת או ראש צוות"
+        },
+        "open_points": [
+          "ראשת צוות or ראש צוות for a woman: which a native reader finds more usual (translator b calls ראשת rare).",
+          "מנהל serves both the school principal option (מנהל בית ספר) and this one; they are told apart only by בית ספר (translator a)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a בעל העסק / בעלת העסק (the owner of the business, definite), b בעל עסק / בעלת עסק (a business owner, indefinite). As a role label both point to the owner of the respondent's workplace; the definite form says so explicitly."
+          }
+        ],
+        "proposed": {
+          "*/m": "בעל העסק או מנהל בכיר",
+          "*/f": "בעלת העסק או מנהלת בכירה"
+        },
+        "proposed_from": "a",
+        "reason": "The definite form names the owner of the business where the respondent works, which is what the role option means.",
+        "alternative": {
+          "*/m": "בעל עסק או מנהל בכיר",
+          "*/f": "בעלת עסק או מנהלת בכירה"
+        },
+        "open_points": [
+          "Whether the definite בעל העסק reads naturally as an option label next to the indefinite מנהל בכיר."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a תפקיד אחר (נא לפרט), one form, אחר agreeing with the added noun תפקיד; b אחר / אחרת (נא לפרט), two forms agreeing with the supervisor. a adds the word תפקיד, which the question already implies.",
+            "keeps_source": "both"
+          }
+        ],
+        "proposed": {
+          "*/*": "תפקיד אחר (נא לפרט)"
+        },
+        "proposed_from": "a",
+        "reason": "One form that agrees with nothing gendered, so it needs no supervisor versions and nothing from dq-024; the added תפקיד matches the question (התפקיד של הממונה שלך). depends_on names dq-007 because the alternative (b) has supervisor forms and the choice between the two rests on the gender strategy; the proposed text itself has no gendered form.",
+        "alternative": {
+          "*/m": "אחר (נא לפרט)",
+          "*/f": "אחרת (נא לפרט)"
+        },
+        "open_points": [],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "Gender strategy: b uses the masculine noun ממונה ישיר before the supervisor's gender is known, calling it generic; dq-007's provisional choice rejected a masculine default as excluding. a uses מי שממונה עליך ישירות (someone who is directly in charge of you), spelled the same for a man and a woman. The English \"an immediate supervisor\" is gender-neutral.",
+            "keeps_source": "a"
+          },
+          {
+            "kind": "wording",
+            "description": "Definition: a repeats the round-1 instruction wording (שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה); b uses שמקצה לך את רוב העבודה היומיומית ומפקח עליה, which differs from the round-1 instruction."
+          }
+        ],
+        "proposed": {
+          "*/*": "האם יש מי שממונה עליך ישירות, כלומר אדם אחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה?"
+        },
+        "proposed_from": "a",
+        "reason": "Follows dq-007 (no masculine default, no slash form) and describes the supervisor in the same words as the instruction, so the screening question and the instruction name the same person.",
+        "alternative": {
+          "*/*": "האם יש לך ממונה ישיר, כלומר אדם אחד שמקצה לך את רוב העבודה היומיומית ומפקח עליה?"
+        },
+        "open_points": [
+          "The cost (translator a): the noun הממונה הישיר/ה first appears in the instruction, not here. Whether a native reader finds מי שממונה עליך ישירות clear."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "differences": [],
+        "proposed": {
+          "*/*": "כן"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "differences": [],
+        "proposed": {
+          "*/*": "לא"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical.",
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-d31926100d22",
+        "differences": [
+          {
+            "kind": "register",
+            "description": "a כמה זמן האדם הזה ממונה עליך? (plain), b כמה זמן אדם זה משמש כממונה שלך? (אדם זה and משמש כ are more formal)."
+          },
+          {
+            "kind": "format",
+            "description": "Gender: a's participle ממונה is spelled the same whatever the supervisor's gender; b's משמש agrees with אדם grammatically but is the visibly masculine spelling (the feminine would be משמשת), so a reader with a female supervisor reads a masculine verb in a single-form unit.",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "כמה זמן האדם הזה ממונה עליך?"
+        },
+        "proposed_from": "a",
+        "reason": "Plain register like the English, no visible gender marking in a single-form unit, and the same wording as the proposed instruction (אם האדם הזה ממונה עליך...).",
+        "alternative": {
+          "*/*": "כמה זמן אדם זה משמש כממונה שלך?"
+        },
+        "open_points": [],
+        "depends_on": []
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "differences": [],
+        "proposed": {
+          "*/*": "פחות מ-4 שבועות"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; digits as in the English.",
+        "open_points": [
+          "Check the rendered line: a digit after a hyphen inside right-to-left text."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "differences": [
+          {
+            "kind": "wording",
+            "description": "a בין 4 שבועות ל-3 חודשים (between ... and), b 4 שבועות עד 3 חודשים (... to ...), which starts the line with a digit. Same range."
+          }
+        ],
+        "proposed": {
+          "*/*": "בין 4 שבועות ל-3 חודשים"
+        },
+        "proposed_from": "a",
+        "reason": "The usual Hebrew way to state a range, and the line starts with a Hebrew letter, which keeps its direction stable.",
+        "alternative": {
+          "*/*": "4 שבועות עד 3 חודשים"
+        },
+        "open_points": [
+          "Check the rendered line (two numbers in a right-to-left line).",
+          "Translator b's note says the English boundaries overlap with the neighbouring options; as I read the English (less than 4 weeks / 4 weeks to 3 months / more than 3 months) they do not, and neither translation changes them."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "differences": [],
+        "proposed": {
+          "*/*": "יותר מ-3 חודשים"
+        },
+        "proposed_from": "a",
+        "reason": "a and b are identical; digits as in the English, while the instruction writes the period in words, as the English does.",
+        "open_points": [
+          "Check the rendered line."
+        ],
+        "depends_on": []
+      }
+    ],
+    "source_feedback": [
+      {
+        "unit": "i-1169bca27700",
+        "note": "Both translators flagged \"our work\" as ambiguous (the work of the respondent and the supervisor, or of the whole team) and kept the ambiguity in Hebrew; the item writer may want to say which is meant."
+      },
+      {
+        "unit": "i-2872910d5278",
+        "note": "Both translators flagged \"my own contribution\" as ambiguous (mere emphasis, or the respondent's contribution as distinct from the team's) and chose התרומה האישית שלי, which they read differently; the item writer may want to say which is meant."
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "note": "Both translators struggled with \"my work on a task\": translator b flagged that \"a task\" may be one particular task or any task, translator a that the indefinite reads bare in Hebrew; the item writer may want to make the task reference explicit."
+      }
+    ],
+    "escalations": []
+  }
+}

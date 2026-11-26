@@ -74,3 +74,6 @@
 {"step":"translate-ru-b","key":"1a0354aa955099ebbc2405d2eb6e4ed9","attempt":1,"ok":true,"outputs":["translation-ru-b-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T11:54:15Z"}
 {"step":"translate-he-a","key":"266a595dd35e3d55d204fb25465ed7ff","attempt":1,"ok":true,"outputs":["translation-he-a-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:21:52Z"}
 {"step":"translate-ru-a","key":"e4dd34061ce883c6b231c1d8e9f073bc","attempt":1,"ok":true,"outputs":["translation-ru-a-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:21:52Z"}
+{"step":"reconcile-he","key":"aa770fc96a97868a7df97eb9aea7fe32","attempt":1,"ok":true,"outputs":["reconciliation-he-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:28:39Z"}
+{"step":"reconcile-ru","key":"fb861f4bf291e486f80471775b54a662","attempt":1,"ok":true,"outputs":["reconciliation-ru-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:28:39Z"}
+{"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-a-r2@1"],"at":"2026-11-26T12:28:40Z"}
