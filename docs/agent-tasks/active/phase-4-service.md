@@ -177,14 +177,21 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
 
 ## In progress
 
-- Nothing running. Translation round 2 waits for the user (Blocked).
+- Translation round 2, step A: the six panel ratings (psychometrician
+  fable, subject expert sonnet, cross-cultural haiku, per language) and
+  writer-a's rework answer (sonnet) are dispatched, each to a fresh
+  subagent with the exact reading list of its order.
+- Done in this round: both a translations re-run with no refusal and
+  stored (afc1424); both reconciliations stored (42147f8). The reconcilers'
+  source feedback returned ss-appreciation-a4 and -a5 to writer-a (rework
+  packet `rework-supervisor-support-writer-a-r2`) and b5, at its cap, to a
+  person (dq-028, driver-written, c70573b). The items stay `reviewed`
+  while their rework is open.
 
 ## Remaining
 
-1. When the user answers the permission question: the two a translations
-   of round 2 (re-dispatch the Hebrew order; store or discard the held
-   Russian file), then the reconcilers, the six panel ratings, apply, the
-   personas. The driver orders each step.
+1. Store the six ratings and the rework answer (driver), apply, then the
+   persona probes of round 2. The driver orders each step.
 2. dq-027: if `build`, a person-side decision format the driver reads,
    person transitions for the expert choice and the caps, routing of
    question remarks.
@@ -242,8 +249,7 @@ None.
   `runs/supervisor-support/agent-output-held/` (README there). The Russian
   line waits too. Hebrew b and Russian b are stored. The held file was
   discarded on the owner's answer.
-- Not yet ordered while both lines wait: the reconcilers, the six panel
-  ratings, the personas of round 2.
+- Both lines unblocked by the re-run; no refusal since.
 
 ### Environment
 
@@ -276,14 +282,15 @@ macOS, Node 22, zsh.
 
 ## Questions requiring an owner decision
 
-- dq-007, dq-008, dq-013, dq-016 to dq-027; the permission question on the
-  round-2 a translators (put to the user by the managing session).
+- dq-007, dq-008, dq-013, dq-016 to dq-028. The permission question on the
+  round-2 a translators is answered (re-run).
+- From the Russian reconciler, for dq-024: the Russian items carry male and
+  female supervisor forms, but the routing note asks the gender question
+  only in Hebrew; either Russian asks it too, or the forms go.
 
 ## Next concrete step
 
-Wait for the user's answer on the refused reads. If the Hebrew order may
-be re-dispatched, send `runs/supervisor-support/orders/translation-he-a-tpacket-supervisor-support-r2.md`
-to a fable subagent with a brief that does not forbid the round-1 decision;
-handle `runs/supervisor-support/agent-output-held/` as the user says; then
-run `node services/pipeline/run.mjs supervisor-support` and follow its
-orders.
+When the six ratings and writer-a's rework answer have reported, run
+`node services/pipeline/run.mjs supervisor-support`, commit and push, then
+dispatch the persona orders it writes (haiku), and check which items and
+questions are `translated` in the real run (the phase check).
