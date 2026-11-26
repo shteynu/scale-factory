@@ -80,7 +80,7 @@ calibration, no panel decision leaves provisional status.
 | Retrieval contract draft | `docs/scale-factory-research-2026-11-26/adr-e9-retrieval-contract.md` |
 | Decision queue | `decisions/queue.yaml` |
 | Decision log | `decisions/log.yaml` |
-| Task files | `docs/agent-tasks/active/` (planned) |
+| Task files | `docs/agent-tasks/active/` |
 | File schemas | `schemas/` (planned) |
 | Catalog | `catalog/` (planned) |
 | Corpus | through the retrieval interface; the stub lives in `services/retrieval-stub/` (planned) |
