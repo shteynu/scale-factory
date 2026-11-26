@@ -46,3 +46,20 @@ them:
 Two QA fixtures changed with the rules: the specification fixture passes a
 queue entry (a split or a rejection needs one), and the pool fixture
 carries the writer's model from `models.json`.
+
+## Second review (`phase-4-code-review-2.md`)
+
+| Finding | Severity | Response | Test |
+| --- | --- | --- | --- |
+| Specification orders cannot be satisfied (order binding) | blocking | Fixed: the analyst's orders ask for `spec-<construct>` at the next version | service "the analyst's order asks for the specification …" |
+| Second file of an output array unbound | important | Fixed: an order takes exactly one file | service "the driver takes round 2 to translated …" (two files held) |
+| Rework-cap queue key includes the version | important | Fixed: one entry per item (`<id>\|rework-cap`); dq-025's key updated to match | same test (no entry added on reruns) |
+| Persona orders name the raw packet | important | Fixed: blind view | same test (persona orders) |
+| Items stuck in draft with no trace | important | Fixed: the review step requires every packet item rated once; every draft item that is not pending is reported each run with its reason: a reject under dq-014, a rights question under its entry (an existing one naming the item, else a new one), anything else held | review coverage: contract; reporting: checked on a copy of the run (11 under dq-014, 3 under dq-018, 1 under dq-025, no new entry) |
+| No person's decision can be applied by code | important | Not built: owner question dq-027 (design needs approval) | none |
+| Question and option feedback unrouted | important | Not built: part of dq-027 | none |
+| Tests do not cover the claims | important | Added a driver test through round 2 with fabricated agent files on a temp copy: order binding (model, id, two files), one queue entry per decision including the unanimous one, a split waiting under its entry, the rest translated and provisional, persona blinding, rerun idempotency and convergence; and a coordinator test for an id held by another schema | those tests |
+| Specification approve/revise get no queue entry | important | Fixed: every specification decision the driver records gets an entry | none (no new specification decision in the run) |
+| Reviews r2 and r3 made non-blind stand as evidence | important | Owner question dq-026 (provisional: stand) | none |
+
+Not re-reviewed after these fixes.

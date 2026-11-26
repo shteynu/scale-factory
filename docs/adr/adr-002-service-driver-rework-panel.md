@@ -167,11 +167,11 @@ Option 1.
    split goes to a person. The binding allows a provisional choice of a
    translation; whether a majority that includes the cross-cultural
    panelist may stand provisionally is the owner's question.
-4. A person's choice on a split or a confirmation is recorded in the
-   decision log, but no step applies it to the store yet: there is no
+4. (dq-027) A person's choice on a split or a confirmation is recorded in
+   the decision log, but no step applies it to the store yet: there is no
    schema or transition for a person's translation choice. The units wait
    in `reviewed` (split) or stay `translated`, provisional (confirmed).
-5. Remarks from the translation stage on a question or an option, persona
+5. (dq-027) Remarks from the translation stage on a question or an option, persona
    flags that return to the reconciler, and agents' `escalations` lists are
    shown in every driver report (`escalations`) but routed by no code; a
    session or a person acts on them.
@@ -199,3 +199,8 @@ Option 1.
   for the whole run; the driver converges in one pass when nothing is new.
 - A question returns to draft only on a newer set by its own writer; a
   split or rejected specification needs a queue entry.
+- After the second review: the analyst's orders name `spec-<construct>`;
+  an order takes exactly one file; one rework-cap entry per item; persona
+  orders read the blind view; the review step requires every packet item
+  rated; every draft item that is not pending is reported with its queue
+  entry; every specification decision is queued.

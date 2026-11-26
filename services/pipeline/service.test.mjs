@@ -286,3 +286,131 @@ test('a blind view of a packet keeps its ref and content and withholds its prove
   assert.equal(view.produced_by, undefined);
   assert.ok(!JSON.stringify(view).includes('writer-a'));
 });
+
+// The driver through round 2 of the run, with fabricated agent outputs on a temp copy (never the real run).
+
+test('the driver takes round 2 to translated from agent files alone: orders bind files, every decision is queued once, a split waits', async () => {
+  const runsDir = tmp();
+  const runDir = path.join(runsDir, 'supervisor-support');
+  fs.cpSync(path.join(root, 'runs/supervisor-support'), runDir, { recursive: true });
+  for (const sub of ['agent-output', 'agent-output-held', 'orders']) fs.rmSync(path.join(runDir, sub), { recursive: true, force: true });
+  const queueFile = path.join(runsDir, 'queue.yaml');
+  fs.copyFileSync(path.join(root, 'decisions/queue.yaml'), queueFile);
+  const options = { retrieval: openRetrieval({ dir: path.join(root, 'corpus') }), runsDir, queueFile, clock: fixedClock() };
+  const entries = () => (fs.readFileSync(queueFile, 'utf8').match(/^- id: dq-/gm) ?? []).length;
+  const storeFile = (id) => {
+    const dir = path.join(runDir, 'store/files');
+    const v = Math.max(...fs.readdirSync(dir).filter((f) => f.startsWith(`${id}@`)).map((f) => Number(f.slice(id.length + 1, -5))));
+    return JSON.parse(fs.readFileSync(path.join(dir, `${id}@${v}.json`), 'utf8'));
+  };
+  const order = (name) => JSON.parse(fs.readFileSync(path.join(runDir, 'orders', `${name}.json`), 'utf8'));
+  const write = (name, body) => {
+    fs.mkdirSync(path.join(runDir, 'agent-output'), { recursive: true });
+    fs.writeFileSync(path.join(runDir, 'agent-output', `${name}.json`), JSON.stringify(body));
+  };
+  const envelope = (name, content) => {
+    const o = order(name);
+    const s = itemPipeline.steps[o.step];
+    return { id: o.file.id, version: o.file.version, schema: s.produces[0].schema, produced_by: { role: s.role, skill: s.skill }, model: o.model, inputs: o.inputs, produced_at: '2026-11-26T12:00:00Z', status: s.produces[0].status, provisional: true, content };
+  };
+  const packet = storeFile('tpacket-supervisor-support-r2');
+  const unitIds = packet.content.units.map((u) => u.id);
+
+  let report = await drive('supervisor-support', options);
+  const ruA = 'translation-ru-a-tpacket-supervisor-support-r2';
+  const heA = 'translation-he-a-tpacket-supervisor-support-r2';
+  assert.ok(report.orders.some((o) => o.order === ruA) && report.orders.some((o) => o.order === heA));
+  const asA = (b) => ({ ...b.content, translator: 'translator-a' });
+  const ruB = storeFile('translation-ru-b-tpacket-supervisor-support-r2');
+  const heB = storeFile('translation-he-b-tpacket-supervisor-support-r2');
+
+  // A file that is not the order's (model, id, two files) is held and stores nothing.
+  for (const [label, body, cause] of [
+    ['model', { ...envelope(ruA, asA(ruB)), model: 'claude-sonnet-5-5' }, /assigns claude-fable-5-2/],
+    ['id', { ...envelope(ruA, asA(ruB)), id: 'translation-ru-a-other' }, /asks for translation-ru-a-tpacket/],
+    ['two files', [envelope(ruA, asA(ruB)), { ...envelope(ruA, asA(ruB)), version: 2 }], /exactly one file/],
+  ]) {
+    write(ruA, body);
+    report = await drive('supervisor-support', options);
+    const held = report.held.find((h) => h.order === ruA);
+    assert.ok(held && cause.test(held.cause), `${label}: ${JSON.stringify(report.held)}`);
+    assert.ok(!fs.existsSync(path.join(runDir, `store/files/${ruA}@1.json`)), `${label}: nothing stored`);
+  }
+  write(ruA, envelope(ruA, asA(ruB)));
+  write(heA, envelope(heA, asA(heB)));
+  report = await drive('supervisor-support', options);
+  assert.deepEqual(report.held, []);
+
+  // Reconcilers propose translator a's forms; the Hebrew panel agrees on everything, the Russian one splits on the first unit (a `none`).
+  for (const [language, a] of [['he', storeFile(heA)], ['ru', storeFile(ruA)]]) {
+    const name = `reconciliation-${language}-tpacket-supervisor-support-r2`;
+    write(name, envelope(name, {
+      language, translations: { a: { id: a.id, version: a.version }, b: { id: `translation-${language}-b-tpacket-supervisor-support-r2`, version: 1 } },
+      units: a.content.units.map((u) => ({ unit: u.unit, differences: [], proposed: u.forms, proposed_from: 'a', reason: 'a', open_points: [], depends_on: u.depends_on })),
+      source_feedback: [], escalations: [],
+    }));
+  }
+  report = await drive('supervisor-support', options);
+  const before = entries();
+  for (const language of ['he', 'ru']) {
+    for (const panelist of ['psychometrician', 'subject-expert', 'cross-cultural']) {
+      const name = `rating-${language}-${panelist}-tpacket-supervisor-support-r2`;
+      const rec = storeFile(`reconciliation-${language}-tpacket-supervisor-support-r2`);
+      write(name, envelope(name, {
+        packet: { id: packet.id, version: packet.version }, reconciliation: { id: rec.id, version: rec.version }, language, panelist,
+        units: unitIds.map((unit, i) => ({ unit, choice: language === 'ru' && panelist === 'subject-expert' && i === 0 ? 'none' : 'proposed', reason: 'r' })),
+        open_for_expert: [],
+      }));
+    }
+  }
+  report = await drive('supervisor-support', options);
+  assert.equal(entries(), before + 2, 'one queue entry per decision: the unanimous one too');
+  const he = storeFile('translation-decision-tpacket-supervisor-support-r2-he');
+  const ru = storeFile('translation-decision-tpacket-supervisor-support-r2-ru');
+  assert.equal(he.content.split.length, 0);
+  assert.equal(ru.content.split.length, 1);
+  const splitUnit = ru.content.split[0].unit;
+  const waiting = report.waiting.filter((w) => w.queue === ru.content.queue_entry);
+  assert.equal(waiting.length, 1, 'the split unit\'s item or question waits for a person, under the decision\'s entry');
+  const units = [...packet.inputs.map((r) => storeFile(r.id))];
+  const splitOwner = units.find((u) => [u.id, ...(u.content.options ?? []).map((o) => optionKey(u.id, o.id))].some((k) => blindId(packet.id, k) === splitUnit));
+  assert.equal(storeFile(splitOwner.id).status, 'reviewed');
+  const translated = units.filter((u) => u.id !== splitOwner.id).map((u) => storeFile(u.id));
+  assert.ok(translated.every((u) => u.status === 'translated' && u.provisional), 'every other unit of the round is translated, provisionally');
+  // Persona orders read the packet's blind view; a rerun adds no queue entry and converges.
+  const personaOrders = report.orders.filter((o) => o.step.startsWith('probe-'));
+  assert.ok(personaOrders.length > 0);
+  for (const o of personaOrders) assert.ok(!fs.readFileSync(path.join(runDir, 'orders', `${o.order}.md`), 'utf8').includes('store/files/tpacket-'), o.order);
+  const again = await drive('supervisor-support', options);
+  assert.equal(entries(), before + 2);
+  assert.deepEqual(again.done, []);
+  assert.equal(again.passes, 1);
+});
+
+test('an agent output may not take the id of a stored file of another kind', async () => {
+  const { c } = await dryStore();
+  const round = buildRoundReviewPacket(c, ['dry-run-f1-a2'], { id: 'packet-shadow', at: '2026-11-26T12:00:00Z' });
+  const p = c.file(round);
+  const review = {
+    id: 'dry-run-f1-a2', version: 99, schema: 'review@1', produced_by: { role: 'item-review', skill: 'item-review@draft' }, inputs: [round], produced_at: '2026-11-26T12:00:00Z', status: 'done', provisional: true,
+    content: { packet: round, ratings: p.content.items.map((i) => ({ item: i.id, relevance: 4, other_facet: null, neighbor_confusion: null, clarity: 'clear', double_barreled: false, leading: false, other_rule: null, verdict: 'accept' })), patterns: [] },
+  };
+  const attempt = createCoordinator({ dir: c.store.dir, definition: itemPipeline, clock: fixedClock(), maxAttempts: 1, roles: { 'item-review': async () => [review] } });
+  const r = await attempt.runStep('review-items', [round]);
+  assert.equal(r.ok, false);
+  assert.match(r.failure.cause, /belongs to a stored item@1/);
+  assert.equal(c.unit('dry-run-f1-a2').schema, 'item@1');
+});
+
+test('the analyst\'s order asks for the specification under the id the pipeline reads', async () => {
+  const runsDir = tmp();
+  const runDir = path.join(runsDir, 'fresh');
+  fs.mkdirSync(path.join(runDir, 'briefs'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'runs/supervisor-support/models.json'), path.join(runDir, 'models.json'));
+  fs.copyFileSync(path.join(root, 'runs/supervisor-support/briefs/personas.json'), path.join(runDir, 'briefs/personas.json'));
+  const queueFile = path.join(runsDir, 'queue.yaml');
+  fs.writeFileSync(queueFile, '');
+  const report = await drive('fresh', { retrieval: openRetrieval({ dir: path.join(root, 'corpus') }), runsDir, queueFile, clock: fixedClock() });
+  assert.deepEqual(report.orders.map((o) => o.step), ['specify-construct']);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(runDir, 'orders', `${report.orders[0].order}.json`), 'utf8')).file, { id: 'spec-fresh', version: 1 });
+});

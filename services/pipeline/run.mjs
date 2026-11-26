@@ -5,7 +5,7 @@ import { connectRetrieval } from '../retrieval/interface.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
 import { fileRole } from './file-roles.mjs';
-import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, TRANSLATION_PANELISTS } from './item-pipeline.mjs';
+import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, TRANSLATION_PANELISTS, whyNotReviewed } from './item-pipeline.mjs';
 import { combineTranslationRatings, recordTranslationDecision } from './panel-translation.mjs';
 import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, optionKey, QUESTION_WRITER, questionPipeline } from './questions.mjs';
 import { applyRework, buildReworkPackets, buildRoundReviewPacket, itemsNeedingReview, openRemarks, reviewedVersions, sourceRemarks } from './rework.mjs';
@@ -129,14 +129,16 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       // The order fixes the file's id, version and model; a file that names others is held, not stored.
       let given = null;
       try { given = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { /* the step contract reports it */ }
-      const first = Array.isArray(given) ? given[0] : given;
-      const wrong = first && [
+      const list = Array.isArray(given) ? given : [given];
+      const first = list[0];
+      const wrong = given && [
+        ...(list.length !== 1 ? [`an order takes exactly one file, the output holds ${list.length}`] : []),
         ...(first.id !== fileId || first.version !== fileVersion ? [`the order asks for ${fileId}@${fileVersion}, the file is ${first.id}@${first.version}`] : []),
         ...(first.model !== models.roles[modelOf] ? [`the order assigns ${models.roles[modelOf]} to ${modelOf}, the file says ${first.model}`] : []),
       ];
       const c = createCoordinator({ ...base, definition, roles: { [s.role]: fileRole(out) } });
       // Checked once the file meets its step contract, so that a broken file reports the contract's cause.
-      if (wrong?.length && c.checkStep(step, inputs, Array.isArray(given) ? given : [given]).length === 0) {
+      if (wrong?.length && (list.length !== 1 || c.checkStep(step, inputs, list).length === 0)) {
         failed.add(name);
         store.append('attempts', { step, key: name, ok: false, kind: 'not_the_order', cause: wrong.join('; '), at: clock() });
         hold({ step, order: name, failure: 'not_the_order', cause: wrong.join('; ') });
@@ -212,7 +214,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     const specId = `spec-${construct}`;
     const unit = spec.unit(specId);
     if (!unit) {
-      await agentStep({ pipeline: 'spec', step: 'specify-construct', inputs: [], name: `${specId}-v1`, brief: 'analyst', modelOf: 'analyst' });
+      await agentStep({ pipeline: 'spec', step: 'specify-construct', inputs: [], name: `${specId}-v1`, brief: 'analyst', modelOf: 'analyst', fileId: specId, fileVersion: 1 });
       return null;
     }
     if (unit.status === 'approved') return ref(unit);
@@ -234,7 +236,14 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
         evidence: ratings.map(storePath), rationale: 'No provisional choice: the panel did not agree.', affects: [specId],
       }) : null;
       decision = recordPanelDecision(spec, ratings, { id: decisionId, at: clock(), queueEntry });
-      report.done.push({ code: 'panel-decision', key: key(decision), outcome, queue: queueEntry });
+      // An approval or a request for changes is provisional too: the human methodologist confirms it at calibration.
+      const confirm = queueEntry ?? ensureQueue(decisionId, {
+        kind: 'approve', owner: 'human methodologist (panel calibration); owner',
+        question: `The methodologist panel (three agents, provisional) decided ${outcome} on ${key(specRef)}. Confirm the outcome (binding, Panel calibration).`,
+        options: [{ id: 'confirm', summary: 'Confirm the outcome', consequence: 'It stands as decided' }, { id: 'overrule', summary: 'Overrule it', consequence: 'The specification is revised or approved as the person decides' }],
+        evidence: [storePath(decision)], rationale: 'Every panel decision is recorded in the queue (methodologist-panel, Provisional by construction).', affects: [specId],
+      });
+      report.done.push({ code: 'panel-decision', key: key(decision), outcome, queue: confirm });
     }
     const outcome = spec.file(decision).content.outcome;
     if (outcome === 'approve') {
@@ -244,7 +253,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       return ref(moved.unit);
     }
     if (outcome === 'revise' && unit.version < MAX_SPEC_ROUNDS) {
-      await agentStep({ pipeline: 'spec', step: 'revise-construct', inputs: [specRef, decision], name: `${specId}-v${unit.version + 1}`, brief: 'analyst', modelOf: 'analyst' });
+      await agentStep({ pipeline: 'spec', step: 'revise-construct', inputs: [specRef, decision], name: `${specId}-v${unit.version + 1}`, brief: 'analyst', modelOf: 'analyst', fileId: specId, fileVersion: unit.version + 1 });
     } else {
       const queue = spec.file(decision).content.queue_entry ?? ensureQueue(`${key(specRef)}|spec-rounds`, {
         kind: 'choose', owner: 'owner; human methodologist',
@@ -307,7 +316,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       if (u?.schema !== 'item@1' || u.content.construct !== construct) continue;
       const open = (u.content.rework_notes?.length ?? 0) >= MAX_REWORK_ROUNDS ? openRemarks(store, id) : [];
       if (open.length) {
-        const queue = ensureQueue(`${key(u)}|rework-cap`, {
+        const queue = ensureQueue(`${id}|rework-cap`, {
           kind: 'choose', owner: 'owner; human methodologist',
           question: `${key(u)} ("${u.content.text_en}") is still returned after ${MAX_REWORK_ROUNDS} rework rounds (run budget): ${open.map((r) => r.text).join(' / ')}. Drop it, ask its writer once more, or accept it as it stands?`,
           options: [{ id: 'drop', summary: 'Drop the item', consequence: 'Its facet keeps the other items' }, { id: 'rework', summary: 'One more rework round', consequence: 'The run budget is raised for it' }, { id: 'accept', summary: 'Accept it as it stands', consequence: 'A person overrides the review' }],
@@ -464,7 +473,7 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
         for (const persona of personas.filter((p) => p.language === d.content.language)) {
           const stored = all('persona-report@1').find((f) => sameRef(f.content.decision, decisionRef) && f.content.persona.id === persona.persona);
           if (stored) continue;
-          await agentStep({ pipeline: 'item', step: `probe-${d.content.language}-${persona.persona}`, inputs: [decisionRef, pRef], name: `personas-${d.content.language}-${persona.persona}-${packet.id}`, brief: 'persona', modelOf: 'persona', values: { LANGUAGE: d.content.language, LANGUAGE_NAME: LANGUAGE_NAMES[d.content.language], PERSONA: persona.persona, FORMS: persona.forms_read, PERSONA_DESCRIPTION: persona.description, DECISION_FILE: storePath(decisionRef), PACKET_FILE: storePath(pRef) } });
+          await agentStep({ pipeline: 'item', step: `probe-${d.content.language}-${persona.persona}`, inputs: [decisionRef, pRef], name: `personas-${d.content.language}-${persona.persona}-${packet.id}`, brief: 'persona', modelOf: 'persona', values: { LANGUAGE: d.content.language, LANGUAGE_NAME: LANGUAGE_NAMES[d.content.language], PERSONA: persona.persona, FORMS: persona.forms_read, PERSONA_DESCRIPTION: persona.description, DECISION_FILE: storePath(decisionRef), PACKET_FILE: agentPath(pRef) } });
         }
       }
     }
@@ -494,6 +503,31 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     if (Array.isArray(f.content?.escalations) && f.content.escalations.length) report.escalations.push({ file: storePath(ref(f)), escalations: f.content.escalations });
     if (f.schema === 'persona-report@1') {
       for (const flag of f.content.flags.filter((x) => x.return_to && x.return_to !== 'writer')) report.escalations.push({ file: storePath(ref(f)), escalations: [`${flag.unit}: return to ${flag.return_to}: ${flag.reason}`] });
+    }
+  }
+  // Items that stay in draft after their review: each with its reason and its queue entry, never silently.
+  const queueText = () => fs.readFileSync(queueFile, 'utf8');
+  const entryNaming = (id) => queueText().split(/^(?=- id: )/m).find((b) => b.includes(id))?.match(/^- id: (dq-\d+)/)?.[1];
+  const needing = new Set(itemsNeedingReview(store, construct));
+  for (const u of files().filter((f) => f.schema === 'item@1' && f.content.construct === construct && f.status === 'draft')) {
+    if (needing.has(u.id) || openRemarks(store, u.id).length || report.waiting.some((w) => w.what.startsWith(`${u.id}:`))) continue;
+    const packets = all('review-packet@1').filter((p) => reviewedVersions(store, p).includes(key(u)));
+    const evidence = packets.flatMap((p) => [...all('review@1'), ...all('rights-check@1')].filter((f) => sameRef(f.content.packet, ref(p))));
+    if (!packets.length || evidence.length < 2 * packets.length) continue;
+    const reason = whyNotReviewed(u, evidence);
+    if (!reason) continue;
+    if (/did not accept/.test(reason)) {
+      report.waiting.push({ on: 'person', queue: 'dq-014', what: `${u.id}: rejected by the content review; it stays in draft, not reworked (dq-014)` });
+    } else if (/rights|resemblance/.test(reason)) {
+      const queue = entryNaming(u.id) ?? ensureQueue(`${u.id}|rights`, {
+        kind: 'approve', owner: 'owner',
+        question: `Rights question on ${key(u)} ("${u.content.text_en}"): ${reason}. Keep it, or rewrite or drop it? (binding, Decisions and owners: rights questions, owner, no provisional)`,
+        options: [{ id: 'keep', summary: 'Keep it', consequence: 'It is reviewed and translated' }, { id: 'rework', summary: 'Have its writer rewrite it', consequence: 'A new version, reviewed and checked again' }, { id: 'drop', summary: 'Drop it', consequence: 'Its facet keeps the other items' }],
+        evidence: [storePath(ref(u)), ...evidence.map((f) => storePath(ref(f)))], rationale: 'No provisional choice: rights are the owner\'s.', affects: [u.id],
+      });
+      report.waiting.push({ on: 'person', queue, what: `${u.id}: ${reason}` });
+    } else {
+      hold({ step: 'advance-reviewed', unit: key(u), failure: 'stays_in_draft', cause: reason });
     }
   }
   // Remarks from the translation stage on a question or an option: no code routes them to the question writer yet.

@@ -84,6 +84,9 @@ function findings(evidence, schema, itemId, list) {
     .flatMap((f) => f.content[list].filter((r) => r.item === blindId(f.content.packet.id, itemId)));
 }
 
+/** Why an item cannot move to `reviewed` on these evidence files (null when it can). */
+export const whyNotReviewed = (unit, evidence) => reviewedGuard(unit, { evidence });
+
 function reviewedGuard(unit, { evidence }) {
   const reviews = findings(evidence, 'review@1', unit.id, 'ratings');
   const rights = findings(evidence, 'rights-check@1', unit.id, 'results');
@@ -200,6 +203,15 @@ export const itemPipeline = {
       skill: 'item-review@draft',
       accepts: [{ schema: 'review-packet@1', status: 'ready' }],
       produces: [{ schema: 'review@1', status: 'done' }],
+      // Every packet item rated once, and the review names its packet: an item left out would wait in draft unseen.
+      check: (out, [packet]) => {
+        const want = packet.content.items.map((i) => i.id).sort();
+        const have = out.content.ratings.map((r) => r.item).sort();
+        const problems = [];
+        if (want.join() !== have.join()) problems.push(`rates ${have.length} items (${have.filter((x) => !want.includes(x)).join(', ') || 'none extra'}), the packet holds ${want.length}${want.some((x) => !have.includes(x)) ? `; missing ${want.filter((x) => !have.includes(x)).join(', ')}` : ''}`);
+        if (out.content.packet.id !== packet.id || out.content.packet.version !== packet.version) problems.push('names another packet');
+        return problems;
+      },
     },
     // TRAPD (multilingual-equivalence): two translators per language, blind
     // to each other; a reconciler per language; the panel adjudicates,

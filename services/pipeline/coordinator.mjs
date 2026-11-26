@@ -104,7 +104,8 @@ export function createCoordinator({
         errors.push(`${label}: does not match ${out?.schema}: ${schemaErrors.join('; ')}`);
         continue;
       }
-      if (!step.produces.some((p) => p.schema === out.schema && p.status === out.status)) {
+      const produced = step.produces.some((p) => p.schema === out.schema && p.status === out.status);
+      if (!produced) {
         errors.push(`${label}: ${out.schema} in status "${out.status}" is not what step ${stepName} produces`);
       }
       if (out.produced_by.role !== step.role) errors.push(`${label}: produced_by.role is ${out.produced_by.role}, expected ${step.role}`);
@@ -116,7 +117,7 @@ export function createCoordinator({
       if (out.inputs.map(refKey).sort().join(',') !== inputKeys) errors.push(`${label}: inputs do not list exactly the files it was given`);
       if (inheritsProvisional && !out.provisional) errors.push(`${label}: an input is provisional, so the output must be provisional too`);
       if (out.transitions?.length) errors.push(`${label}: a role does not write transitions; the coordinator does`);
-      if (step.check) errors.push(...step.check(out, inputs).map((e) => `${label}: ${e}`));
+      if (step.check && produced) errors.push(...step.check(out, inputs).map((e) => `${label}: ${e}`));
       // An output never overwrites or shadows a stored file: an existing id@version with other content, or an id held by another kind of file.
       const existing = store.get(out.id, out.version);
       if (existing && JSON.stringify(existing) !== JSON.stringify(out)) errors.push(`${label}: ${refKey(out)} already exists with other content`);

@@ -341,4 +341,32 @@
   owner: owner; human methodologist
   opened_at: 2026-11-26
   status: waiting
-  driver_key: "ss-appreciation-b3@5|rework-cap"
+  driver_key: "ss-appreciation-b3|rework-cap"
+
+- id: dq-026
+  kind: approve
+  question: 'The content reviews of rounds 2 and 3 (review-packet-supervisor-support-r2-v1, -r3-v1) were made while the review packets listed the source item ids in their provenance, and the ids show the writer (ss-...-a2, ...-b3). Both reviewers (opus) say they did not use them. Let these reviews stand, or have the 17 items of those rounds reviewed again blind (the driver now gives reviewers blind views)?'
+  options:
+    - {id: stand, summary: Let them stand, consequence: 'The 12 items accepted there keep their review; the leak is recorded'}
+    - {id: redo, summary: Review the two rounds again blind, consequence: 'A new review of 17 items; the round-2 translation may need to wait for it'}
+  evidence: [runs/supervisor-support/store/files/packet-supervisor-support-r2@1.json, runs/supervisor-support/store/files/packet-supervisor-support-r3@1.json, docs/reviews/phase-4-code-review.md]
+  recommendation: {option: stand, by: phase-4 worker session, rationale: 'One writer per facet letter is visible, not the item text; reviews are provisional until the human audit anyway. Not checked independently.'}
+  provisional_choice: stand
+  affects: [review-packet-supervisor-support-r2-v1, review-packet-supervisor-support-r3-v1]
+  owner: owner; human methodologist at audit
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-027
+  kind: choose
+  question: 'Phase 4 check ("the coordinator carries an item from specification to translated with no manual steps except people''s decisions"): the driver queues every decision a person must make, but no code applies a person''s answer (a split translation choice, a rework-cap or rights answer, a specification outcome), and remarks from the translation stage on questions are shown, not routed (ADR-002, open questions 4 and 5). The second independent review holds that this fails the phase check. Is the phase check met when the main path needs no person, or must applying a person''s answer by code be built in phase 4?'
+  options:
+    - {id: met, summary: The check is met on the main path, consequence: 'Applying people''s answers is a later phase; until then a session applies them by hand, recorded'}
+    - {id: build, summary: Build it in phase 4, consequence: 'A decision-log format the driver reads, person transitions for the expert choice and the caps, and routing of question remarks; phase 4 continues'}
+  evidence: [docs/reviews/phase-4-code-review-2.md, docs/adr/adr-002-service-driver-rework-panel.md]
+  recommendation: {option: build, by: phase-4 worker session, rationale: 'The reviewer is right that dq-025 already needs a hand edit; the design needs the owner''s approval first (a person-side format in decisions/log.yaml).'}
+  provisional_choice: null
+  affects: [services/pipeline/, decisions/log.yaml, ADR-002]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
