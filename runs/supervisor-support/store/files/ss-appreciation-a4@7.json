@@ -1,0 +1,201 @@
+{
+  "id": "ss-appreciation-a4",
+  "version": 7,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a4",
+      "version": 6
+    },
+    {
+      "id": "rework-supervisor-support-writer-a-r3-answer",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-a-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:07:33Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-a-r1-answer@1",
+        "rework-supervisor-support-writer-a-r1@1"
+      ],
+      "remarks": "Rework by writer-a (revise): Revised for the review remark: 'our work' dropped, so no shared work is assumed; 'my own contribution' names the respondent's contribution. 'Contribution' as a noun also avoids a gendered first-person past verb."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:31:13Z",
+      "evidence": [
+        "review-packet-supervisor-support-r2-v1@1",
+        "rights-packet-supervisor-support-r2@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T12:32:39Z",
+      "evidence": [
+        "rework-supervisor-support-writer-a-r2-answer@1",
+        "rework-supervisor-support-writer-a-r2@1"
+      ],
+      "remarks": "Rework by writer-a (revise): Answers the reconciler's remark that \"my own contribution\" was ambiguous (mere emphasis, or the respondent's share as distinct from the team's). Intended meaning: the respondent's contribution to the work, with no contrast with others; \"own\" is dropped, so the translators have one reading, and the item stays an appreciation item."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T12:34:10Z",
+      "evidence": [
+        "review-packet-supervisor-support-r4-v1@1",
+        "rights-packet-supervisor-support-r4@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T12:44:14Z",
+      "evidence": [
+        "translation-decision-tpacket-supervisor-support-r3-he@1",
+        "translation-decision-tpacket-supervisor-support-r3-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    },
+    {
+      "from": "translated",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:07:33Z",
+      "evidence": [
+        "rework-supervisor-support-writer-a-r3-answer@1",
+        "rework-supervisor-support-writer-a-r3@1"
+      ],
+      "remarks": "Rework by writer-a (revise): Answers both reconcilers' remark that 'the work' could be the team's work or the respondent's own job: the work meant is now named, 'our shared work', that is, the work the respondent does under this supervisor, which fits the population definition of the immediate supervisor and avoids 'team', a neighbor construct and absent for some teachers; 'my contribution' is a noun, so there is no gendered first-person past verb in Hebrew or Russian. Per dl-042 the item stays about acknowledging a contribution in general: it says nothing about an audience, so it is distinct from i-566254ab85b2 (acknowledgement in front of others), and the reconciler's lesser point on how the supervisor acknowledged is deliberately left open for the same reason. I cannot see ss-appreciation-b5 and did not compare against it; any overlap is for the reviewer."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "text_en": "My supervisor acknowledged my contribution to our shared work.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "No need condition (appreciation); covers the supervisor's acknowledgement of what the employee contributes to the work the employee and this supervisor do together (the supervisor assigns and oversees the respondent's daily work, so the shared work is the same in schools and businesses), with no emphasis word that could be read as a contrast with the team.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-a-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r2-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r2",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-a-r2-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r4-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r4",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r3-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r3-ru",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-a-r3-answer",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-a-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Revised for the review remark: 'our work' dropped, so no shared work is assumed; 'my own contribution' names the respondent's contribution. 'Contribution' as a noun also avoids a gendered first-person past verb.",
+        "previous_text_en": "My supervisor acknowledged what I added to our work."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-a-r2-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the reconciler's remark that \"my own contribution\" was ambiguous (mere emphasis, or the respondent's share as distinct from the team's). Intended meaning: the respondent's contribution to the work, with no contrast with others; \"own\" is dropped, so the translators have one reading, and the item stays an appreciation item.",
+        "previous_text_en": "My supervisor acknowledged my own contribution at work."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-a-r3-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers both reconcilers' remark that 'the work' could be the team's work or the respondent's own job: the work meant is now named, 'our shared work', that is, the work the respondent does under this supervisor, which fits the population definition of the immediate supervisor and avoids 'team', a neighbor construct and absent for some teachers; 'my contribution' is a noun, so there is no gendered first-person past verb in Hebrew or Russian. Per dl-042 the item stays about acknowledging a contribution in general: it says nothing about an audience, so it is distinct from i-566254ab85b2 (acknowledgement in front of others), and the reconciler's lesser point on how the supervisor acknowledged is deliberately left open for the same reason. I cannot see ss-appreciation-b5 and did not compare against it; any overlap is for the reviewer.",
+        "previous_text_en": "My supervisor acknowledged my contribution to the work."
+      }
+    ]
+  }
+}

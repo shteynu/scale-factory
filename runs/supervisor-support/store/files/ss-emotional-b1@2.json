@@ -1,0 +1,94 @@
+{
+  "id": "ss-emotional-b1",
+  "version": 2,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-emotional-b1",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r4-answer",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:07:33Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:07:33Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r4-answer@1",
+        "rework-supervisor-support-writer-b-r4@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the rights remark (dl-022, paraphrase): the content is the same, the supervisor attending to the respondent's work problem when there was one, but the wording no longer uses 'problem' or 'listened to' and has a different structure. 'I needed to talk' replaces 'I had a problem', which keeps the need condition explicit and has ungendered renderings in Russian. The new wording does not remind me of a published item's text; the content (need-conditioned listening to work problems) is the facet definition itself, so that overlap of content remains with any item for this part of the facet. From memory, not checked against any published text."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "emotional",
+    "text_en": "When I needed to talk about a difficulty at work, my supervisor gave me their attention.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Covers the 'listens to the employee's problems at work' part of the definition as the attention the supervisor gave when the respondent needed to talk about a work difficulty; the need condition is in the item.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-b-r4-answer",
+        "version": 1
+      }
+    ],
+    "rights_history": [
+      {
+        "queue_entry": "dq-018",
+        "decision": "dl-022",
+        "option": "paraphrase",
+        "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+        "delegated_under": "dl-009",
+        "previous_version": 1,
+        "previous_text_en": "When I had a problem at work, my supervisor listened to me.",
+        "mark": "Rewritten after the rights question dq-018 was answered by a rewrite under dl-022 (delegated under dl-009; not the owner's own judgement); the new text passed only the automated check, not the owner."
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r4-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the rights remark (dl-022, paraphrase): the content is the same, the supervisor attending to the respondent's work problem when there was one, but the wording no longer uses 'problem' or 'listened to' and has a different structure. 'I needed to talk' replaces 'I had a problem', which keeps the need condition explicit and has ungendered renderings in Russian. The new wording does not remind me of a published item's text; the content (need-conditioned listening to work problems) is the facet definition itself, so that overlap of content remains with any item for this part of the facet. From memory, not checked against any published text.",
+        "previous_text_en": "When I had a problem at work, my supervisor listened to me."
+      }
+    ]
+  }
+}

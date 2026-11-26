@@ -1,0 +1,65 @@
+{
+  "id": "packet-supervisor-support-r5",
+  "version": 1,
+  "schema": "review-packet@1",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "items": [
+      {
+        "id": "i-011feb95b084",
+        "facet": "appreciation",
+        "text_en": "In front of other people, my supervisor spoke well of my contribution.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-1c90401d8dc1",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my contribution was valuable for the work of our team.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-30248526b8b4",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged my contribution to our shared work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-505442d9159b",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that the work I do is important.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-753e9399c37e",
+        "facet": "instrumental",
+        "text_en": "When I needed assistance with a task, my supervisor worked on it with me.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-7786f122cf99",
+        "facet": "emotional",
+        "text_en": "When I needed to talk about a difficulty at work, my supervisor gave me their attention.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-9a021710506d",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work as a whole is useful.",
+        "response_type": "frequency",
+        "keying": "positive"
+      }
+    ]
+  },
+  "note": "Blind view: the packet's provenance is withheld from the agent; its ref is the one to name."
+}

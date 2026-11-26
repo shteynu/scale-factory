@@ -128,3 +128,11 @@
 {"step":"code:apply-translation-choices","key":"tpacket-supervisor-support-r2@1|translation-decision-tpacket-supervisor-support-r2-he@1,translation-decision-tpacket-supervisor-support-r2-ru@1,translation-choice-tpacket-supervisor-support-r2-he@1,translation-choice-tpacket-supervisor-support-r2-ru@1|ss-emotional-b3,ss-emotional-b4,ss-q-gender,ss-q-role","ok":true,"result":{"moved":["ss-emotional-b3","ss-emotional-b4","ss-q-gender","ss-q-role"],"held":[]},"at":"2026-11-26T23:04:09Z"}
 {"step":"intake","ok":true,"outputs":["translation-choice-tpacket-supervisor-support-r3-he@1"],"at":"2026-11-26T23:04:10Z"}
 {"step":"code:translation-choice","key":"translation-decision-tpacket-supervisor-support-r3-he@1|provisional|dq-033","ok":true,"result":{"choice":"translation-choice-tpacket-supervisor-support-r3-he@1","refused":[],"left":[]},"at":"2026-11-26T23:04:10Z"}
+{"step":"rework-items-a","key":"46fb8ad020c1116a65d456d36efbb018","attempt":1,"ok":true,"outputs":["rework-supervisor-support-writer-a-r3-answer@1"],"at":"2026-11-26T23:07:33Z"}
+{"step":"code:apply-rework","key":"rework-supervisor-support-writer-a-r3-answer@1","ok":true,"result":{"returned":["ss-appreciation-a4","ss-appreciation-a5"],"kept":[],"refused":[],"stale":[]},"at":"2026-11-26T23:07:33Z"}
+{"step":"rework-items-b","key":"ad0273626ada72e1f3fbd5b25bc0ded9","attempt":1,"ok":true,"outputs":["rework-supervisor-support-writer-b-r4-answer@1"],"at":"2026-11-26T23:07:33Z"}
+{"step":"code:apply-rework","key":"rework-supervisor-support-writer-b-r4-answer@1","ok":true,"result":{"returned":["ss-appreciation-b2","ss-appreciation-b3","ss-appreciation-b5","ss-emotional-b1","ss-instrumental-b1"],"kept":[],"refused":[],"stale":[]},"at":"2026-11-26T23:07:33Z"}
+{"step":"rework-questions","key":"6720a3809d4d844da83d82957d0722c1","attempt":1,"ok":true,"outputs":["questions-supervisor-support@4"],"at":"2026-11-26T23:07:33Z"}
+{"step":"intake","ok":true,"outputs":["packet-supervisor-support-r5@1"],"at":"2026-11-26T23:07:35Z"}
+{"step":"check-rights","key":"f633c2f0558b27ed8594b01a788df756","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support-r5@1"],"at":"2026-11-26T23:07:35Z"}
+{"step":"code:create-questions","key":"questions-supervisor-support@4","ok":true,"result":{"changed":["ss-q-gender"]},"at":"2026-11-26T23:07:40Z"}

@@ -1,0 +1,18 @@
+{
+  "pipeline": "item",
+  "step": "review-items",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/review-packet-supervisor-support-r5-v1.json",
+  "file": {
+    "id": "review-packet-supervisor-support-r5-v1",
+    "version": 1
+  },
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "role": "reviewer"
+}
