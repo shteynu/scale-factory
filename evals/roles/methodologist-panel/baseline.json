@@ -1,0 +1,30 @@
+{
+  "model": "claude-fable-5-2",
+  "skill_version": "methodologist-panel@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence",
+  "run": "2026-11-26-fable",
+  "recorded_at": "2026-11-26",
+  "set": "methodologist-panel",
+  "pass_rate": {
+    "dev": 1,
+    "holdout": 1
+  },
+  "per_case": {
+    "pn-001": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "pn-002": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "pn-003": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

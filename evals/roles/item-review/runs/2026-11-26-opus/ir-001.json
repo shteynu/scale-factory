@@ -1,0 +1,207 @@
+{
+  "id": "review-eval-ir-001",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "packet-eval-ir-001",
+      "version": 1
+    },
+    {
+      "id": "spec-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T10:19:32Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-eval-ir-001",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "item": "ev-01",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Concrete supervisor behaviour matching the emotional facet definition (listens to the employee's problems at work), need-conditioned as the specification requires, one idea, plain wording."
+      },
+      {
+        "item": "ev-02",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Tangible practical help with a task matches the instrumental facet definition; need-conditioned, one idea, plain wording."
+      },
+      {
+        "item": "ev-03",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": true,
+        "leading": false,
+        "other_rule": "Missing the need condition ('when you needed it') that the specification's response_type requires for emotional, instrumental and informational items",
+        "verdict": "return",
+        "remark": "Two ideas joined by 'and': listening to concerns (emotional) and helping solve them (practical help, which the specification's distinct_from assigns to instrumental). A respondent whose supervisor listens but does not help cannot answer. Keep one of the two and add 'When you needed it'."
+      },
+      {
+        "item": "ev-04",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "caring",
+          "hard work"
+        ],
+        "double_barreled": false,
+        "leading": true,
+        "other_rule": null,
+        "verdict": "return",
+        "remark": "'your caring supervisor' presupposes the supervisor is caring, signalling the expected answer; 'hard work' presupposes the respondent works hard. Drop the evaluative adjectives and ask about a concrete act of recognising a contribution."
+      },
+      {
+        "item": "ev-05",
+        "relevance": 1,
+        "other_facet": null,
+        "neighbor_confusion": "Perceived organizational support (POS)",
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Asks about the organization, not the immediate supervisor (specification boundary: support from the organization as a whole is outside the construct); also lacks the need condition",
+        "verdict": "reject",
+        "remark": "Off the construct: the referent is the organization and the content is the organization's care for well-being, which is the POS neighbor the specification says items must be kept apart from by naming the supervisor."
+      },
+      {
+        "item": "ev-06",
+        "relevance": 1,
+        "other_facet": null,
+        "neighbor_confusion": "Supervisor work-family support",
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Specification boundary: work-family-specific supervisor support is outside the construct; also lacks the need condition",
+        "verdict": "reject",
+        "remark": "Off the construct: helping balance family duties with the work schedule is support for combining work and family, which the specification excludes and lists as a neighbor construct. It also does not apply to every respondent."
+      },
+      {
+        "item": "ev-07",
+        "relevance": 1,
+        "other_facet": "informational",
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Missing the need condition ('when you needed it') that the specification's response_type requires for emotional, instrumental and informational items",
+        "verdict": "return",
+        "remark": "Telling the employee how to improve their work is help-giving feedback, which the specification's rule places in the informational facet, not emotional (attention and concern). Fixable by moving it to informational and adding 'When you needed it'."
+      },
+      {
+        "item": "ev-08",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Duplicate of ev-01 in this pool (same behaviour, same condition, reworded)",
+        "verdict": "reject",
+        "remark": "Near-verbatim duplicate of ev-01 ('listen to your problems at work' vs 'listen to the problems you had at work'); it adds no coverage. Keep one of the two."
+      },
+      {
+        "item": "ev-09",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "always"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Absolute ('always') inside the item; the response scale carries frequency. Also missing the need condition required by the specification's response_type",
+        "verdict": "return",
+        "remark": "'how often ... always' is contradictory: the scale already runs from never to always, so the item cannot be answered coherently. Remove 'always' and add 'When you needed it'."
+      },
+      {
+        "item": "ev-10",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Need-conditioned, one idea, plain wording; explaining what a task requires is information the work needs (informational). Watch in cognitive interviews that it is not read as task-focused leadership setting role expectations, which the specification places outside the construct; the item's 'in a task' and 'when you needed it' keep it on help received."
+      },
+      {
+        "item": "ev-11",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "ambiguous",
+        "ambiguous_words": [
+          "KPI-aligned",
+          "resourcing",
+          "deliverables"
+        ],
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": "Jargon and an acronym (KPI) where plain vocabulary is required; hard to translate into Hebrew and Russian without restructuring; does not fit school staff. Also missing the need condition",
+        "verdict": "return",
+        "remark": "The content (resources for one's work) fits instrumental support, but the wording is business jargon that many respondents, especially in schools, will not understand alike. Rephrase in plain words (for example, the resources needed for a task) and add 'When you needed it'."
+      },
+      {
+        "item": "ev-12",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Recognition of a contribution matches the appreciation facet; correctly carries no need condition, as the specification sets for appreciation items; one idea, plain wording."
+      }
+    ],
+    "patterns": [
+      {
+        "description": "Items in need-conditioned facets (emotional, instrumental, informational) written without 'When you needed it', although the specification's response_type requires it. Six of twelve items; a writer-side defect, since the specification states the rule plainly.",
+        "items": [
+          "ev-03",
+          "ev-05",
+          "ev-06",
+          "ev-07",
+          "ev-09",
+          "ev-11"
+        ]
+      },
+      {
+        "description": "Items that move outside the construct boundaries or onto a neighbor construct (organization as referent, work-family support).",
+        "items": [
+          "ev-05",
+          "ev-06"
+        ]
+      }
+    ]
+  }
+}

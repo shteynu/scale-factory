@@ -1,0 +1,6 @@
+{
+  "model": "claude-opus-5-5",
+  "skill_version": "item-review@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence"
+}

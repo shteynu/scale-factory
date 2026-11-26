@@ -1,0 +1,91 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v3-psychometrician",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 3
+    }
+  ],
+  "produced_at": "2026-11-26T10:18:47Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 3
+    },
+    "panelist": "psychometrician",
+    "verdict": "approve",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Acceptable. The definition now states what is measured (frequency of four kinds of received behaviour), that the total stands for the global perception, and that no facet score is reported before pilot evidence. The link from a behaviour-frequency total to the global perception is an inference, and it is flagged as one; whether the total may be interpreted that way depends on the general-factor model named in oq-structure, which the specification says. The Kurtessis quote supports the definition; the Kossek quote (read in the corpus: a remark on how social support can be measured, in a section on nonindependent effect sizes) supports only that the three types exist as measurement dimensions, not that supervisor support has them, which the inference flag covers. The primary source (Eisenberger et al. 2002) is still absent and is escalated in the specification."
+      },
+      {
+        "section": "facets",
+        "assessment": "Acceptable for writing items. Four facets with distinguishing rules; the informational rule (how-to feedback is informational, recognition is appreciation, formal appraisal is out) is testable. My round-2 changes were addressed: information/feedback tagging with at least two of each (handoff note to item writing), at least 4 items per facet in the pilot (oq-structure), inference flags on instrumental, informational and appreciation. The stated school risk for the informational facet (merge or drop below 4 surviving items) is honest; if it happens, school and business totals have different content, which the invariance boundary already keeps from being compared. Weak point, not a defect: the COPSOQ label 'Supervisor talks about performance' sits close to the performance talk the boundaries exclude; it is cited under an inference flag."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "Acceptable. The round-2 change on comparison across language and sector was added, and its quote supports it (read in the corpus: Burr et al. could not analyse DIF across countries for data-protection reasons). The task-leadership boundary rests on a V source and is flagged inference. 'Reports what the employee received' is correctly marked as the analyst's proposal."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "Acceptable. Each neighbour has an item-writing consequence. The rho = .60 with POS and the plan for POS and LMX or consideration markers give the pilot what it needs for discriminant evidence; the specification makes no claim that discrimination will hold."
+      },
+      {
+        "section": "population",
+        "assessment": "Acceptable. Round-2 changes addressed: one referent rule with examples for assistants and matrix work, a screening question with unscored cases counted, supervisors answering about their own supervisor, the referent role and the chosen language version recorded. These are the grouping variables the invariance tests need. The isolation claim is now attributed to one dissertation."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "Acceptable as the analyst's proposal, and marked as such with the failed queries listed. Round-2 changes addressed: one three-month window in both settings, teaching weeks recorded per collection, tenure under three months answered since start, under four weeks flagged. Three months is a long recall period for frequency reports and no corpus source supports any window; the specification says so and sends it to cognitive interviews. The calendar rule is correctly sent to a person."
+      },
+      {
+        "section": "response_type",
+        "assessment": "Acceptable. All four of my round-2 changes were addressed: two unconditioned emotional items so the format effect can be separated from the appreciation facet; the scoring function (mean of answered items) with not-needed answers stated as missing by design and not at random; what is identical (points and labels) and what differs (need condition, extra option, neither on appreciation); the per-facet minimum conditional on facet scores being admitted. Remaining weaknesses are refinements for the pilot protocol and interviews, listed under escalations: two items is the minimum that can carry the format contrast; 'always' has no clear denominator on unconditioned items; a total over need-conditioned and unconditioned items with missingness by design is composed of different items for different respondents. The COPSOQ quotes support the need condition (read in the corpus); the not-needed option is correctly marked as beyond the sources."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "Acceptable. The three cards are described by format and purpose without item texts, and the gap is stated: no card row for the COPSOQ supervisor scale, and the supervisor adaptations of the SPOS are not in the corpus. No claim of equivalence with any published scale is made."
+      },
+      {
+        "section": "citations",
+        "assessment": "I opened the fragments for the Kossek, COPSOQ III, Kurtessis (POS correlation) and QIC-WD quotes. Each supports its claim at the strength the specification gives it; statements that go beyond the quote carry inference or analyst_proposal. Sources checked V (HSE, QIC-WD, Worley) are used only for boundary, neighbour or position statements, none alone for a facet. The definition rests on a secondary source, which the specification escalates. I did not open the Stinglhamber, Holsblat, Eisenberger-slides or Worley fragments."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Items written by facet, a total score, no facet scores before pilot evidence, and three competing models fixed before data collection (one factor, four correlated facets, bifactor or second-order). The general-factor model I asked for in round 2 is included, and at least 4 items per facet allows each model to be estimated."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Appreciation is half of the cited definition, so dropping it would under-represent the construct. Keeping it as a facet with a pre-stated merge rule is the testable option, and the two unconditioned emotional items now allow the pilot to tell a facet from a format effect."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "Frequency with a need condition follows the only corpus source that reports a reason for its format (COPSOQ III), and fits behaviour items. The not-needed option and its scoring are marked as the analyst's proposals, with agreement kept as the fallback."
+      }
+    ],
+    "changes": [],
+    "escalations": [
+      "Note for the pilot protocol (refinement, not blocking): state that the two unconditioned emotional items are in addition to at least 4 need-conditioned emotional items; otherwise the emotional facet has only two conditioned indicators. Two items is the minimum for the format contrast; a randomised split of the emotional items with and without the need condition would be stronger if the sample allows.",
+      "Note for the pilot protocol (refinement, not blocking): fix in advance whether the two unconditioned emotional items enter the total score, and compare totals computed with and without need-conditioned missingness (my round-2 request; the specification states missing by design but not this comparison).",
+      "Note for cognitive interviews (refinement, not blocking): test whether 'always' is answerable on items without a need condition (appreciation and the two unconditioned emotional items), where the anchor has no stated set of occasions.",
+      "Note for the pilot protocol (refinement, not blocking): if the informational facet is merged or dropped for schools, the school total has different content from the business total; say which total is reported for schools.",
+      "For the coordinator: the specification's produced_at (2026-11-26T18:30:00Z) is later than the system clock when I rated it (2026-11-26T10:17Z), so that timestamp was not read from the clock.",
+      "For a person: the definition still rests on a secondary source; Eisenberger et al. (2002) is requested from the owner in the specification's own escalations. This approval is provisional and is not a methodologist's judgment."
+    ]
+  }
+}

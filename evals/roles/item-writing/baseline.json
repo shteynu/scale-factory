@@ -1,0 +1,30 @@
+{
+  "model": "claude-sonnet-5-5",
+  "skill_version": "item-writing@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence",
+  "run": "2026-11-26-sonnet",
+  "recorded_at": "2026-11-26",
+  "set": "item-writing",
+  "pass_rate": {
+    "dev": 1,
+    "holdout": 1
+  },
+  "per_case": {
+    "iw-001": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "iw-002": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "iw-003": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

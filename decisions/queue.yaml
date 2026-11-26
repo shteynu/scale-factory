@@ -224,8 +224,8 @@
     - {id: approve, summary: Confirm the panel's provisional approval at audit, consequence: Items written from it keep their status; only the provisional flag is lifted after calibration}
     - {id: revise, summary: Send the specification back with changes, consequence: Pools written from it are reworked or rewritten}
   evidence: [runs/supervisor-support/store/files/, runs/supervisor-support/analysis/]
-  recommendation: {option: approve, by: methodologist panel (agents; uncalibrated), rationale: 'Round 1 on version 1: all three panelists approve_with_changes (30 changes), outcome revise; version 2 addresses them. Round 2 result is recorded below when it exists.'}
-  provisional_choice: pending round 2
+  recommendation: {option: approve, by: methodologist panel (agents; uncalibrated), rationale: 'Round 1 on version 1: all three approve_with_changes (30 changes), revise. Round 2 on version 2: approve_with_changes from all three, revise; version 3 addresses them. Round 3 on version 3: unanimous approve with no changes (panel-decision-spec-supervisor-support-v3); the round-3 brief told panelists that refinements go under escalations and do not block approval, which may have moved the verdict. Non-blocking escalations carried: the definition rests on a secondary source (Eisenberger et al. 2002 not in corpus); the December calendar rule for schools is unsourced and needs a person who knows Israeli schools; the referent rule may screen out many teachers.'}
+  provisional_choice: approve (spec-supervisor-support@4, status approved, provisional; panel of agents, uncalibrated)
   affects: [spec-supervisor-support, item-writing]
   owner: human methodologist at audit; owner
   opened_at: 2026-11-26

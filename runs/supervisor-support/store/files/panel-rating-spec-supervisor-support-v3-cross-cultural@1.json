@@ -1,0 +1,89 @@
+{
+  "id": "panel-rating-spec-supervisor-support-v3-cross-cultural",
+  "version": 1,
+  "schema": "panel-rating@1",
+  "produced_by": {
+    "role": "panel-cross-cultural",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "spec-supervisor-support",
+      "version": 3
+    }
+  ],
+  "produced_at": "2026-11-26T10:18:12Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "subject": {
+      "id": "spec-supervisor-support",
+      "version": 3
+    },
+    "panelist": "cross-cultural",
+    "verdict": "approve",
+    "sections": [
+      {
+        "section": "definition",
+        "assessment": "Meaning is clear in English and the definition states its inference flag. The word 'support' (Hebrew תמיכה, Russian поддержка) also means financial or moral backing in both languages; the facets and behaviour statements narrow it, so the definition is adequate for this specification. The translator sense of 'support' and the agreed Hebrew and Russian terms for 'well-being' are carried in handoff_notes to item-translation, which is the right place. Refinement only: a one-line statement of the intended sense in the definition would help translators (listed as an escalation note)."
+      },
+      {
+        "section": "facets",
+        "assessment": "Each facet is written as a behaviour, so the items can be translated from meaning and not from the label. The informational facet is the most exposed: 'information' and 'feedback' have literal renderings in Hebrew and Russian that read as data or as formal evaluation, and the spec's own distinct_from text separates feedback from appraisal. Handoff_notes cover both the label rule and the translator warning. Appreciation's 'approval and esteem' sentence is flagged as inference, and the spec says the cited passage is about organizational support. The Hebrew and Russian readings of appreciation need the cognitive interviews; the spec routes this to the pilot."
+      },
+      {
+        "section": "boundaries",
+        "assessment": "The boundaries that matter for translation are explicit: no cross-language or cross-sector score comparison before invariance testing, and the supervisor is named rather than the organization. The cited support for the COPSOQ III invariance limit (burr-2019, 'we were not able to directly analyze DIF for evaluation of measurement invariance across countries') does support the claim. The stinglhamber-caesens quote supports the agent-of-organization point."
+      },
+      {
+        "section": "neighbors",
+        "assessment": "The neighbour distinctions are stated in English. The Hebrew and Russian terms for 'leader consideration' and 'leader-member exchange' are not yet fixed; handoff_notes ask item-translation to agree them with their distinction, and that is sufficient for this stage. The LMX and consideration differences are cited to kurtessis-2017 and are supported by the quoted passages."
+      },
+      {
+        "section": "population",
+        "assessment": "The referent rule is clear and covers teaching assistants and matrix work. The language version is recorded, and Russian-speaking staff in Israel are offered Russian and Hebrew. The role examples are given in English only (principal, coordinator, teacher, other); their Hebrew forms depend on the open gender strategy (dq-007), which the spec records in handoff_notes. The claim that teachers are mostly isolated is supported by the holsblat-elte dissertation quote ('teachers are for the most part isolated from their work colleagues and from the school principal') and is labelled as one dissertation sample."
+      },
+      {
+        "section": "time_frame",
+        "assessment": "The three-month window is labelled as the analyst's proposal, with four 'not found' entries. Its wording is simple enough to translate. The school-calendar rule ('inside the school year after the summer break, in the Israeli calendar, not before December') is not sourced and is not checked against the Israeli calendar, including the autumn holidays. The spec says a person who knows Israeli schools is needed; I cannot confirm it. This is a refinement for the calendar owner, not a defect in the specification's structure."
+      },
+      {
+        "section": "response_type",
+        "assessment": "The five labelled points are a sound basis. The translation risks are that 'rarely' and 'hardly ever', and 'always' and 'never', can be stronger or weaker in Hebrew and Russian, and that a 'did not need this' option can read as 'never' in translation. The spec sets the checks in handoff_notes (anchors no stronger than English; the not-needed option must not read as 'never'; cognitive interviews in Hebrew and Russian). The agreement fallback is named. The 'burr-2019' support for the need condition ('report their level of support when they needed support') is supported by the quote."
+      },
+      {
+        "section": "existing_scales",
+        "assessment": "The cards are described accurately for this purpose. The Hebrew SPOS translation is noted as existing with its wording not found, and the spec does not claim it as validated, which is correct. No Russian source is in the corpus; the spec says so in escalations."
+      },
+      {
+        "section": "citations",
+        "assessment": "I checked the citations that bear on cross-cultural claims (boundaries[0] and [7], population, response_type, neighbors[0] to [3], open_questions[2]). Each quote supports the claim it is attached to. The one unsupported item is the 'not before December' calendar rule, which carries no citation and is marked as the analyst's proposal."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "choice": "proposal",
+        "reason": "Facets written as concrete behaviours, with the facet labels kept out of respondent text, give translators meaning to translate and keep the structure checkable across the three languages. The competing models, including the general-factor model, are fixed before data collection, so invariance by language can be tested on them."
+      },
+      {
+        "id": "oq-appreciation",
+        "choice": "proposal",
+        "reason": "Appreciation is half the definition. In Hebrew and Russian its literal renderings can read as formal evaluation, so it is a real risk of meaning drift. Keeping it as a facet with a test in the cognitive interviews, and a merge rule if it does not separate, is the more careful route."
+      },
+      {
+        "id": "oq-response",
+        "choice": "proposal",
+        "reason": "The need-conditioned frequency format is the better-supported format (the COPSOQ III revision is cited), and the agreement fallback is named if interviews fail. The translation-stage checks on anchor strength and on the not-needed option are in handoff_notes. Whether it works in Hebrew and Russian is for the interviews, not for this rating."
+      }
+    ],
+    "changes": [],
+    "escalations": [
+      "Refinement (not blocking): add one line to the definition stating the intended sense of 'support' (help, concern, information, recognition), so translators do not have to infer it from the facets. Hebrew תמיכה and Russian поддержка can also mean financial or moral backing.",
+      "Refinement for the calendar owner: the school-calendar rule ('not before December', inside the Israeli school year after the summer break) is unsourced. It must be checked by a person who knows Israeli schools, including the autumn holidays, before any collection date is set. The spec already says so.",
+      "Round-2 cross-cultural changes, status: (1) the 'support' and 'well-being' terms: addressed by handoff_notes, not in the definition text; (2) facet labels kept out of respondent text, and the translator warning on informational and appreciation: addressed by handoff_notes; (3) Hebrew and Russian terms for leader consideration and LMX: addressed by handoff_notes; (4) role examples per language: partly addressed, the Hebrew forms wait on dq-007; (5) school-term dates: superseded by the three-month window, with the calendar rule still open (escalated above); (6) five anchor labels as a translation-stage output: addressed by handoff_notes; (7) not-needed option tested in Hebrew and Russian interviews: addressed by handoff_notes.",
+      "Open and not for this panel: the Hebrew and Russian readings of every facet and anchor have no source in the corpus. Bilingual human experts (phase 3) must confirm them, as the spec says."
+    ]
+  }
+}

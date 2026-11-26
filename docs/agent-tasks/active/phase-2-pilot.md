@@ -111,18 +111,31 @@ run shows.
   words unified, max of word and trigram Dice, threshold 0.6 provisional
   (dq-016); coverage lists what is not covered.
 
+- Panel (D13), provisional: round 1 on v1 and round 2 on v2, all three
+  approve_with_changes (30, then 28 changes), outcome revise; v2 and v3
+  written by `revise-construct` (v3 adds `handoff_notes`). Round 3 on v3
+  (brief `panel-spec-v3.md`, which adds that non-defect refinements go under
+  escalations): unanimous approve, no changes; the coordinator moved the spec
+  to `approved` as v4, provisional (`panel-decision-spec-supervisor-support-v3`,
+  dq-017 provisional_choice approve). Models (dq-009): psychometrician fable,
+  subject expert sonnet, cross-cultural haiku.
+- E5 eval sets (`evals/roles/`, graders `services/evals/`): construct
+  analysis, item writing, item review, rights guard, panel; dev and holdout,
+  injection cases in each agent role. Baselines recorded (runs_per_case 1):
+  item-writing sonnet 3/3, item-review opus 2/2 (item accuracy 1.0),
+  methodologist-panel fable 3/3, rights guard (code) 2/2.
+
 ## In progress
 
-Nothing.
+- Writers A (sonnet) and B (fable) on spec v4; construct-analysis eval run (opus).
 
 ## Remaining
 
 1. Owner requests from `corpus/README.md`: the paid and library sources
    (above all P6, Eisenberger et al. 2002, perceived supervisor support) and
    the Russian Smirnova 2015 article blocked by the network filter.
-4. Panel (D13) on the specification, provisional.
 5. Two writers, blind review, rights check through the coordinator.
-6. Eval sets for roles 1–4 and the panel.
+6. Construct-analysis eval baseline.
 
 ## Changed files
 
@@ -146,6 +159,8 @@ Nothing.
   skills check passed.
 - Same command after the spec, citation check and rights guard,
   2026-11-26: 76 of 76 tests; skills check passed.
+- Same command after panel round 3 and the E5 baselines, 2026-11-26: 86 of
+  86 tests; skills check passed.
 
 ### Failed
 
@@ -179,6 +194,16 @@ None yet.
 - Subagent roles are told not to read other roles' outputs; nothing enforces
   it beyond the instruction (independence is by brief, not by sandbox).
 
+- The spec files' `produced_at` (15:00, 17:00, 18:30Z) were written by hand
+  in the drafts, not read from the clock, and are later than the real time of
+  the run (the psychometrician noticed). Provenance defect; future specs take
+  the time from the clock.
+- Eval grading keys (`expect`) sit in the same `set.json` the eval agents
+  read; they were told not to read it, and the set `description` names what
+  the defective and injected fixtures contain (the panel eval agent saw it).
+  Split keys from inputs before the next baseline.
+- One agent ran all cases of a set in sequence, runs_per_case 1: the
+  baselines are single samples.
 - dq-005: whether an agent panel is accepted is unresolved.
 - Hebrew minimum quote length is open (draft, open question 4).
 
@@ -192,13 +217,10 @@ None yet.
 
 ## Next concrete step
 
-Panel round 3 (last, MAX_SPEC_ROUNDS = 3) on `spec-supervisor-support@3`
-(brief `runs/supervisor-support/briefs/panel-spec-v3.md`), then
-`pilot-run.mjs supervisor-support panel dq-017`. Round 1 (v1) and round 2
-(v2): all three approve_with_changes (30, then 28 changes), outcome revise.
-v3 adds `handoff_notes` (new optional spec field) for writers, translators,
-interviews and the pilot protocol. The round-3 brief adds that refinements
-that are not defects go under escalations and do not block approve; this
-brief change is recorded here because it can move the verdict.
-If round 3 is not unanimous approve: queue entry for a person (dq-017),
-item writing waits; E5 work for roles 1, 3, 4 continues.
+When pools `agent-output/pool-writer-a.json` and `-b.json` exist:
+`pilot-run.mjs supervisor-support write` (items + blind packet), then the
+reviewer (opus, `briefs/reviewer.md` with SPEC_FILE
+`spec-supervisor-support@4.json`) writes `agent-output/review.json`, then
+`pilot-run.mjs supervisor-support review` (code rights check,
+advanceReviewed). Grade and record the construct-analysis eval run
+(`run-evals.mjs construct-analysis 2026-11-26-opus --record`).
