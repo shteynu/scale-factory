@@ -106,9 +106,9 @@ None.
 - No CI (dq-012).
 - Push of `phase-1-core`: `git push origin phase-1-core` and
   `git push -u origin phase-1-core` were refused by the session's
-  permission check on 2026-11-26. The branch exists only in the local
-  clone; the owner pushes, or allows the command, before another machine or
-  a cloud session can continue.
+  permission check on 2026-11-26; the owner then pushed the branch by hand
+  and allowed the agent to push every branch itself. The allow rule
+  probably takes effect only in a new session.
 
 ### Environment
 
