@@ -104,6 +104,11 @@ None.
 ### Blocked or not run
 
 - No CI (dq-012).
+- Push of `phase-1-core`: `git push origin phase-1-core` and
+  `git push -u origin phase-1-core` were refused by the session's
+  permission check on 2026-11-26. The branch exists only in the local
+  clone; the owner pushes, or allows the command, before another machine or
+  a cloud session can continue.
 
 ### Environment
 
