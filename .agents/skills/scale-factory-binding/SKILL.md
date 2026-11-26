@@ -4,7 +4,7 @@ description: Project binding of the scale factory - who owns each human decision
 metadata:
   tree-code: P1
   depends-on: scale-domain-foundations, human-gates, orchestration, retrieval-corpus
-  kit-commit: 4ade577
+  kit-commit: 841b5da
 ---
 
 # Scale Factory Binding
@@ -110,6 +110,29 @@ Writer and reviewer run on different models so their errors do not
 coincide; the three panelists on different models where available. The
 concrete assignment is `open` (dq-009); a run's provisional assignment is
 `runs/<construct>/models.json`, whose `distinct` pairs the driver enforces.
+Effort for the pipeline roles is not set: they run at the session's own
+effort.
+
+Development roles (`Autonomous operation`) take their model and effort from
+this table; development-factory `Where each role runs` and
+session-management `Choosing the worker` apply them. **The whole table is
+provisional (dq-043)** until the owner confirms it; it is the field the
+run plan's `models.source` names.
+
+| Work | Model | Effort |
+| --- | --- | --- |
+| product | opus | high |
+| architect | opus | xhigh |
+| implementer | `inherited`: the coordinating session's model | high |
+| reviewer | fable, another model than the implementer's | high |
+| QA | sonnet, another model than the implementer's | high |
+| evals | the role under test on its own row's model and effort; the rubric grader on sonnet | the role's |
+| read-only searches and lookups in subagents | haiku | low |
+| mechanical edits (renames, formatting, moving text) | sonnet | medium |
+
+A session cannot start above the coordinating session's model or effort
+(client profile `Model and effort`), so a role above that level runs as a
+subagent or in a session the owner starts.
 
 ## Values
 
@@ -162,7 +185,7 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   are in `Values`.
 - Every substantial task first passes the kit's `development-factory`
   (E11), in force from kit commit dc32fd9, with development roles from
-  4ade577. It chooses the topology with recorded reasons, gives each line
+  4ade577 and model and effort for each role from 841b5da. It chooses the topology with recorded reasons, gives each line
   its chain of roles, staffs them with skills and keeps the gap log
   (`Paths`). Consent to multi-agent work is given (dl-002, dl-004). Its
   thresholds are in `Values`; accepting a skill is in `Decisions and
@@ -176,8 +199,9 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   evals `agent-evals`. A change to a pipeline role skill is a role-change
   line, checked against that role's set in `evals/`. Specs and decision
   records are approved by the owner, never provisionally (`Decisions and
-  owners`). No other model is named for the reviewer and QA; their fresh
-  context is required all the same.
+  owners`). Their models and efforts are in `Models`, provisional
+  (dq-043); the reviewer's and QA's fresh context is required whatever the
+  model.
 - A worker goes step after step without waiting for the owner, and commits
   and pushes its branch after every step. Pushing covers branches only:
   merging to `main` and force-pushing are not covered.
