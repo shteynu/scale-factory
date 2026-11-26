@@ -119,3 +119,5 @@
 {"unit":"ss-q-screening","version":4,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-questions-supervisor-support-v2@1"]}
 {"unit":"ss-q-role","version":3,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-questions-supervisor-support-v2@1"]}
 {"unit":"ss-q-gender","version":3,"from":"draft","to":"reviewed","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:39:01Z","evidence":["review-questions-supervisor-support-v2@1"]}
+{"unit":"ss-q-instruction","version":3,"from":"draft","to":"draft","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:48:02Z","evidence":["questions-supervisor-support@3"]}
+{"unit":"ss-q-tenure","version":2,"from":"draft","to":"draft","by":{"kind":"code","name":"coordinator"},"at":"2026-11-26T11:48:02Z","evidence":["questions-supervisor-support@3"]}

@@ -326,3 +326,19 @@
   owner: owner, with the bilingual experts
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-025
+  kind: choose
+  question: "ss-appreciation-b3@5 (\"In front of other people, my supervisor mentioned my contribution.\") is still returned after 2 rework rounds (run budget): 'Mentioned my contribution' does not say the contribution was valued: a supervisor can mention it neutrally or critically, and the plain Hebrew and Russian renderings of 'mention' are just as neutral, so the item may not measure appreciation. Fix: use a verb that carries recognition while staying factual (for example 'acknowledged' or 'spoke well of'), keeping the public setting.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-b3@5.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r3-v1@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-b3]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-b3@5|rework-cap"
