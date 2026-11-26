@@ -5,7 +5,7 @@ import { connectRetrieval } from '../retrieval/interface.mjs';
 import { createCoordinator } from './coordinator.mjs';
 import { citationCheck } from './citations.mjs';
 import { fileRole } from './file-roles.mjs';
-import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, TRANSLATION_PANELISTS, whyNotReviewed } from './item-pipeline.mjs';
+import { advanceReviewed, blindId, buildReviewPacket, createItems, itemPipeline, reviewVerdicts, TRANSLATION_PANELISTS, whyNotReviewed } from './item-pipeline.mjs';
 import { combineTranslationRatings, recordTranslationDecision } from './panel-translation.mjs';
 import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, optionKey, QUESTION_WRITER, questionPipeline } from './questions.mjs';
 import { applyRework, buildReworkPackets, buildRoundReviewPacket, itemsNeedingReview, openRemarks, reviewedVersions, sourceRemarks } from './rework.mjs';
@@ -53,6 +53,23 @@ const LANGUAGE_NAMES = { he: 'Hebrew', ru: 'Russian' };
 const ref = (f) => ({ id: f.id, version: f.version });
 const key = (r) => `${r.id}@${r.version}`;
 const sameRef = (a, b) => a && b && a.id === b.id && a.version === b.version;
+
+/**
+ * How an agent's parsed output departs from its order: exactly one file, with
+ * the order's id, version and model. A file that is not an object is left to
+ * the step contract, which reports its cause. Shared by the driver and
+ * `--check`, so an agent's check passes only what the driver stores.
+ */
+export function orderBinding(parsed, { id, version, model }) {
+  const list = Array.isArray(parsed) ? parsed : [parsed];
+  const first = list[0];
+  const isFile = first !== null && typeof first === 'object' && !Array.isArray(first);
+  return [
+    ...(list.length !== 1 ? [`an order takes exactly one file, the output holds ${list.length}`] : []),
+    ...(isFile && id !== undefined && (first.id !== id || first.version !== version) ? [`the order asks for ${id}@${version}, the file is ${first.id}@${first.version}`] : []),
+    ...(isFile && first.model !== model ? [`the order assigns ${model}, the file says ${first.model}`] : []),
+  ];
+}
 
 /** Checks the model assignment: every role named, and roles that must differ do (dq-009). */
 export function checkModels(models) {
@@ -130,18 +147,18 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       let given = null;
       try { given = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { /* the step contract reports it */ }
       const list = Array.isArray(given) ? given : [given];
-      const first = list[0];
-      const wrong = given && [
-        ...(list.length !== 1 ? [`an order takes exactly one file, the output holds ${list.length}`] : []),
-        ...(first.id !== fileId || first.version !== fileVersion ? [`the order asks for ${fileId}@${fileVersion}, the file is ${first.id}@${first.version}`] : []),
-        ...(first.model !== models.roles[modelOf] ? [`the order assigns ${models.roles[modelOf]} to ${modelOf}, the file says ${first.model}`] : []),
-      ];
+      const wrong = given === null ? [] : orderBinding(given, { id: fileId, version: fileVersion, model: models.roles[modelOf] })
+        .map((w) => w.replace(/^the order assigns (\S+),/, `the order assigns $1 to ${modelOf},`));
       const c = createCoordinator({ ...base, definition, roles: { [s.role]: fileRole(out) } });
       // Checked once the file meets its step contract, so that a broken file reports the contract's cause.
-      if (wrong?.length && (list.length !== 1 || c.checkStep(step, inputs, list).length === 0)) {
+      if (wrong.length && (list.length !== 1 || c.checkStep(step, inputs, list).length === 0)) {
         failed.add(name);
-        store.append('attempts', { step, key: name, ok: false, kind: 'not_the_order', cause: wrong.join('; '), at: clock() });
-        hold({ step, order: name, failure: 'not_the_order', cause: wrong.join('; ') });
+        const cause = wrong.join('; ');
+        // Logged once per cause: a held file met again on the next run is the same attempt.
+        if (!store.read('attempts').some((a) => a.step === step && a.key === name && a.kind === 'not_the_order' && a.cause === cause)) {
+          store.append('attempts', { step, key: name, ok: false, kind: 'not_the_order', cause, at: clock() });
+        }
+        hold({ step, order: name, failure: 'not_the_order', cause });
         return null;
       }
       const result = await c.runStep(step, inputs);
@@ -235,14 +252,17 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
         options: [{ id: 'approve', summary: 'Approve the specification', consequence: 'Writing starts from it' }, { id: 'revise', summary: 'Send it back to the analyst', consequence: 'A new version and a panel round' }, { id: 'drop', summary: 'Drop the construct', consequence: 'The run stops' }],
         evidence: ratings.map(storePath), rationale: 'No provisional choice: the panel did not agree.', affects: [specId],
       }) : null;
-      decision = recordPanelDecision(spec, ratings, { id: decisionId, at: clock(), queueEntry });
       // An approval or a request for changes is provisional too: the human methodologist confirms it at calibration.
-      const confirm = queueEntry ?? ensureQueue(decisionId, {
+      // Written before the decision is stored, so that an interrupted run finds its entry again (driver_key); a revise
+      // at the round cap gets the run-budget entry below instead, which asks the person what follows.
+      const atCap = outcome === 'revise' && unit.version >= MAX_SPEC_ROUNDS;
+      const confirm = queueEntry ?? (atCap ? null : ensureQueue(decisionId, {
         kind: 'approve', owner: 'human methodologist (panel calibration); owner',
         question: `The methodologist panel (three agents, provisional) decided ${outcome} on ${key(specRef)}. Confirm the outcome (binding, Panel calibration).`,
         options: [{ id: 'confirm', summary: 'Confirm the outcome', consequence: 'It stands as decided' }, { id: 'overrule', summary: 'Overrule it', consequence: 'The specification is revised or approved as the person decides' }],
-        evidence: [storePath(decision)], rationale: 'Every panel decision is recorded in the queue (methodologist-panel, Provisional by construction).', affects: [specId],
-      });
+        evidence: [storePath({ id: decisionId, version: 1 }), ...ratings.map(storePath)], rationale: 'Every panel decision is recorded in the queue (methodologist-panel, Provisional by construction).', affects: [specId],
+      }));
+      decision = recordPanelDecision(spec, ratings, { id: decisionId, at: clock(), queueEntry });
       report.done.push({ code: 'panel-decision', key: key(decision), outcome, queue: confirm });
     }
     const outcome = spec.file(decision).content.outcome;
@@ -322,7 +342,8 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
           options: [{ id: 'drop', summary: 'Drop the item', consequence: 'Its facet keeps the other items' }, { id: 'rework', summary: 'One more rework round', consequence: 'The run budget is raised for it' }, { id: 'accept', summary: 'Accept it as it stands', consequence: 'A person overrides the review' }],
           evidence: [storePath(ref(u)), ...open.map((r) => storePath(r.file))], rationale: 'The run budget is spent; the next step is a person\'s.', affects: [id],
         });
-        report.waiting.push({ on: 'person', queue, what: `${id}: open remarks after ${MAX_REWORK_ROUNDS} rework rounds; the writer is not asked again (run budget)` });
+        // The entry is one per item and keeps the text of the day it was written; the line names what is open now.
+        report.waiting.push({ on: 'person', queue, what: `${id}: open remarks after ${MAX_REWORK_ROUNDS} rework rounds; the writer is not asked again (run budget). Open now on ${key(u)}: ${open.map((r) => storePath(r.file)).join(', ')}` });
       }
     }
     const capped = new Set(report.waiting.map((w) => w.what.split(':')[0]));
@@ -506,20 +527,37 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
     }
   }
   // Items that stay in draft after their review: each with its reason and its queue entry, never silently.
+  // A rights question goes under a queue entry about rights that names the item as a whole id, else one of its own.
   const queueText = () => fs.readFileSync(queueFile, 'utf8');
-  const entryNaming = (id) => queueText().split(/^(?=- id: )/m).find((b) => b.includes(id))?.match(/^- id: (dq-\d+)/)?.[1];
+  const named = (text, id) => new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`).test(text);
+  const rightsEntryNaming = (id) => queueText().split(/^(?=- id: )/m)
+    .find((b) => /^- id: dq-/.test(b) && /rights/i.test(b.match(/^ {2}question: (.*)$/m)?.[1] ?? '') && named(b, id))?.match(/^- id: (dq-\d+)/)?.[1];
   const needing = new Set(itemsNeedingReview(store, construct));
+  // An item a rework packet carries to its writer, with no answer stored yet: its rework order is pending.
+  const withWriter = (u) => all('rework-packet@1').some((p) => p.content.items.some((i) => i.id === u.id && i.version === u.version)
+    && !all('item-rework@1').some((r) => sameRef(r.content.packet, ref(p))));
   for (const u of files().filter((f) => f.schema === 'item@1' && f.content.construct === construct && f.status === 'draft')) {
-    if (needing.has(u.id) || openRemarks(store, u.id).length || report.waiting.some((w) => w.what.startsWith(`${u.id}:`))) continue;
+    if (needing.has(u.id) || openRemarks(store, u.id).length || withWriter(u) || report.waiting.some((w) => w.what.startsWith(`${u.id}:`))) continue;
     const packets = all('review-packet@1').filter((p) => reviewedVersions(store, p).includes(key(u)));
     const evidence = packets.flatMap((p) => [...all('review@1'), ...all('rights-check@1')].filter((f) => sameRef(f.content.packet, ref(p))));
     if (!packets.length || evidence.length < 2 * packets.length) continue;
     const reason = whyNotReviewed(u, evidence);
     if (!reason) continue;
-    if (/did not accept/.test(reason)) {
-      report.waiting.push({ on: 'person', queue: 'dq-014', what: `${u.id}: rejected by the content review; it stays in draft, not reworked (dq-014)` });
+    const verdicts = reviewVerdicts(u, evidence).filter((v) => v !== 'accept');
+    if (/did not accept/.test(reason) && verdicts.every((v) => v === 'reject')) {
+      // The status of a rejected item is a person's question (dq-014 in this project); found by its driver_key.
+      const queue = ensureQueue('rejected-items', {
+        kind: 'choose', owner: 'owner',
+        question: 'What status does an item get when the content reviewer rejects it (off the construct or a duplicate)? It stays in draft, not reworked, until this is decided.',
+        options: [{ id: 'stay-draft', summary: 'It stays draft with the reject verdict recorded', consequence: 'Selection code skips items with a reject verdict' }, { id: 'dropped', summary: 'A terminal status dropped', consequence: 'The item schema and the item pipeline change' }],
+        evidence: [storePath(ref(u))], rationale: 'No status for a rejected item exists in the item statuses.', affects: ['item statuses'],
+      });
+      report.waiting.push({ on: 'person', queue, what: `${u.id}: rejected by the content review; it stays in draft, not reworked (${queue})` });
+    } else if (/did not accept/.test(reason)) {
+      // Returned to its writer, and the rework did not move it (stale or refused: see held, apply-rework).
+      hold({ step: 'advance-reviewed', unit: key(u), failure: 'stays_in_draft', cause: `${reason}: returned to its writer, and no rework moved this version` });
     } else if (/rights|resemblance/.test(reason)) {
-      const queue = entryNaming(u.id) ?? ensureQueue(`${u.id}|rights`, {
+      const queue = rightsEntryNaming(u.id) ?? ensureQueue(`${u.id}|rights`, {
         kind: 'approve', owner: 'owner',
         question: `Rights question on ${key(u)} ("${u.content.text_en}"): ${reason}. Keep it, or rewrite or drop it? (binding, Decisions and owners: rights questions, owner, no provisional)`,
         options: [{ id: 'keep', summary: 'Keep it', consequence: 'It is reviewed and translated' }, { id: 'rework', summary: 'Have its writer rewrite it', consequence: 'A new version, reviewed and checked again' }, { id: 'drop', summary: 'Drop it', consequence: 'Its facet keeps the other items' }],
@@ -561,10 +599,7 @@ export function checkOrder(construct, name, { retrieval, runsDir = path.join(roo
     return [`${order.output}: not JSON: ${error.message}`];
   }
   const outputs = Array.isArray(parsed) ? parsed : [parsed];
-  const bound = [
-    ...(order.file && (outputs[0]?.id !== order.file.id || outputs[0]?.version !== order.file.version) ? [`the order asks for ${order.file.id}@${order.file.version}, the file is ${outputs[0]?.id}@${outputs[0]?.version}`] : []),
-    ...(outputs[0]?.model !== order.model ? [`the order assigns ${order.model}, the file says ${outputs[0]?.model}`] : []),
-  ];
+  const bound = parsed === null ? [] : orderBinding(parsed, { id: order.file?.id, version: order.file?.version, model: order.model });
   return [...bound, ...c.checkStep(order.step, order.inputs, outputs)];
 }
 

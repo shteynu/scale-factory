@@ -11,7 +11,7 @@ import { blindId, itemPipeline, reworkCoverage } from './item-pipeline.mjs';
 import { combineTranslationRatings } from './panel-translation.mjs';
 import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, optionKey, questionPipeline, setProblems } from './questions.mjs';
 import { applyRework, buildReworkPackets, buildRoundReviewPacket, itemsNeedingReview, openRemarks } from './rework.mjs';
-import { BLIND_SCHEMAS, blindView, checkModels, drive, render } from './run.mjs';
+import { BLIND_SCHEMAS, blindView, checkModels, checkOrder, drive, orderBinding, render } from './run.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
 import { buildRoundTranslationPacket, translationChecks } from './translation.mjs';
 import { openRetrieval } from '../retrieval/interface.mjs';
@@ -247,38 +247,6 @@ test('a brief placeholder left unfilled is an error; two independent roles on on
   assert.deepEqual(checkModels(JSON.parse(fs.readFileSync(path.join(root, 'runs/supervisor-support/models.json'), 'utf8'))), []);
 });
 
-test('the driver resumes the supervisor-support run from its store: rework orders per writer and the questions, nothing else invented', async () => {
-  const runsDir = tmp();
-  fs.cpSync(path.join(root, 'runs/supervisor-support'), path.join(runsDir, 'supervisor-support'), { recursive: true });
-  for (const sub of ['agent-output', 'orders']) fs.rmSync(path.join(runsDir, 'supervisor-support', sub), { recursive: true, force: true });
-  const queueFile = path.join(runsDir, 'queue.yaml');
-  fs.copyFileSync(path.join(root, 'decisions/queue.yaml'), queueFile);
-  const retrieval = openRetrieval({ dir: path.join(root, 'corpus') });
-  const options = { retrieval, runsDir, queueFile, clock: fixedClock() };
-  const first = await drive('supervisor-support', options);
-  // State already reached before the driver existed may be recorded once
-  // (rework packets, a code-step record); only new work produces orders.
-  const atPhase3End = !fs.readdirSync(path.join(root, 'runs/supervisor-support/store/files')).some((f) => f.startsWith('rework-'));
-  if (atPhase3End) {
-    assert.deepEqual(first.orders.map((o) => o.step).sort(), ['rework-items-a', 'rework-items-b', 'write-questions']);
-    assert.deepEqual(first.waiting, []);
-  }
-  assert.ok(first.orders.every((o) => o.model && o.brief));
-  const second = await drive('supervisor-support', options);
-  assert.deepEqual(second.done, [], 'a second run finds nothing new to do');
-  assert.equal(second.passes, 1, 'and converges at once (no step that repeats every pass)');
-  assert.deepEqual(second.orders.map((o) => o.order), first.orders.map((o) => o.order));
-  if (first.orders.length) assert.ok(fs.readFileSync(path.join(runsDir, 'supervisor-support/orders', `${first.orders[0].order}.md`), 'utf8').includes('"model": "claude-'));
-  // Blinding: no order names a packet's store file; the agent gets its blind view.
-  const storeDir = path.join(runsDir, 'supervisor-support/store/files');
-  for (const o of first.orders) {
-    const text = fs.readFileSync(path.join(runsDir, 'supervisor-support/orders', `${o.order}.md`), 'utf8');
-    for (const [, file] of text.matchAll(/store\/files\/([^`\s]+\.json)/g)) {
-      assert.ok(!BLIND_SCHEMAS.includes(JSON.parse(fs.readFileSync(path.join(storeDir, file), 'utf8')).schema), `${o.order} names ${file}`);
-    }
-  }
-});
-
 test('a blind view of a packet keeps its ref and content and withholds its provenance', () => {
   const packet = env('packet-x-r2', 'review-packet@1', 'ready', [{ id: 'x-writer-a-item', version: 2 }], { construct_spec: { id: 's', version: 1 }, items: [] });
   const view = blindView(packet);
@@ -299,6 +267,128 @@ const snapshot = (commit, paths, dest) => {
   const tar = execFileSync('git', ['-C', root, 'archive', '--format=tar', commit, ...paths], { maxBuffer: 1 << 28 });
   execFileSync('tar', ['-x', '-C', dest], { input: tar });
 };
+
+// A temp copy of the run and the queue as of `commit` (never the real run): store, models, personas, queue.
+function snapshotRun(commit) {
+  const base = tmp();
+  snapshot(commit, ['runs/supervisor-support', 'decisions/queue.yaml'], base);
+  const runsDir = path.join(base, 'runs');
+  const runDir = path.join(runsDir, 'supervisor-support');
+  for (const sub of ['agent-output', 'agent-output-held', 'orders']) fs.rmSync(path.join(runDir, sub), { recursive: true, force: true });
+  const queueFile = path.join(base, 'decisions/queue.yaml');
+  return { base, runsDir, runDir, queueFile, options: { retrieval: openRetrieval({ dir: path.join(root, 'corpus') }), runsDir, queueFile, clock: fixedClock() } };
+}
+const driverKeys = (queueFile) => [...fs.readFileSync(queueFile, 'utf8').matchAll(/^ {2}driver_key: "(.*)"$/gm)].map((m) => m[1]);
+const entryByKey = (queueFile, k) => fs.readFileSync(queueFile, 'utf8').split(/^(?=- id: )/m).find((b) => b.includes(`\n  driver_key: ${JSON.stringify(k)}\n`))?.match(/^- id: (dq-\d+)/)[1];
+
+test('the driver resumes the run from its store: orders only for missing agent files, blind, and it converges', async () => {
+  const { runDir, options } = snapshotRun(ROUND2_SNAPSHOT);
+  const first = await drive('supervisor-support', options);
+  assert.deepEqual(first.orders.map((o) => o.step).sort(), ['translate-he-a', 'translate-ru-a'], 'at the snapshot only the two a translations of round 2 are missing');
+  assert.ok(first.orders.every((o) => o.model && o.brief));
+  const second = await drive('supervisor-support', options);
+  assert.deepEqual(second.done, [], 'a second run finds nothing new to do');
+  assert.equal(second.passes, 1, 'and converges at once (no step that repeats every pass)');
+  assert.deepEqual(second.orders.map((o) => o.order), first.orders.map((o) => o.order));
+  assert.ok(fs.readFileSync(path.join(runDir, 'orders', `${first.orders[0].order}.md`), 'utf8').includes('"model": "claude-'));
+  // Blinding: no order names a packet's store file; the agent gets its blind view.
+  const storeDir = path.join(runDir, 'store/files');
+  for (const o of first.orders) {
+    const text = fs.readFileSync(path.join(runDir, 'orders', `${o.order}.md`), 'utf8');
+    assert.ok(text.includes('orders/views/tpacket-supervisor-support-r2@'), `${o.order} reads the packet's blind view`);
+    for (const [, file] of text.matchAll(/store\/files\/([^`\s]+\.json)/g)) {
+      assert.ok(!BLIND_SCHEMAS.includes(JSON.parse(fs.readFileSync(path.join(storeDir, file), 'utf8')).schema), `${o.order} names ${file}`);
+    }
+  }
+});
+
+test('items that stay in draft are reported with their reason: a capped item under its one entry, a reject under the rejected-items entry, a rights doubt under a rights entry', async () => {
+  const { queueFile, options } = snapshotRun(ROUND2_SNAPSHOT);
+  const capKeys = () => driverKeys(queueFile).filter((k) => k.endsWith('|rework-cap'));
+  assert.deepEqual(capKeys(), ['ss-appreciation-b3|rework-cap'], 'the snapshot queue holds dq-025 under the item key');
+  const report = await drive('supervisor-support', options);
+  // One rework-cap entry per item, whatever its version: the run finds dq-025 again and adds none.
+  assert.deepEqual(capKeys(), ['ss-appreciation-b3|rework-cap']);
+  const cap = report.waiting.filter((w) => w.what.startsWith('ss-appreciation-b3:'));
+  assert.deepEqual(cap.map((w) => w.queue), ['dq-025']);
+  assert.match(cap[0].what, /Open now on ss-appreciation-b3@5: .*review-packet-supervisor-support-r3/);
+  // Rejected items: under the entry keyed rejected-items (dq-014 in the live queue; the snapshot's dq-014 has no key yet).
+  const rejectedEntry = entryByKey(queueFile, 'rejected-items');
+  assert.ok(rejectedEntry);
+  const rejected = report.waiting.filter((w) => /rejected by the content review/.test(w.what));
+  assert.equal(rejected.length, 11);
+  assert.ok(rejected.every((w) => w.queue === rejectedEntry));
+  // Rights doubts: under dq-018, which is about rights and names them.
+  const rights = report.waiting.filter((w) => /rights|resemblance/.test(w.what) && !/rework rounds/.test(w.what));
+  assert.deepEqual(rights.map((w) => w.what.split(':')[0]).sort(), ['ss-appreciation-b2', 'ss-emotional-b1', 'ss-instrumental-b1']);
+  assert.ok(rights.every((w) => w.queue === 'dq-018'));
+});
+
+test('a rights doubt gets an entry of its own unless an entry about rights names the item as a whole id', async () => {
+  const { queueFile, options } = snapshotRun(ROUND2_SNAPSHOT);
+  let text = fs.readFileSync(queueFile, 'utf8');
+  // Take dq-018 out; name ss-emotional-b1 in an entry about something else (dq-025, the rework cap), and ss-instrumental-b1 only as
+  // the prefix of another id in an entry about rights.
+  text = text.split(/^(?=- id: )/m).filter((b) => !b.startsWith('- id: dq-018\n')).join('');
+  text = text.replace(/^(- id: dq-025\n {2}kind: .*\n {2}question: ")/m, '$1(see ss-emotional-b1) ');
+  assert.match(text, /question: "\(see ss-emotional-b1\) ss-appreciation-b3@5/);
+  text += '\n- id: dq-900\n  kind: approve\n  question: "Rights question on ss-instrumental-b10 (a test entry)."\n  status: waiting\n';
+  fs.writeFileSync(queueFile, text);
+  const report = await drive('supervisor-support', options);
+  for (const id of ['ss-appreciation-b2', 'ss-emotional-b1', 'ss-instrumental-b1']) {
+    const entry = entryByKey(queueFile, `${id}|rights`);
+    assert.ok(entry, `${id} gets its own rights entry`);
+    assert.deepEqual(report.waiting.filter((w) => w.what.startsWith(`${id}:`)).map((w) => w.queue), [entry]);
+  }
+  const again = await drive('supervisor-support', options);
+  assert.deepEqual(again.done, []);
+  assert.equal(driverKeys(queueFile).filter((k) => k.endsWith('|rights')).length, 3, 'found again, not added again');
+});
+
+test('an item a rework packet carries to its writer is not reported as rejected while its rework is pending', async () => {
+  // At db56b9b rework round 1 is ordered and not answered.
+  const { runDir, options } = snapshotRun('db56b9b');
+  const report = await drive('supervisor-support', options);
+  const files = path.join(runDir, 'store/files');
+  const carried = fs.readdirSync(files).filter((f) => /^rework-supervisor-support-writer-[ab]-r\d+@/.test(f))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(files, f), 'utf8')).content.items.map((i) => i.id));
+  assert.ok(carried.length >= 7);
+  assert.deepEqual(report.orders.filter((o) => o.step.startsWith('rework-items-')).length, 2);
+  for (const id of carried) assert.ok(!report.waiting.some((w) => w.what.startsWith(`${id}:`)) && !report.held.some((h) => h.unit?.startsWith(`${id}@`)), `${id} is with its writer`);
+  assert.equal(report.waiting.filter((w) => /rejected by the content review/.test(w.what)).length, 11);
+});
+
+test('a rework that was not applied (stale or refused) is shown as held in every run', async () => {
+  const { runDir, options } = snapshotRun(ROUND2_SNAPSHOT);
+  const c = createCoordinator({ dir: path.join(runDir, 'store'), definition: itemPipeline, clock: fixedClock() });
+  c.store.append('attempts', { step: 'code:apply-rework', key: 'rework-x-answer@1', ok: true, result: { stale: [{ id: 'ss-x', reason: 'ss-x: text changed since the packet' }], refused: [{ id: 'ss-y', reason: 'ss-y: refused' }] }, at: '2026-11-26T12:00:00Z' });
+  for (let i = 0; i < 2; i++) {
+    const report = await drive('supervisor-support', options);
+    const held = report.held.filter((h) => h.step === 'apply-rework');
+    assert.deepEqual(held.map((h) => h.cause).sort(), ['ss-x: text changed since the packet', 'ss-y: refused']);
+  }
+});
+
+test('a specification decision is queued for confirmation, and the revision is ordered under the next version of the specification', async () => {
+  const { runsDir, runDir, queueFile, options } = snapshotRun(ROUND2_SNAPSHOT);
+  const files = path.join(runDir, 'store/files');
+  // Keep only specification 1 and its three ratings: the driver combines them itself.
+  const keep = (f) => f === 'spec-supervisor-support@1.json' || /^panel-rating-spec-supervisor-support-v1-/.test(f);
+  for (const f of fs.readdirSync(files)) if (!keep(f)) fs.rmSync(path.join(files, f));
+  for (const sub of ['steps', 'log']) { fs.rmSync(path.join(runDir, 'store', sub), { recursive: true, force: true }); fs.mkdirSync(path.join(runDir, 'store', sub)); }
+  const report = await drive('supervisor-support', options);
+  const decisionId = 'panel-decision-spec-supervisor-support-v1';
+  const decision = JSON.parse(fs.readFileSync(path.join(files, `${decisionId}@1.json`), 'utf8'));
+  assert.equal(decision.content.outcome, 'revise');
+  const entry = entryByKey(queueFile, decisionId);
+  assert.ok(entry, 'the decision has its confirmation entry');
+  assert.equal(report.done.find((d) => d.code === 'panel-decision').queue, entry);
+  assert.deepEqual(report.orders.map((o) => o.step), ['revise-construct']);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(runDir, 'orders', `${report.orders[0].order}.json`), 'utf8')).file, { id: 'spec-supervisor-support', version: 2 });
+  const count = driverKeys(queueFile).length;
+  await drive('supervisor-support', { ...options, runsDir });
+  assert.equal(driverKeys(queueFile).length, count, 'a rerun finds the entry again');
+});
 
 test('the driver takes round 2 to translated from agent files alone: orders bind files, every decision is queued once, a split waits', async () => {
   const base = tmp();
@@ -340,13 +430,25 @@ test('the driver takes round 2 to translated from agent files alone: orders bind
     ['model', { ...envelope(ruA, asA(ruB)), model: 'claude-sonnet-5-5' }, /assigns claude-fable-5-2/],
     ['id', { ...envelope(ruA, asA(ruB)), id: 'translation-ru-a-other' }, /asks for translation-ru-a-tpacket/],
     ['two files', [envelope(ruA, asA(ruB)), { ...envelope(ruA, asA(ruB)), version: 2 }], /exactly one file/],
+    ['version', { ...envelope(ruA, asA(ruB)), version: 2 }, /asks for translation-ru-a-tpacket-supervisor-support-r2@1, the file is translation-ru-a-tpacket-supervisor-support-r2@2/],
+    ['no file', [], /exactly one file, the output holds 0/],
   ]) {
     write(ruA, body);
     report = await drive('supervisor-support', options);
     const held = report.held.find((h) => h.order === ruA);
     assert.ok(held && cause.test(held.cause), `${label}: ${JSON.stringify(report.held)}`);
     assert.ok(!fs.existsSync(path.join(runDir, `store/files/${ruA}@1.json`)), `${label}: nothing stored`);
+    // The agent's own check refuses what the driver holds.
+    assert.ok(checkOrder('supervisor-support', ruA, { retrieval: options.retrieval, runsDir }).some((p) => cause.test(p)), `${label}: --check`);
   }
+  // A held file met again is logged once; an output that is no file at all is the step contract's to report, not a crash.
+  const attemptsOf = () => fs.readFileSync(path.join(runDir, 'store/log/attempts.jsonl'), 'utf8').split('\n').filter((l) => l.includes(`"key":"${ruA}"`)).length;
+  const logged = attemptsOf();
+  await drive('supervisor-support', options);
+  assert.equal(attemptsOf(), logged);
+  write(ruA, [null]);
+  report = await drive('supervisor-support', options);
+  assert.ok(report.held.some((h) => h.order === ruA && h.failure !== 'not_the_order'), JSON.stringify(report.held));
   write(ruA, envelope(ruA, asA(ruB)));
   write(heA, envelope(heA, asA(heB)));
   report = await drive('supervisor-support', options);
@@ -424,4 +526,33 @@ test('the analyst\'s order asks for the specification under the id the pipeline 
   const report = await drive('fresh', { retrieval: openRetrieval({ dir: path.join(root, 'corpus') }), runsDir, queueFile, clock: fixedClock() });
   assert.deepEqual(report.orders.map((o) => o.step), ['specify-construct']);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(runDir, 'orders', `${report.orders[0].order}.json`), 'utf8')).file, { id: 'spec-fresh', version: 1 });
+});
+
+test('an order binds its output to one file with the order\'s id, version and model; a non-file is left to the step contract', () => {
+  const want = { id: 'x', version: 2, model: 'm' };
+  assert.deepEqual(orderBinding({ id: 'x', version: 2, model: 'm' }, want), []);
+  assert.deepEqual(orderBinding([{ id: 'x', version: 2, model: 'm' }], want), []);
+  assert.match(orderBinding([], want).join(), /holds 0/);
+  assert.match(orderBinding([{ id: 'x', version: 2, model: 'm' }, { id: 'x', version: 3, model: 'm' }], want).join(), /holds 2/);
+  assert.match(orderBinding({ id: 'x', version: 1, model: 'm' }, want).join(), /asks for x@2, the file is x@1/);
+  assert.match(orderBinding({ id: 'y', version: 2, model: 'm' }, want).join(), /asks for x@2, the file is y@2/);
+  assert.match(orderBinding({ id: 'x', version: 2, model: 'n' }, want).join(), /assigns m, the file says n/);
+  assert.deepEqual(orderBinding([null], want), []);
+  assert.deepEqual(orderBinding('x', want), []);
+  assert.deepEqual(orderBinding({ id: 'z', version: 9, model: 'm' }, { model: 'm' }), [], 'an order without a file ref binds the model only');
+});
+
+test('a review rates every item of its packet once and names its packet', async () => {
+  const { c } = await dryStore();
+  const round = buildRoundReviewPacket(c, ['dry-run-f1-a2'], { id: 'packet-coverage', at: '2026-11-26T12:00:00Z' });
+  const p = c.file(round);
+  const rating = (item) => ({ item, relevance: 4, other_facet: null, neighbor_confusion: null, clarity: 'clear', double_barreled: false, leading: false, other_rule: null, verdict: 'accept' });
+  const review = (content) => ({
+    id: 'review-coverage', version: 1, schema: 'review@1', produced_by: { role: 'item-review', skill: 'item-review@draft' }, inputs: [round], produced_at: '2026-11-26T12:00:00Z', status: 'done', provisional: true,
+    content: { packet: round, ratings: p.content.items.map((i) => rating(i.id)), patterns: [], ...content },
+  });
+  assert.deepEqual(c.checkStep('review-items', [round], [review({})]), []);
+  assert.match(c.checkStep('review-items', [round], [review({ ratings: [rating('i-000000000000')] })]).join(), /missing/);
+  assert.match(c.checkStep('review-items', [round], [review({ ratings: [...p.content.items.map((i) => rating(i.id)), rating('i-000000000000')] })]).join(), /rates/);
+  assert.match(c.checkStep('review-items', [round], [review({ packet: { id: round.id, version: round.version + 1 } })]).join(), /names another packet/);
 });

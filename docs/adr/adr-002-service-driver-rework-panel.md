@@ -204,3 +204,14 @@ Option 1.
   orders read the blind view; the review step requires every packet item
   rated; every draft item that is not pending is reported with its queue
   entry; every specification decision is queued.
+- After the third review: an output that is no file (an empty array,
+  `null`) is held or left to the step contract, never thrown; `--check`
+  applies the same order binding as the driver; a held file is logged once
+  per cause; a draft item that a rework packet carries to its writer is not
+  reported while the rework is pending, and a returned item that no rework
+  moved is held, not reported as rejected; a rejected item is reported
+  under the queue entry keyed `rejected-items` (dq-014 here), a rights doubt
+  under an entry about rights that names the item as a whole id, else an
+  entry of its own; a specification decision's confirmation entry is
+  written before the decision is stored, and a revise at the round cap gets
+  only the run-budget entry.

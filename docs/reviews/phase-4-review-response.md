@@ -63,3 +63,26 @@ carries the writer's model from `models.json`.
 | Reviews r2 and r3 made non-blind stand as evidence | important | Owner question dq-026 (provisional: stand) | none |
 
 Not re-reviewed after these fixes.
+
+## Third review (`phase-4-code-review-3.md`)
+
+The reviewer (claude-fable-5-2) wrote none of the fixes; the fixes below
+are by the implementer (claude-opus-5-5). Every mutation listed in the
+review, and seven of these fixes, were run again on a scratch clone: all
+eighteen fail the gate now (`node --test services/pipeline/`). Not
+re-reviewed.
+
+| Finding | Severity | Response | Test |
+| --- | --- | --- | --- |
+| Driver crashes on an empty output | important | Fixed: `orderBinding` reads id, version and model only from an object; `[]` is held (`exactly one file, the output holds 0`), `[null]` is left to the step contract and held with its cause | service "the driver takes round 2 …" (`no file`, `[null]`); "an order binds its output …" |
+| Returned items waiting for their writer reported as rejected | important | Fixed: an item a rework packet carries, with no answer stored, is skipped; a returned item that no rework moved is held (`stays_in_draft`); only an item whose non-accepting verdicts are all `reject` is reported as rejected | service "an item a rework packet carries …" (the run at db56b9b) |
+| Rights entry lookup takes any entry naming the item | important | Fixed: an entry whose question is about rights and that names the item as a whole id, else the item's own `<id>\|rights` entry | service "a rights doubt gets an entry of its own …" |
+| Tests do not cover several fixes (11 mutations) | important | Fixed: tests added for each; all eleven fail the gate now | the new service tests; "a review rates every item …"; "a specification decision is queued …" |
+| Task file states the phase check as met | important | Fixed in the task file: the main path reached `translated` in the real run with no manual step; whether that meets the phase check is dq-027 (the commit subjects of 566357b and cead672 stay; history is not rewritten) | none |
+| `--check` passes a two-file output | minor | Fixed: `--check` uses `orderBinding` | service "the driver takes round 2 …" (`--check` on every held case) |
+| `dq-014` hard-coded | minor | Fixed: found by `driver_key: "rejected-items"`, added to dq-014; another queue gets an entry of its own | service "items that stay in draft …" (the snapshot queue has no key: a new entry) |
+| Specification confirmation written after the decision; two entries at the cap | minor | Fixed: written before the decision; a revise at the cap gets only the run-budget entry | the normal path by "a specification decision is queued …"; the interruption by reading |
+| Snapshot test needs commits on the branch | minor | Owner question dq-035 (merge method, tag or fixture) | none |
+| Older driver test copies the live run | minor | Fixed: it and the new tests read the snapshot (store, models, personas, queue); the analyst's-order test still copies `models.json` and `personas.json` from the live run (they are fixed per run) | service "the driver resumes the run …" |
+| Rework-cap entry text frozen | minor | Partly: the entry stays one per item; the report line names the version and the remarks open now | service "items that stay in draft …" |
+| Held file logged on every run | minor | Fixed: once per cause | service "the driver takes round 2 …" |
