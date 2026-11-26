@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "item@1",
+  "title": "Item record (the unit of work)",
+  "description": "Written only by the coordinator. Status and transitions follow scale-domain-foundations, Item statuses.",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "required": ["transitions"],
+      "properties": {
+        "schema": { "const": "item@1" },
+        "status": { "enum": ["draft", "reviewed", "translated", "interviewed", "in_pilot", "verified", "rejected"] },
+        "content": {
+          "type": "object",
+          "required": ["construct", "facet", "text_en", "response_type", "keying", "rationale", "pool", "writer", "evidence"],
+          "additionalProperties": false,
+          "properties": {
+            "construct": { "$ref": "envelope@1#/$defs/id" },
+            "facet": { "$ref": "envelope@1#/$defs/id" },
+            "text_en": { "type": "string", "minLength": 1 },
+            "response_type": { "enum": ["frequency", "agreement", "intensity"] },
+            "keying": { "enum": ["positive", "reverse"] },
+            "rationale": { "type": "string", "minLength": 1 },
+            "close_to_existing": { "type": "string", "minLength": 1 },
+            "pool": { "$ref": "envelope@1#/$defs/ref" },
+            "writer": { "type": "string", "pattern": "^writer-[a-z]$" },
+            "evidence": { "type": "array", "items": { "$ref": "envelope@1#/$defs/ref" } }
+          }
+        }
+      }
+    }
+  ]
+}

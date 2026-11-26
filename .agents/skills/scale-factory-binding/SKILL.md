@@ -81,7 +81,8 @@ calibration, no panel decision leaves provisional status.
 | Decision queue | `decisions/queue.yaml` |
 | Decision log | `decisions/log.yaml` |
 | Task files | `docs/agent-tasks/active/` |
-| File schemas | `schemas/` (planned) |
+| File schemas, one file per schema version (draft, ADR-001 proposed) | `schemas/` |
+| Coordinator and item pipeline (draft, ADR-001 proposed) | `services/pipeline/` |
 | Catalog | `catalog/` (planned) |
 | Corpus | through the retrieval interface; the stub lives in `services/retrieval-stub/` (planned) |
 

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "construct-spec@1",
+  "title": "Construct specification",
+  "description": "Output of construct-analysis (role 1). Statuses: proposed, approved (by the methodologist panel, provisionally until calibration).",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "properties": {
+        "schema": { "const": "construct-spec@1" },
+        "status": { "enum": ["proposed", "approved"] },
+        "content": {
+          "type": "object",
+          "required": ["construct", "name", "definition", "facets", "boundaries", "neighbors", "population", "time_frame", "response_type", "existing_scales", "queries"],
+          "additionalProperties": false,
+          "properties": {
+            "construct": { "$ref": "envelope@1#/$defs/id" },
+            "name": { "type": "string", "minLength": 1 },
+            "definition": { "$ref": "envelope@1#/$defs/claim" },
+            "facets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "definition", "distinct_from"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "$ref": "envelope@1#/$defs/id" },
+                  "name": { "type": "string", "minLength": 1 },
+                  "definition": { "$ref": "envelope@1#/$defs/claim" },
+                  "distinct_from": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "boundaries": { "type": "array", "items": { "$ref": "envelope@1#/$defs/claim" } },
+            "neighbors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["construct", "difference"],
+                "additionalProperties": false,
+                "properties": {
+                  "construct": { "type": "string", "minLength": 1 },
+                  "difference": { "$ref": "envelope@1#/$defs/claim" }
+                }
+              }
+            },
+            "population": { "$ref": "envelope@1#/$defs/claim" },
+            "time_frame": { "$ref": "envelope@1#/$defs/claim" },
+            "response_type": { "$ref": "envelope@1#/$defs/claim" },
+            "existing_scales": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "queries": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    }
+  ]
+}

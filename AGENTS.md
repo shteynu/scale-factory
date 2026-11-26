@@ -72,6 +72,7 @@ Routing by task:
 | Changed area | Command |
 | --- | --- |
 | Any skill, `AGENTS.md`, the binding or the kit pin | `node --test scripts/*.test.mjs && node scripts/check-skills.mjs` |
+| `schemas/` or `services/` | `node --test scripts/*.test.mjs services/*/*.test.mjs && node scripts/check-skills.mjs` |
 
 The kit's own gate runs from `.agents/skills/shared/` with
 `node --test scripts/*.test.mjs && node scripts/check-skill-tree.mjs`.

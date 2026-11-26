@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "review@1",
+  "title": "Content review",
+  "description": "Output of item-review (role 3): the rubric per item and a verdict.",
+  "allOf": [
+    { "$ref": "envelope@1" },
+    {
+      "properties": {
+        "schema": { "const": "review@1" },
+        "status": { "const": "done" },
+        "content": {
+          "type": "object",
+          "required": ["packet", "ratings", "patterns"],
+          "additionalProperties": false,
+          "properties": {
+            "packet": { "$ref": "envelope@1#/$defs/ref" },
+            "ratings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["item", "relevance", "other_facet", "neighbor_confusion", "clarity", "double_barreled", "leading", "other_rule", "verdict"],
+                "additionalProperties": false,
+                "properties": {
+                  "item": { "$ref": "envelope@1#/$defs/id" },
+                  "relevance": { "type": "integer", "minimum": 1, "maximum": 4 },
+                  "other_facet": { "type": ["string", "null"] },
+                  "neighbor_confusion": { "type": ["string", "null"] },
+                  "clarity": { "enum": ["clear", "ambiguous"] },
+                  "ambiguous_words": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                  "double_barreled": { "type": "boolean" },
+                  "leading": { "type": "boolean" },
+                  "other_rule": { "type": ["string", "null"] },
+                  "verdict": { "enum": ["accept", "return", "reject"] },
+                  "remark": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "patterns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["description", "items"],
+                "additionalProperties": false,
+                "properties": {
+                  "description": { "type": "string", "minLength": 1 },
+                  "items": { "type": "array", "minItems": 1, "items": { "$ref": "envelope@1#/$defs/id" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

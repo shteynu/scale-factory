@@ -160,3 +160,30 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-013
+  kind: approve
+  question: Approve ADR-001 (JSON pipeline files with an envelope, schemas in schemas/, a dependency-free Node coordinator that refuses person transitions)?
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: Phase 1 code can be merged to main; phase 2 builds on it}
+    - {id: revise, summary: Change the format or technology first, consequence: Phase 1 code is redone; phase 2 waits on the new choice}
+  evidence: [docs/adr/adr-001-pipeline-files-and-coordinator.md, services/pipeline/pipeline.test.mjs]
+  recommendation: {option: approve, by: phase-1 session, rationale: Readable files, no dependencies, and the gate properties are proven by tests}
+  affects: [schemas/, services/pipeline/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-014
+  kind: choose
+  question: What status does an item get when the content reviewer rejects it (off the construct or a duplicate)? scale-domain-foundations has none.
+  options:
+    - {id: stay-draft, summary: It stays draft with the reject verdict recorded and is not reworked, consequence: No new status; selection code must skip items with a reject verdict}
+    - {id: dropped, summary: Add a terminal status dropped, performed by code on a reject verdict, consequence: Clearer catalog; D1 and item@1 change}
+  evidence: [.agents/skills/scale-domain-foundations/SKILL.md, .agents/skills/item-review/SKILL.md]
+  recommendation: {option: dropped, by: phase-1 session, rationale: A terminal status keeps rejected items out of every later step without extra checks}
+  provisional_choice: stay-draft
+  affects: [scale-domain-foundations, schemas/item@1.json, services/pipeline/item-pipeline.mjs]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
