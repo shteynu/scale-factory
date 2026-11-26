@@ -1,0 +1,52 @@
+{
+  "id": "review-packet-supervisor-support-r4-v1",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "packet-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:33:38Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "packet-supervisor-support-r4",
+      "version": 1
+    },
+    "ratings": [
+      {
+        "item": "i-5cf5eee6a772",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Directly matches the appreciation definition (the supervisor notices the employee's contribution): one idea, a received behaviour by the immediate supervisor, no need condition as the spec requires for appreciation, 9 words, fits the frequency format and the three-month window. Not a duplicate of i-b6488dc57684: this one is noticing the contribution, that one is a spoken statement of its value. Note for translation, not a defect: 'acknowledged' should be rendered as recognition of the contribution, not as a formal confirmation of receipt."
+      },
+      {
+        "item": "i-b6488dc57684",
+        "relevance": 3,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Recognition of the value of the employee's work as such, which is appreciation under the spec's rule (it says nothing about how to do the work or what to keep doing, so it is not informational feedback). Concrete and observable ('told me'), one idea, no need condition, 9 words, fits the frequency format. Rated 3 rather than 4 because 'useful' expresses value as usefulness rather than esteem, a narrower reading of 'values their contributions'; no rule is broken."
+      }
+    ],
+    "patterns": []
+  }
+}
