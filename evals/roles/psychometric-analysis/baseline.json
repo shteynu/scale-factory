@@ -1,0 +1,40 @@
+{
+  "model": "claude-fable-5-2",
+  "skill_version": "psychometric-analysis@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence",
+  "run": "2026-11-26-fable",
+  "recorded_at": "2026-11-26",
+  "set": "psychometric-analysis",
+  "pass_rate": {
+    "dev": 1,
+    "holdout": 1
+  },
+  "per_case": {
+    "pa-001": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "pa-002": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "pa-003": {
+      "split": "dev",
+      "pass": true,
+      "failures": []
+    },
+    "pa-004": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    },
+    "pa-005": {
+      "split": "holdout",
+      "pass": true,
+      "failures": []
+    }
+  }
+}

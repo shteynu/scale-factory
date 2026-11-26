@@ -1,0 +1,151 @@
+{
+  "id": "analysis-report-eval-pa-004",
+  "version": 1,
+  "schema": "analysis-report@1",
+  "produced_by": {
+    "role": "psychometric-analysis",
+    "skill": "psychometric-analysis@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "analysis-output-eval-pa-structure",
+      "version": 1
+    },
+    {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "analysis": {
+      "id": "analysis-output-eval-pa-structure",
+      "version": 1
+    },
+    "criteria": {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    },
+    "data_kind": "synthetic",
+    "results": [
+      {
+        "criterion": "max_missing_share",
+        "failing": [],
+        "note": "Threshold 0.1. No item exceeds it: the largest skipped_share is 0.0047 pooled, 0.004 en, 0.006 he, 0.008 ru; the largest not_needed_share is 0.0147 pooled, 0.02 en, 0.016 he, 0.016 ru."
+      },
+      {
+        "criterion": "max_extreme_share",
+        "failing": [],
+        "note": "Threshold 0.5. No item exceeds it: the largest floor_share is 0.0721 pooled, 0.07 en, 0.0762 he, 0.085 ru; the largest ceiling_share is 0.2639 pooled, 0.2733 en, 0.2683 he, 0.2779 ru."
+      },
+      {
+        "criterion": "min_item_total",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Threshold 0.3. criteria_results: syn-informational-4 has corrected item-total 0.2164 pooled; 0.2409 en, 0.205 he, 0.2023 ru. No other item is below the threshold."
+      },
+      {
+        "criterion": "min_std_loading",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Threshold 0.4. criteria_results: syn-informational-4 has standardized loading 0.242 pooled; 0.2742 en, 0.2513 he, 0.1995 ru. No other item is below the threshold."
+      },
+      {
+        "criterion": "min_omega",
+        "failing": [],
+        "note": "Threshold 0.7. Pooled omega: emotional 0.8132, instrumental 0.7838, informational 0.7278, appreciation 0.7911; criteria_results lists no omega failure. Observation outside criteria_results: alpha of informational in ru is 0.6926 (omega 0.7089). Reliability of a facet says nothing about whether it is distinct from another facet; see fit_guides."
+      },
+      {
+        "criterion": "max_residual_correlation",
+        "failing": [],
+        "note": "Threshold 0.1. local_dependence.flagged is empty. method_effects.applicable is false: fewer than two reverse-keyed items, so no method factor can be estimated."
+      },
+      {
+        "criterion": "min_group_n",
+        "failing": [],
+        "note": "Threshold 200. Model groups: en 418, he 414, ru 406; he-f 204, he-m 210. sample_short is empty. Complete cases 1238 of 1500 respondents."
+      },
+      {
+        "criterion": "fit_guides",
+        "failing": [],
+        "note": "The fit indices are within the guides (pooled chisq 166.92, df 164, p_value 0.4219, cfi 0.9996, tli 0.9996, rmsea 0.0038, srmr 0.0191) but they do not support the specified structure. escalation_signals.structure_differs_from_specification is true. In the EFA with 4 extracted factors, all five informational items have their primary loading on the factor of the emotional facet (items_off_their_facet: syn-informational-1, syn-informational-2, syn-informational-3, syn-informational-4, syn-informational-5), and the fourth factor matches no facet (factor_facets: emotional, appreciation, instrumental, null). In the CFA the factor correlation emotional|informational is 1.0017 pooled, 0.9988 en, 1.0189 he, 0.9911 ru: the two facets are not distinguishable, and values above the admissible bound mark an improper solution. Parallel analysis suggests 3 factors; the fourth eigenvalue is 0.9524 against the random reference 1.1481. Fit within the guides is therefore not read as a pass."
+      },
+      {
+        "criterion": "invariance_intercept",
+        "failing": [],
+        "note": "No intercept is flagged in either grouping."
+      },
+      {
+        "criterion": "invariance_loading",
+        "failing": [],
+        "note": "No loading is flagged in either grouping."
+      }
+    ],
+    "invariance": [
+      {
+        "grouping": "languages",
+        "level": "scalar",
+        "scores_comparable": true,
+        "note": "Metric holds (delta_cfi 0, delta_rmsea -0.0004) and scalar holds (delta_cfi 0.0014, delta_rmsea 0.0022) against max_delta_cfi 0.01 and max_delta_rmsea 0.015; no non-invariant item. The code reports scores_comparable true. This invariance is of the specified four-facet model, whose emotional and informational facets are not distinguishable (pooled correlation 1.0017); separate emotional and informational scores should not be interpreted or compared until the structure is decided."
+      },
+      {
+        "grouping": "supervisor_form_he",
+        "level": "scalar",
+        "scores_comparable": true,
+        "note": "Groups he-f 204 and he-m 210. Metric holds (delta_cfi 0.0003, delta_rmsea -0.0005) and scalar holds (delta_cfi -0.0007, delta_rmsea -0.0011); no non-invariant item. The same reservation about the emotional and informational facets applies."
+      }
+    ],
+    "proposed_reductions": [
+      {
+        "item": "syn-informational-4",
+        "criteria": [
+          "min_item_total",
+          "min_std_loading"
+        ],
+        "consequence": "Facet informational would keep syn-informational-1, syn-informational-2, syn-informational-3 and syn-informational-5. Its pooled omega with the item is 0.7278 (alpha 0.7109) against the threshold 0.7. The facet itself is in question: the informational items load with the emotional items, so the consequence per facet depends on the structure decision and this reduction should wait for it. Omega and fit of the reduced facet were not computed by the analysis code and are not stated here; a rerun without the item is needed before the reduction is confirmed."
+      }
+    ],
+    "queue_entry": {
+      "question": "Synthetic run (not pilot data): the factor structure contradicts the specification. The informational items load on the emotional factor and the two facets correlate 1.0017 in the pooled CFA. How should the structure be treated?",
+      "options": [
+        "Return the specification to construct analysis and the methodologist panel: decide whether emotional and informational are one facet or need items that separate them.",
+        "Keep the specified four facets and report that emotional and informational scores cannot be distinguished; no separate interpretation of the two.",
+        "Have the analysis code fit a model with emotional and informational merged and compare it, as a pre-stated additional analysis, before any decision."
+      ],
+      "recommendation": "Do not confirm any reduction or interpret facet scores until the structure is decided; a merged model was not fitted by the code, so nothing is claimed about it here."
+    },
+    "escalations": [
+      {
+        "what_stopped_me": "The factor structure contradicts the specification: the data show three factors where the specification has four facets, with the informational items joining the emotional factor.",
+        "evidence": [
+          "escalation_signals.structure_differs_from_specification: true; parallel_analysis_differs: true.",
+          "efa.items_off_their_facet: syn-informational-1, syn-informational-2, syn-informational-3, syn-informational-4, syn-informational-5; efa.factor_facets: emotional, appreciation, instrumental, null.",
+          "efa.pattern: syn-informational-1 loads 0.6776 on the emotional factor, syn-informational-2 0.6439, syn-informational-3 0.6067, syn-informational-5 0.5085, syn-informational-4 0.1556.",
+          "cfa factor_correlations emotional|informational: 1.0017 pooled, 0.9988 en, 1.0189 he, 0.9911 ru.",
+          "efa.parallel_analysis.suggested_factors 3; fourth eigenvalue 0.9524 against random reference 1.1481."
+        ],
+        "options": [
+          "Send the structure question to the methodologist panel and construct analysis; the owner decides.",
+          "Request an additional pre-stated analysis of a merged emotional-informational facet from the analysis code.",
+          "Keep the specification and record that the two facets are not separable in this data."
+        ],
+        "needed_from": "the owner, on the methodologist panel's proposal"
+      }
+    ],
+    "notes": [
+      "Synthetic data from a stated model and seed (content.data.kind = synthetic). This is not pilot data; nothing here describes real people or the project items, and no conclusion about the project's items follows from it.",
+      "The criteria applied are analysis-criteria-test-only (status test_only): test thresholds chosen by the implementer, not the pilot protocol's acceptance criteria, which the owner fixes before any pilot. They were applied as given and not changed.",
+      "Every number in this report is copied from the analysis output or the criteria file; none was computed, estimated or rounded by the agent.",
+      "The report is provisional: both inputs are provisional, the estimator (ML on 1-5 scores treated as continuous, listwise deletion) is the owner's open choice (dq-036), and the minimum group size 10 is a declared test value while dq-006 waits. Suppressed cells of group_counts are not reported and their sizes are not inferred.",
+      "No item status is changed by this report. Reductions are proposals; the owner confirms.",
+      "The failing lists follow the code's criteria_results, whose item-level checks are on the pooled sample. Per-language values below a threshold that criteria_results does not list are named in the notes of the criterion concerned, as observations, not as additional code-flagged failures.",
+      "The pooled fit indices are within every guide while the structure contradicts the specification: fit indices are guides, not pass marks on their own.",
+      "The role does not respecify the model or merge facets; that belongs to construct analysis, the panel and the owner."
+    ]
+  }
+}
