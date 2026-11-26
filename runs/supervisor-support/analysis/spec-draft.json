@@ -1,0 +1,299 @@
+{
+  "envelope": {
+    "id": "spec-supervisor-support",
+    "version": 1,
+    "schema": "construct-spec@1",
+    "produced_by": { "role": "construct-analysis", "skill": "construct-analysis@draft" },
+    "model": "claude-opus-5-5",
+    "inputs": [],
+    "produced_at": "2026-11-26T15:00:00Z",
+    "status": "proposed",
+    "provisional": true
+  },
+  "content": {
+    "construct": "supervisor-support",
+    "name": "Perceived supervisor support",
+    "definition": {
+      "text": "Perceived supervisor support is an employee's perception that their immediate supervisor values their contributions and cares about their well-being, as shown in the emotional, instrumental and informational support the supervisor gives when the employee needs it.",
+      "inference": true,
+      "citations": [
+        { "query": "perceived supervisor support refers to employees view", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Perceived supervisor support refers to employees' view that their supervisor values their contributions and cares about their well-being" },
+        { "query": "social support measured as emotional informational instrumental", "source_id": "kossek-2011-workplace-social-support", "quote": "social support can be measured as emotional, informational, and instrumental (House, 1981)" },
+        { "query": "report their level of support when they needed support", "source_id": "burr-2019-copsoq-iii", "quote": "now stressing that people should report their level of support when they needed support" }
+      ]
+    },
+    "facets": [
+      {
+        "id": "emotional",
+        "name": "Emotional support",
+        "definition": {
+          "text": "The supervisor shows concern for the employee and listens to the employee's problems at work.",
+          "citations": [
+            { "query": "general supervisor support expressions of concern emotional support", "source_id": "kossek-2011-workplace-social-support", "quote": "General supervisor support involves general expressions of concern by the supervisor (i.e., emotional support)" },
+            { "query": "supervisor listens to problems", "source_id": "burr-2019-copsoq-iii", "quote": "Supervisor listens to problems (SSX2)" }
+          ]
+        },
+        "distinct_from": "Gives attention and concern, not practical help (instrumental), not work information or feedback (informational), and not recognition of results (appreciation)."
+      },
+      {
+        "id": "instrumental",
+        "name": "Instrumental support",
+        "definition": {
+          "text": "The supervisor gives tangible help with the employee's work: practical assistance, time or resources.",
+          "citations": [
+            { "query": "tangible assistance instrumental support", "source_id": "kossek-2011-workplace-social-support", "quote": "tangible assistance (i.e., instrumental support)" },
+            { "query": "encouragement sponsorship resources line management", "source_id": "hse-management-standards-support", "quote": "the encouragement, sponsorship and resources provided by the organisation, line management and colleagues" }
+          ]
+        },
+        "distinct_from": "Concrete help or resources for the work, not attention to the person (emotional) and not information about the work (informational)."
+      },
+      {
+        "id": "informational",
+        "name": "Informational support",
+        "definition": {
+          "text": "The supervisor gives the employee the information the work needs and regular, constructive feedback on the employee's performance.",
+          "citations": [
+            { "query": "receive adequate information and support from superiors", "source_id": "hse-management-standards-support", "quote": "employees indicate that they receive adequate information and support from their colleagues and superiors" },
+            { "query": "regular and constructive feedback", "source_id": "hse-management-standards-support", "quote": "Employees receive regular and constructive feedback" },
+            { "query": "supervisor talks about performance", "source_id": "burr-2019-copsoq-iii", "quote": "Supervisor talks about performance (SSX3)" }
+          ]
+        },
+        "distinct_from": "Information and feedback the employee can use, not general concern (emotional), not material help (instrumental), and not praise as such (appreciation)."
+      },
+      {
+        "id": "appreciation",
+        "name": "Appreciation of contributions",
+        "definition": {
+          "text": "The supervisor notices and values the employee's contributions, meeting the employee's need for approval and esteem.",
+          "citations": [
+            { "query": "supervisor values their contributions", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "their supervisor values their contributions" },
+            { "query": "socioemotional needs approval esteem affiliation emotional support", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "POS is assumed to fulfill socioemotional needs (approval, esteem, affiliation, and emotional support)" }
+          ]
+        },
+        "distinct_from": "Recognition of what the employee contributes, not help with the work (instrumental), not performance information (informational), and not concern for the person's well-being (emotional). Whether it is a facet of its own is open question oq-appreciation."
+      }
+    ],
+    "boundaries": [
+      {
+        "text": "Support from the organization as a whole is outside the construct: items ask about the immediate supervisor's behaviour toward the employee, not about the organization's policies or care, even though employees may see the supervisor as the organization's agent.",
+        "citations": [
+          { "query": "supervisors are representatives or agents of the organization", "source_id": "stinglhamber-caesens-2020-pos", "quote": "because supervisors are representatives or agents of the organization" },
+          { "query": "employees differ in the extent supervisors representative of organization", "source_id": "stinglhamber-caesens-2020-pos", "quote": "employees might differ in the extent to which they consider their supervisors as being representative of their organization" }
+        ]
+      },
+      {
+        "text": "Support from colleagues and the team is outside the construct.",
+        "citations": [
+          { "query": "managers support their staff employees support their colleagues", "source_id": "hse-management-standards-support", "quote": "Systems are in place to enable and encourage employees to support their colleagues" },
+          { "query": "social support from supervisor and colleagues need for support", "source_id": "burr-2019-copsoq-iii", "quote": "(Social Support from Supervisor and Colleagues, respectively)" }
+        ]
+      },
+      {
+        "text": "Work-family-specific supervisor support is outside the construct; items ask about support for the employee's work, not for combining work and family.",
+        "citations": [
+          { "query": "general supervisor support personal effectiveness at work work-family support", "source_id": "kossek-2011-workplace-social-support", "quote": "Whereas general supervisor support focuses on support for personal effectiveness at work, supervisor work-family support facilitates the employee's ability to jointly manage work and family relationships" }
+        ]
+      },
+      {
+        "text": "Hostile supervisor behaviour is a separate construct: the absence of abuse is not support, and items do not ask about hostility.",
+        "citations": [
+          { "query": "abusive supervision hostile behavior", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Abusive supervision refers to subordinates' subjective assessment of the supervisor's hostile behavior" },
+          { "query": "relationship weaker than POS supervisor support relationship", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "This relationship was weaker in magnitude than the POS-supervisor support relationship" }
+        ]
+      },
+      {
+        "text": "Task-focused leadership (planning, structure, role expectations, performance management) is outside the construct; feedback counts only as information the employee receives for their own work.",
+        "citations": [
+          { "query": "leadership work-focused emphasis role expectations structure performance management", "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "leadership that involves work-focused emphasis on role expectations, organization, structure, and performance management is less strongly related" }
+        ]
+      },
+      {
+        "text": "Items report what the employee received, not the supervisor's intentions or feelings.",
+        "analyst_proposal": true,
+        "citations": []
+      }
+    ],
+    "neighbors": [
+      {
+        "construct": "Perceived organizational support (POS)",
+        "difference": {
+          "text": "POS is the employee's belief about the organization as a whole; perceived supervisor support is about the immediate supervisor. The two are strongly related, so items must name the supervisor and not the organization.",
+          "citations": [
+            { "query": "perceived organizational support refers to employee perceptions employer", "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "Perceived organizational support (POS) refers to employee perceptions regarding the extent to which their employer" },
+            { "query": "supervisor support strongly related to POS", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Supervisor support was strongly related to POS, ρ = .60" }
+          ]
+        }
+      },
+      {
+        "construct": "Perceived coworker and team support",
+        "difference": {
+          "text": "The source of support differs: coworkers and teams rather than the supervisor; supervisor support relates more closely to POS.",
+          "citations": [
+            { "query": "supervisor support more closely related to POS than coworker support", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "supervisor support is more closely related to POS than is coworker support" }
+          ]
+        }
+      },
+      {
+        "construct": "Leader-member exchange (LMX)",
+        "difference": {
+          "text": "LMX is the quality of a two-way exchange relationship of trust and respect; perceived supervisor support is one direction of it, what the employee receives. Items must not ask about mutual trust or the employee's own contribution.",
+          "inference": true,
+          "citations": [
+            { "query": "high-quality LMX relationship mutual trust and respect", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "A high-quality LMX relationship is characterized by mutual trust and respect wherein the leader provides substantial support and resources and the subordinate reciprocates with commensurate effort and performance" }
+          ]
+        }
+      },
+      {
+        "construct": "Leader consideration",
+        "difference": {
+          "text": "Consideration is a leadership style, the leader's supportiveness toward subordinates in general; perceived supervisor support is the individual employee's experience. Items must ask what the supervisor did for the respondent, not how the supervisor treats people.",
+          "inference": true,
+          "citations": [
+            { "query": "leader consideration supportive concern subordinates well-being", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Leader consideration, the extent to which the leader is supportive and shows concern for subordinates' well-being" }
+          ]
+        }
+      },
+      {
+        "construct": "Abusive supervision",
+        "difference": {
+          "text": "Abusive supervision is the perceived hostility of the supervisor; it is a separate construct, not the low end of support.",
+          "citations": [
+            { "query": "abusive supervision hostile behavior", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Abusive supervision refers to subordinates' subjective assessment of the supervisor's hostile behavior" }
+          ]
+        }
+      },
+      {
+        "construct": "Supervisor work-family support",
+        "difference": {
+          "text": "It is support specific to managing work and family; general supervisor support concerns effectiveness at work.",
+          "citations": [
+            { "query": "supervisor work-family support defined perceptions", "source_id": "kossek-2011-workplace-social-support", "quote": "Supervisor work-family support is defined as perceptions that one's supervisor cares about an individual's work-family well-being" }
+          ]
+        }
+      },
+      {
+        "construct": "Supervisor's organizational embodiment (SOE)",
+        "difference": {
+          "text": "SOE is how far the employee identifies the supervisor with the organization; it changes how supervisor support carries over to POS but is not support itself.",
+          "citations": [
+            { "query": "supervisor's organizational embodiment defined identify supervisor with organization", "source_id": "stinglhamber-caesens-2020-pos", "quote": "defined as the extent to which employees identify their supervisor with the organization" }
+          ]
+        }
+      }
+    ],
+    "population": {
+      "text": "Staff in schools and in businesses, answering in English, Hebrew or Russian, about their immediate supervisor. In schools the supervisor is usually the principal or the coordinator the teacher reports to; teachers often work isolated from the principal, so the items must allow for little contact.",
+      "inference": true,
+      "citations": [
+        { "query": "teachers isolated from colleagues and school principal", "source_id": "holsblat-elte-dissertation-teachers-ocb", "quote": "teachers are for the most part isolated from their work colleagues and from the school principal" },
+        { "query": "immediate supervisor replacing former item", "source_id": "burr-2019-copsoq-iii", "quote": "also now refers to \"immediate\" supervisor" }
+      ]
+    },
+    "time_frame": {
+      "text": "Proposed: \"in the past three months\", stated once in the instructions; long enough for a teacher with little contact with the principal to have needed support, short enough to recall. No source in the corpus addresses the time frame for supervisor support.",
+      "analyst_proposal": true,
+      "not_found": [
+        "time frame for supervisor support items",
+        "past four weeks support from supervisor",
+        "recall period social support questionnaire"
+      ],
+      "citations": []
+    },
+    "response_type": {
+      "text": "Frequency (never to always) of support received when the employee needed it, with a separate option for not having needed it, because without that, low support and no need for support cannot be told apart. The SPOS tradition uses 7-point agreement; that is the alternative in open question oq-response.",
+      "citations": [
+        { "query": "distinguish between low support and no need for support", "source_id": "burr-2019-copsoq-iii", "quote": "Formerly it was not possible to distinguish between low support and no need for support" },
+        { "query": "report their level of support when they needed support", "source_id": "burr-2019-copsoq-iii", "quote": "now stressing that people should report their level of support when they needed support" }
+      ]
+    },
+    "existing_scales": [
+      "spos: measures perceived organizational support, not supervisor support; its supervisor adaptations (Kottke & Sharafinski 1988; Eisenberger et al. 2002) are not in the corpus. This project asks about concrete supervisor behaviour by facet, by frequency, in three languages.",
+      "copsoq-iii: the Social Support from Supervisor scale has three items, frequency format with an if-needed condition; it does not separate facets. This project keeps the need condition and covers four facets with its own items.",
+      "hse-ms-it: the Managerial support scale (5 items) is a risk-assessment indicator; this project's items are its own and target the individual perception for schools and businesses."
+    ],
+    "queries": [
+      "perceived supervisor support",
+      "supervisor support definition",
+      "how is perceived supervisor support defined"
+    ],
+    "open_questions": [
+      {
+        "id": "oq-structure",
+        "question": "One global perception, or facets by type of support?",
+        "positions": [
+          {
+            "text": "Organizational support theory treats support as a global belief that the organization values contributions and cares about well-being; perceived supervisor support is defined in parallel for the supervisor.",
+            "inference": true,
+            "citations": [
+              { "query": "global belief concerning extent organization values contributions", "source_id": "eisenberger-2010-pos-slides", "quote": "global belief concerning extent to which organization values their contributions and cares about their well-being" },
+              { "query": "perceived supervisor support refers to employees view", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Perceived supervisor support refers to employees' view that their supervisor values their contributions and cares about their well-being" }
+            ]
+          },
+          {
+            "text": "The social support literature distinguishes types of support: emotional, informational and instrumental.",
+            "citations": [
+              { "query": "social support measured as emotional informational instrumental", "source_id": "kossek-2011-workplace-social-support", "quote": "social support can be measured as emotional, informational, and instrumental (House, 1981)" }
+            ]
+          }
+        ],
+        "proposal": {
+          "text": "Write items by facet, as concrete supervisor behaviours, so that coverage is checkable, and keep a total score for the global perception. Whether the facets separate empirically is for the pilot, not for this specification.",
+          "analyst_proposal": true,
+          "citations": []
+        }
+      },
+      {
+        "id": "oq-appreciation",
+        "question": "Is appreciation of contributions a facet of its own, or part of emotional support?",
+        "positions": [
+          {
+            "text": "Valuing contributions is one of the two parts of the definition of perceived supervisor support.",
+            "citations": [
+              { "query": "supervisor values their contributions", "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "their supervisor values their contributions" }
+            ]
+          },
+          {
+            "text": "The three-type view of support (emotional, informational, instrumental) has no separate appreciation type, so appreciation would fall under emotional support.",
+            "inference": true,
+            "citations": [
+              { "query": "social support measured as emotional informational instrumental", "source_id": "kossek-2011-workplace-social-support", "quote": "social support can be measured as emotional, informational, and instrumental (House, 1981)" }
+            ]
+          }
+        ],
+        "proposal": {
+          "text": "Keep appreciation as a fourth facet, because it is half of the definition and would otherwise be under-covered; the pilot shows whether it separates from emotional support.",
+          "analyst_proposal": true,
+          "citations": []
+        }
+      },
+      {
+        "id": "oq-response",
+        "question": "Frequency with a need condition, or agreement as in the SPOS tradition?",
+        "positions": [
+          {
+            "text": "The SPOS tradition uses a 7-point agreement format.",
+            "citations": [
+              { "query": "Likert-type response format strongly disagree strongly agree", "source_id": "worley-2009-spos-which-measure", "quote": "Likert-type response format with response options ranging from 1 = 'strongly disagree' to 7 = 'strongly agree'" }
+            ]
+          },
+          {
+            "text": "COPSOQ III revised its supervisor support items to ask about support when it was needed, so that low support and no need for support can be told apart.",
+            "citations": [
+              { "query": "distinguish between low support and no need for support", "source_id": "burr-2019-copsoq-iii", "quote": "Formerly it was not possible to distinguish between low support and no need for support" }
+            ]
+          }
+        ],
+        "proposal": {
+          "text": "Frequency with a need condition and a not-needed option, as in response_type; items describe behaviours, and the project's item-quality-rules prefer frequency for behaviours.",
+          "analyst_proposal": true,
+          "citations": []
+        }
+      }
+    ],
+    "escalations": [
+      "The primary source for perceived supervisor support, Eisenberger, Stinglhamber, Vandenberghe, Sucharski & Rhoades (2002), JAP 87(3) (registry P6), is not in the corpus; its definition is cited through Kurtessis et al. (2017), a C source. Requested from the owner in corpus/README.md. Every citation in this specification is from a V or C source; no claim rests on a K source.",
+      "No source in the corpus addresses the time frame; time_frame is the analyst's proposal.",
+      "No Hebrew or Russian source on supervisor support is in the corpus (the Russian SPOS validation was blocked by the network filter), so the population claim about Hebrew and Russian readers rests on no source."
+    ]
+  }
+}

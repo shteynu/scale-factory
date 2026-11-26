@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
  * that runs between role steps. Statuses and who performs each transition
  * follow `scale-domain-foundations`, Item statuses, and the binding's
  * `Decisions and owners`. Covered so far: writing, blind review, rights
- * check (phases 1-2). Translation, panel and data steps come later.
+ * check (phases 1-2). Translation and data steps come later; the panel's
+ * approval of the specification is in spec-pipeline.mjs.
  */
 
 const ROLE = (name) => ({ kind: 'role', name });
@@ -51,6 +52,15 @@ export const itemPipeline = {
       accepts: [{ schema: 'construct-spec@1', status: 'approved' }],
       produces: [{ schema: 'item-pool@1', status: 'draft' }],
     },
+    // Two writers work independently on the same specification
+    // (item-writing, Independence); separate steps keep their results apart.
+    ...Object.fromEntries(['a', 'b'].map((w) => [`write-items-${w}`, {
+      role: 'item-writing',
+      skill: 'item-writing@draft',
+      writer: `writer-${w}`,
+      accepts: [{ schema: 'construct-spec@1', status: 'approved' }],
+      produces: [{ schema: 'item-pool@1', status: 'draft' }],
+    }])),
     'review-items': {
       role: 'item-review',
       skill: 'item-review@draft',

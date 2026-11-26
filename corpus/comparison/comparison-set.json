@@ -1,0 +1,35 @@
+{
+  "description": "Comparison set for the rights guard (scale-ip-guard, Matching): items of published scales, each quoted verbatim from a corpus source the project may hold, with the card it belongs to. `stem` is the shared item stem the source prints once for a list of items; the guard matches `stem + quote`. Item texts never go into the scale cards (CARD_SCHEMA); they live only here, in the closed corpus.",
+  "built": "2026-11-26, phase-2 worker session",
+  "not_covered": [
+    "hse-ms-it: the Managerial support items (the Indicator Tool itself is not in the corpus)",
+    "Kottke & Sharafinski (1988) perceived supervisory support measure (not in the corpus; library request)",
+    "Eisenberger et al. (2002) perceived supervisor support items (registry P6; not in the corpus)",
+    "spos: the full 36-item form (only the 8 items on the 2010 slides and quoted examples are held)",
+    "Hebrew and Russian versions of any scale"
+  ],
+  "items": [
+    { "card": "copsoq-iii", "label": "SSX1", "source_id": "burr-2019-copsoq-iii", "quote": "How often is your immediate superior willing to listen to your problems at work" },
+    { "card": "copsoq-iii", "label": "SSX2", "source_id": "burr-2019-copsoq-iii", "quote": "How often do you get help and support from your immediate superior" },
+    { "card": "copsoq-iii", "label": "SCX1", "source_id": "burr-2019-copsoq-iii", "quote": "How often do you get help and support from your colleagues" },
+    { "card": "copsoq-iii", "label": "SCX2", "source_id": "burr-2019-copsoq-iii", "quote": "How often are your colleagues willing to listen to your problems at work" },
+    { "card": "copsoq-iii", "label": "QLX1", "source_id": "burr-2019-copsoq-iii", "quote": "To what extent would you say that your immediate superior makes sure that the members of staff have good development opportunities" },
+    { "card": "copsoq-iii", "label": "QL3", "source_id": "burr-2019-copsoq-iii", "quote": "To what extent would you say that your immediate superior is good at work planning" },
+    { "card": "copsoq-iii", "label": "QL4", "source_id": "burr-2019-copsoq-iii", "quote": "To what extent would you say that your immediate superior is good at solving conflicts" },
+    { "card": "spos", "label": "slides-1", "source_id": "eisenberger-2010-pos-slides", "stem": "My organization", "quote": "values my contribution to its well\u2011being" },
+    { "card": "spos", "label": "slides-2", "source_id": "eisenberger-2010-pos-slides", "stem": "My organization", "quote": "really cares about my well\u2011being" },
+    { "card": "spos", "label": "slides-3", "source_id": "eisenberger-2010-pos-slides", "stem": "My organization", "quote": "fails to appreciate any extra effort from me" },
+    { "card": "spos", "label": "slides-4", "source_id": "eisenberger-2010-pos-slides", "stem": "My organization", "quote": "cares about my general satisfaction at work" },
+    { "card": "spos", "label": "slides-5", "source_id": "eisenberger-2010-pos-slides", "stem": "My organization", "quote": "would ignore any complaint from me" },
+    { "card": "spos", "label": "slides-6", "source_id": "eisenberger-2010-pos-slides", "stem": "My organization", "quote": "takes pride in my accomplishments at work" },
+    { "card": "spos", "label": "slides-7", "source_id": "eisenberger-2010-pos-slides", "stem": "My organization", "quote": "shows very little concern for me" },
+    { "card": "spos", "label": "slides-8", "source_id": "eisenberger-2010-pos-slides", "quote": "Even if I did the best job possible, my organization would fail to notice" },
+    { "card": "spos", "label": "qicwd-example-1", "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "The organization cares about my opinions" },
+    { "card": "spos", "label": "qicwd-example-2", "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "The organization strongly considers my goals and values" },
+    { "card": "spos", "label": "qicwd-example-3", "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "This organization would care about my opinions" },
+    { "card": "spos", "label": "worley-item-30", "source_id": "worley-2009-spos-which-measure", "quote": "If the organisation earned a greater profit, it would consider increasing my salary" },
+    { "card": "spos", "label": "worley-item-36", "source_id": "worley-2009-spos-which-measure", "quote": "My supervisors are proud that I am a part of this organisation" },
+    { "card": "spos", "label": "holsblat-school-1", "source_id": "holsblat-elte-dissertation-teachers-ocb", "quote": "My school really cares about my well-being" },
+    { "card": "spos", "label": "holsblat-school-2", "source_id": "holsblat-elte-dissertation-teachers-ocb", "quote": "My school is willing to help me if I need a special favor" }
+  ]
+}

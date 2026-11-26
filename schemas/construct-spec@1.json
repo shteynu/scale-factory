@@ -49,7 +49,23 @@
             "time_frame": { "$ref": "envelope@1#/$defs/claim" },
             "response_type": { "$ref": "envelope@1#/$defs/claim" },
             "existing_scales": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-            "queries": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+            "queries": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "open_questions": {
+              "description": "Where sources disagree (construct-analysis, Disagreement in the literature): the positions with citations and the analyst's proposal, for the panel to choose.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "question", "positions", "proposal"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "$ref": "envelope@1#/$defs/id" },
+                  "question": { "type": "string", "minLength": 1 },
+                  "positions": { "type": "array", "minItems": 2, "items": { "$ref": "envelope@1#/$defs/claim" } },
+                  "proposal": { "$ref": "envelope@1#/$defs/claim" }
+                }
+              }
+            },
+            "escalations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
           }
         }
       }

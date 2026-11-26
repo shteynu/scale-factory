@@ -6,7 +6,7 @@
 - Base branch: phase-1-core, then main once dq-013 is decided
 - Base commit: 921222c
 - Current HEAD: the commit that adds this file
-- Status: in progress; stub, corpus and E9 quality set done
+- Status: in progress; stub, corpus, E9 quality set, construct spec with citation check done
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-2 worker session
 
@@ -83,6 +83,33 @@ run shows.
   Finding: q-ss-001 ("how is perceived supervisor support defined") misses
   the Kurtessis definition in the top 8. Not tuned: the set measures, it is
   not a target. `quality.test.mjs` gates on a drop from the baseline.
+- Construct analysis (role 1, this session, claude-opus-5-5):
+  `runs/supervisor-support/analysis/spec-draft.json` (claims with query +
+  source + quote) -> `services/pipeline/build-spec.mjs` cites only fragments
+  the stub returned -> `spec-supervisor-support@1.json`: 30 claims, 39
+  citations, all pass `verify_quote`; four facets (emotional, instrumental,
+  informational, appreciation), six boundaries, seven neighbors, three open
+  questions for the panel (structure, appreciation facet, response format),
+  time frame = analyst proposal with not_found queries, three escalations
+  (P6 missing, no time-frame source, no he/ru source). Stored through the
+  coordinator step `specify-construct` in `runs/supervisor-support/store/`.
+- Citation check in the coordinator: `contentChecks` option, run on intake,
+  role outputs, transitions and reads; `services/pipeline/citations.mjs`
+  fails a citation on any `verify_quote` reason, on a V/C/K code that differs
+  from the corpus, on another corpus version; an uncited claim must be an
+  analyst proposal or carry not_found queries. Schemas: citation +
+  `corpus_version`, `query`; claim + `inference`, `not_found`; spec +
+  `open_questions`, `escalations`; new `panel-rating@1`, `panel-decision@1`.
+- Spec pipeline (`spec-pipeline.mjs`): specify-construct, three blind panel
+  steps, `combineRatings` (unanimous approve / revise / reject / split),
+  proposed -> approved only by role methodologist-panel, provisional, guard:
+  a unanimous decision on that version. Item pipeline: `write-items-a/-b`
+  steps (the output's writer must match). `pilot-run.mjs` drives the run
+  from the repository store; `file-roles.mjs` lets subagents act as roles.
+- Rights guard as code (`rights-guard.mjs`): comparison set of 22 published
+  items quoted verbatim from the corpus (`corpus/comparison/`), referent
+  words unified, max of word and trigram Dice, threshold 0.6 provisional
+  (dq-016); coverage lists what is not covered.
 
 ## In progress
 
@@ -93,8 +120,6 @@ Nothing.
 1. Owner requests from `corpus/README.md`: the paid and library sources
    (above all P6, Eisenberger et al. 2002, perceived supervisor support) and
    the Russian Smirnova 2015 article blocked by the network filter.
-3. Construct analysis (role 1) -> `construct-spec@1`, with a citation check
-   wired into the coordinator.
 4. Panel (D13) on the specification, provisional.
 5. Two writers, blind review, rights check through the coordinator.
 6. Eval sets for roles 1–4 and the panel.
@@ -119,6 +144,8 @@ Nothing.
   passed.
 - Same command after the E9 quality set, 2026-11-26: 63 of 63 tests;
   skills check passed.
+- Same command after the spec, citation check and rights guard,
+  2026-11-26: 76 of 76 tests; skills check passed.
 
 ### Failed
 
@@ -147,6 +174,11 @@ None yet.
 
 ## Known risks
 
+- Normalizer gap for dq-004: U+2011 (non-breaking hyphen) is not unified
+  with "-", so quotes from the 2010 slides must keep it verbatim.
+- Subagent roles are told not to read other roles' outputs; nothing enforces
+  it beyond the instruction (independence is by brief, not by sandbox).
+
 - dq-005: whether an agent panel is accepted is unresolved.
 - Hebrew minimum quote length is open (draft, open question 4).
 
@@ -160,8 +192,8 @@ None yet.
 
 ## Next concrete step
 
-Construct analysis (role 1) for supervisor support: read
-`.agents/skills/construct-analysis/SKILL.md`, write `construct-spec@1`
-with every citation from the stub, and add a citation check to the
-coordinator that runs `verify_quote` on every citation before the
-specification can be approved.
+Panel (D13) on `spec-supervisor-support@1`: three subagents on different
+models (fable, sonnet, haiku; dq-009 provisional), each writes
+`runs/supervisor-support/agent-output/panel-<panelist>.json`
+(`panel-rating@1`) blind; then `node services/pipeline/pilot-run.mjs
+supervisor-support panel dq-017` with a queue entry for the decision.

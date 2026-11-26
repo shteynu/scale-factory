@@ -63,14 +63,16 @@
       }
     },
     "claim": {
-      "description": "A statement with citations (evidence-citing), or marked as the analyst's proposal.",
+      "description": "A statement with citations (evidence-citing), or marked as the analyst's proposal. `inference`: the statement is inferred from the cited material, not stated in it. `not_found`: queries that found no support.",
       "type": "object",
       "required": ["text", "citations"],
       "additionalProperties": false,
       "properties": {
         "text": { "type": "string", "minLength": 1 },
         "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } },
-        "analyst_proposal": { "type": "boolean" }
+        "analyst_proposal": { "type": "boolean" },
+        "inference": { "type": "boolean" },
+        "not_found": { "type": "array", "items": { "type": "string", "minLength": 1 } }
       }
     },
     "citation": {
@@ -80,7 +82,9 @@
       "properties": {
         "fragment": { "type": "string", "minLength": 1 },
         "quote": { "type": "string", "minLength": 1 },
-        "check": { "enum": ["V", "C", "K"] }
+        "check": { "enum": ["V", "C", "K"] },
+        "corpus_version": { "type": "string", "minLength": 1 },
+        "query": { "type": "string", "minLength": 1 }
       }
     }
   }

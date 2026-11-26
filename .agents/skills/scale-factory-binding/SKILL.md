@@ -88,6 +88,8 @@ calibration, no panel decision leaves provisional status.
 | Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
 | Corpus of source texts for the stub (supervisor support; rights provisional, dq-015) | `corpus/` |
 | Evaluation sets and baselines (E5 role sets, E9 quality set) | `evals/` |
+| Pipeline runs: analyst drafts, agent outputs, coordinator stores | `runs/` |
+| Rights-guard comparison set (published items quoted from the corpus) | `corpus/comparison/` |
 
 ## Models
 
@@ -101,7 +103,7 @@ concrete assignment is `open`.
 | --- | --- |
 | Minimum group size for any reported aggregate | `open` |
 | Minimum quote length for the quote check | 20 characters, proposed; `open` for Hebrew |
-| Rights-guard similarity threshold | `open` |
+| Rights-guard similarity threshold | `open`; 0.6 provisional (dq-016) |
 | Item pool size per facet | three to five times the target |
 | Pilot sample | hundreds per language; exact size set in the pilot protocol |
 

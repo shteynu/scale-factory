@@ -117,6 +117,7 @@
   options: []
   evidence: [.agents/skills/scale-factory-binding/SKILL.md]
   recommendation: {option: null, by: setup session, rationale: Needs the owner's model access and budget; the only fixed rule is that writer and reviewer differ}
+  provisional_choice: 'For the phase-2 supervisor-support run only (phase-2 worker session, 2026-11-26): construct analyst claude-opus-5-5; panel psychometrician claude-fable-5-2, subject expert claude-sonnet-5-5, cross-cultural expert claude-haiku-5-5; writer-a claude-sonnet-5-5, writer-b claude-fable-5-2; reviewer claude-opus-5-5 (differs from both writers). Chosen from the models the Claude Code client offers to subagents; not a recommendation for later runs.'
   affects: [scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
@@ -198,6 +199,20 @@
   recommendation: {option: store-private, by: phase-2 corpus session, rationale: The texts are legal copies used only internally to check quotes; nothing is republished}
   provisional_choice: store-private
   affects: [corpus, services/retrieval-stub]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-016
+  kind: choose
+  question: Rights-guard similarity threshold (binding Values, open). At or above it an item is flagged for the owner as a possible close paraphrase of a published item.
+  options:
+    - {id: t060, summary: 0.6 on the larger of content-word and trigram Dice, referent words unified, consequence: Catches referent-swapped adaptations (score 1.0) and close rewordings (COPSOQ SSX1 paraphrase 0.91); independent items in tests score 0.23-0.55}
+    - {id: t050, summary: 0.5, consequence: More flags for the owner to judge; fewer missed paraphrases}
+  evidence: [services/pipeline/rights-guard.mjs, services/pipeline/rights.test.mjs, corpus/comparison/comparison-set.json]
+  recommendation: {option: t060, by: phase-2 worker session, rationale: Separates the known paraphrases from independent items in the tests; not calibrated on a labeled set}
+  provisional_choice: t060
+  affects: [scale-ip-guard, services/pipeline/rights-guard.mjs, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
   status: waiting

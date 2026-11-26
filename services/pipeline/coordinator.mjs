@@ -15,6 +15,11 @@ import { loadSchemas, validateFile } from './schemas.mjs';
  *   decision (human-gates).
  * - A failing role is recorded as a failure and its step stops; nothing is
  *   substituted.
+ * - `contentChecks` maps a schema to code checks beyond the schema (for
+ *   example the citation check for construct-spec@1). They run wherever the
+ *   schema check runs: on intake, on a role's outputs, on a transition's new
+ *   version and on every read, so a file that fails them never enters the
+ *   store and never reaches the next role.
  *
  * Definition shape:
  *   {
@@ -22,7 +27,8 @@ import { loadSchemas, validateFile } from './schemas.mjs';
  *     transitions: [{ from: status|null, to, by: { kind: 'role'|'code'|'person', name },
  *                     provisional?: true, guard?: (unit, ctx) => string|null }],
  *     steps: { <name>: { role, skill, accepts: [{ schema, status }],
- *                        produces: [{ schema, status }], timeoutMs? } },
+ *                        produces: [{ schema, status }], timeoutMs?,
+ *                        writer? (the output's content.writer must equal it) } },
  *   }
  */
 
@@ -42,6 +48,7 @@ export function createCoordinator({
   definition,
   roles = {},
   schemas = loadSchemas(),
+  contentChecks = {},
   decisions = new Map(),
   clock = () => new Date().toISOString(),
   budget = { calls: Infinity },
@@ -52,8 +59,15 @@ export function createCoordinator({
   const store = createStore(dir);
   let calls = 0;
 
-  function validated(file) {
+  function fileErrors(file) {
     const errors = validateFile(file, schemas);
+    if (errors.length > 0) return errors;
+    const checks = contentChecks[file.schema];
+    return [checks ?? []].flat().flatMap((check) => check(file));
+  }
+
+  function validated(file) {
+    const errors = fileErrors(file);
     if (errors.length > 0) throw new PipelineError(`${file?.id ?? '<no id>'}: does not match ${file?.schema}: ${errors.join('; ')}`);
     return file;
   }
@@ -82,7 +96,7 @@ export function createCoordinator({
     const inheritsProvisional = inputs.some((f) => f.provisional);
     for (const out of outputs) {
       const label = `${out?.id ?? '<no id>'}`;
-      const schemaErrors = validateFile(out, schemas);
+      const schemaErrors = fileErrors(out);
       if (schemaErrors.length > 0) {
         errors.push(`${label}: does not match ${out?.schema}: ${schemaErrors.join('; ')}`);
         continue;
@@ -92,6 +106,7 @@ export function createCoordinator({
       }
       if (out.produced_by.role !== step.role) errors.push(`${label}: produced_by.role is ${out.produced_by.role}, expected ${step.role}`);
       if (out.produced_by.skill !== step.skill) errors.push(`${label}: produced_by.skill is ${out.produced_by.skill}, expected ${step.skill}`);
+      if (step.writer && out.content?.writer !== step.writer) errors.push(`${label}: written by ${out.content?.writer}, step ${stepName} is ${step.writer}'s`);
       if (out.inputs.map(refKey).sort().join(',') !== inputKeys) errors.push(`${label}: inputs do not list exactly the files it was given`);
       if (inheritsProvisional && !out.provisional) errors.push(`${label}: an input is provisional, so the output must be provisional too`);
       if (out.transitions?.length) errors.push(`${label}: a role does not write transitions; the coordinator does`);
