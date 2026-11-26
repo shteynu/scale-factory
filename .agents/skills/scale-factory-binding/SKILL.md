@@ -37,7 +37,7 @@ without the owner present.
 | Architecture records, merges to `main` | approve | owner | no |
 | Send letters to rights holders | admit | owner sends; agents draft | no |
 | Rights questions | approve | owner | no |
-| Accept a new or changed project skill (development-factory `Skill gaps`) | approve | owner; domain skills are also reviewed by the human methodologist at audit | `open`, see `Values` |
+| Accept a new or changed project skill (development-factory `Skill gaps`) | approve | owner; domain skills are also reviewed by the human methodologist at audit | yes (dl-005) |
 
 "Owner" is the project owner. The human methodologist has two one-time
 tasks, both at the end: calibration of the panel and audit of the final
@@ -116,7 +116,7 @@ concrete assignment is `open` (dq-009); a run's provisional assignment is
 | Automatic turns without an owner message | the client's own limit; none set here |
 | Times a skill gap signal is seen before it is acted on | the kit default of two |
 | New skills started at once in a run | the kit default of one |
-| Provisional use of a new or changed project skill before it is accepted | `open`, asked of the owner on 2026-11-26; until answered, not allowed: a skill line waits for acceptance |
+| Provisional use of a new or changed project skill before it is accepted | allowed, marked as a draft, until the owner accepts it (dl-005) |
 
 ## Languages
 
