@@ -599,4 +599,32 @@
   affects: [.agents/skills/scale-factory-binding/SKILL.md]
   owner: owner
   opened_at: 2026-11-26
+  status: decided
+
+- id: dq-044
+  kind: approve
+  question: "At which effort does each pipeline role run (runs/supervisor-support/models.json, `effort`)? Provisionally every role runs at high except persona at medium; the reviewer runs at no lower effort than the writers, the reconciler than the translators, and each panelist than the analyst and the translators (`effort_not_below`). Confirm or change."
+  options:
+    - {id: confirm, summary: "Confirm the levels as written", consequence: "Orders keep these levels; the assignment is no longer provisional once logged"}
+    - {id: change, summary: "Change some levels or pairs", consequence: "Orders written after the change carry the new levels; stored files are not affected, since effort is not part of a file's envelope"}
+  evidence: [runs/supervisor-support/models.json, services/pipeline/run.mjs, .agents/skills/scale-factory-binding/SKILL.md]
+  recommendation: {option: confirm, by: pipeline-effort session, rationale: "Every judging and authoring role at high matches the development roles' table (dl-007); simulated respondents are many short answers on the smallest model, so medium; the pairs follow the kit rule that work judging other work never runs at lower effort."}
+  provisional_choice: confirm
+  affects: [runs/supervisor-support/models.json]
+  owner: owner
+  opened_at: 2026-11-26
+  status: decided
+
+- id: dq-045
+  kind: choose
+  question: "Persona runs at medium, the writers at high. The persona's flags (return_to: writer) feed the writers' rework, and the kit rule says work that feeds other work never runs at lower effort than that work (session-management, Choosing the worker). dq-044's rationale said the pairs followed the rule; the code review found they did not cover this relation, nor two others now added (panelists over the reconciler, the analyst over the writers). Raise persona, or keep it as a recorded exception?"
+  options:
+    - {id: raise, summary: "Persona at high, with pairs persona not below writer-a, writer-b and writer-q", consequence: "Follows the kit rule; persona orders cost more, on the smallest model"}
+    - {id: keep, summary: "Persona stays at medium, recorded as an exception to the rule", consequence: "Cheaper persona orders; their flags feed the writers from lower effort"}
+  evidence: [runs/supervisor-support/models.json, services/pipeline/rework.mjs, services/pipeline/run.mjs, .agents/skills/shared/session-management/SKILL.md]
+  recommendation: {option: raise, by: pipeline-effort session, rationale: "The rule exists so that work feeding other work is not the weak link, and the persona already runs on the smallest model."}
+  provisional_choice: keep
+  affects: [runs/supervisor-support/models.json]
+  owner: owner
+  opened_at: 2026-11-26
   status: waiting

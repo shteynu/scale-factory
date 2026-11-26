@@ -24,7 +24,8 @@ import { applyTranslations, buildRoundTranslationPacket, LANGUAGES, TRANSLATORS,
  *   exists is stored through the coordinator's step contract;
  * - an agent step whose output is missing gets an order,
  *   `runs/<construct>/orders/<order>.md` (brief, model, inputs, output path),
- *   for a session to hand to a subagent;
+ *   for a session to hand to a subagent on the order's model and effort
+ *   (`<order>.json`);
  * - a decision that belongs to a person is reported with its queue entry.
  *
  *   node services/pipeline/run.mjs <construct>                 run, print the report
@@ -71,12 +72,51 @@ export function orderBinding(parsed, { id, version, model }) {
   ];
 }
 
-/** Checks the model assignment: every role named, and roles that must differ do (dq-009). */
+/** The client's effort levels, lowest first (the kit's session-management client profile). */
+export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
+
+/** A role's effort: its value in models.json, or `inherited` (the handing session's own) when the file sets none. */
+export const effortOf = (models, role) => (models.effort && Object.hasOwn(models.effort, role) ? models.effort[role] : 'inherited');
+
+/**
+ * Checks the model assignment: every role named, and roles that must differ
+ * do (dq-009). When `effort` is set, every role has a known level, and in
+ * each `effort_not_below` pair [a, b] the first runs at no lower effort than
+ * the second: work that judges or feeds other work is not done with less
+ * effort than that work (kit, session-management `Choosing the worker`).
+ * Without `effort` every role is `inherited` and no pair is checked.
+ */
 export function checkModels(models) {
   const problems = [];
   for (const [a, b] of models.distinct ?? []) {
     if (!models.roles[a] || !models.roles[b]) problems.push(`models.json: ${!models.roles[a] ? a : b} has no model`);
     else if (models.roles[a] === models.roles[b]) problems.push(`models.json: ${a} and ${b} must run on different models, both are ${models.roles[a]}`);
+  }
+  if (models.effort === undefined || models.effort === null) {
+    if (models.effort_not_below?.length) problems.push('models.json: effort_not_below is set but effort is not');
+    return problems;
+  }
+  if (typeof models.effort !== 'object' || Array.isArray(models.effort)) {
+    problems.push('models.json: effort must be an object from role to level');
+    return problems;
+  }
+  const has = (role) => Object.hasOwn(models.effort, role);
+  for (const role of Object.keys(models.roles)) {
+    if (!has(role)) problems.push(`models.json: ${role} has no effort`);
+  }
+  for (const [role, level] of Object.entries(models.effort)) {
+    if (!Object.hasOwn(models.roles, role)) problems.push(`models.json: effort names ${role}, which has no model`);
+    if (!EFFORTS.includes(level)) problems.push(`models.json: ${role} has effort ${JSON.stringify(level)}, not one of ${EFFORTS.join(', ')}`);
+  }
+  for (const pair of models.effort_not_below ?? []) {
+    if (!Array.isArray(pair) || pair.length !== 2 || pair.some((r) => typeof r !== 'string')) {
+      problems.push(`models.json: effort_not_below pair ${JSON.stringify(pair)} is not [role, role]`);
+      continue;
+    }
+    const [a, b] = pair;
+    if (!has(a) || !has(b)) { problems.push(`models.json: effort_not_below names ${!has(a) ? a : b}, which has no effort`); continue; }
+    const [ra, rb] = [EFFORTS.indexOf(models.effort[a]), EFFORTS.indexOf(models.effort[b])];
+    if (ra >= 0 && rb >= 0 && ra < rb) problems.push(`models.json: ${a} runs at ${models.effort[a]}, below ${b} at ${models.effort[b]}`);
   }
   return problems;
 }
@@ -193,8 +233,8 @@ export async function drive(construct, { retrieval, runsDir = path.join(root, 'r
       'Do not edit any other file. Reply with a short summary and any escalation.',
     ].join('\n');
     fs.writeFileSync(path.join(orderDir, `${name}.md`), `${text.trimEnd()}\n${footer}\n`);
-    fs.writeFileSync(path.join(orderDir, `${name}.json`), `${JSON.stringify({ pipeline, step, inputs, output: rel(out), file: { id: fileId, version: fileVersion }, model: models.roles[modelOf], role: modelOf }, null, 2)}\n`);
-    report.orders.push({ order: name, step, role: modelOf, model: models.roles[modelOf], brief: rel(path.join(orderDir, `${name}.md`)) });
+    fs.writeFileSync(path.join(orderDir, `${name}.json`), `${JSON.stringify({ pipeline, step, inputs, output: rel(out), file: { id: fileId, version: fileVersion }, model: models.roles[modelOf], effort: effortOf(models, modelOf), role: modelOf }, null, 2)}\n`);
+    report.orders.push({ order: name, step, role: modelOf, model: models.roles[modelOf], effort: effortOf(models, modelOf), brief: rel(path.join(orderDir, `${name}.md`)) });
     return null;
   }
 

@@ -110,14 +110,21 @@ Writer and reviewer run on different models so their errors do not
 coincide; the three panelists on different models where available. The
 concrete assignment is `open` (dq-009); a run's provisional assignment is
 `runs/<construct>/models.json`, whose `distinct` pairs the driver enforces.
-Effort for the pipeline roles is not set: they run at the session's own
-effort.
+Effort for the pipeline roles is set in the same file (`effort`, confirmed by
+the owner, dl-008); the driver writes it into each order next to the model and refuses a
+level the client does not offer, or an `effort_not_below` pair in which the
+first role (one that judges or feeds the second's work) runs at lower effort.
+A run whose file sets no effort has its orders say `inherited`: the handing
+session's own effort. An order shows the assigned effort only; the session
+that hands it records the model and effort the client actually applied in
+its run register or task file (session-management `Choosing the worker`).
+Persona below the writers is an open conflict with the kit rule (dq-045).
 
 Development roles (`Autonomous operation`) take their model and effort from
 this table; development-factory `Where each role runs` and
-session-management `Choosing the worker` apply them. **The whole table is
-provisional (dq-043)** until the owner confirms it; it is the field the
-run plan's `models.source` names.
+session-management `Choosing the worker` apply them. The owner confirmed
+the table on 2026-11-26 (dl-007); it is the field the run plan's
+`models.source` names.
 
 | Work | Model | Effort |
 | --- | --- | --- |
@@ -199,9 +206,9 @@ overflow or other parameters), with no scheduler. Recorded as dl-004.
   evals `agent-evals`. A change to a pipeline role skill is a role-change
   line, checked against that role's set in `evals/`. Specs and decision
   records are approved by the owner, never provisionally (`Decisions and
-  owners`). Their models and efforts are in `Models`, provisional
-  (dq-043); the reviewer's and QA's fresh context is required whatever the
-  model.
+  owners`). Their models and efforts are in `Models`, confirmed by the
+  owner (dl-007); the reviewer's and QA's fresh context is required
+  whatever the model.
 - A worker goes step after step without waiting for the owner, and commits
   and pushes its branch after every step. Pushing covers branches only:
   merging to `main` and force-pushing are not covered.
