@@ -1,0 +1,97 @@
+{
+  "id": "translation-he-b-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:23:44Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-b",
+    "strategy": "Plain workplace-form Hebrew, second person addressed without respondent-gendered forms (dq-007). This packet is one routing question and its four answer options. It is asked before the supervisor's gender is known, so it has one form (*/*) and cannot use the */m and */f supervisor forms. The question keeps the round-1 term for the referent (the immediate supervisor) and uses the modern word for gender. The options are single words or short phrases, and the last is worded without a gendered first-person verb.",
+    "terms": [
+      {
+        "en": "immediate supervisor",
+        "target": "הממונה הישיר",
+        "note": "Round-1 term (הממונה הישיר / הממונה הישירה, by the supervisor's gender). In this question the gender is what is being asked, so no gendered form can be chosen; the head noun הממונה is used in construct state (מגדר הממונה הישיר). See the unit note."
+      },
+      {
+        "en": "gender",
+        "target": "מגדר",
+        "note": "Modern term for social gender, used in forms. מין means sex and is not used."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "forms": {
+          "*/*": "מהו מגדר הממונה הישיר שלך?"
+        },
+        "notes": [
+          "Single form. The question comes before the supervisor's gender is known, so the */m and */f forms cannot be used. The pronoun שלך and the question word מהו are not gendered, so there is no respondent form either.",
+          "Open point for the reconciler: הממונה הישיר has the masculine adjective, which here acts as a generic default, and dq-007 rejected a masculine default. The question is a one-off, so a paired form (הממונה הישיר/ה) was not used, to avoid mixing strategies inside the text. Alternatives: the paired form, or a rewording such as האדם הממונה עליך ישירות, which leaves the round-1 term. Left to the reconciler and the panel.",
+          "Term: מגדר (gender), not מין (sex). The English asks about gender.",
+          "The English is not ambiguous. The reference to the supervisor defined in the screening question is carried by הישיר, as in the English.",
+          "The packet note says that the answers other and nosay wait on dq-024 (the form to show). That decision is not translated here and is not in depends_on, which allows only dq-007 and dq-008."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "forms": {
+          "*/*": "גבר"
+        },
+        "notes": [
+          "Option of i-f82e9e1dc5d9. גבר and אישה are the usual pair in Hebrew gender questions. זכר and נקבה are the sex terms of biology and zoology and read as clinical when said of a person, so they were not used for the English Male and Female. Both words are nouns, so the unit has no respondent gender."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "forms": {
+          "*/*": "אישה"
+        },
+        "notes": [
+          "Option of i-f82e9e1dc5d9. Pair of the option גבר, same choice and reason."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "forms": {
+          "*/*": "מגדר אחר"
+        },
+        "notes": [
+          "Option of i-f82e9e1dc5d9. The noun phrase repeats the question's term מגדר, so the answer reads as a gender, as the English Another gender does."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "forms": {
+          "*/*": "אין ברצוני לציין"
+        },
+        "notes": [
+          "Option of i-f82e9e1dc5d9. The English is I prefer not to say. The usual Hebrew אני מעדיף/ה שלא לציין is respondent-gendered, so אין ברצוני לציין (I do not wish to state) is used. It has no gender agreement, it is a normal form phrase, and the register is the same. The meaning shifts slightly from prefer not to a plain I do not wish to; this is noted for the reconciler."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}

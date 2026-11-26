@@ -1,0 +1,99 @@
+{
+  "id": "translation-ru-b-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:23:18Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "ru",
+    "translator": "translator-b",
+    "strategy": "Formal вы (dq-008), as in the round-1 choices. The question asks about the supervisor's gender before the reader's supervisor is known, so it names the referent with the established generic term «непосредственный руководитель» (the round-1 */m term) and does not use the feminine form. The question has one form: it does not agree with the respondent or with the supervisor. Options are one form each, in the short parallel shape of a form field (adjectives agreeing with «пол», then a first-person present-tense phrase, which carries no gender).",
+    "terms": [
+      {
+        "en": "immediate supervisor",
+        "target": "непосредственный руководитель",
+        "note": "The round-1 term. In this question the generic masculine noun names the role for a supervisor of any gender, because the answer is not known yet; the feminine «руководительница» is used only in the supervisor-gender forms of the items."
+      },
+      {
+        "en": "gender",
+        "target": "пол",
+        "note": "The usual word on Russian forms for the male/female question. «Гендер» is a loanword that many readers read as a social-science term, so it was not used. The source asks one gender question with four answers, which «пол» can carry."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "forms": {
+          "*/*": "Каков пол вашего непосредственного руководителя?"
+        },
+        "notes": [
+          "One form for all readers: no verb or adjective agrees with the respondent or the supervisor.",
+          "«Каков пол» is the standard form-field wording; the referent stays at the end, as in the English. The referent is the generic «руководитель» because the question exists to learn the supervisor's gender (see terms).",
+          "«Gender» is rendered «пол»: Russian has no separate everyday word for the social category, so the same word carries both readings; the English is not ambiguous in this question."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "forms": {
+          "*/*": "Мужской"
+        },
+        "notes": [
+          "Adjective in the masculine singular nominative, agreeing with «пол» in the question; the standard answer on Russian forms. It describes the supervisor, not the reader."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "forms": {
+          "*/*": "Женский"
+        },
+        "notes": [
+          "Parallel to the previous option; agrees with «пол»."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "forms": {
+          "*/*": "Другой"
+        },
+        "notes": [
+          "Agrees with «пол» (masculine), so it reads as «Другой пол» in the question's frame; the short «Другой» is usual on Russian forms and keeps the answers parallel. It is not made more specific or more neutral than the English «Another gender».",
+          "Which item form is shown for this answer is dq-024, outside this packet."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "forms": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "notes": [
+          "First-person present tense, so no gender agreement with the reader; one wording whoever the respondent is.",
+          "«Предпочитаю не отвечать» is the common form-field phrase for «I prefer not to say»; «не говорить» was avoided as it reads as withholding speech in conversation rather than declining a form field."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}

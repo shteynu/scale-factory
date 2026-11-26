@@ -175,3 +175,7 @@
 {"step":"probe-he-teacher","key":"6754a438832fff1cb49cfdef01571e3a","attempt":1,"ok":true,"outputs":["personas-he-teacher-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:22:17Z"}
 {"step":"probe-ru-immigrant","key":"dc6a19c160f8c979f32ac791402fb185","attempt":1,"ok":true,"outputs":["personas-ru-immigrant-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:22:17Z"}
 {"step":"probe-ru-newcomer","key":"43c6a67610127c7a7a0b1d53f7c01df9","attempt":1,"ok":true,"outputs":["personas-ru-newcomer-tpacket-supervisor-support-r4@1"],"at":"2026-11-26T23:22:17Z"}
+{"step":"translate-he-a","key":"52106496759a47475d4b20180e9f5a6b","attempt":1,"ok":true,"outputs":["translation-he-a-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}
+{"step":"translate-he-b","key":"87d6d66dc1859ca79433c382ef930283","attempt":1,"ok":true,"outputs":["translation-he-b-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}
+{"step":"translate-ru-a","key":"0c07e6e3195ed96ea5b7b6a1965121eb","attempt":1,"ok":true,"outputs":["translation-ru-a-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}
+{"step":"translate-ru-b","key":"da60a6386f76a3dc06253ac4f8b9cfc9","attempt":1,"ok":true,"outputs":["translation-ru-b-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:25:10Z"}

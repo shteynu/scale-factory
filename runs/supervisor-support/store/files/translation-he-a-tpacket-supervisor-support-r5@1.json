@@ -1,0 +1,109 @@
+{
+  "id": "translation-he-a-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:24:15Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-a",
+    "strategy": "dq-007 provisional choice (versions on two axes), applied to a question that is asked before either gender is known. Every unit has one form (*/*): the question cannot have supervisor-gender forms because it is the question that selects them, so the supervisor is named with a wording that is spelled the same for a man and a woman in unpointed Hebrew (הממונה, and the adverb ישירות instead of the agreeing adjective הישיר / הישירה). Respondent-gendered forms are avoided: שלך and עליך are spelled the same for both genders, and the first-person option uses a future verb (אעדיף), which does not agree with gender, instead of the present (מעדיף / מעדיפה). No slash forms and no masculine default. Register of a clear workplace form. The options are nouns or short phrases that answer the question as worded. No Latin text or digits in any line, so there is no mixed-direction rendering to check.",
+    "terms": [
+      {
+        "en": "immediate supervisor",
+        "target": "הממונה עליך ישירות",
+        "note": "Only in this question. Round 1 fixed הממונה הישיר שלך (male supervisor) and הממונה הישירה שלך (female supervisor); the adjective agrees with the supervisor's gender, so that term cannot stand in the one question that asks the gender. The noun הממונה is kept; 'immediate' moves from the adjective to the adverb ישירות."
+      },
+      {
+        "en": "gender",
+        "target": "מגדר",
+        "note": "מגדר is gender; מין is sex. The source says gender."
+      },
+      {
+        "en": "male",
+        "target": "גבר",
+        "note": "As an answer about a person's מגדר. The alternative זכר is the sex term and the name of the grammatical gender."
+      },
+      {
+        "en": "female",
+        "target": "אישה",
+        "note": "As an answer about a person's מגדר. The alternative נקבה is the sex term and the name of the grammatical gender; said of a person it reads as clinical."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "forms": {
+          "*/*": "מה המגדר של הממונה עליך ישירות?"
+        },
+        "notes": [
+          "One form only. The round 1 term for the referent has an adjective that agrees with the supervisor (הממונה הישיר שלך / הממונה הישירה שלך). Using either here would presuppose the answer, and writing both (הישיר/ה, or הישיר או הישירה) is the paired strategy that dq-007's provisional choice rejected. In unpointed Hebrew ממונה is spelled the same for a man (memuneh) and a woman (memunah), and the adverb ישירות does not agree, so הממונה עליך ישירות names the same person without a gender.",
+          "Cost of this choice: the referent is worded differently from the instruction that follows (הממונה עליך ישירות here, הממונה הישיר / הישירה שלך there), and שלך becomes עליך ('the one directly in charge of you'). The meaning is the same; the reconciler should weigh the inconsistency.",
+          "Alternative for the reconciler: מה המגדר של הממונה שלך? It keeps the round 1 noun phrase exactly as the instruction's second sentence has it and is also spelled the same for both genders, but it drops 'immediate'. The packet note says the screening question has already defined the term at this point, which is the argument for it; I kept 'immediate' because the source has it.",
+          "מגדר, not מין: the source asks for gender, and מגדר is the word current Hebrew forms use for it. מין (sex) would be the more familiar word on older official forms; not chosen because it changes what is asked.",
+          "The English is not ambiguous. The purpose of the question (choosing the grammatical form of the items) is not stated to the respondent in English, and it is not added in Hebrew."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "forms": {
+          "*/*": "גבר"
+        },
+        "notes": [
+          "Answers מה המגדר של...? English 'Male' is an adjective that serves for both sex and gender; Hebrew has to pick. גבר ('man') is what Hebrew forms pair with מגדר; זכר ('male') pairs with מין and is also the name of the masculine grammatical gender. If the reconciler prefers the closer-to-English pair, the two options change together: זכר / נקבה."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "forms": {
+          "*/*": "אישה"
+        },
+        "notes": [
+          "Pair of גבר; see that unit. Spelled אישה (full spelling). The alternative נקבה goes with זכר and with the word מין; it must not be mixed with גבר."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "forms": {
+          "*/*": "מגדר אחר"
+        },
+        "notes": [
+          "Repeats the question's noun, as the English does; מגדר is masculine, so אחר agrees with the noun, not with the supervisor or the respondent. A bare אחר ('other') was not used: the source says 'Another gender', not 'Other'."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "forms": {
+          "*/*": "אעדיף לא לציין"
+        },
+        "notes": [
+          "The present tense agrees with the respondent's gender (אני מעדיף / אני מעדיפה), and the respondent's gender is not a form axis here. The first-person future אעדיף does not agree with gender and is natural on a form, so one form is enough (dq-007: avoid respondent-gendered forms where natural Hebrew allows). It is slightly more tentative than the English present ('I would prefer'); the function of the option is the same.",
+          "לציין ('to state'), not לומר ('to say'): on a written Hebrew form לציין is the usual verb for this option. אעדיף לא לומר is the more literal alternative, with the same meaning.",
+          "If the reconciler wants the present tense, the unit needs m/* and f/* forms (אני מעדיף לא לציין / אני מעדיפה לא לציין) and the questionnaire must know the respondent's gender before this question, which the packet's routing does not provide."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}
