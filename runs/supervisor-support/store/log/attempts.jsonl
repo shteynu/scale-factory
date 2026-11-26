@@ -32,3 +32,6 @@
 {"step":"reconcile-he","key":"06fa4d01faad07c6b05cd72a963b43ee","attempt":1,"ok":true,"outputs":["reconciliation-supervisor-support-he@1"],"at":"2026-11-26T10:45:52Z"}
 {"step":"reconcile-he","key":"06fa4d01faad07c6b05cd72a963b43ee","ok":true,"reused":true,"at":"2026-11-26T10:46:41Z"}
 {"step":"reconcile-ru","key":"d079c13443ff2a00dda1ed33dd780207","attempt":1,"ok":true,"outputs":["reconciliation-supervisor-support-ru@1"],"at":"2026-11-26T10:46:41Z"}
+{"step":"adjudicate-he","key":"6a4cf220915c116ec1ab60292e7a2280","attempt":1,"ok":true,"outputs":["translation-decision-supervisor-support-he@1"],"at":"2026-11-26T10:49:08Z"}
+{"step":"adjudicate-he","key":"6a4cf220915c116ec1ab60292e7a2280","ok":true,"reused":true,"at":"2026-11-26T10:49:37Z"}
+{"step":"adjudicate-ru","key":"55a63f8288ccffe38420c1cd3e19d0fe","attempt":1,"ok":true,"outputs":["translation-decision-supervisor-support-ru@1"],"at":"2026-11-26T10:49:37Z"}

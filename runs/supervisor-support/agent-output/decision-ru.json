@@ -1,0 +1,345 @@
+{
+  "id": "translation-decision-supervisor-support-ru",
+  "version": 1,
+  "schema": "translation-decision@1",
+  "produced_by": {
+    "role": "methodologist-panel",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-supervisor-support-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:48:26Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "reconciliation": {
+      "id": "reconciliation-supervisor-support-ru",
+      "version": 1
+    },
+    "packet": {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    },
+    "language": "ru",
+    "units": [
+      {
+        "unit": "instruction",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Вопросы ниже касаются вашего непосредственного руководителя — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваш руководитель делал каждое из перечисленного ниже? Если вы работаете с этим руководителем меньше трёх месяцев, думайте о времени с тех пор, как вы начали с ним работать.",
+          "*/f": "Вопросы ниже касаются вашей непосредственной руководительницы — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваша руководительница делала каждое из перечисленного ниже? Если вы работаете с этой руководительницей меньше трёх месяцев, думайте о времени с тех пор, как вы начали с ней работать."
+        },
+        "reason": "Proposed (a's text with b's */f agreement). Keeps \"the one person\" («того одного человека»), which the population rule rests on, where b's «человека» drops it; keeps the milder \"oversees\" («следит за её выполнением») where b's «распределяет и контролирует» is more hierarchical and implies a group. Formal lower-case «вы» (dq-008). Naturalness of «того одного человека» and «каждое из перечисленного ниже» left to the expert. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "anchor-1",
+        "choice": "proposed",
+        "final": {
+          "*/*": "Никогда"
+        },
+        "reason": "Identical in a, b and the proposal. Plain absolute adverb, no intensifier, so no stronger than \"never\"; one of a set of five single adverbs of one form in the English order.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-2",
+        "choice": "proposed",
+        "final": {
+          "*/*": "Редко"
+        },
+        "reason": "Identical in a, b and the proposal. Plain frequency adverb, part of the set Никогда / Редко / Иногда / Часто / Всегда.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-3",
+        "choice": "proposed",
+        "final": {
+          "*/*": "Иногда"
+        },
+        "reason": "Identical in a, b and the proposal. Plain frequency adverb as the midpoint; whether it is read close to «Редко» is for cognitive interviews.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-4",
+        "choice": "proposed",
+        "final": {
+          "*/*": "Часто"
+        },
+        "reason": "Identical in a, b and the proposal. Plain frequency adverb, part of the five-adverb set.",
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-5",
+        "choice": "proposed",
+        "final": {
+          "*/*": "Всегда"
+        },
+        "reason": "Identical in a, b and the proposal. Plain absolute adverb, no intensifier, so no stronger than \"always\"; a rejected «постоянно» (continuity) and «каждый раз» (breaks the set), rightly.",
+        "depends_on": []
+      },
+      {
+        "unit": "not-needed",
+        "choice": "proposed",
+        "final": {
+          "*/*": "Мне это не требовалось / не было повода"
+        },
+        "reason": "Proposed (b). Impersonal, so no respondent gender; speaks of need and occasion, not frequency, so it should not read as «Никогда»; «не было повода» rather than «не было случая», which can read as \"it never happened\". «Мне это не требовалось» is the more usual order than a's «Мне это не было нужно»; the lexical tie to the items' «нужно» is lost, a small cost. No address to the reader, so no dq-008.",
+        "depends_on": []
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Мой руководитель благодарил меня за проделанную работу.",
+          "*/f": "Моя руководительница благодарила меня за проделанную работу."
+        },
+        "reason": "Proposed (b). «за проделанную работу» is the set phrase; with «благодарил меня» the work is clearly the respondent's, and it avoids a respondent-gendered verb without a's heavier «сделанную мной». */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне нужно было больше времени на задачу, мой руководитель давал мне больше времени.",
+          "*/f": "Когда мне нужно было больше времени на задачу, моя руководительница давала мне больше времени."
+        },
+        "reason": "Proposed (a's text). Keeps \"more time\" where b's «давал мне это время» can read as all the time needed, a narrower claim; uses the same need word «нужно» as the other conditioned items. The repetition follows the source. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне хотелось улучшить свою работу, мой руководитель давал мне советы, которые можно было применить.",
+          "*/f": "Когда мне хотелось улучшить свою работу, моя руководительница давала мне советы, которые можно было применить."
+        },
+        "reason": "Proposed (a's text). Keeps the past tense throughout and adds nothing, where b adds «на практике»; plural «советы» suits uncountable \"advice\" in a frequency item. Impersonal «мне хотелось» avoids a respondent-gendered verb. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне нужно было знать, правильно ли я выполняю задачу, мой руководитель говорил мне об этом.",
+          "*/f": "Когда мне нужно было знать, правильно ли я выполняю задачу, моя руководительница говорила мне об этом."
+        },
+        "reason": "Proposed; */m identical in a and b. «об этом» is needed in Russian for the object of \"told\". */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-44043860b286",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне это было нужно, мой руководитель говорил мне, как можно выполнить задачу лучше.",
+          "*/f": "Когда мне это было нужно, моя руководительница говорила мне, как можно выполнить задачу лучше."
+        },
+        "reason": "Proposed (a's text). «говорил» keeps \"told\" and keeps this item distinct from i-d6821d8cf612, which uses «объяснял»; b's «объяснял» here would blur the two informational items. Whether «говорил» reads as an order is left to the expert. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне это было нужно, мой руководитель серьёзно относился к моим проблемам на работе.",
+          "*/f": "Когда мне это было нужно, моя руководительница серьёзно относилась к моим проблемам на работе."
+        },
+        "reason": "Proposed (a's text). «к моим проблемам на работе» matches the facet definition (problems at work) and the «на работе» of the other emotional items; «рабочие проблемы» may read as problems of the tasks only. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда что-то мешало мне работать, мой руководитель помогал это устранить.",
+          "*/f": "Когда что-то мешало мне работать, моя руководительница помогала это устранить."
+        },
+        "reason": "Proposed (a's text). «мешало мне работать» is the more natural phrasing; both versions soften \"blocked\" the same way, so the strength is an open point and the reconciler's source feedback to the writer stands. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда работы у меня было больше, чем мне было по силам, мой руководитель уменьшал мою нагрузку.",
+          "*/f": "Когда работы у меня было больше, чем мне было по силам, моя руководительница уменьшала мою нагрузку."
+        },
+        "reason": "Proposed (a's text). «больше, чем мне было по силам» matches the plain register of \"more than I could manage\"; b's «объём работы превышал мои возможности» is bureaucratic and «возможности» can suggest ability. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Мой руководитель упоминал о моём вкладе в присутствии других людей.",
+          "*/f": "Моя руководительница упоминала о моём вкладе в присутствии других людей."
+        },
+        "reason": "Proposed (b). «упоминал о моём вкладе» is the more usual construction; «вклад» and «в присутствии других людей» (not the stronger «публично») in both. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне не хватало чего-то необходимого для работы, мой руководитель обеспечивал меня этим.",
+          "*/f": "Когда мне не хватало чего-то необходимого для работы, моя руководительница обеспечивала меня этим."
+        },
+        "reason": "Proposed (b). «обеспечивал меня этим» has no connotation of procuring scarce goods, which «доставал» carries for many readers who grew up with it, a large part of the Russian-speaking population in Israel; it is more formal than \"got it for me\", so a's «находил это для меня» is left to the expert. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Мой руководитель сообщал мне об изменениях, затрагивающих мою работу, достаточно рано, чтобы у меня было время подготовиться.",
+          "*/f": "Моя руководительница сообщала мне об изменениях, затрагивающих мою работу, достаточно рано, чтобы у меня было время подготовиться."
+        },
+        "reason": "Proposed (a's text). «достаточно рано» and the personal «чтобы у меня было время подготовиться» keep the plain register and \"for me\"; b's «заблаговременно» is heavier. The item has no need condition but offers the not-needed option, which here reads as \"there were no changes\": a property of the source and packet, passed to the coordinator, not changed by translation. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне хотелось поговорить о трудности на работе, мой руководитель находил для меня время.",
+          "*/f": "Когда мне хотелось поговорить о трудности на работе, моя руководительница находила для меня время."
+        },
+        "reason": "Proposed; */m identical in a and b. Singular «о трудности» follows the source; impersonal «мне хотелось» as in i-30286e5a0c06. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Мой руководитель называл полезным что-то из сделанного мной.",
+          "*/f": "Моя руководительница называла полезным что-то из сделанного мной."
+        },
+        "reason": "Proposed (a's text). «что-то из сделанного мной» keeps the breadth of \"something I did\"; b's «одно из моих действий» narrows it to conduct. «называл полезным» keeps that it was said. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Мой руководитель отмечал приложенные мной дополнительные усилия.",
+          "*/f": "Моя руководительница отмечала приложенные мной дополнительные усилия."
+        },
+        "reason": "Proposed (a's text). «отмечал» reads as noticing and saying so; b's «признавал» can mean to concede and echoes the facet label «признание вклада», which the specification keeps out of item text. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне нужна была информация для работы, мой руководитель давал её мне.",
+          "*/f": "Когда мне нужна была информация для работы, моя руководительница давала её мне."
+        },
+        "reason": "Proposed (a's text). «давал» matches the plain English verb and the other items; b itself notes «давал» would do. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-c6f310892589",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда у меня возникал вопрос по работе, мой руководитель давал мне ясный ответ.",
+          "*/f": "Когда у меня возникал вопрос по работе, моя руководительница давала мне ясный ответ."
+        },
+        "reason": "Proposed (combined). b's «возникал» marks repeated occasions in a frequency item; a's «ясный» keeps \"clear\" as understandable, where «чёткий» leans to precise. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Мой руководитель проявлял внимание к тому, как у меня идут дела на работе.",
+          "*/f": "Моя руководительница проявляла внимание к тому, как у меня идут дела на работе."
+        },
+        "reason": "Proposed (a's text). «проявлял внимание к тому, как у меня идут дела» is the natural collocation; b's «проявлял заботу о том, как…» is not. «внимание» is slightly weaker than \"concern\", and the same English verb is rendered differently in i-cd47133dc1e2: both left to the expert. Unconditioned, as in the source. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда мне было трудно на работе, мой руководитель проявлял заботу обо мне.",
+          "*/f": "Когда мне было трудно на работе, моя руководительница проявляла заботу обо мне."
+        },
+        "reason": "Proposed (b). «проявлял заботу обо мне» is natural, and was a's own alternative to the bookish «участие». It is warmer than \"concern\" and differs from the «внимание» of i-c800da0ac29d; both left to the expert and to cognitive interviews. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "choice": "proposed",
+        "final": {
+          "*/m": "Когда у меня не было уверенности в том, как выполнить задачу, мой руководитель объяснял мне это.",
+          "*/f": "Когда у меня не было уверенности в том, как выполнить задачу, моя руководительница объясняла мне это."
+        },
+        "reason": "Proposed (a's text). «у меня не было уверенности» keeps \"unsure\" without a respondent-gendered form; b's «мне было непонятно» shifts to not understanding, a stronger state (b flags it). Heavy; a lighter form is left to the expert. */f: full agreement «моя руководительница» + feminine verb, as proposed, applied the same way in the instruction and all 19 items: a masculine attribute «мой» with a feminine verb repeated in every item reads as a typing error in printed text, while «руководительница» is an ordinary word for this population; the panel's judgment, not checked with a native speaker.",
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "open_for_expert": [
+      "*/f strategy for all 20 supervisor units (instruction and 19 items): chosen full agreement «моя руководительница» + feminine verb. Alternatives: a's «мой руководитель» + feminine verb (agreement by sense); or drop «мой» in the items («Руководитель благодарила меня…», with */m «Руководитель благодарил…») so no masculine attribute meets a feminine verb. Confirm whether «руководительница» sounds colloquial or diminishing in business settings.",
+      "Anchor set Никогда / Редко / Иногда / Часто / Всегда: confirm it is evenly spaced, that «Никогда» and «Всегда» are no stronger than \"never\" and \"always\", and that «Иногда» is not read close to «Редко» (an assumption, not from a source).",
+      "Not-needed option «Мне это не требовалось / не было повода»: confirm it reads as \"not applicable\", not as «Никогда», for Russian speakers in Israel; and whether a's «Мне это не было нужно» (tie to the items' «нужно») is preferable.",
+      "Instruction: «того одного человека» (natural?) vs «того единственного человека» or plain «человека» (drops \"one\"); «каждое из перечисленного ниже» vs «каждое из действий ниже»; in */f, that «следит за её выполнением» reads «её» as the work, not the supervisor.",
+      "Terms: «непосредственный руководитель» in the instruction and «мой руководитель» in items for \"(immediate) supervisor\"; «поддержка» for support and «благополучие» for well-being (not in item text); «вклад» for contribution; «задача» for task. Role examples for the referent question (a's proposal: директор, заместитель директора, координатор, учитель; начальник отдела, руководитель группы, начальник смены, бригадир) are unchecked.",
+      "Address: formal lower-case «вы» in the instruction only (dq-008, provisional); items are first person and have no respondent-gendered forms (impersonal «мне нужно было», «мне хотелось», «у меня не было уверенности», participles «приложенные мной»). Confirm the impersonal «мне хотелось» for \"I wanted\" (i-30286e5a0c06, i-9d8cfdc76037) is not noticeably softer than the English.",
+      "\"showed concern\": «проявлял внимание к тому, как у меня идут дела» (i-c800da0ac29d) and «проявлял заботу обо мне» (i-cd47133dc1e2) — accept the split for natural collocation, or one word in both (for example «проявлял ко мне внимание»)? «забота» may be warmer than \"concern\".",
+      "i-4b6352f13a65: «мешало мне работать» is weaker than \"blocked\"; a's «не давало мне работать» is stronger. Which matches the English? (Source feedback to the writer stands.)",
+      "i-44043860b286: does «говорил мне, как можно выполнить задачу лучше» read as an order rather than help? «подсказывал мне, как…» is a middle option neither translator wrote.",
+      "i-7c62ca8f6724: «обеспечивал меня этим» (formal) vs a's «находил это для меня» vs «доставал» (connotation of procuring scarce goods).",
+      "i-d6821d8cf612: «у меня не было уверенности в том, как выполнить задачу» is heavy; a lighter impersonal form that keeps \"unsure\" (not «непонятно»)?",
+      "Minor wording: i-1da599e66fb9 repetition «больше времени … больше времени» vs «дополнительное время»; i-a9faeff3070e order «называл полезным что-то из сделанного мной»; i-b489fb2d35fc «давал её мне» vs «давал мне её»; i-c6f310892589 «ясный» vs «понятный»; i-9d8cfdc76037 «о трудности» vs «о трудностях»; i-ac0b2c03251e whether «отмечал» carries \"acknowledged\" fully."
+    ]
+  }
+}

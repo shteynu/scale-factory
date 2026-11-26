@@ -1,0 +1,125 @@
+{
+  "id": "ss-emotional-a2",
+  "version": 3,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-emotional-a2",
+      "version": 2
+    },
+    {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    {
+      "id": "translation-decision-supervisor-support-ru",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:49:37Z",
+  "status": "translated",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T10:27:26Z",
+      "evidence": [
+        "review-packet-supervisor-support@1",
+        "rights-packet-supervisor-support@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T10:49:37Z",
+      "evidence": [
+        "translation-decision-supervisor-support-he@1",
+        "translation-decision-supervisor-support-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "emotional",
+    "text_en": "My supervisor showed concern for how I was doing at work.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "unconditioned: no need condition (format-effect design); covers the supervisor showing concern for the employee.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": [
+      {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-ru",
+        "version": 1
+      }
+    ],
+    "translations": {
+      "he": {
+        "forms": {
+          "*/m": "הממונה שלי הראה שאכפת לו איך הולך לי בעבודה.",
+          "*/f": "הממונה שלי הראתה שאכפת לה איך הולך לי בעבודה."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Мой руководитель проявлял внимание к тому, как у меня идут дела на работе.",
+          "*/f": "Моя руководительница проявляла внимание к тому, как у меня идут дела на работе."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    }
+  }
+}

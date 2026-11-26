@@ -1,0 +1,125 @@
+{
+  "id": "ss-informational-b5",
+  "version": 3,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-informational-b5",
+      "version": 2
+    },
+    {
+      "id": "translation-decision-supervisor-support-he",
+      "version": 1
+    },
+    {
+      "id": "translation-decision-supervisor-support-ru",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:49:37Z",
+  "status": "translated",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T10:27:26Z",
+      "evidence": [
+        "review-packet-supervisor-support@1",
+        "rights-packet-supervisor-support@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T10:49:37Z",
+      "evidence": [
+        "translation-decision-supervisor-support-he@1",
+        "translation-decision-supervisor-support-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "informational",
+    "text_en": "When I needed to know whether I was doing a task correctly, my supervisor told me.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "feedback: telling the employee whether the work is done correctly is help-giving feedback on what to keep doing, outside formal appraisal; the need condition is in the item.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-ru",
+        "version": 1
+      }
+    ],
+    "translations": {
+      "he": {
+        "forms": {
+          "*/m": "כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמר לי.",
+          "*/f": "כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמרה לי."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Когда мне нужно было знать, правильно ли я выполняю задачу, мой руководитель говорил мне об этом.",
+          "*/f": "Когда мне нужно было знать, правильно ли я выполняю задачу, моя руководительница говорила мне об этом."
+        },
+        "decision": {
+          "id": "translation-decision-supervisor-support-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    }
+  }
+}

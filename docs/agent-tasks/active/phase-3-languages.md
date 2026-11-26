@@ -99,16 +99,26 @@ coordinator's guard on `reviewed -> translated`; schemas for the new files.
   doing" and "manage" ambiguous; i-80298ecd0c83 offers not-needed without a
   need condition). The reconcilers wrote no queue entries (brief: one file);
   the bilingual-expert entry collects their open points.
+- Adjudication (A, panel, provisional; opus, separate instances): he and
+  ru each take the reconciler's proposal on all 26 units; open points for
+  the bilingual expert: he 13, ru 12. `pilot-run.mjs adjudicate` moved all
+  19 items to `translated` (provisional), each with he and ru forms and
+  depends_on (dq-007 on every item; dq-008 on the Russian instruction).
 
 ## In progress
 
-- Adjudicators (opus, separate instances), he and ru.
+- Persona probes (haiku): he teacher, sales-manager, newcomer; ru immigrant, newcomer.
 
 ## Remaining
 
-3. Reconciliation per language; panel choice (provisional); transition.
 4. Persona report per language.
 5. Queue entry for the bilingual experts; phase check; close-out.
+6. Gap found by the Hebrew adjudicator: the screening question (has an
+   immediate supervisor), the supervisor-role question and the
+   supervisor-gender question (dq-007) are not in the translation packet.
+   They need English source text (a writer and the reviewer, not the
+   coordinator) and their own T-R-A step; the translators' role examples
+   differ and some use slash forms dq-007 rejected for items.
 
 ## Changed files
 
@@ -153,7 +163,6 @@ None yet.
 
 ## Next concrete step
 
-When `agent-output/decision-<lang>.json` exist for both languages:
-`pilot-run.mjs supervisor-support adjudicate` (moves items to translated),
-then the five persona probes (haiku; briefs/persona.md, briefs/personas.json),
-then `probe`.
+When the five `agent-output/personas-<lang>-<persona>.json` exist:
+`pilot-run.mjs supervisor-support probe`; then the bilingual-expert queue
+entry and the phase check.
