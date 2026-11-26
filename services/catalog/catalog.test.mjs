@@ -53,13 +53,15 @@ test('catalog: texts, waiting languages, the TRAPD trail with missing pieces, an
   const translated = built.store.latest('cat-ss-appreciation-a4').content;
   assert.ok(translated.texts.he.forms['*/m'] && translated.texts.he.forms['*/f']);
   assert.ok(translated.texts.he.depends_on.includes('dq-007'));
-  assert.ok(translated.open_decisions.includes('dq-031'), 'the rework-cap entry naming the item');
+  const waits = (id) => new RegExp(`^- id: ${id}\\n(?:  .*\\n)*?  status: waiting$`, 'm').test(fs.readFileSync(p.queueFile, 'utf8'));
+  assert.equal(translated.open_decisions.includes('dq-031'), waits('dq-031'), 'the rework-cap entry naming the item is open exactly while it waits');
   assert.ok(translated.open_decisions.includes('dq-038'), 'the licence of the project items');
   assert.ok(translated.trail.files.translations.length >= 4 && translated.trail.files.decisions.length >= 2);
   assert.ok(translated.trail.missing.includes('cognitive interviews (live participants; not done)'));
   const gender = built.store.latest('cat-ss-q-gender').content;
   assert.deepEqual(gender.texts.he, { waiting: ['not translated: the unit is reviewed'] });
-  assert.ok(gender.open_decisions.includes('dq-024') && gender.open_decisions.includes('dq-029'));
+  assert.equal(gender.open_decisions.includes('dq-024'), waits('dq-024'));
+  assert.ok(gender.open_decisions.includes('dq-029'));
   assert.equal(built.store.latest('cat-ss-appreciation-a4').content.licence, "project's own; terms not set (dq-038)");
 });
 

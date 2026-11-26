@@ -14,7 +14,8 @@
   affects: [.agents/skills/shared, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-007
 
 - id: dq-002
   kind: choose
@@ -28,7 +29,8 @@
   affects: []
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-008
 
 - id: dq-003
   kind: choose
@@ -42,7 +44,8 @@
   affects: [item-quality-rules, item-writing, item-review]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-009
 
 - id: dq-004
   kind: approve
@@ -68,7 +71,8 @@
   affects: [methodologist-panel, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-010
 
 - id: dq-006
   kind: choose
@@ -81,7 +85,8 @@
   affects: [psychometric-analysis, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-011
 
 - id: dq-007
   kind: choose
@@ -110,7 +115,8 @@
   affects: [item-translation, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-012
 
 - id: dq-009
   kind: choose
@@ -122,7 +128,8 @@
   affects: [scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-013
 
 - id: dq-010
   kind: approve
@@ -135,6 +142,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+  partly_decided: 'dl-014 (under the owner''s delegation dl-006): the statistic is weighted kappa; the threshold stays open for the owner and the human methodologist.'
 
 - id: dq-011
   kind: choose
@@ -147,7 +155,8 @@
   affects: [construct-analysis]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-015
 
 - id: dq-012
   kind: approve
@@ -188,7 +197,8 @@
   affects: [scale-domain-foundations, schemas/item@1.json, services/pipeline/item-pipeline.mjs]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-016
   driver_key: "rejected-items"
 
 - id: dq-015
@@ -203,7 +213,8 @@
   affects: [corpus, services/retrieval-stub]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-017
 
 - id: dq-016
   kind: choose
@@ -217,7 +228,8 @@
   affects: [scale-ip-guard, services/pipeline/rights-guard.mjs, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-018
 
 - id: dq-017
   kind: approve
@@ -244,7 +256,8 @@
   affects: [ss-emotional-b1, ss-instrumental-b1, ss-appreciation-b2]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-019
 
 - id: dq-019
   kind: choose
@@ -326,7 +339,8 @@
   affects: [item-translation, bundle-assembly, ss-q-gender]
   owner: owner, with the bilingual experts
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-020
 
 - id: dq-025
   kind: choose
@@ -341,7 +355,8 @@
   affects: [ss-appreciation-b3]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-021
   driver_key: "ss-appreciation-b3|rework-cap"
 
 - id: dq-026
@@ -356,7 +371,8 @@
   affects: [review-packet-supervisor-support-r2-v1, review-packet-supervisor-support-r3-v1]
   owner: owner; human methodologist at audit
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-022
 
 - id: dq-027
   kind: choose
@@ -370,7 +386,8 @@
   affects: [services/pipeline/, decisions/log.yaml, ADR-002]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-023
 
 - id: dq-028
   kind: choose
@@ -385,7 +402,8 @@
   affects: [ss-appreciation-b5]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-024
   driver_key: "ss-appreciation-b5|rework-cap"
 
 - id: dq-029
@@ -429,7 +447,8 @@
   affects: [ss-appreciation-a4]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-025
   driver_key: "ss-appreciation-a4|rework-cap"
 
 - id: dq-032
@@ -445,7 +464,8 @@
   affects: [ss-appreciation-a5]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-026
   driver_key: "ss-appreciation-a5|rework-cap"
 
 - id: dq-033
@@ -488,6 +508,10 @@
   recommendation: {option: merge-commit, by: phase-4 worker session, rationale: "It is how the owner has merged so far and costs nothing; a tag is the fallback if a squash merge is wanted."}
   provisional_choice: null
   affects: [services/pipeline/service.test.mjs, phase-4-service]
+  owner: owner
+  opened_at: 2026-11-26
+  status: decided
+  decided_in: dl-027
 
 - id: dq-036
   kind: approve
@@ -514,7 +538,8 @@
   affects: [psychometric-analysis, services/analysis/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-028
 
 - id: dq-038
   kind: approve
@@ -558,6 +583,7 @@
   owner: owner, with the human methodologist
   opened_at: 2026-11-26
   status: waiting
+  note: 'Folded into the methodologist panel''s proposal under dq-037 (dl-028); the proposal must answer it, and the owner fixes it with the criteria.'
 
 - id: dq-041
   kind: choose
@@ -571,7 +597,8 @@
   affects: [bundle-assembly, catalog/bundle-specs/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-029
 
 - id: dq-042
   kind: choose
@@ -585,4 +612,5 @@
   affects: [services/bundle/, bundle-assembly, scale-catalog-keeping]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-030
