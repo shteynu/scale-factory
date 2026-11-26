@@ -1,0 +1,57 @@
+{
+  "id": "ss-q-tenure",
+  "version": 1,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-26T11:35:12Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:35:12Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "referent-tenure",
+    "text_en": "How long have you worked with this supervisor?",
+    "options": [
+      {
+        "id": "under4w",
+        "text_en": "Less than 4 weeks"
+      },
+      {
+        "id": "4w3m",
+        "text_en": "4 weeks to 3 months"
+      },
+      {
+        "id": "over3m",
+        "text_en": "More than 3 months"
+      }
+    ],
+    "routing": "Asked after the role question and before the instruction, on any role answer. under4w: the response is flagged as under four weeks with the supervisor; the instruction's time-since-you-started wording applies. 4w3m: not flagged; the instruction's time-since-you-started wording applies. over3m: not flagged; the three-month window applies. Continue to the instruction on any answer. The answer is recorded with the response.",
+    "rationale": "Answers the review's remark that nothing recorded time with the supervisor: spec time_frame says answers about a supervisor of under four weeks are flagged and shorter tenures use the time since starting.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 2
+    },
+    "writer": "writer-q",
+    "evidence": []
+  }
+}

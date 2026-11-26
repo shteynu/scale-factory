@@ -1,0 +1,109 @@
+{
+  "id": "ss-appreciation-b5",
+  "version": 3,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b5",
+      "version": 2
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r3-answer",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T11:35:11Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r1-answer@1",
+        "rework-supervisor-support-writer-b-r1@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the review remark, which is right on both points: the old item could be answered only by those who had made a suggestion, with no not-needed option to fall back on, and acting on a suggestion can have other reasons than valuing it. The new text is recognition that does not depend on anything the respondent did first. Cost, stated plainly: the pool loses its one appreciation item about a behavioural sign beyond words; I found no such behaviour that applies to everyone, so I did not force one. The statement is about the worth of the work as such, not about how to do it, so it stays on the appreciation side of the spec's feedback rule."
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:11Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r3-answer@1",
+        "rework-supervisor-support-writer-b-r3@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the review remark (i-4e1310ea2ff4): the object is now the respondent's contribution, not 'my work', and 'important' is replaced by 'valuable for our work', so the sentence cannot be read as the supervisor stressing the priority of a task. Limit, stated as it is: the remark also asks that the item differ from i-e43870a0305a in more than one word; I cannot see that item or the 'patterns' section (they are outside what my role may read), so I changed the object, the adjective and added a complement, but I cannot confirm the distance. The reviewer has to check it."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "text_en": "My supervisor told me that my contribution was valuable for our work.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "Being told that one's contribution is valuable is the supervisor expressing that the contribution is noticed and valued, which every employee can receive whatever they did; no need condition.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-b-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-b-r3-answer",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the review remark, which is right on both points: the old item could be answered only by those who had made a suggestion, with no not-needed option to fall back on, and acting on a suggestion can have other reasons than valuing it. The new text is recognition that does not depend on anything the respondent did first. Cost, stated plainly: the pool loses its one appreciation item about a behavioural sign beyond words; I found no such behaviour that applies to everyone, so I did not force one. The statement is about the worth of the work as such, not about how to do it, so it stays on the appreciation side of the spec's feedback rule.",
+        "previous_text_en": "My supervisor acted on a suggestion I made."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r3-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the review remark (i-4e1310ea2ff4): the object is now the respondent's contribution, not 'my work', and 'important' is replaced by 'valuable for our work', so the sentence cannot be read as the supervisor stressing the priority of a task. Limit, stated as it is: the remark also asks that the item differ from i-e43870a0305a in more than one word; I cannot see that item or the 'patterns' section (they are outside what my role may read), so I changed the object, the adjective and added a complement, but I cannot confirm the distance. The reviewer has to check it.",
+        "previous_text_en": "My supervisor told me that my work was important."
+      }
+    ]
+  }
+}
