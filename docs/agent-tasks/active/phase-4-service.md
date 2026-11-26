@@ -130,12 +130,19 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   translation-stage points), by writer-b (5: 3 and 2), and the question set.
 - Tests: `services/pipeline/service.test.mjs` (12).
 - Queue: dq-009 updated (phase-4 models), dq-023 (ADR-002) added.
+- Run, rework round 1 (add410f): writer-a (sonnet) and writer-b (fable)
+  revised all 13 items; driver made new draft versions, review packet r2 and
+  rights check r2 (code). Writer-q (sonnet) wrote the question set; four
+  `question@1` units in draft. dq-024 added: routing of `other`/`nosay` on
+  the supervisor-gender question (writer-q escalated; no provisional
+  choice; bundle assembly waits on it, translation does not).
 
 ## In progress
 
-- Independent code review (E3) and property tests from the specification
-  (E4), by subagents; the supervisor-support run (rework orders and the
-  question set) in parallel.
+- Independent code review (E3, fable) and property tests from the
+  specification (E4, sonnet), by subagents.
+- Run: review r2 of the 13 reworked items and the question review (opus
+  subagents).
 
 ## Remaining
 
@@ -189,7 +196,7 @@ None yet.
 
 ## Questions requiring an owner decision
 
-- dq-007, dq-008, dq-013, dq-016 to dq-022.
+- dq-007, dq-008, dq-013, dq-016 to dq-024.
 
 ## Next concrete step
 
