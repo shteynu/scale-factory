@@ -1,0 +1,174 @@
+{
+  "id": "ss-appreciation-a5",
+  "version": 6,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a5",
+      "version": 5
+    },
+    {
+      "id": "rework-supervisor-support-writer-a-r2-answer",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-a-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:32:39Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T10:27:26Z",
+      "evidence": [
+        "review-packet-supervisor-support@1",
+        "rights-packet-supervisor-support@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T10:49:37Z",
+      "evidence": [
+        "translation-decision-supervisor-support-he@1",
+        "translation-decision-supervisor-support-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    },
+    {
+      "from": "translated",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-a-r1-answer@1",
+        "rework-supervisor-support-writer-a-r1@1"
+      ],
+      "remarks": "Rework by writer-a (revise): Revised for the ru reconciler remark: 'something I did' replaced by 'my work on a task', with no first-person past verb; the wording follows the reconciler's suggestion and keeps the action in the respondent's own work."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:31:13Z",
+      "evidence": [
+        "review-packet-supervisor-support-r2-v1@1",
+        "rights-packet-supervisor-support-r2@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T12:32:39Z",
+      "evidence": [
+        "rework-supervisor-support-writer-a-r2-answer@1",
+        "rework-supervisor-support-writer-a-r2@1"
+      ],
+      "remarks": "Rework by writer-a (revise): Answers the reconciler's remark that \"a task\" was ambiguous (one particular task or any task) and bare in Hebrew. Intended meaning: the respondent's work in general, over the time frame; the indefinite task reference is removed and \"told me\" makes the spoken, directed act explicit. Still a frequency item, one idea, no gender-agreeing first-person verb."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "text_en": "My supervisor told me that my work was useful.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "No need condition (appreciation); covers a concrete spoken expression, addressed to the employee, that the employee's work is valued as useful.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-a",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "evidence": [
+      {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-ru",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-a-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r2-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r2",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-a-r2-answer",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-a-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Revised for the ru reconciler remark: 'something I did' replaced by 'my work on a task', with no first-person past verb; the wording follows the reconciler's suggestion and keeps the action in the respondent's own work.",
+        "previous_text_en": "My supervisor said that something I did was useful."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-a-r2-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the reconciler's remark that \"a task\" was ambiguous (one particular task or any task) and bare in Hebrew. Intended meaning: the respondent's work in general, over the time frame; the indefinite task reference is removed and \"told me\" makes the spoken, directed act explicit. Still a frequency item, one idea, no gender-agreeing first-person verb.",
+        "previous_text_en": "My supervisor said that my work on a task was useful."
+      }
+    ]
+  }
+}

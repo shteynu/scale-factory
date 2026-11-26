@@ -1,0 +1,30 @@
+{
+  "id": "packet-supervisor-support-r4",
+  "version": 1,
+  "schema": "review-packet@1",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "items": [
+      {
+        "id": "i-5cf5eee6a772",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged my contribution to the work.",
+        "response_type": "frequency",
+        "keying": "positive"
+      },
+      {
+        "id": "i-b6488dc57684",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was useful.",
+        "response_type": "frequency",
+        "keying": "positive"
+      }
+    ]
+  },
+  "note": "Blind view: the packet's provenance is withheld from the agent; its ref is the one to name."
+}

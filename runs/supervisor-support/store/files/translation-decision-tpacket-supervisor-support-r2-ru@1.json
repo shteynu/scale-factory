@@ -1,0 +1,666 @@
+{
+  "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+  "version": 1,
+  "schema": "translation-decision@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "rating-ru-psychometrician-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "rating-ru-subject-expert-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "rating-ru-cross-cultural-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:32:39Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "language": "ru",
+    "ratings": [
+      {
+        "id": "rating-ru-psychometrician-tpacket-supervisor-support-r2",
+        "version": 1
+      },
+      {
+        "id": "rating-ru-subject-expert-tpacket-supervisor-support-r2",
+        "version": 1
+      },
+      {
+        "id": "rating-ru-cross-cultural-tpacket-supervisor-support-r2",
+        "version": 1
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Когда что-то не давало мне выполнять работу, мой руководитель помогал устранить это препятствие.",
+          "*/f": "Когда что-то не давало мне выполнять работу, моя руководительница помогала устранить это препятствие."
+        },
+        "reasons": {
+          "psychometrician": "«не давало мне выполнять работу» keeps the strength of \"stopped me from doing my work\"; b's and the alternative's «мешало» (hindered) makes the condition milder, so the occasion would apply more often than in English and the item's difficulty would shift. It also keeps this item apart from the round-1 final «Когда что-то мешало мне работать…» (i-4b6352f13a65), which with «мешало» would be almost the same stimulus and invite correlated errors. a's «мою работу» is a calque the proposal removes without changing meaning. «это препятствие» keeps the noun of the source.",
+          "subject-expert": "«не давало мне выполнять работу» keeps the strength of «stopped»; «мешало» (alternative) reads as a lesser obstacle. For a teacher or employee, the supervisor removing a blocking obstacle is a clear instrumental-support behaviour, and «препятствие» keeps the English noun.",
+          "cross-cultural": "The combined proposal keeps the strength of English \"stopped me\" through translator a's verb («не давало мне выполнять») and avoids the calque «мою работу» through translator b's object («работу»). Alternative «мешало» reads as a weaker obstacle."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1169bca27700",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Мой руководитель говорил мне, что мой вклад ценен для нашей работы.",
+          "*/f": "Моя руководительница говорила мне, что мой вклад ценен для нашей работы."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text. One behaviour (told me), one object («мой вклад», the round-1 term), no need condition, as the appreciation facet requires; «ценен» shares the root of «ценит» in i-a60a2e8ddb71, as \"valuable\" and \"valued\" do in English. No respondent-gendered form.",
+          "subject-expert": "a and b are identical; «вклад» is the round-1 term and «ценен для нашей работы» keeps the English reading of «our work».",
+          "cross-cultural": "Translators a and b are identical; «вклад» is the round-1 term and «для нашей работы» keeps the English \"our work\" ambiguity."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Когда работы у меня было больше, чем времени на неё, мой руководитель брал часть работы на себя.",
+          "*/f": "Когда работы у меня было больше, чем времени на неё, моя руководительница брала часть работы на себя."
+        },
+        "reasons": {
+          "psychometrician": "Wording difference only. The opening repeats the round-1 final «Когда работы у меня было больше, чем…» (i-4df541bee3c7), so the two workload items share a frame and differ only in the behaviour asked; «часть работы» is shorter and as clear as «часть этой работы». Condition and behaviour are those of the source; no respondent-gendered verb.",
+          "subject-expert": "«брал часть работы на себя» keeps the supervisor taking on part of the workload; opening matches round-1 «Когда работы у меня было больше…». Same meaning as the alternative; shorter.",
+          "cross-cultural": "The proposal takes b's opening, which avoids a respondent-gendered past verb and matches the round-1 wording. «брал часть работы на себя» keeps \"took on part of it\" in both readings of the source."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-2872910d5278",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Мой руководитель признавал мой личный вклад в работу.",
+          "*/f": "Моя руководительница признавала мой личный вклад в работу."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text. «личный вклад» carries \"own\" (the respondent's, not the team's), «признавал» carries \"acknowledged\" without adding praise, «вклад» is the round-1 term. Unconditioned, as an appreciation item must be.",
+          "subject-expert": "a and b are identical; «признавал мой личный вклад в работу» renders «acknowledged my own contribution», with «личный» for «own».",
+          "cross-cultural": "Translators a and b are identical; «личный вклад» renders \"own contribution\" and «признавал» keeps \"acknowledged\" without adding praise."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Когда мне это было нужно, мой руководитель работал над задачей вместе со мной.",
+          "*/f": "Когда мне это было нужно, моя руководительница работала над задачей вместе со мной."
+        },
+        "reasons": {
+          "psychometrician": "Word order only. The need condition is the round-1 form word for word; sentence-final «вместе со мной» puts the stress on working together, the behaviour the item scores. Same single behaviour and difficulty as the source.",
+          "subject-expert": "Word order only; final «вместе со мной» puts focus on working together, which is the behaviour asked about. «Когда мне это было нужно» is the round-1 form.",
+          "cross-cultural": "Sentence-final «вместе со мной» gives the focus to working together, which is what the item asks about. Same meaning as the alternative word order."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8125756890b5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Когда мне это было нужно, мой руководитель говорил мне, что именно в моей работе получается хорошо.",
+          "*/f": "Когда мне это было нужно, моя руководительница говорила мне, что именно в моей работе получается хорошо."
+        },
+        "reasons": {
+          "psychometrician": "«что именно в моей работе получается хорошо» keeps the point that the feedback names specific things that go well, in natural Russian; b's «какие части моей работы получаются хорошо» is a calque that reads oddly and adds reading difficulty the source does not have. Need condition in the round-1 form; informational content (what goes well in the work), not praise of the person.",
+          "subject-expert": "«что именно в моей работе получается хорошо» keeps the point that the supervisor named specific things going well and sounds natural; the literal «какие части» (alternative) is a calque with the same meaning.",
+          "cross-cultural": "«что именно в моей работе получается хорошо» keeps the sense of specific parts of the work, which the source's \"which parts\" asks for, and is idiomatic. The literal alternative «какие части моей работы» is a calque."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Мой руководитель проявлял заботу о моём благополучии на работе.",
+          "*/f": "Моя руководительница проявляла заботу о моём благополучии на работе."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text. «благополучие» is the scale's term for well-being and «проявлял заботу» follows the round-1 final. It shares «проявлял заботу» with round-1 i-cd47133dc1e2; the object differs (my well-being at work against me when work was hard) and that item is conditioned, so I accept the overlap and name it for the pilot.",
+          "subject-expert": "a and b are identical; «проявлял заботу о моём благополучии на работе» keeps «showed concern for well-being» and follows round-1 «проявлял заботу».",
+          "cross-cultural": "Translators a and b are identical; «проявлял заботу о моём благополучии на работе» keeps \"showed concern for my well-being at work\" with the term «благополучие» used for the scale."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Мой руководитель давал мне понять, что ценит мою работу.",
+          "*/f": "Моя руководительница давала мне понять, что ценит мою работу."
+        },
+        "reasons": {
+          "psychometrician": "«давал мне понять, что ценит мою работу» is the normal collocation for conveying an attitude and, like \"let me know\", covers words and other clear signals, so the range of behaviour that earns a higher answer is the same as in English. b's «давал мне знать» is used for notice of a fact and reads unnaturally with «что ценит». Unconditioned, no gendered form about the respondent. Whether «давал понять» is read as hinting only is put to the expert.",
+          "subject-expert": "«давал мне понять» is the usual collocation for conveying an attitude and covers words and signals as «let me know» does; «давал знать» is less usual with «ценит». Dropping «they» is correct.",
+          "cross-cultural": "«давал мне понять» keeps the English range of \"let me know\" (said or shown). Translator b's «давал мне знать» leans to explicit notice of a fact and is less usual with an attitude."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Когда в моей работе предстояли изменения, мой руководитель сообщал мне о них достаточно рано, чтобы у меня было время подготовиться.",
+          "*/f": "Когда в моей работе предстояли изменения, моя руководительница сообщала мне о них достаточно рано, чтобы у меня было время подготовиться."
+        },
+        "reasons": {
+          "psychometrician": "«сообщал мне о них» refers to the changes themselves, as \"told me\" does; the rest is common to a and b and repeats the round-1 ending «достаточно рано, чтобы у меня было время подготовиться». The occasion clause («Когда в моей работе предстояли изменения») keeps the source's condition, so the not-needed option has the same meaning as in English.",
+          "subject-expert": "«о них» points to the changes as the English does; the ending «достаточно рано, чтобы у меня было время подготовиться» is the round-1 form and avoids a respondent-gendered verb. Same meaning as the alternative.",
+          "cross-cultural": "«сообщал мне о них» points to the changes as \"told me\" does, and the round-1 ending «достаточно рано, чтобы у меня было время подготовиться» avoids a respondent-gendered verb. Translators a and b differ only in «о них» vs «об этом»."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Мой руководитель говорил, что моя работа над задачей была полезной.",
+          "*/f": "Моя руководительница говорила, что моя работа над задачей была полезной."
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text. No addressee is added to «говорил», as the English \"said\" has none; «задача» is the round-1 term; «полезной» agrees with «работа», not with a person. Unconditioned.",
+          "subject-expert": "a and b are identical; keeps «said» without an addressee and «полезной» for «useful».",
+          "cross-cultural": "Translators a and b are identical. The text keeps \"said\" without an addressee and \"a task\" as one task."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text: the usual survey formula, first person present, not gendered, and it fits either form of the question.",
+          "subject-expert": "a and b are identical; the usual survey formula, not gendered.",
+          "cross-cultural": "Translators a and b are identical: the usual survey formula «Предпочитаю не отвечать», first person, not gendered."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Вопросы ниже касаются вашего непосредственного руководителя — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваш руководитель делал каждое из перечисленного ниже? Если он руководит вами меньше трёх месяцев, думайте о времени с тех пор, как он стал вашим руководителем.",
+          "*/f": "Вопросы ниже касаются вашей непосредственной руководительницы — того одного человека, который даёт вам большую часть вашей повседневной работы и следит за её выполнением. Вспомните последние три месяца: как часто ваша руководительница делала каждое из перечисленного ниже? Если она руководит вами меньше трёх месяцев, думайте о времени с тех пор, как она стала вашей руководительницей."
+        },
+        "reasons": {
+          "psychometrician": "The first two sentences are the round-1 final forms word for word in both supervisor forms, so the referent, the three-month window and the «как часто» frame that the anchors answer are unchanged between rounds. The last sentence follows the round-2 English (time since they became your supervisor) and matches the tenure question («руководит вами»). b drops «вашей», breaks the round-1 wording, and its */f «той одной, которая…» and «эта женщина» lose \"the one person\" and add a stress on gender the source lacks. The alternative's */f joins «этот человек» with «она стала», which reads as a mismatch.",
+          "subject-expert": "First two sentences are the round-1 final; the last sentence follows the new English («since they became your supervisor»). «Если он/она руководит вами» is natural and agrees with each form; the alternative «этот человек … она стала» in the female form is awkward. Formal вы kept (dq-008).",
+          "cross-cultural": "The first two sentences are the round-1 final forms. The proposal keeps the \"one person\" wording and the three-month window, and its last sentence uses gender-matched pronouns «он/она» with the matching supervisor form. The alternative keeps «этот человек» beside «руководительница» and «она», which reads as a mismatch."
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/m": "Что из перечисленного лучше всего описывает роль вашего руководителя?",
+          "*/f": "Что из перечисленного лучше всего описывает роль вашей руководительницы?"
+        },
+        "reasons": {
+          "psychometrician": "Keeps the English structure (which of these describes the role) and agrees with the neuter «Другое (укажите)»; «роль», not «должность», so a referent without a formal managerial post (the teacher of a teaching assistant, per the specification's population) still fits. b's version makes a role describe the person, which is less direct.",
+          "subject-expert": "Keeps the English structure (what describes the role) and agrees with the neuter «Другое (укажите)»; supervisor-gender forms as in the items.",
+          "cross-cultural": "Keeps the English structure (what describes the role) and the word «роль» rather than «должность», which would narrow it. Translator b makes the role describe the person, a small shift."
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Директор школы или заместитель директора"
+        },
+        "reasons": {
+          "psychometrician": "Order of «школы» only. «Директор школы или заместитель директора» follows the English order and names the setting first; one form, as «директор» is used for women and men.",
+          "subject-expert": "Follows the English order; «Директор школы» in a school or business list lets business respondents skip it. One form is fine for the title.",
+          "cross-cultural": "Follows the English order \"School principal or deputy principal\". Translator b's order puts «школы» last, which changes the emphasis only slightly, so the proposal is preferred for fidelity."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Координатор"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text; one form for both genders.",
+          "subject-expert": "a and b are identical; «Координатор» is the school role in Israeli schools (to be confirmed by a bilingual expert).",
+          "cross-cultural": "Translators a and b are identical; «Координатор» is the same general term in both."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Учитель"
+        },
+        "reasons": {
+          "psychometrician": "One list of role options for every respondent: the role is a recorded category, and a single form gives all respondents the same stimulus whatever they answered about the supervisor's gender, including those who answered Another gender or I prefer not to say, for whom no form is decided (dq-024). b's pair would give a */f list that mixes feminine and masculine titles («Учительница» next to «Директор», «Координатор»). Job titles in the generic masculine are the Russian form norm.",
+          "subject-expert": "Job titles in the generic masculine as a list, consistent with «Директор», «Координатор», «Менеджер»; a mixed masculine/feminine list (alternative) is less consistent and ties the role options to dq-007.",
+          "cross-cultural": "One generic masculine form «Учитель» is the usual survey form for a profession option and keeps the list of job titles consistent. The alternative pair «Учитель» / «Учительница» would mix feminine and masculine titles in the same list."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Владелец бизнеса или руководитель высшего звена"
+        },
+        "reasons": {
+          "psychometrician": "One form, for the reason given at i-846c4aa1c1c5. «руководитель высшего звена» is the established neutral term for \"senior executive\"; b's «топ-менеджер» is a more colloquial loanword, which the language notes advise against when an established term exists.",
+          "subject-expert": "«руководитель высшего звена» is the established term for senior executive, preferred over the loanword «топ-менеджер» in a formal workplace survey; one form.",
+          "cross-cultural": "«руководитель высшего звена» is the established Russian equivalent of \"senior executive\", and the single form keeps the option list consistent with other titles. Translator b's «топ-менеджер» is an acceptable alternative but more colloquial."
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Другое (укажите)"
+        },
+        "reasons": {
+          "psychometrician": "«Другое (укажите)» is the usual survey formula, as short as the English, in formal «вы» (dq-008), and its neuter form answers the chosen question «Что из перечисленного…». b's «что именно» adds nothing.",
+          "subject-expert": "«Другое (укажите)» is the usual survey formula, already polite in вы; the alternative only adds length.",
+          "cross-cultural": "«Другое (укажите)» is the usual survey formula; «укажите» in the вы form is already polite. Translator b's «укажите, что именно» is longer with the same request."
+        },
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Есть ли у вас непосредственный руководитель, то есть один человек, который даёт вам большую часть вашей повседневной работы и следит за её выполнением?"
+        },
+        "reasons": {
+          "psychometrician": "The description of the referent is word for word the one in the instruction (round-1 final), so the respondent screens on the same definition the items are then answered for; b drops «вашей» and breaks that identity. One form with the generic noun, since the question comes before the gender question. The screen decides who is scored, so identical wording matters most here.",
+          "subject-expert": "The referent description is word for word the one in the instruction (round 1), so the respondent recognises the same person; one form is right because the question precedes the gender question.",
+          "cross-cultural": "The proposal repeats the instruction's referent description word for word, so the respondent recognises the same person. The alternative drops «вашей» before «повседневной работы» and is otherwise the same."
+        },
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Да"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text.",
+          "subject-expert": "a and b are identical.",
+          "cross-cultural": "Translators a and b are identical: «Да»."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Нет"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text.",
+          "subject-expert": "a and b are identical.",
+          "cross-cultural": "Translators a and b are identical: «Нет»."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-d31926100d22",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Как давно этот человек руководит вами?"
+        },
+        "reasons": {
+          "psychometrician": "One form for all respondents: the present-tense «руководит» does not agree in gender, so the question that sets the under-four-weeks flag is the same stimulus for every respondent, including those with no supervisor form decided (dq-024). It keeps «этот человек» (\"this person\") and uses the same verb as the chosen instruction («руководит вами меньше трёх месяцев»), so question and instruction describe one period. a's forms are not parallel (*/m «этот человек», */f «она»); b's single form uses the generic masculine noun after the gender is known; the alternative keeps the bookish «является» in two forms. The wording is the reconciler's own, not a translator's, so the expert must confirm it.",
+          "subject-expert": "«Как давно этот человек руководит вами?» keeps «this person», avoids the bookish «является» and a gendered noun, and matches the instruction's «руководит вами». «Руководит» slightly stresses the working relation over the formal role, but the sense of how long the person has been the supervisor is kept; the alternative is the fallback.",
+          "cross-cultural": "«Как давно этот человек руководит вами?» asks the same question about the same person without a gendered noun or a gendered verb, and avoids the mismatch in translator a's female form. The alternative keeps the bookish «является» with two forms. The reconciler's open point on «руководит вами» is for the expert."
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Меньше 4 недель"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text; it answers «Как давно…?» and uses «меньше» as the instruction does.",
+          "subject-expert": "a and b are identical; answers «Как давно…?».",
+          "cross-cultural": "Translators a and b are identical; «Меньше 4 недель» answers the tenure question and is parallel to the other options."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "От 4 недель до 3 месяцев"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text; boundaries are those of the English, so the under-four-weeks flag falls at the same point.",
+          "subject-expert": "a and b are identical; cases after «от … до» are correct.",
+          "cross-cultural": "Translators a and b are identical; «От 4 недель до 3 месяцев» with correct cases after «от … до»."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "Больше 3 месяцев"
+        },
+        "reasons": {
+          "psychometrician": "a and b are identical and the proposal is that text; parallel to «Меньше 4 недель».",
+          "subject-expert": "a and b are identical; parallel to «Меньше 4 недель».",
+          "cross-cultural": "Translators a and b are identical; «Больше 3 месяцев» is parallel to «Меньше 4 недель»."
+        },
+        "depends_on": []
+      }
+    ],
+    "split": [
+      {
+        "unit": "i-021e7817d52a",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "alternative"
+        },
+        "reasons": {
+          "psychometrician": "Same claim as the source at the same strength («беспокоит» for \"troubling\"). The «не … ли» form is the usual Russian report of a caring inquiry and is not a negation of the content, so I do not count it as a negatively worded item; the same construction in i-51d95b8e6459 keeps the two \"asked me whether\" items parallel, so a difference between them reflects content, not form. The alternative is equally correct; the residual risk of a negative reading is put to the expert.",
+          "subject-expert": "«не беспокоит ли меня что-нибудь» is the idiomatic report of a caring inquiry and keeps the strength of «troubling»; meaning is the same as the alternative. Built like i-51d95b8e6459.",
+          "cross-cultural": "The neutral question «беспокоит ли меня что-нибудь» reports the source question without the expletive «не … ли», which can add a presumption that something is troubling the respondent. The reconciler finds both idiomatic; the neutral form is closer to the source's neutral question. Built the same as the alternative for i-51d95b8e6459."
+        }
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "alternative"
+        },
+        "reasons": {
+          "psychometrician": "Same content as the source (asked whether my work was causing me stress); «моя работа» stays the subject as in English, while the alternative moves it to the end and shifts the stress to the work. Built like the choice for i-021e7817d52a, so the two inquiry items are parallel in form. The «не … ли» point is the same and goes to the expert with that unit.",
+          "subject-expert": "Same «не … ли» construction as i-021e7817d52a, so the two «asked whether» items match; «стресс» is the established word and «моя работа» keeps the item about the respondent's work.",
+          "cross-cultural": "Same reasoning as i-021e7817d52a: the neutral «вызывает ли у меня стресс моя работа» reports the source question without the expletive «не … ли» that could presume stress. Built alike with i-021e7817d52a, so the two asked-whether items keep one construction."
+        }
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "proposed"
+        },
+        "reasons": {
+          "psychometrician": "A full question like the English and like the other three questions of the block, in formal «вы» (dq-008), with the generic noun because the supervisor's gender is not yet known. b's paraphrase is longer and still uses the masculine noun it meant to avoid, and b's options do not agree with it. The alternative label «Пол вашего руководителя:» is acceptable but turns the question into a form label; I choose the proposed question together with its genitive options. The answer routes the respondent to the item forms, so the choice of form is put to the expert.",
+          "subject-expert": "«Пол вашего руководителя:» with the nominative options «Мужской / Женский / Другой» is the form Russian survey respondents know; the genitive stand-alone options of the proposed form («Мужского», «Другого») are grammatical but unusual and the third reads unclearly. Question and four options must be chosen together; this is slightly less direct than the English question but the same in meaning. Whether Russian asks this question at all is dq-024.",
+          "cross-cultural": "Keeps the English question \"What is your supervisor's gender?\" in short form, and its genitive answer forms agree with it. Translator b's paraphrase keeps the generic masculine noun it set out to avoid and is longer. Whether the Russian version asks this question at all is open in dq-024, not decided here."
+        }
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "proposed"
+        },
+        "reasons": {
+          "psychometrician": "Genitive, answers the chosen question «Какого пола ваш руководитель?»; chosen as a set with i-598a36a68d38, i-a2e4c257d294 and i-b1bdda852cbb. b's nominative fits only the label form.",
+          "subject-expert": "Goes with the label «Пол вашего руководителя:»; nominative «Мужской» is the familiar survey option.",
+          "cross-cultural": "«Мужского» answers the proposed question «Какого пола…?»; the nominative alternative fits only the label form, which is not proposed."
+        }
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "proposed"
+        },
+        "reasons": {
+          "psychometrician": "Genitive, answers the chosen question; chosen as a set with i-598a36a68d38.",
+          "subject-expert": "Goes with the label «Пол вашего руководителя:»; nominative «Женский».",
+          "cross-cultural": "«Женского» answers the proposed question «Какого пола…?»; same reason as i-ddd7447ffbe1."
+        }
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "alternative",
+          "cross-cultural": "proposed"
+        },
+        "reasons": {
+          "psychometrician": "Genitive, answers the chosen question («другого пола»); chosen as a set with i-598a36a68d38. Whether a stand-alone «Другого» is clear enough is put to the expert.",
+          "subject-expert": "Goes with the label «Пол вашего руководителя:»; «Другой» (alternative) reads more clearly as a stand-alone option than the genitive «Другого».",
+          "cross-cultural": "«Другого» answers the proposed question and keeps \"another gender\" in meaning, since «пол» is in the question. Stand-alone readability is open for the expert."
+        }
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "alternative"
+        },
+        "reasons": {
+          "psychometrician": "One form, for the reason given at i-846c4aa1c1c5. «руководитель группы» is an established title for a team leader; b's «руководительница команды» is rare as a title. Which of «группы» and «команды» respondents read as \"team leader\" is put to the expert.",
+          "subject-expert": "«руководитель группы» is the established organisational title for team leader; one form, as for i-846c4aa1c1c5. «Менеджер» keeps the English.",
+          "cross-cultural": "«руководитель команды» / «руководительница команды» keeps the English \"team\" and avoids «группы», which in a school may read as a class or a kindergarten group. The alternative pair matches the gender of the preceding question, as the role question does."
+        }
+      }
+    ],
+    "open_for_expert": [
+      "psychometrician: All 32 choices are an agent panelist's, provisional, and none was seen by a bilingual person. Every unit that depends on dq-007 (supervisor forms «руководитель / руководительница» with gendered verbs) or dq-008 (formal «вы») stays provisional with those entries.",
+      "psychometrician: i-598a36a68d38 and dq-024: the packet note leaves open whether the Russian version asks the supervisor-gender question and has supervisor-gender forms at all, yet all 12 round-2 items, the instruction and the role question (and the round-1 finals) have */m and */f forms. If the forms stay, Russian needs this question and its routing, and respondents who answer «Другого» or «Предпочитаю не отвечать» have no item form to see. This is the owner's decision with the experts, not the panel's.",
+      "psychometrician: i-598a36a68d38, i-ddd7447ffbe1, i-a2e4c257d294, i-b1bdda852cbb: question «Какого пола ваш руководитель?» with genitive options «Мужского / Женского / Другого», or the label «Пол вашего руководителя:» with «Мужской / Женский / Другой»? The four must be decided together. Is a stand-alone «Другого» read as \"another gender\" by Russian speakers in Israel?",
+      "psychometrician: i-00debaa9690e: does «не давало мне выполнять работу» read as \"stopped me from doing my work\", and «мешало» as noticeably weaker? Round-1 i-4b6352f13a65 kept «мешало мне работать» for a similar source; if the expert prefers «мешало» here too, the two items become near-identical in Russian and their overlap must be weighed before the pilot.",
+      "psychometrician: i-021e7817d52a and i-51d95b8e6459: can «не беспокоит ли» / «не вызывает ли» be read as a negative statement by any respondents, in particular Russian speakers schooled in Israel? If so, the alternative without «не» for both items.",
+      "psychometrician: i-a60a2e8ddb71: is «давал мне понять» read as hinting only (indirect, unspoken), which would be less direct than \"let me know\"?",
+      "psychometrician: i-8125756890b5: does «что именно в моей работе получается хорошо» keep the sense of specific parts of the work, or can it be read as general praise?",
+      "psychometrician: i-19a80f7d7db2: confirm «брал часть работы на себя» is read as the supervisor doing part of the work, not passing it to others, and that this is no narrower than \"took on part of it\".",
+      "psychometrician: i-2872910d5278: the Russian takes \"at work\" with the contribution («вклад в работу»), not as the place of acknowledgement; confirm this is the item's intent.",
+      "psychometrician: i-8bfe9fabf3c5: «на работе» can attach to «благополучии» or to where the concern was shown, as in English; confirm it is harmless. The item shares «проявлял заботу» with round-1 i-cd47133dc1e2; whether Russian readers answer the two as one question is for the cognitive interviews and the pilot (local dependence), and may be stronger in Russian than in English.",
+      "psychometrician: i-1169bca27700: confirm «нашей работы» stays as open as \"our work\". i-f1cf847050cd: confirm «над задачей» reads as either one task or any task, as \"a task\" does.",
+      "psychometrician: i-6dd0ec1dde1c: the last sentence changed from the round-1 final because the English changed («с тех пор, как он стал вашим руководителем», not «с тех пор, как вы начали с ним работать»); confirm it reads naturally in both forms and names the same period as the tenure question.",
+      "psychometrician: i-d31926100d22: the chosen wording «Как давно этот человек руководит вами?» is the reconciler's, written by neither translator. Does «руководит вами» carry \"has been your supervisor\" for a referent without a formal managerial post (for example the teacher a teaching assistant works with)?",
+      "psychometrician: Role options i-846c4aa1c1c5, i-d162915d56d5, i-e55f03db9688: single generic-masculine titles for all respondents. Does «Учитель» read oddly after the respondent answered that the supervisor is a woman? «руководитель группы» or «руководитель команды» for \"team leader\"? i-d7c6a344a85d: is «Координатор» understood as the school role by Russian-speaking staff in Israeli schools?",
+      "subject-expert: Gender question and its four options (i-598a36a68d38 and options): confirm that the label «Пол вашего руководителя:» with nominative options reads naturally, and that «Другой» is understood as another gender; the choice must be made for the question and options together. Whether Russian asks this question at all is open in dq-024.",
+      "subject-expert: i-d31926100d22: does «руководит вами» carry «has been your supervisor» as clearly as «является вашим руководителем»?",
+      "subject-expert: i-021e7817d52a and i-51d95b8e6459: confirm the «не … ли» form is not read as a negative or leading question.",
+      "subject-expert: i-a60a2e8ddb71: can «давал мне понять» be read as hinting only, without saying?",
+      "subject-expert: i-19a80f7d7db2: confirm «брал часть работы на себя» is not read as redistributing the work to others.",
+      "subject-expert: i-d7c6a344a85d and i-d162915d56d5: do Russian-speaking school staff in Israel read «Координатор» as the school role and «руководитель группы» as team leader rather than a class or kindergarten group leader?",
+      "subject-expert: Role options in the generic masculine (i-846c4aa1c1c5 and other titles): confirm one form does not read oddly after a respondent has said the supervisor is a woman.",
+      "cross-cultural: Item i-b1bdda852cbb: the chosen option «Другого» reads correctly after «Какого пола…?», but as a stand-alone option it may not read clearly as \"another gender\" to Russian-speaking respondents in Israel. Check whether it needs «Другой пол» in a label form.",
+      "cross-cultural: Item i-598a36a68d38 and the role options: whether the Russian version asks the supervisor-gender question at all, and which forms the role options take, is open in dq-024 and dq-007.",
+      "cross-cultural: Item i-021e7817d52a and i-51d95b8e6459: confirm that the neutral «беспокоит ли» and «вызывает ли у меня стресс моя работа» read as the same questions as the English, and that the word order in the second is natural.",
+      "cross-cultural: Item i-1169bca27700: «нашей работы» keeps the English ambiguity of \"our work\"; confirm it stays open in Russian.",
+      "cross-cultural: Item i-2872910d5278: confirm the reading of \"at work\" as attached to the contribution («вклад в работу»), and whether «признавал» reads as acknowledgement without praise.",
+      "cross-cultural: Item i-19a80f7d7db2: confirm that «брал часть работы на себя» is not read as redistributing the work to others.",
+      "cross-cultural: Item i-8bfe9fabf3c5: «на работе» may attach to «благополучии» or to the place of concern, as in English; confirm the ambiguity is harmless.",
+      "cross-cultural: Item i-f1cf847050cd: «над задачей» without a determiner may read as one particular task or any task; confirm in Russian.",
+      "cross-cultural: Item i-a60a2e8ddb71: confirm that «давал мне понять» does not read as hinting only, which the English \"let me know\" does not imply.",
+      "cross-cultural: Item i-8125756890b5: confirm that «что именно в моей работе получается хорошо» names specific parts and does not read as general praise.",
+      "cross-cultural: Item i-d31926100d22: confirm that «руководит вами» carries \"has been your supervisor\" in the formal sense, and that the reader is not confused by the present tense.",
+      "cross-cultural: Item i-6dd0ec1dde1c: confirm that «с тех пор, как он стал вашим руководителем» is the intended window for respondents with less than three months.",
+      "cross-cultural: Item i-d162915d56d5: «руководитель команды» was chosen over «группы»; confirm that «команда» reads as \"team\" for school and business respondents.",
+      "cross-cultural: Item i-e55f03db9688: «топ-менеджер» (translator b) versus «руководитель высшего звена» (chosen); confirm the choice for respondents in both settings."
+    ],
+    "queue_entry": "dq-029"
+  }
+}

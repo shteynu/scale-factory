@@ -386,3 +386,17 @@
   opened_at: 2026-11-26
   status: waiting
   driver_key: "ss-appreciation-b5|rework-cap"
+
+- id: dq-029
+  kind: choose
+  question: "The Russian panel (three agents, provisional) agreed on 25 unit(s) of tpacket-supervisor-support-r2 and split on 7 (i-021e7817d52a, i-51d95b8e6459, i-598a36a68d38, i-ddd7447ffbe1, i-a2e4c257d294, i-b1bdda852cbb, i-d162915d56d5). Confirm the agreed versions and choose a version for each split unit; the split units' items and questions wait in reviewed (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log; applying a person's choice to the store is not built yet (ADR-002, open questions)"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r2@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r2]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r2-ru"

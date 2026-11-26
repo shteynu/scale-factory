@@ -77,3 +77,13 @@
 {"step":"reconcile-he","key":"aa770fc96a97868a7df97eb9aea7fe32","attempt":1,"ok":true,"outputs":["reconciliation-he-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:28:39Z"}
 {"step":"reconcile-ru","key":"fb861f4bf291e486f80471775b54a662","attempt":1,"ok":true,"outputs":["reconciliation-ru-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:28:39Z"}
 {"step":"intake","ok":true,"outputs":["rework-supervisor-support-writer-a-r2@1"],"at":"2026-11-26T12:28:40Z"}
+{"step":"rework-items-a","key":"ce04b50eb0ff736d1aec8ec7a0811635","attempt":1,"ok":true,"outputs":["rework-supervisor-support-writer-a-r2-answer@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"code:apply-rework","key":"rework-supervisor-support-writer-a-r2-answer@1","ok":true,"result":{"returned":["ss-appreciation-a4","ss-appreciation-a5"],"kept":[],"refused":[],"stale":[]},"at":"2026-11-26T12:32:39Z"}
+{"step":"rate-translation-he-psychometrician","key":"6d45ea5d2dc1279ec863fe110c93801d","attempt":1,"ok":true,"outputs":["rating-he-psychometrician-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"rate-translation-he-cross-cultural","key":"09311c3c2434c72757adda111c65569f","attempt":1,"ok":true,"outputs":["rating-he-cross-cultural-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"rate-translation-ru-psychometrician","key":"a41cdb50f732fe35c5eb31f1fa2e7364","attempt":1,"ok":true,"outputs":["rating-ru-psychometrician-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"rate-translation-ru-subject-expert","key":"651a8ef58f0edfa4a61f9822b7da7104","attempt":1,"ok":true,"outputs":["rating-ru-subject-expert-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"rate-translation-ru-cross-cultural","key":"e6374ca7df7f86332f64fc9dfe23c11a","attempt":1,"ok":true,"outputs":["rating-ru-cross-cultural-tpacket-supervisor-support-r2@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"intake","ok":true,"outputs":["translation-decision-tpacket-supervisor-support-r2-ru@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"intake","ok":true,"outputs":["packet-supervisor-support-r4@1"],"at":"2026-11-26T12:32:39Z"}
+{"step":"check-rights","key":"6a5d6562eb655669e61f87024070b9cf","attempt":1,"ok":true,"outputs":["rights-packet-supervisor-support-r4@1"],"at":"2026-11-26T12:32:40Z"}

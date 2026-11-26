@@ -1,0 +1,214 @@
+{
+  "id": "rating-ru-subject-expert-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:31:13Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "choice": "proposed",
+        "reason": "«не давало мне выполнять работу» keeps the strength of «stopped»; «мешало» (alternative) reads as a lesser obstacle. For a teacher or employee, the supervisor removing a blocking obstacle is a clear instrumental-support behaviour, and «препятствие» keeps the English noun."
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "choice": "proposed",
+        "reason": "«не беспокоит ли меня что-нибудь» is the idiomatic report of a caring inquiry and keeps the strength of «troubling»; meaning is the same as the alternative. Built like i-51d95b8e6459."
+      },
+      {
+        "unit": "i-1169bca27700",
+        "choice": "proposed",
+        "reason": "a and b are identical; «вклад» is the round-1 term and «ценен для нашей работы» keeps the English reading of «our work»."
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "choice": "proposed",
+        "reason": "«брал часть работы на себя» keeps the supervisor taking on part of the workload; opening matches round-1 «Когда работы у меня было больше…». Same meaning as the alternative; shorter."
+      },
+      {
+        "unit": "i-2872910d5278",
+        "choice": "proposed",
+        "reason": "a and b are identical; «признавал мой личный вклад в работу» renders «acknowledged my own contribution», with «личный» for «own»."
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "choice": "proposed",
+        "reason": "Word order only; final «вместе со мной» puts focus on working together, which is the behaviour asked about. «Когда мне это было нужно» is the round-1 form."
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "choice": "proposed",
+        "reason": "Same «не … ли» construction as i-021e7817d52a, so the two «asked whether» items match; «стресс» is the established word and «моя работа» keeps the item about the respondent's work."
+      },
+      {
+        "unit": "i-8125756890b5",
+        "choice": "proposed",
+        "reason": "«что именно в моей работе получается хорошо» keeps the point that the supervisor named specific things going well and sounds natural; the literal «какие части» (alternative) is a calque with the same meaning."
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "choice": "proposed",
+        "reason": "a and b are identical; «проявлял заботу о моём благополучии на работе» keeps «showed concern for well-being» and follows round-1 «проявлял заботу»."
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "choice": "proposed",
+        "reason": "«давал мне понять» is the usual collocation for conveying an attitude and covers words and signals as «let me know» does; «давал знать» is less usual with «ценит». Dropping «they» is correct."
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "choice": "proposed",
+        "reason": "«о них» points to the changes as the English does; the ending «достаточно рано, чтобы у меня было время подготовиться» is the round-1 form and avoids a respondent-gendered verb. Same meaning as the alternative."
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "choice": "proposed",
+        "reason": "a and b are identical; keeps «said» without an addressee and «полезной» for «useful»."
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "choice": "alternative",
+        "reason": "«Пол вашего руководителя:» with the nominative options «Мужской / Женский / Другой» is the form Russian survey respondents know; the genitive stand-alone options of the proposed form («Мужского», «Другого») are grammatical but unusual and the third reads unclearly. Question and four options must be chosen together; this is slightly less direct than the English question but the same in meaning. Whether Russian asks this question at all is dq-024."
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "choice": "alternative",
+        "reason": "Goes with the label «Пол вашего руководителя:»; nominative «Мужской» is the familiar survey option."
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "choice": "alternative",
+        "reason": "Goes with the label «Пол вашего руководителя:»; nominative «Женский»."
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "choice": "alternative",
+        "reason": "Goes with the label «Пол вашего руководителя:»; «Другой» (alternative) reads more clearly as a stand-alone option than the genitive «Другого»."
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "choice": "proposed",
+        "reason": "a and b are identical; the usual survey formula, not gendered."
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "choice": "proposed",
+        "reason": "First two sentences are the round-1 final; the last sentence follows the new English («since they became your supervisor»). «Если он/она руководит вами» is natural and agrees with each form; the alternative «этот человек … она стала» in the female form is awkward. Formal вы kept (dq-008)."
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "choice": "proposed",
+        "reason": "Keeps the English structure (what describes the role) and agrees with the neuter «Другое (укажите)»; supervisor-gender forms as in the items."
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "choice": "proposed",
+        "reason": "Follows the English order; «Директор школы» in a school or business list lets business respondents skip it. One form is fine for the title."
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "choice": "proposed",
+        "reason": "a and b are identical; «Координатор» is the school role in Israeli schools (to be confirmed by a bilingual expert)."
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "choice": "proposed",
+        "reason": "Job titles in the generic masculine as a list, consistent with «Директор», «Координатор», «Менеджер»; a mixed masculine/feminine list (alternative) is less consistent and ties the role options to dq-007."
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "choice": "proposed",
+        "reason": "«руководитель группы» is the established organisational title for team leader; one form, as for i-846c4aa1c1c5. «Менеджер» keeps the English."
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "choice": "proposed",
+        "reason": "«руководитель высшего звена» is the established term for senior executive, preferred over the loanword «топ-менеджер» in a formal workplace survey; one form."
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "choice": "proposed",
+        "reason": "«Другое (укажите)» is the usual survey formula, already polite in вы; the alternative only adds length."
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "choice": "proposed",
+        "reason": "The referent description is word for word the one in the instruction (round 1), so the respondent recognises the same person; one form is right because the question precedes the gender question."
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "choice": "proposed",
+        "reason": "a and b are identical."
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "choice": "proposed",
+        "reason": "a and b are identical."
+      },
+      {
+        "unit": "i-d31926100d22",
+        "choice": "proposed",
+        "reason": "«Как давно этот человек руководит вами?» keeps «this person», avoids the bookish «является» and a gendered noun, and matches the instruction's «руководит вами». «Руководит» slightly stresses the working relation over the formal role, but the sense of how long the person has been the supervisor is kept; the alternative is the fallback."
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "choice": "proposed",
+        "reason": "a and b are identical; answers «Как давно…?»."
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "choice": "proposed",
+        "reason": "a and b are identical; cases after «от … до» are correct."
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "choice": "proposed",
+        "reason": "a and b are identical; parallel to «Меньше 4 недель»."
+      }
+    ],
+    "open_for_expert": [
+      "Gender question and its four options (i-598a36a68d38 and options): confirm that the label «Пол вашего руководителя:» with nominative options reads naturally, and that «Другой» is understood as another gender; the choice must be made for the question and options together. Whether Russian asks this question at all is open in dq-024.",
+      "i-d31926100d22: does «руководит вами» carry «has been your supervisor» as clearly as «является вашим руководителем»?",
+      "i-021e7817d52a and i-51d95b8e6459: confirm the «не … ли» form is not read as a negative or leading question.",
+      "i-a60a2e8ddb71: can «давал мне понять» be read as hinting only, without saying?",
+      "i-19a80f7d7db2: confirm «брал часть работы на себя» is not read as redistributing the work to others.",
+      "i-d7c6a344a85d and i-d162915d56d5: do Russian-speaking school staff in Israel read «Координатор» as the school role and «руководитель группы» as team leader rather than a class or kindergarten group leader?",
+      "Role options in the generic masculine (i-846c4aa1c1c5 and other titles): confirm one form does not read oddly after a respondent has said the supervisor is a woman."
+    ]
+  }
+}

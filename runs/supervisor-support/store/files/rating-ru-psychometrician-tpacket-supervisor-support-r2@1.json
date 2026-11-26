@@ -1,0 +1,221 @@
+{
+  "id": "rating-ru-psychometrician-tpacket-supervisor-support-r2",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T12:32:18Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "psychometrician",
+    "units": [
+      {
+        "unit": "i-00debaa9690e",
+        "choice": "proposed",
+        "reason": "«не давало мне выполнять работу» keeps the strength of \"stopped me from doing my work\"; b's and the alternative's «мешало» (hindered) makes the condition milder, so the occasion would apply more often than in English and the item's difficulty would shift. It also keeps this item apart from the round-1 final «Когда что-то мешало мне работать…» (i-4b6352f13a65), which with «мешало» would be almost the same stimulus and invite correlated errors. a's «мою работу» is a calque the proposal removes without changing meaning. «это препятствие» keeps the noun of the source."
+      },
+      {
+        "unit": "i-021e7817d52a",
+        "choice": "proposed",
+        "reason": "Same claim as the source at the same strength («беспокоит» for \"troubling\"). The «не … ли» form is the usual Russian report of a caring inquiry and is not a negation of the content, so I do not count it as a negatively worded item; the same construction in i-51d95b8e6459 keeps the two \"asked me whether\" items parallel, so a difference between them reflects content, not form. The alternative is equally correct; the residual risk of a negative reading is put to the expert."
+      },
+      {
+        "unit": "i-1169bca27700",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text. One behaviour (told me), one object («мой вклад», the round-1 term), no need condition, as the appreciation facet requires; «ценен» shares the root of «ценит» in i-a60a2e8ddb71, as \"valuable\" and \"valued\" do in English. No respondent-gendered form."
+      },
+      {
+        "unit": "i-19a80f7d7db2",
+        "choice": "proposed",
+        "reason": "Wording difference only. The opening repeats the round-1 final «Когда работы у меня было больше, чем…» (i-4df541bee3c7), so the two workload items share a frame and differ only in the behaviour asked; «часть работы» is shorter and as clear as «часть этой работы». Condition and behaviour are those of the source; no respondent-gendered verb."
+      },
+      {
+        "unit": "i-2872910d5278",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text. «личный вклад» carries \"own\" (the respondent's, not the team's), «признавал» carries \"acknowledged\" without adding praise, «вклад» is the round-1 term. Unconditioned, as an appreciation item must be."
+      },
+      {
+        "unit": "i-28b12cafb097",
+        "choice": "proposed",
+        "reason": "Word order only. The need condition is the round-1 form word for word; sentence-final «вместе со мной» puts the stress on working together, the behaviour the item scores. Same single behaviour and difficulty as the source."
+      },
+      {
+        "unit": "i-51d95b8e6459",
+        "choice": "proposed",
+        "reason": "Same content as the source (asked whether my work was causing me stress); «моя работа» stays the subject as in English, while the alternative moves it to the end and shifts the stress to the work. Built like the choice for i-021e7817d52a, so the two inquiry items are parallel in form. The «не … ли» point is the same and goes to the expert with that unit."
+      },
+      {
+        "unit": "i-8125756890b5",
+        "choice": "proposed",
+        "reason": "«что именно в моей работе получается хорошо» keeps the point that the feedback names specific things that go well, in natural Russian; b's «какие части моей работы получаются хорошо» is a calque that reads oddly and adds reading difficulty the source does not have. Need condition in the round-1 form; informational content (what goes well in the work), not praise of the person."
+      },
+      {
+        "unit": "i-8bfe9fabf3c5",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text. «благополучие» is the scale's term for well-being and «проявлял заботу» follows the round-1 final. It shares «проявлял заботу» with round-1 i-cd47133dc1e2; the object differs (my well-being at work against me when work was hard) and that item is conditioned, so I accept the overlap and name it for the pilot."
+      },
+      {
+        "unit": "i-a60a2e8ddb71",
+        "choice": "proposed",
+        "reason": "«давал мне понять, что ценит мою работу» is the normal collocation for conveying an attitude and, like \"let me know\", covers words and other clear signals, so the range of behaviour that earns a higher answer is the same as in English. b's «давал мне знать» is used for notice of a fact and reads unnaturally with «что ценит». Unconditioned, no gendered form about the respondent. Whether «давал понять» is read as hinting only is put to the expert."
+      },
+      {
+        "unit": "i-b65e9a057ae7",
+        "choice": "proposed",
+        "reason": "«сообщал мне о них» refers to the changes themselves, as \"told me\" does; the rest is common to a and b and repeats the round-1 ending «достаточно рано, чтобы у меня было время подготовиться». The occasion clause («Когда в моей работе предстояли изменения») keeps the source's condition, so the not-needed option has the same meaning as in English."
+      },
+      {
+        "unit": "i-f1cf847050cd",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text. No addressee is added to «говорил», as the English \"said\" has none; «задача» is the round-1 term; «полезной» agrees with «работа», not with a person. Unconditioned."
+      },
+      {
+        "unit": "i-598a36a68d38",
+        "choice": "proposed",
+        "reason": "A full question like the English and like the other three questions of the block, in formal «вы» (dq-008), with the generic noun because the supervisor's gender is not yet known. b's paraphrase is longer and still uses the masculine noun it meant to avoid, and b's options do not agree with it. The alternative label «Пол вашего руководителя:» is acceptable but turns the question into a form label; I choose the proposed question together with its genitive options. The answer routes the respondent to the item forms, so the choice of form is put to the expert."
+      },
+      {
+        "unit": "i-ddd7447ffbe1",
+        "choice": "proposed",
+        "reason": "Genitive, answers the chosen question «Какого пола ваш руководитель?»; chosen as a set with i-598a36a68d38, i-a2e4c257d294 and i-b1bdda852cbb. b's nominative fits only the label form."
+      },
+      {
+        "unit": "i-a2e4c257d294",
+        "choice": "proposed",
+        "reason": "Genitive, answers the chosen question; chosen as a set with i-598a36a68d38."
+      },
+      {
+        "unit": "i-b1bdda852cbb",
+        "choice": "proposed",
+        "reason": "Genitive, answers the chosen question («другого пола»); chosen as a set with i-598a36a68d38. Whether a stand-alone «Другого» is clear enough is put to the expert."
+      },
+      {
+        "unit": "i-070560b8ab0d",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text: the usual survey formula, first person present, not gendered, and it fits either form of the question."
+      },
+      {
+        "unit": "i-6dd0ec1dde1c",
+        "choice": "proposed",
+        "reason": "The first two sentences are the round-1 final forms word for word in both supervisor forms, so the referent, the three-month window and the «как часто» frame that the anchors answer are unchanged between rounds. The last sentence follows the round-2 English (time since they became your supervisor) and matches the tenure question («руководит вами»). b drops «вашей», breaks the round-1 wording, and its */f «той одной, которая…» and «эта женщина» lose \"the one person\" and add a stress on gender the source lacks. The alternative's */f joins «этот человек» with «она стала», which reads as a mismatch."
+      },
+      {
+        "unit": "i-de5a519e869f",
+        "choice": "proposed",
+        "reason": "Keeps the English structure (which of these describes the role) and agrees with the neuter «Другое (укажите)»; «роль», not «должность», so a referent without a formal managerial post (the teacher of a teaching assistant, per the specification's population) still fits. b's version makes a role describe the person, which is less direct."
+      },
+      {
+        "unit": "i-e9aa7aa23128",
+        "choice": "proposed",
+        "reason": "Order of «школы» only. «Директор школы или заместитель директора» follows the English order and names the setting first; one form, as «директор» is used for women and men."
+      },
+      {
+        "unit": "i-d7c6a344a85d",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text; one form for both genders."
+      },
+      {
+        "unit": "i-846c4aa1c1c5",
+        "choice": "proposed",
+        "reason": "One list of role options for every respondent: the role is a recorded category, and a single form gives all respondents the same stimulus whatever they answered about the supervisor's gender, including those who answered Another gender or I prefer not to say, for whom no form is decided (dq-024). b's pair would give a */f list that mixes feminine and masculine titles («Учительница» next to «Директор», «Координатор»). Job titles in the generic masculine are the Russian form norm."
+      },
+      {
+        "unit": "i-d162915d56d5",
+        "choice": "proposed",
+        "reason": "One form, for the reason given at i-846c4aa1c1c5. «руководитель группы» is an established title for a team leader; b's «руководительница команды» is rare as a title. Which of «группы» and «команды» respondents read as \"team leader\" is put to the expert."
+      },
+      {
+        "unit": "i-e55f03db9688",
+        "choice": "proposed",
+        "reason": "One form, for the reason given at i-846c4aa1c1c5. «руководитель высшего звена» is the established neutral term for \"senior executive\"; b's «топ-менеджер» is a more colloquial loanword, which the language notes advise against when an established term exists."
+      },
+      {
+        "unit": "i-22a85e22af31",
+        "choice": "proposed",
+        "reason": "«Другое (укажите)» is the usual survey formula, as short as the English, in formal «вы» (dq-008), and its neuter form answers the chosen question «Что из перечисленного…». b's «что именно» adds nothing."
+      },
+      {
+        "unit": "i-620af6e7fb45",
+        "choice": "proposed",
+        "reason": "The description of the referent is word for word the one in the instruction (round-1 final), so the respondent screens on the same definition the items are then answered for; b drops «вашей» and breaks that identity. One form with the generic noun, since the question comes before the gender question. The screen decides who is scored, so identical wording matters most here."
+      },
+      {
+        "unit": "i-d293e8a28225",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text."
+      },
+      {
+        "unit": "i-fabb7aa6b8d9",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text."
+      },
+      {
+        "unit": "i-d31926100d22",
+        "choice": "proposed",
+        "reason": "One form for all respondents: the present-tense «руководит» does not agree in gender, so the question that sets the under-four-weeks flag is the same stimulus for every respondent, including those with no supervisor form decided (dq-024). It keeps «этот человек» (\"this person\") and uses the same verb as the chosen instruction («руководит вами меньше трёх месяцев»), so question and instruction describe one period. a's forms are not parallel (*/m «этот человек», */f «она»); b's single form uses the generic masculine noun after the gender is known; the alternative keeps the bookish «является» in two forms. The wording is the reconciler's own, not a translator's, so the expert must confirm it."
+      },
+      {
+        "unit": "i-a91e98c34d9e",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text; it answers «Как давно…?» and uses «меньше» as the instruction does."
+      },
+      {
+        "unit": "i-f344ae6b10de",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text; boundaries are those of the English, so the under-four-weeks flag falls at the same point."
+      },
+      {
+        "unit": "i-6a07da1f0682",
+        "choice": "proposed",
+        "reason": "a and b are identical and the proposal is that text; parallel to «Меньше 4 недель»."
+      }
+    ],
+    "open_for_expert": [
+      "All 32 choices are an agent panelist's, provisional, and none was seen by a bilingual person. Every unit that depends on dq-007 (supervisor forms «руководитель / руководительница» with gendered verbs) or dq-008 (formal «вы») stays provisional with those entries.",
+      "i-598a36a68d38 and dq-024: the packet note leaves open whether the Russian version asks the supervisor-gender question and has supervisor-gender forms at all, yet all 12 round-2 items, the instruction and the role question (and the round-1 finals) have */m and */f forms. If the forms stay, Russian needs this question and its routing, and respondents who answer «Другого» or «Предпочитаю не отвечать» have no item form to see. This is the owner's decision with the experts, not the panel's.",
+      "i-598a36a68d38, i-ddd7447ffbe1, i-a2e4c257d294, i-b1bdda852cbb: question «Какого пола ваш руководитель?» with genitive options «Мужского / Женского / Другого», or the label «Пол вашего руководителя:» with «Мужской / Женский / Другой»? The four must be decided together. Is a stand-alone «Другого» read as \"another gender\" by Russian speakers in Israel?",
+      "i-00debaa9690e: does «не давало мне выполнять работу» read as \"stopped me from doing my work\", and «мешало» as noticeably weaker? Round-1 i-4b6352f13a65 kept «мешало мне работать» for a similar source; if the expert prefers «мешало» here too, the two items become near-identical in Russian and their overlap must be weighed before the pilot.",
+      "i-021e7817d52a and i-51d95b8e6459: can «не беспокоит ли» / «не вызывает ли» be read as a negative statement by any respondents, in particular Russian speakers schooled in Israel? If so, the alternative without «не» for both items.",
+      "i-a60a2e8ddb71: is «давал мне понять» read as hinting only (indirect, unspoken), which would be less direct than \"let me know\"?",
+      "i-8125756890b5: does «что именно в моей работе получается хорошо» keep the sense of specific parts of the work, or can it be read as general praise?",
+      "i-19a80f7d7db2: confirm «брал часть работы на себя» is read as the supervisor doing part of the work, not passing it to others, and that this is no narrower than \"took on part of it\".",
+      "i-2872910d5278: the Russian takes \"at work\" with the contribution («вклад в работу»), not as the place of acknowledgement; confirm this is the item's intent.",
+      "i-8bfe9fabf3c5: «на работе» can attach to «благополучии» or to where the concern was shown, as in English; confirm it is harmless. The item shares «проявлял заботу» with round-1 i-cd47133dc1e2; whether Russian readers answer the two as one question is for the cognitive interviews and the pilot (local dependence), and may be stronger in Russian than in English.",
+      "i-1169bca27700: confirm «нашей работы» stays as open as \"our work\". i-f1cf847050cd: confirm «над задачей» reads as either one task or any task, as \"a task\" does.",
+      "i-6dd0ec1dde1c: the last sentence changed from the round-1 final because the English changed («с тех пор, как он стал вашим руководителем», not «с тех пор, как вы начали с ним работать»); confirm it reads naturally in both forms and names the same period as the tenure question.",
+      "i-d31926100d22: the chosen wording «Как давно этот человек руководит вами?» is the reconciler's, written by neither translator. Does «руководит вами» carry \"has been your supervisor\" for a referent without a formal managerial post (for example the teacher a teaching assistant works with)?",
+      "Role options i-846c4aa1c1c5, i-d162915d56d5, i-e55f03db9688: single generic-masculine titles for all respondents. Does «Учитель» read oddly after the respondent answered that the supervisor is a woman? «руководитель группы» or «руководитель команды» for \"team leader\"? i-d7c6a344a85d: is «Координатор» understood as the school role by Russian-speaking staff in Israeli schools?"
+    ]
+  }
+}
