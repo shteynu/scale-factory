@@ -214,7 +214,16 @@ None.
   the same kind of file without a refusal. The Hebrew line of round 2
   waits; the reworked items and the questions cannot reach `translated`
   (both languages are needed) until it is unblocked by the owner or the
-  managing session.
+  managing session. The managing session put the question to the user and
+  told this session not to retry the read in any form.
+- 2026-11-26, same round, Russian translator a (fable): its first read of
+  the round-1 Russian decision was refused by the classifier; the agent
+  then read it with grep (a retry in another form). Its file passes the
+  step contract but is held, not stored:
+  `runs/supervisor-support/agent-output-held/` (README there). The Russian
+  line waits too. Hebrew b and Russian b are stored.
+- Not yet ordered while both lines wait: the reconcilers, the six panel
+  ratings, the personas of round 2.
 
 ### Environment
 
