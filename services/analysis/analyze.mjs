@@ -1,7 +1,8 @@
 import { fitCfa, locateNonInvariant, moments, residualCorrelations } from './cfa.mjs';
 import { correlation, matchFactors, parallelAnalysis, principalAxis, promax } from './efa.mjs';
 import { round } from './numeric.mjs';
-import { suppressCrossTab } from './suppress.mjs';
+import { loadDecisionLog } from '../pipeline/decisions.mjs';
+import { decidedMinimumGroupSize, suppressCrossTab } from './suppress.mjs';
 
 /**
  * The pilot analysis (psychometric-analysis, What is computed; ADR-003).
@@ -12,16 +13,35 @@ import { suppressCrossTab } from './suppress.mjs';
  *
  * Refusals (thrown, nothing written):
  * - a dataset that is not `dataset@1` of kind `synthetic` or `pilot`
- *   (persona reports are not data);
- * - pilot data with criteria that are not `fixed`, or with a minimum group
- *   size that does not come from the owner's decision (dq-006);
- * - synthetic data with a minimum group size of unstated basis.
+ *   (persona reports are not data); synthetic data without its model and seed;
+ * - pilot data: a minimum group size passed by the caller (it is read only
+ *   from the owner's decision on dq-006 in the decision log), dq-006 not
+ *   decided, or criteria that are not `fixed` by an owner's decision in the
+ *   log;
+ * - synthetic data with a minimum group size that is not a declared test value;
+ * - a sample, or its complete cases, below the minimum group size, or too
+ *   small for the factor models.
+ *
+ * Every output is provisional while the method is: ADR-003 is proposed
+ * (dq-036) and the estimator is the owner's (dq-037).
+ *
+ * Reverse-keyed items are recoded (points + 1 - answer) before every
+ * statistic, so totals, alpha, omega and loadings read in the facet's
+ * direction.
+ *
+ * Disclosure (personal-data-handling): group sizes appear only in the
+ * suppressed count tables. A per-language block is written only for a
+ * language whose row total is visible there, and it states no count; an
+ * answer share whose numerator is below the minimum (including zero) is
+ * `suppressed`.
  */
 
 export const ESTIMATOR = {
   method: 'ML on 1-5 scores treated as continuous, with a mean structure',
   missing: 'listwise deletion over the scale items: not-needed and skipped answers drop the respondent from the models',
   limits: 'ML on ordinal 5-point scores underestimates loadings compared with polychoric (WLSMV) estimation; listwise deletion assumes answers are missing completely at random. The protocol chooses the estimator for real data (dq-037).',
+  keying: 'reverse-keyed items are recoded (points + 1 - answer) before every statistic',
+  status: 'provisional: ADR-003 is proposed (dq-036) and the estimator is the owner\'s decision (dq-037); no output of this code is presented as settled',
 };
 
 const isAnswer = (a) => Number.isInteger(a);
@@ -41,37 +61,51 @@ const pearson = (x, y) => {
   return sxy / Math.sqrt(sxx * syy);
 };
 
-function checkInputs(dataset, criteria, k) {
+function checkInputs(dataset, criteria, k, decisionLog) {
   if (dataset?.schema !== 'dataset@1') throw new Error(`not a dataset: ${dataset?.schema ?? 'no schema'} (persona reports and other files are not data)`);
   const kind = dataset.content?.kind;
   if (!['synthetic', 'pilot'].includes(kind)) throw new Error(`dataset kind ${kind} is not analysed`);
   if (criteria?.schema !== 'analysis-criteria@1') throw new Error('the criteria must be an analysis-criteria@1 file');
-  if (kind === 'pilot' && criteria.status !== 'fixed') throw new Error(`pilot data are analysed only against criteria the owner fixed; these are ${criteria.status}`);
-  if (!k || !Number.isInteger(k.value)) throw new Error('the minimum group size is required (binding, Values; dq-006)');
-  if (kind === 'pilot' && k.basis !== 'decision') throw new Error('for pilot data the minimum group size comes from the owner\'s decision on dq-006, which is not made');
-  if (!['decision', 'test-value'].includes(k.basis)) throw new Error(`unknown basis ${k.basis} for the minimum group size`);
+  if (kind === 'synthetic') {
+    if (!dataset.content.model || !dataset.content.seed) throw new Error('synthetic data must name the model and seed it was generated from');
+    if (!k || !Number.isInteger(k.value)) throw new Error('the minimum group size is required (binding, Values; dq-006)');
+    if (!['decision', 'test-value'].includes(k.basis)) throw new Error(`unknown basis ${k.basis} for the minimum group size`);
+    if (k.basis !== 'test-value') throw new Error('synthetic data use a declared test value for the minimum group size, never a decision');
+    return { value: k.value, basis: 'test-value' };
+  }
+  if (k) throw new Error('for pilot data the minimum group size comes only from the owner\'s decision on dq-006 in the decision log; the caller does not pass it');
+  if (!decisionLog) throw new Error('pilot data need the decision log (dq-006 and the criteria decision are read from it)');
+  const decided = decidedMinimumGroupSize(decisionLog);
+  if (decided.k === null) throw new Error('for pilot data the minimum group size comes from the owner\'s decision on dq-006, which is not made');
+  const log = loadDecisionLog(decisionLog);
+  if (criteria.status !== 'fixed' || !criteria.content.decision || log.get(criteria.content.decision)?.decided_by !== 'owner') throw new Error(`pilot data are analysed only against criteria the owner fixed by a decision in the log; these are ${criteria.status}${criteria.content.decision ? ` (${criteria.content.decision} is not the owner's decision in the log)` : ', with no decision named'}`);
+  return { value: decided.k, basis: 'decision', decision: decided.decision };
 }
 
-function itemStats(rows, items, points) {
+/** Per-item descriptives. A share whose numerator is below `k` (zero included) is `suppressed`; no count is stated. */
+function itemStats(rows, items, points, k) {
+  const share = (count, of) => (count < k ? 'suppressed' : round(count / of));
   return items.map((item, i) => {
     const vals = rows.map((r) => r.answers[i]);
     const answered = vals.filter(isAnswer);
-    const dist = Array.from({ length: points }, (_, c) => answered.filter((v) => v === c + 1).length / Math.max(answered.length, 1));
+    const counts = Array.from({ length: points }, (_, c) => answered.filter((v) => v === c + 1).length);
+    const of = Math.max(answered.length, 1);
     return {
       item: item.id,
-      n_answered: answered.length,
       mean: round(mean(answered)),
       sd: round(sd(answered)),
-      skipped_share: round(vals.filter((v) => v === null).length / vals.length),
-      not_needed_share: round(vals.filter((v) => v === 'nn').length / vals.length),
-      distribution: dist.map((v) => round(v)),
-      floor_share: round(dist[0]),
-      ceiling_share: round(dist[points - 1]),
+      skipped_share: share(vals.filter((v) => v === null).length, vals.length),
+      not_needed_share: share(vals.filter((v) => v === 'nn').length, vals.length),
+      distribution: counts.map((n) => share(n, of)),
+      floor_share: share(counts[0], of),
+      ceiling_share: share(counts[points - 1], of),
+      // For the criteria only; removed before the output is written.
+      _raw: { skipped: vals.filter((v) => v === null).length / vals.length, floor: counts[0] / of, ceiling: counts[points - 1] / of },
     };
   });
 }
 
-function facetStats(rows, items, facets) {
+function facetStats(rows, items, facets, { withCount = true } = {}) {
   const complete = rows.filter((r) => r.answers.every(isAnswer));
   const out = {};
   for (const f of facets) {
@@ -81,7 +115,7 @@ function facetStats(rows, items, facets) {
     const varTotal = sd(total) ** 2;
     const alpha = (idx.length / (idx.length - 1)) * (1 - cols.reduce((s, c) => s + sd(c) ** 2, 0) / varTotal);
     out[f] = {
-      n: complete.length,
+      ...(withCount ? { n: complete.length } : {}),
       alpha: round(alpha),
       corrected_item_total: Object.fromEntries(idx.map((i, c) => [items[i].id, round(pearson(cols[c], total.map((t, r) => t - cols[c][r])))])),
     };
@@ -160,8 +194,10 @@ function applyCriteria(out, criteria, items) {
   const failures = [];
   const fail = (item, criterion, value, threshold, scope) => failures.push({ item, criterion, value, threshold, scope });
   for (const s of out.descriptives.pooled) {
-    if (s.skipped_share > t.max_missing_share) fail(s.item, 'max_missing_share', s.skipped_share, t.max_missing_share, 'pooled');
-    if (Math.max(s.floor_share, s.ceiling_share) > t.max_extreme_share) fail(s.item, 'max_extreme_share', Math.max(s.floor_share, s.ceiling_share), t.max_extreme_share, 'pooled');
+    // Decided on the unrounded shares; the value shown is the output's (suppressed if its numerator is below k).
+    if (s._raw.skipped > t.max_missing_share) fail(s.item, 'max_missing_share', s.skipped_share, t.max_missing_share, 'pooled');
+    const extreme = s._raw.floor >= s._raw.ceiling ? 'floor_share' : 'ceiling_share';
+    if (Math.max(s._raw.floor, s._raw.ceiling) > t.max_extreme_share) fail(s.item, 'max_extreme_share', s[extreme], t.max_extreme_share, 'pooled');
   }
   for (const [facet, f] of Object.entries(out.reliability.pooled)) {
     for (const [item, r] of Object.entries(f.corrected_item_total)) if (r < t.min_item_total) fail(item, 'min_item_total', r, t.min_item_total, 'pooled');
@@ -190,13 +226,23 @@ function applyCriteria(out, criteria, items) {
  * Returns an `analysis-output@1` file (not stored; the caller stores it
  * through the coordinator).
  */
-export function analyze(dataset, criteria, { k, at, id = `analysis-output-${dataset.id}`, version = 1 }) {
-  checkInputs(dataset, criteria, k);
+export function analyze(dataset, criteria, { k: given, at, id = `analysis-output-${dataset?.id}`, version = 1, decisionLog = null } = {}) {
+  const k = checkInputs(dataset, criteria, given, decisionLog);
   const c = dataset.content;
   const t = criteria.content.thresholds;
   const items = c.items;
   const facets = [...new Set(items.map((i) => i.facet))];
-  const respondents = c.respondents;
+  const reverseIdx = items.map((it, i) => (it.keying === 'reverse' ? i : -1)).filter((i) => i >= 0);
+  const respondents = c.respondents.map((r) => (reverseIdx.length ? { ...r, answers: r.answers.map((a, i) => (isAnswer(a) && reverseIdx.includes(i) ? c.response_points + 1 - a : a)) } : r));
+  try {
+    return run({ dataset, criteria, k, at, id, version, c, t, items, facets, respondents });
+  } catch (e) {
+    if (/singular|positive definite|NaN/i.test(e.message)) throw new Error(`the analysis cannot run on this sample (too few complete cases for the factor models): ${e.message}`);
+    throw e;
+  }
+}
+
+function run({ dataset, criteria, k, at, id, version, c, t, items, facets, respondents }) {
   const languages = [...new Set(respondents.map((r) => r.language))].sort();
 
   // Group counts, suppressed before anything else is written.
@@ -213,6 +259,9 @@ export function analyze(dataset, criteria, { k, at, id = `analysis-output-${data
 
   const eligible = (rows) => rows.length >= k.value;
   const complete = respondents.filter((r) => r.answers.every(isAnswer));
+  if (!eligible(respondents) || !eligible(complete)) throw new Error('the sample, or its complete cases, is below the minimum group size: nothing is reported');
+  // A language's own block only where its row total is visible in the suppressed table.
+  const visibleLanguage = (lang) => groupCounts.language_by_role.cells.some((x) => x.id === `${lang}|*` && !x.suppressed);
   const out = {
     data: {
       kind: c.kind,
@@ -224,15 +273,15 @@ export function analyze(dataset, criteria, { k, at, id = `analysis-output-${data
     minimum_group_size: { value: k.value, basis: k.basis, ...(k.decision ? { decision: k.decision } : { note: 'dq-006 is waiting; this value is declared for the synthetic test only and is not the project\'s minimum group size' }) },
     criteria: { id: criteria.id, version: criteria.version, status: criteria.status },
     group_counts: groupCounts,
-    model_sample: { respondents: respondents.length >= k.value ? respondents.length : 'suppressed', complete_cases: complete.length >= k.value ? complete.length : 'suppressed' },
-    descriptives: { pooled: itemStats(respondents, items, c.response_points) },
+    model_sample: { respondents: respondents.length, complete_cases: complete.length },
+    descriptives: { pooled: itemStats(respondents, items, c.response_points, k.value) },
     reliability: { pooled: facetStats(respondents, items, facets) },
   };
   for (const lang of languages) {
     const rows = respondents.filter((r) => r.language === lang);
-    if (!eligible(rows)) continue;
-    out.descriptives[lang] = itemStats(rows, items, c.response_points);
-    out.reliability[lang] = facetStats(rows, items, facets);
+    if (!visibleLanguage(lang) || !eligible(rows)) continue;
+    out.descriptives[lang] = itemStats(rows, items, c.response_points, k.value);
+    if (eligible(rows.filter((r) => r.answers.every(isAnswer)))) out.reliability[lang] = facetStats(rows, items, facets, { withCount: false });
   }
 
   // Exploratory, on the pooled complete cases.
@@ -258,7 +307,7 @@ export function analyze(dataset, criteria, { k, at, id = `analysis-output-${data
   out.cfa = { model: 'correlated facets, each item on the facet the specification gives it', pooled: cfaSummary(pooledFit, items, facets) };
   for (const lang of languages) {
     const rows = complete.filter((r) => r.language === lang);
-    if (!eligible(rows) || rows.length < t.min_group_n) continue;
+    if (!visibleLanguage(lang) || !eligible(rows) || rows.length < t.min_group_n) continue;
     out.cfa[lang] = cfaSummary(fitCfa([moments(rows.map((r) => r.answers))], { facetOf, factors: facets.length }), items, facets);
   }
 
@@ -291,14 +340,15 @@ export function analyze(dataset, criteria, { k, at, id = `analysis-output-${data
     if (forms.length < 2) continue;
     const formGroups = forms.map((f) => ({ id: `${lang}-${f}`, rows: complete.filter((r) => r.language === lang && r.supervisor_form === f) }));
     const key = `supervisor_form_${lang}`;
-    if (formGroups.every((g) => g.rows.length >= Math.max(t.min_group_n / 2, k.value))) out.invariance[key] = invarianceAcross(formGroups, items, facets, criteria);
+    if (formGroups.every((g) => g.rows.length >= Math.max(t.min_group_n, k.value))) out.invariance[key] = invarianceAcross(formGroups, items, facets, criteria);
     else {
-      out.invariance[key] = { skipped: true, reason: `a version group has fewer complete cases than half the criteria's minimum (${t.min_group_n / 2})` };
+      out.invariance[key] = { skipped: true, reason: `a version group has fewer complete cases than the criteria's minimum of ${t.min_group_n}` };
       short.push(key);
     }
   }
 
   out.criteria_results = applyCriteria(out, criteria, items);
+  for (const list of Object.values(out.descriptives)) for (const x of list) delete x._raw;
   out.escalation_signals = {
     // Parallel analysis is reported apart: with facets correlated about .6 it
     // often suggests fewer factors than the specification has (ADR-003).
@@ -316,7 +366,7 @@ export function analyze(dataset, criteria, { k, at, id = `analysis-output-${data
     inputs: [{ id: dataset.id, version: dataset.version }, { id: criteria.id, version: criteria.version }],
     produced_at: at,
     status: 'done',
-    provisional: Boolean(dataset.provisional || criteria.provisional || k.basis !== 'decision'),
+    provisional: true,
     content: out,
   };
 }

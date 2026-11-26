@@ -10,12 +10,17 @@ import fs from 'node:fs';
  *
  * 1. Primary: every cell computed from fewer than `k` people is hidden,
  *    including empty cells, which are never shown as zero.
- * 2. Complementary: for every sum, if its total is visible and exactly one
- *    part is hidden, the smallest visible part is hidden too; if its total
- *    is hidden and every part is visible, the smallest part is hidden. This
- *    repeats until nothing changes, so no hidden value can be recovered by
- *    subtraction within the table.
- * 3. A hidden cell shows `suppressed`, never its size; nothing tells a
+ * 2. Complementary, per sum: when the total is visible, what the hidden
+ *    parts add up to is known (total minus the visible parts), so at least
+ *    two parts must be hidden and their sum must be at least `k`; when the
+ *    total is hidden, at least one part must be hidden with it. Otherwise
+ *    the smallest visible part is hidden (or, with none left, the total).
+ * 3. Audit across sums: a hidden cell whose value follows exactly from the
+ *    visible cells and all the sums together (linear recovery) makes the
+ *    smallest visible cell of one of its lines hidden too, and the rules run
+ *    again. This is not a full linear-programming audit: bounds narrower
+ *    than the cell (for example "at most 3") are not searched beyond rule 2.
+ * 4. A hidden cell shows `suppressed`, never its size; nothing tells a
  *    primary from a complementary suppression.
  *
  * Differencing across reports over time is out of this function's reach;
@@ -25,23 +30,65 @@ export function suppressTable({ cells, sums = [] }, k) {
   if (!Number.isInteger(k) || k < 2) throw new Error(`minimum group size must be an integer of at least 2, got ${k}`);
   const byId = new Map(cells.map((c) => [c.id, c]));
   for (const s of sums) for (const id of [s.total, ...s.parts]) if (!byId.has(id)) throw new Error(`sum refers to an unknown cell ${id}`);
+  const n = (id) => byId.get(id).n;
+  const smallest = (ids) => [...ids].sort((a, b) => n(a) - n(b) || a.localeCompare(b))[0];
   const hidden = new Set(cells.filter((c) => c.n < k).map((c) => c.id));
-  let changed = true;
-  while (changed) {
-    changed = false;
+  const hide = (id) => { if (!hidden.has(id)) { hidden.add(id); return true; } return false; };
+
+  const lineRule = () => {
+    let changed = false;
     for (const s of sums) {
       const hiddenParts = s.parts.filter((id) => hidden.has(id));
-      const visibleParts = s.parts.filter((id) => !hidden.has(id)).sort((a, b) => byId.get(a).n - byId.get(b).n || a.localeCompare(b));
-      const totalHidden = hidden.has(s.total);
-      const exposed = (!totalHidden && hiddenParts.length === 1) || (totalHidden && hiddenParts.length === 0);
-      if (exposed && visibleParts.length > 0) {
-        hidden.add(visibleParts[0]);
-        changed = true;
-      } else if (exposed && visibleParts.length === 0 && !totalHidden) {
-        // Only the hidden part forms the sum: the total equals it, so hide the total.
-        hidden.add(s.total);
-        changed = true;
+      const visibleParts = s.parts.filter((id) => !hidden.has(id));
+      if (hidden.has(s.total)) {
+        if (hiddenParts.length === 0 && visibleParts.length > 0) changed = hide(smallest(visibleParts)) || changed;
+        continue;
       }
+      if (hiddenParts.length === 0) continue;
+      const hiddenSum = hiddenParts.reduce((t, id) => t + n(id), 0);
+      if (hiddenParts.length >= 2 && hiddenSum >= k) continue;
+      changed = (visibleParts.length > 0 ? hide(smallest(visibleParts)) : hide(s.total)) || changed;
+    }
+    return changed;
+  };
+
+  // Rule 3: a hidden cell is exposed when its value follows from the visible
+  // numbers and all the sums together: its unit vector lies in the row space
+  // of the sums' equations over the hidden cells (exact linear recovery).
+  const inferable = () => {
+    const ids = cells.map((c) => c.id).filter((id) => hidden.has(id));
+    const at = new Map(ids.map((id, i) => [id, i]));
+    const A = sums.map((sum) => {
+      const row = new Array(ids.length).fill(0);
+      if (at.has(sum.total)) row[at.get(sum.total)] += 1;
+      for (const id of sum.parts) if (at.has(id)) row[at.get(id)] -= 1;
+      return row;
+    }).filter((row) => row.some((v) => v !== 0));
+    if (A.length === 0) return [];
+    const base = rank(A);
+    return ids.filter((id) => {
+      const e = new Array(ids.length).fill(0);
+      e[at.get(id)] = 1;
+      return rank([...A, e]) === base;
+    });
+  };
+
+  for (;;) {
+    while (lineRule());
+    const exposed = inferable();
+    if (exposed.length === 0) break;
+    let widened = false;
+    for (const id of exposed) {
+      for (const s of sums.filter((x) => x.total === id || x.parts.includes(id))) {
+        const visible = [s.total, ...s.parts].filter((x) => !hidden.has(x));
+        if (visible.length) { widened = hide(smallest(visible)) || widened; break; }
+      }
+      if (widened) break;
+    }
+    if (!widened) {
+      // Nothing left to hide around the exposed cells: hide everything rather than leak.
+      for (const c of cells) hidden.add(c.id);
+      break;
     }
   }
   return cells.map((c) => (hidden.has(c.id) ? { id: c.id, suppressed: true, shown: 'suppressed' } : { id: c.id, suppressed: false, n: c.n, ...(c.value !== undefined ? { value: c.value } : {}) }));
@@ -83,4 +130,21 @@ export function decidedMinimumGroupSize(logFile, queueEntry = 'dq-006') {
   const numbers = [...new Set([...option.matchAll(/\d+/g)].map((x) => Number(x[0])))];
   if (numbers.length !== 1) throw new Error(`the decision on ${queueEntry} does not state one group size: "${option}"`);
   return { k: numbers[0], decision: decided.at(-1).match(/^- id:\s*(\S+)/)[1] };
+}
+
+/** Rank of a small matrix by Gaussian elimination with partial pivoting. */
+function rank(M) {
+  const A = M.map((r) => [...r]);
+  const n = A[0]?.length ?? 0;
+  let r = 0;
+  for (let c = 0; c < n && r < A.length; c++) {
+    let p = -1;
+    let best = 1e-9;
+    for (let i = r; i < A.length; i++) if (Math.abs(A[i][c]) > best) { best = Math.abs(A[i][c]); p = i; }
+    if (p < 0) continue;
+    [A[r], A[p]] = [A[p], A[r]];
+    for (let i = 0; i < A.length; i++) if (i !== r) { const f = A[i][c] / A[r][c]; for (let j = c; j < n; j++) A[i][j] -= f * A[r][j]; }
+    r++;
+  }
+  return r;
 }

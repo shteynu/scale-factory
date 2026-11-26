@@ -91,7 +91,7 @@ export function generate(modelFile, { at, id = `dataset-${modelFile.id}`, versio
     inputs: [{ id: modelFile.id, version: modelFile.version }],
     produced_at: at,
     status: 'ready',
-    provisional: false,
+    provisional: Boolean(modelFile.provisional),
     content: {
       kind: 'synthetic',
       statement: 'Synthetic data generated from a stated model and seed, with no people behind it. Not pilot data.',

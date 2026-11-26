@@ -104,11 +104,12 @@ test('analysis: a small group is suppressed with its complement, and its size is
   const heHidden = Object.values(cells).filter((x) => x.id.startsWith('he|') && x.id !== 'he|*' && x.suppressed);
   assert.ok(heHidden.length >= 2, 'a second Hebrew cell is hidden so the first cannot be recovered from the row total');
   assert.doesNotMatch(JSON.stringify(c.group_counts), /"n":6\b/);
-  // At k = 5 the same group of 6 is shown.
+  // At k = 5 the group of 6 passes the primary rule: in the Hebrew table alone it is shown. In the full table it stays
+  // hidden as the complement of the empty English and Russian "other" cells, which would otherwise read as zero.
   const counts = {};
   for (const r of dataset.content.respondents) (counts[r.language] ??= {})[r.role] = (counts[r.language][r.role] ?? 0) + 1;
-  const at5 = suppressCrossTab(counts, 5).cells.find((x) => x.id === 'he|other');
-  assert.equal(at5.n, 6);
+  assert.equal(suppressCrossTab({ he: counts.he }, 5).cells.find((x) => x.id === 'he|other').n, 6);
+  assert.equal(suppressCrossTab(counts, 5).cells.find((x) => x.id === 'he|other').suppressed, true);
 });
 
 test('suppression: no hidden cell can be recovered from any visible total', () => {
@@ -131,7 +132,16 @@ test('refusals: persona reports, pilot data without dq-006 decided, pilot data w
   assert.throws(() => analyze({ schema: 'persona-report@1', content: {} }, criteria, { k, at: AT }), /not a dataset/);
   const pilot = { ...dataset, content: { ...dataset.content, kind: 'pilot' } };
   assert.throws(() => analyze(pilot, { ...criteria, status: 'fixed' }, { k, at: AT }), /dq-006/);
-  assert.throws(() => analyze(pilot, criteria, { k: { value: 10, basis: 'decision', decision: 'dl-999' }, at: AT }), /criteria the owner fixed/);
+  // For pilot data k is read from the log, never passed; a decision named by the caller is not believed (E3, QA D3).
+  assert.throws(() => analyze(pilot, { ...criteria, status: 'fixed' }, { k: { value: 2, basis: 'decision', decision: 'dl-999' }, at: AT }), /does not pass it/);
+  const log = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'log-')), 'log.yaml');
+  assert.throws(() => analyze(pilot, { ...criteria, status: 'fixed' }, { at: AT, decisionLog: path.join(root, 'decisions/log.yaml') }), /dq-006, which is not made/);
+  fs.writeFileSync(log, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k10\n- id: dl-101\n  queue_entry: null\n  decided_by: agent\n  option: fix\n');
+  assert.throws(() => analyze(pilot, criteria, { at: AT, decisionLog: log }), /criteria the owner fixed/);
+  assert.throws(() => analyze(pilot, { ...criteria, status: 'fixed' }, { at: AT, decisionLog: log }), /no decision named/);
+  assert.throws(() => analyze(pilot, { ...criteria, status: 'fixed', content: { ...criteria.content, decision: 'dl-101' } }, { at: AT, decisionLog: log }), /not the owner's decision/);
+  assert.throws(() => analyze({ ...dataset, content: { ...dataset.content, model: undefined } }, criteria, { k, at: AT }), /model and seed/);
+  assert.throws(() => analyze(dataset, criteria, { k: { value: 10, basis: 'decision', decision: 'dl-100' }, at: AT }), /declared test value/);
   assert.throws(() => analyze(dataset, criteria, { k: { value: 10, basis: 'guess' }, at: AT }), /unknown basis/);
   assert.throws(() => analyze(dataset, criteria, { at: AT }), /minimum group size is required/);
 });
@@ -167,4 +177,55 @@ test('numeric: inverse, eigenvalues and the chi-square tail', () => {
   assert.ok(Math.abs(symmetricEigen(a).values.reduce((s, v) => s + v, 0) - 9) < 1e-10);
   assert.ok(Math.abs(chiSquareSurvival(3.841459, 1) - 0.05) < 1e-6);
   assert.ok(Math.abs(chiSquareSurvival(18.307038, 10) - 0.05) < 1e-6);
+});
+
+// Added after E3 (important: the risk paths had no failing case).
+const variant = (change) => {
+  const m = structuredClone(model);
+  change(m.content);
+  return m;
+};
+
+test('analysis: a planted loading shift is located as a loading, in the group it was planted', () => {
+  const m = variant((c) => c.planted.push({ kind: 'loading_shift', item: 'syn-emotional-2', groups: ['ru'], shift: -0.35, note: 'test: Russian loading lower' }));
+  const inv = runSynthetic(m, { k: 10 }).output.content.invariance.languages;
+  const loading = inv.non_invariant.filter((x) => x.parameter === 'loading');
+  assert.deepEqual(loading.map((x) => x.item), ['syn-emotional-2']);
+  assert.ok(loading[0].by_group.ru < loading[0].by_group.en - 0.2, JSON.stringify(loading[0].by_group));
+});
+
+test('analysis: reverse-keyed items are recoded, so statistics read as if the items were positive', () => {
+  const ds = structuredClone(dataset);
+  const flip = ['syn-emotional-1', 'syn-emotional-2'];
+  ds.content.items = ds.content.items.map((it) => (flip.includes(it.id) ? { ...it, keying: 'reverse' } : it));
+  const idx = ds.content.items.map((it, i) => (flip.includes(it.id) ? i : -1)).filter((i) => i >= 0);
+  ds.content.respondents = ds.content.respondents.map((r) => ({ ...r, answers: r.answers.map((a, i) => (Number.isInteger(a) && idx.includes(i) ? 6 - a : a)) }));
+  const out = analyze(ds, criteria, { k: { value: 10, basis: 'test-value' }, at: AT }).content;
+  assert.equal(out.reliability.pooled.emotional.alpha, c.reliability.pooled.emotional.alpha);
+  assert.equal(out.cfa.pooled.omega.emotional, c.cfa.pooled.omega.emotional);
+  assert.deepEqual(out.criteria_results.failing_items, c.criteria_results.failing_items);
+  assert.deepEqual(out.method_effects.reverse_keyed_items, flip);
+});
+
+test('analysis: a language below k is hidden with a complement, and its size cannot be read from the rest of the output', () => {
+  const m = variant((c) => {
+    c.groups = c.groups.map((g) => (g.id === 'ru' ? { ...g, n: 7, roles: { teacher: 4, manager: 3 } } : g));
+    c.planted = c.planted.filter((p) => !p.groups?.includes('ru'));
+  });
+  const out = runSynthetic(m, { k: 10 }).output.content;
+  const cells = Object.fromEntries(out.group_counts.language_by_role.cells.map((x) => [x.id, x]));
+  assert.equal(cells['ru|*'].suppressed, true);
+  const visibleRows = ['en', 'he', 'ru'].filter((l) => !cells[`${l}|*`].suppressed);
+  // What the hidden rows add up to, from the visible numbers, covers at least two groups and k people.
+  assert.ok(visibleRows.length <= 1, `rows shown: ${visibleRows}`);
+  const hiddenSum = cells['*|*'].n - visibleRows.reduce((s, l) => s + cells[`${l}|*`].n, 0);
+  assert.ok(hiddenSum >= 10);
+  for (const l of ['en', 'he', 'ru'].filter((x) => !visibleRows.includes(x))) {
+    assert.equal(out.descriptives[l], undefined, l);
+    assert.equal(out.reliability[l], undefined, l);
+  }
+  assert.equal(out.invariance.languages.skipped, true);
+  assert.doesNotMatch(JSON.stringify(out), /"n_answered"/);
+  // No language block states a count at all.
+  for (const [l, r] of Object.entries(out.reliability)) if (l !== 'pooled') for (const f of Object.values(r)) assert.equal(f.n, undefined);
 });

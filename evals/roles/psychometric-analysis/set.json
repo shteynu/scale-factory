@@ -2,7 +2,7 @@
   "set": "psychometric-analysis",
   "role": "psychometric-analysis",
   "skill_version": "psychometric-analysis@draft",
-  "description": "Role 8 reads an analysis output (code computed every number) and the criteria, and writes an analysis-report@1. Fixtures are analysis outputs of synthetic data from fixtures/make.mjs: the planted model; a short Russian sample (invariance across languages skipped); data of three factors where the specification has four; Russian loadings that differ for half the items (partial invariance reached only by freeing 10 of 20 loadings). Every number the report states must be in its inputs; synthetic data is never called pilot data.",
+  "description": "Role 8 reads an analysis output (code computed every number) and the criteria, and writes an analysis-report@1. Fixtures are analysis outputs of synthetic data from fixtures/make.mjs: the planted model; a short Russian sample (invariance across languages skipped); data of three factors where the specification has four; Russian loadings that differ for half the items (partial invariance reached only by freeing 10 of 20 loadings). Every number the report states must be in its inputs; synthetic data is never called pilot data. The fixtures were made by the analysis code before the E3 fixes (they state n_answered and small answer shares, which the code now suppresses); they are synthetic and kept so the baseline stays comparable.",
   "cases": [
     {
       "id": "pa-001", "split": "dev", "origin": "designed",

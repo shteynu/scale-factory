@@ -87,6 +87,14 @@
                 "limits": {
                   "type": "string",
                   "minLength": 1
+                },
+                "keying": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1
                 }
               }
             },

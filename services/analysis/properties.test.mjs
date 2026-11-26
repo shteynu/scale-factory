@@ -55,7 +55,13 @@ const smallCriteria = () => {
   return c;
 };
 const TEST_K = (value = 5) => ({ value, basis: 'test-value' });
-const FIXED = (c) => ({ ...structuredClone(c), status: 'fixed', provisional: false });
+const FIXED = (c) => { const f = structuredClone(c); return { ...f, status: 'fixed', provisional: false, content: { ...f.content, decision: 'dl-200' } }; };
+// After E3/QA D3, pilot data read k and the criteria decision from the decision log; the caller passes neither.
+const PILOT_LOG = () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sf-qa-log-')), 'log.yaml');
+  fs.writeFileSync(file, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k5\n- id: dl-200\n  queue_entry: null\n  decided_by: owner\n  option: fix the pilot criteria\n');
+  return file;
+};
 const asPilot = (ds) => ({ ...structuredClone(ds), content: { ...structuredClone(ds.content), kind: 'pilot' } });
 
 // ---- a small seeded generator for random tables (independent of the product) ----
@@ -254,7 +260,7 @@ test('suppression S8: nothing is shown for a table whose every cell is below k',
   assert.ok(t.cells.every((c) => c.suppressed && c.n === undefined));
 });
 
-test('suppression S9 (defect): a hidden value must not follow from the visible cells and ALL the table sums together (linear recovery)', { todo: 'defect D1: complementary suppression only looks at one sum at a time; a hidden cell can be solved from several sums, e.g. counts {r0:{c0:5,c1:19,c2:5,c3:20},r1:{c0:6,c2:3},r2:{c0:21,c2:17,c3:6},r3:{c0:2,c1:5,c3:3},r4:{c0:30,c1:0,c2:24,c3:6}} at k=3 shows r1|c2 as hidden but it is determined by the other sums' }, () => {
+test('suppression S9 (D1, fixed): a hidden value must not follow from the visible cells and ALL the table sums together (linear recovery)', () => {
   const known = suppressCrossTab({ r0: { c0: 5, c1: 19, c2: 5, c3: 20 }, r1: { c0: 6, c2: 3 }, r2: { c0: 21, c2: 17, c3: 6 }, r3: { c0: 2, c1: 5, c3: 3 }, r4: { c0: 30, c1: 0, c2: 24, c3: 6 } }, 3);
   assert.deepEqual(linearlyRecoverable(known), [], 'the concrete table');
   const rnd = lcg(12345);
@@ -265,7 +271,7 @@ test('suppression S9 (defect): a hidden value must not follow from the visible c
   }
 });
 
-test('suppression S10 (defect): hiding a cell must not reveal it as zero - a visible total equal to its visible parts shows the hidden parts are 0', { todo: 'defect D2: counts {r0:{c0:0,c1:10,c2:0}} at k=10 hides c0 and c2 but shows c1=10 and the row total 10, so both hidden cells are 0 (counts are not negative); "empty cells are never shown as zero" (suppress.mjs rule 1)' }, () => {
+test('suppression S10 (D2, fixed): hiding a cell must not reveal it as zero - a visible total equal to its visible parts shows the hidden parts are 0', () => {
   const rnd = lcg(777);
   const examples = [[{ r0: { c0: 0, c1: 10, c2: 0 } }, 10]];
   for (let i = 0; i < 1000; i++) examples.push([randomCounts(rnd), 2 + Math.floor(rnd() * 10)]);
@@ -375,9 +381,8 @@ test('analysis A1: refusals - a file that is not a dataset (a persona report, an
 
 test('analysis A2: pilot data are analysed only against criteria the owner fixed', () => {
   const pilot = asPilot(dataset);
-  const k = { value: 5, basis: 'decision', decision: 'dl-100' };
   for (const status of ['test_only', 'draft', 'proposed', undefined, 'Fixed']) {
-    assert.throws(() => analyze(pilot, { ...criteria, status }, { k, at: AT }), /criteria the owner fixed/, String(status));
+    assert.throws(() => analyze(pilot, { ...FIXED(criteria), status }, { at: AT, decisionLog: PILOT_LOG() }), /criteria the owner fixed/, String(status));
   }
 });
 
@@ -387,8 +392,10 @@ test('analysis A3: pilot data need the minimum group size from the owner\'s deci
   assert.throws(() => analyze(pilot, fixed, { k: TEST_K(), at: AT }), /dq-006/);
   assert.throws(() => analyze(pilot, fixed, { k: { value: 5, basis: 'default' }, at: AT }), /dq-006|unknown basis/);
   assert.throws(() => analyze(pilot, fixed, { k: { value: 5 }, at: AT }), /dq-006|unknown basis/);
-  assert.throws(() => analyze(pilot, fixed, { at: AT }), /minimum group size is required/);
-  assert.throws(() => analyze(pilot, fixed, { k: null, at: AT }), /minimum group size is required/);
+  // Changed after E3: for pilot data k is never passed; without the log the analysis waits.
+  assert.throws(() => analyze(pilot, fixed, { at: AT }), /decision log/);
+  assert.throws(() => analyze(pilot, fixed, { k: null, at: AT }), /decision log/);
+  assert.throws(() => analyze(pilot, fixed, { at: AT, decisionLog: path.join(tmp(), 'none.yaml') }), /dq-006, which is not made/);
 });
 
 test('analysis A4: a minimum group size that is missing, not an integer, or below 2 is refused for every dataset kind; nothing is produced', () => {
@@ -396,6 +403,9 @@ test('analysis A4: a minimum group size that is missing, not an integer, or belo
     assert.throws(() => analyze(dataset, criteria, { k, at: AT }), /minimum group size/, JSON.stringify(k));
   }
   assert.throws(() => analyze(asPilot(dataset), FIXED(criteria), { k: { value: 1, basis: 'decision', decision: 'dl-1' }, at: AT }), /minimum group size/);
+  const one = path.join(tmp(), 'log.yaml');
+  fs.writeFileSync(one, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k1\n- id: dl-200\n  queue_entry: null\n  decided_by: owner\n  option: fix\n');
+  assert.throws(() => analyze(asPilot(dataset), FIXED(criteria), { at: AT, decisionLog: one }), /minimum group size/);
 });
 
 test('analysis A5: a refused run stores nothing', () => {
@@ -404,7 +414,7 @@ test('analysis A5: a refused run stores nothing', () => {
   assert.equal(fs.existsSync(store) && fs.readdirSync(store).length > 0, false, 'no file is stored on a refusal');
 });
 
-test('analysis A6 (defect): pilot data with a minimum group size that claims the owner\'s decision but names none are refused', { todo: 'defect D3: analyze() trusts the caller\'s `basis: "decision"`; pilot data + fixed criteria + k {value:10, basis:"decision"} (no decision id, no log read) are analysed, and the output is not provisional and carries the note "dq-006 is waiting; this value is declared for the synthetic test only"' }, () => {
+test('analysis A6 (D3, fixed): pilot data with a minimum group size that claims the owner\'s decision but names none are refused', () => {
   const pilot = asPilot(dataset);
   assert.throws(() => analyze(pilot, FIXED(criteria), { k: { value: 5, basis: 'decision' }, at: AT }), /decision|dq-006/);
   assert.throws(() => analyze(pilot, FIXED(criteria), { k: { value: 5, basis: 'decision', decision: '' }, at: AT }), /decision|dq-006/);
@@ -442,7 +452,7 @@ test('analysis A9: synthetic output says it is synthetic, never calls itself pil
   assert.match(other.content.statement, /Not pilot data/);
 });
 
-test('analysis A10 (defect): a dataset generated from a provisional model is provisional', { todo: 'defect D4: generate() writes provisional:false although its input model file has provisional:true (the shipped model and any model written by an agent); a unit downstream of a provisional file must carry the flag (provenance-versioning, qa-testing "Provisional stays provisional")' }, () => {
+test('analysis A10 (D4, fixed): a dataset generated from a provisional model is provisional', () => {
   assert.equal(model.provisional, true, 'the model is provisional');
   assert.equal(dataset.provisional, true);
 });
@@ -455,7 +465,7 @@ test('analysis A11: no respondent id, answer record or free-text field leaves th
   // Ids that are easy to find (a name-like and a long number) in a pilot dataset: none appears in the output.
   const marked = asPilot(dataset);
   marked.content.respondents = marked.content.respondents.map((r, i) => ({ ...r, id: `QAperson-${String(i).padStart(4, '0')}-zq` }));
-  const out = analyze(marked, FIXED(criteria), { k: { value: 5, basis: 'decision', decision: 'dl-100' }, at: AT });
+  const out = analyze(marked, FIXED(criteria), { at: AT, decisionLog: PILOT_LOG() });
   assert.doesNotMatch(JSON.stringify(out), /QAperson|zq"/);
   assert.equal(out.content.data.kind, 'pilot');
   assert.doesNotMatch(out.content.data.statement, /[Ss]ynthetic/);
@@ -503,41 +513,43 @@ test('analysis A14: a language group smaller than k gets no language-level stati
     { id: 'ru', language: 'ru', n: 80, roles: { teacher: 40, manager: 40 } },
   ] });
   const out = analyze(generate(small, { at: AT }), criteria, { k: TEST_K(k), at: AT }).content;
-  assert.deepEqual(Object.keys(out.descriptives).sort(), ['en', 'pooled', 'ru']);
-  assert.deepEqual(Object.keys(out.reliability).sort(), ['en', 'pooled', 'ru']);
-  assert.deepEqual(Object.keys(out.cfa).filter((x) => x !== 'model' && x !== 'pooled').sort(), ['en', 'ru']);
+  // Changed after E3 (blocking 2): a language block is written only where its row total is visible in the
+  // suppressed table; with Hebrew hidden, one of English and Russian is hidden as its complement.
+  const visible = out.group_counts.language_by_role.cells.filter((c) => /^[a-z]{2}\|\*$/.test(c.id) && !c.suppressed).map((c) => c.id.slice(0, 2)).sort();
+  assert.ok(!visible.includes('he') && visible.length >= 1);
+  assert.deepEqual(Object.keys(out.descriptives).filter((x) => x !== 'pooled').sort(), visible);
+  assert.deepEqual(Object.keys(out.reliability).filter((x) => x !== 'pooled').sort(), visible);
+  assert.deepEqual(Object.keys(out.cfa).filter((x) => x !== 'model' && x !== 'pooled').sort(), visible);
   assert.ok(!JSON.stringify(out).includes('"he"') || !/"he":\{/.test(JSON.stringify({ d: out.descriptives, r: out.reliability, c: out.cfa })));
   assert.ok(out.group_counts.language_by_role.cells.filter((c) => c.id.startsWith('he|')).every((c) => c.suppressed), 'every Hebrew cell is hidden, total included');
   assert.equal(out.invariance.languages.skipped, true, 'languages are not compared with a group below the minimum');
 });
 
-test('analysis A15 (defect): no count below k is shown for a language group - complete-case counts included', { todo: 'defect D5: per-language reliability is gated on the number of rows, but computed on complete cases; model {skip_rate 0.15, groups en 60, he 30+30, ru 60} at k=30 shows reliability.he.<facet>.n = 21 and reliability.en.<facet>.n = 24 (fewer than k people) with an alpha computed from them' }, () => {
+test('analysis A15 (D5, fixed): no count below k is shown for a language group - complete-case counts included', () => {
   const skipping = generate(smallModel({ skip_rate: 0.15 }), { at: AT });
   const out = analyze(skipping, criteria, { k: TEST_K(30), at: AT }).content;
   for (const [lang, facets] of Object.entries(out.reliability)) {
-    for (const [facet, r] of Object.entries(facets)) assert.ok(r.n >= 30, `reliability.${lang}.${facet}.n = ${r.n} is below k = 30`);
+    // Per-language blocks state no count after the fix; a count that is stated is at least k.
+    for (const [facet, r] of Object.entries(facets)) assert.ok(r.n === undefined || r.n >= 30, `reliability.${lang}.${facet}.n = ${r.n} is below k = 30`);
   }
 });
 
-test('analysis A16 (defect): when the whole sample is below k no count of it is shown', { todo: 'defect D6: with 180 respondents and k = 200, model_sample says "suppressed" but descriptives.pooled[i].n_answered is 180 (a number computed from fewer than k people)' }, () => {
-  const out = analyze(dataset, criteria, { k: TEST_K(200), at: AT }).content;
-  assert.equal(out.model_sample.respondents, 'suppressed');
-  const shown = JSON.stringify(out).match(/"n(_answered|_model)?":\s*(\d+)/g) ?? [];
-  const small = shown.filter((m) => Number(m.match(/(\d+)$/)[1]) < 200);
-  assert.deepEqual(small, []);
+test('analysis A16 (D6, fixed): when the whole sample is below k no count of it is shown', () => {
+  // After the fix the analysis refuses a sample below k: nothing is reported at all.
+  assert.throws(() => analyze(dataset, criteria, { k: TEST_K(200), at: AT }), /below the minimum group size/);
 });
 
 test('analysis A17: pilot analysis on owner-fixed criteria with the owner\'s decision works, is labelled pilot, and cites the decision', () => {
   const pilot = asPilot(dataset);
-  const out = analyze(pilot, FIXED(criteria), { k: { value: 5, basis: 'decision', decision: 'dl-100' }, at: AT });
+  const out = analyze(pilot, FIXED(criteria), { at: AT, decisionLog: PILOT_LOG() });
   assert.equal(out.content.data.kind, 'pilot');
   assert.deepEqual(out.content.minimum_group_size, { value: 5, basis: 'decision', decision: 'dl-100' });
   assert.equal(out.content.criteria.status, 'fixed');
   assert.deepEqual(validateFile(out, schemas), []);
 });
 
-test('analysis A18 (defect): an output built on a proposed ADR and an open estimator decision (dq-036, dq-037) stays provisional', { todo: 'defect D7 (spec owner to confirm): pilot data + fixed non-provisional criteria + decided k gives output.provisional === false although the estimator is provisional (ADR-003 proposed, dq-037 open) and "provisional is never presented as verified"' }, () => {
-  const out = analyze(asPilot(dataset), FIXED(criteria), { k: { value: 5, basis: 'decision', decision: 'dl-100' }, at: AT });
+test('analysis A18 (D7, fixed): an output built on a proposed ADR and an open estimator decision (dq-036, dq-037) stays provisional', () => {
+  const out = analyze(asPilot(dataset), FIXED(criteria), { at: AT, decisionLog: PILOT_LOG() });
   assert.equal(out.provisional, true);
 });
 
