@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-who-5",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "who-5",
+    "path": "docs/scale-factory-research-2026-11-26/cards/who-5.yaml",
+    "sha256": "2c3b8cf4c421e1e4a4e32d1134ae97a6fe25f4cea2489de120f59085ad1a5f64",
+    "name": "World Health Organization-Five Well-Being Index",
+    "abbreviation": "WHO-5",
+    "items_total": 5,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "true",
+      "terms_url": "https://www.who.int/about/policies/publishing/copyright"
+    },
+    "languages": {
+      "en": "original",
+      "he": "translated_unvalidated",
+      "ru": "translated_unvalidated"
+    },
+    "open_questions": 7,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

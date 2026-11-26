@@ -1,0 +1,164 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createCoordinator } from '../pipeline/coordinator.mjs';
+import { loadSchemas, validateFile } from '../pipeline/schemas.mjs';
+import { createStore } from '../pipeline/store.mjs';
+import { buildCatalog, cardEntryContent, definitions, lineage } from './catalog.mjs';
+import { paths } from './build.mjs';
+
+/**
+ * Phase 5 check (b), the catalog half (scale-catalog-keeping; provenance-
+ * versioning): entries mirror the run store's real statuses, provisional
+ * where they are; rebuilds are idempotent; a changed source makes a new
+ * version with a change log record; publishing is the owner's; a published
+ * entry is never rewritten; lineage reads both ways; cards hold no item texts.
+ */
+
+const AT = '2026-11-26T16:00:00Z';
+const schemas = loadSchemas();
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'catalog-'));
+const p = paths();
+
+function fresh({ runDir = p.runDir, decisions } = {}) {
+  const catalogDir = tmp();
+  const report = buildCatalog({ ...p, runDir, catalogDir, at: AT, decisions });
+  return { catalogDir, report, store: createStore(path.join(catalogDir, 'store')) };
+}
+
+const built = fresh();
+const run = createStore(p.runDir);
+const units = run.ids().map((id) => run.latest(id)).filter((f) => ['item@1', 'question@1'].includes(f.schema));
+
+test('catalog: every item and question of the run has an entry with its real status and provisional flag', () => {
+  assert.ok(units.length >= 45);
+  for (const u of units) {
+    const e = built.store.latest(`cat-${u.id}`);
+    assert.ok(e, u.id);
+    assert.deepEqual(validateFile(e, schemas), [], u.id);
+    assert.deepEqual(e.content.source, { id: u.id, version: u.version });
+    assert.equal(e.content.source_status, u.status);
+    assert.equal(e.content.source_provisional, u.provisional);
+    assert.equal(e.provisional, true, `${u.id}: an entry of a provisional unit is provisional`);
+    assert.equal(e.status, 'draft');
+  }
+  assert.ok(!units.some((u) => ['verified', 'in_pilot', 'interviewed'].includes(u.status)), 'no unit has reached a status after translated in this run');
+  const text = JSON.stringify(built.store.ids().map((id) => built.store.latest(id).content));
+  assert.doesNotMatch(text.replace(/"(to|from|source_status)":"[a-z_]+"/g, ''), /"verified"|\bvalidated scale\b/);
+});
+
+test('catalog: texts, waiting languages, the TRAPD trail with missing pieces, and open queue entries', () => {
+  const translated = built.store.latest('cat-ss-appreciation-a4').content;
+  assert.ok(translated.texts.he.forms['*/m'] && translated.texts.he.forms['*/f']);
+  assert.ok(translated.texts.he.depends_on.includes('dq-007'));
+  assert.ok(translated.open_decisions.includes('dq-031'), 'the rework-cap entry naming the item');
+  assert.ok(translated.open_decisions.includes('dq-037'), 'the licence of the project items');
+  assert.ok(translated.trail.files.translations.length >= 4 && translated.trail.files.decisions.length >= 2);
+  assert.ok(translated.trail.missing.includes('cognitive interviews (live participants; not done)'));
+  const gender = built.store.latest('cat-ss-q-gender').content;
+  assert.deepEqual(gender.texts.he, { waiting: ['not translated: the unit is reviewed'] });
+  assert.ok(gender.open_decisions.includes('dq-024') && gender.open_decisions.includes('dq-029'));
+  assert.equal(built.store.latest('cat-ss-appreciation-a4').content.licence, "project's own; terms not set (dq-037)");
+});
+
+test('catalog: the interview candidate form holds exactly the reviewed and translated items, with scoring quoted from the specification', () => {
+  const form = built.store.latest('cat-form-supervisor-support-interview-candidate');
+  assert.deepEqual(validateFile(form, schemas), []);
+  const expected = units.filter((u) => u.schema === 'item@1' && ['reviewed', 'translated'].includes(u.status)).map((u) => u.id).sort();
+  assert.deepEqual(form.content.items.map((i) => i.source.id).sort(), expected);
+  const spec = JSON.stringify(run.get(form.content.construct_spec.id, form.content.construct_spec.version).content);
+  assert.equal(form.content.scoring.rules.length, 3);
+  for (const rule of form.content.scoring.rules) assert.ok(spec.includes(rule), rule);
+});
+
+test('catalog: a rebuild with nothing changed writes nothing', () => {
+  const before = fs.readdirSync(path.join(built.catalogDir, 'store/files')).length;
+  const again = buildCatalog({ ...p, catalogDir: built.catalogDir, at: '2026-11-26T17:00:00Z' });
+  assert.ok(again.every((r) => r.action === 'unchanged'));
+  assert.equal(fs.readdirSync(path.join(built.catalogDir, 'store/files')).length, before);
+});
+
+function copyRunWithNewVersion(itemId, change) {
+  const dir = tmp();
+  fs.cpSync(p.runDir, dir, { recursive: true });
+  const s = createStore(dir);
+  const latest = s.latest(itemId);
+  s.put({ ...latest, version: latest.version + 1, inputs: [{ id: latest.id, version: latest.version }], transitions: [...latest.transitions, change.transition], content: { ...latest.content, ...change.content } });
+  return dir;
+}
+
+test('catalog: a changed source makes a new entry version with a change log record; the old version stays', () => {
+  const runDir = copyRunWithNewVersion('ss-appreciation-b3', {
+    transition: { from: 'draft', to: 'draft', by: { kind: 'code', name: 'coordinator' }, at: '2026-11-26T16:30:00Z', evidence: [], remarks: 'test rework' },
+    content: { text_en: 'In front of other people, my supervisor praised my contribution.' },
+  });
+  const catalogDir = tmp();
+  buildCatalog({ ...p, catalogDir, at: AT });
+  const report = buildCatalog({ ...p, runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at: '2026-11-26T16:40:00Z' });
+  assert.deepEqual(report.filter((r) => r.action === 'updated').map((r) => r.entry), ['cat-ss-appreciation-b3@2']);
+  const s = createStore(path.join(catalogDir, 'store'));
+  const v2 = s.get('cat-ss-appreciation-b3', 2);
+  assert.ok(s.get('cat-ss-appreciation-b3', 1), 'the earlier version still resolves');
+  const log = v2.content.changelog.at(-1);
+  assert.equal(log.entry_version, 2);
+  assert.match(log.what, /source ss-appreciation-b3@5 -> ss-appreciation-b3@6/);
+  assert.match(log.why, /test rework/);
+  assert.equal(log.approved_by, null);
+  assert.deepEqual(v2.inputs.map((r) => `${r.id}@${r.version}`), ['cat-ss-appreciation-b3@1', 'ss-appreciation-b3@6']);
+});
+
+test('catalog: code cannot publish; the owner can, and a published entry is never rewritten', () => {
+  const decisions = new Map([['dl-900', { decided_by: 'owner', option: 'publish' }]]);
+  const catalogDir = tmp();
+  buildCatalog({ ...p, catalogDir, at: AT });
+  const co = createCoordinator({ dir: path.join(catalogDir, 'store'), definition: definitions['catalog-item@1'], clock: () => AT, decisions });
+  const byCode = co.transition('cat-ss-appreciation-b3', 'published', { kind: 'code', name: 'catalog-keeping' });
+  assert.equal(byCode.ok, false);
+  assert.equal(byCode.refusal.reason, 'belongs_to_person');
+  const byAgent = co.transition('cat-ss-appreciation-b3', 'published', { kind: 'role', name: 'scale-catalog-keeping' });
+  assert.equal(byAgent.ok, false);
+  const byOwnerNoDecision = co.transition('cat-ss-appreciation-b3', 'published', { kind: 'person', name: 'owner' });
+  assert.equal(byOwnerNoDecision.refusal.reason, 'no_decision');
+  assert.equal(co.transition('cat-ss-appreciation-b3', 'published', { kind: 'person', name: 'owner' }, { decision: 'dl-900' }).ok, true);
+  const runDir = copyRunWithNewVersion('ss-appreciation-b3', {
+    transition: { from: 'draft', to: 'draft', by: { kind: 'code', name: 'coordinator' }, at: '2026-11-26T16:30:00Z', evidence: [], remarks: 'after publication' },
+    content: { text_en: 'Changed after publication.' },
+  });
+  const before = fs.readdirSync(path.join(catalogDir, 'store/files')).length;
+  const report = buildCatalog({ ...p, runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at: '2026-11-26T16:50:00Z' });
+  const held = report.filter((r) => r.action === 'held');
+  assert.deepEqual(held.map((r) => r.entry), ['cat-ss-appreciation-b3']);
+  assert.match(held[0].reason, /never rewritten/);
+  assert.equal(fs.readdirSync(path.join(catalogDir, 'store/files')).length, before);
+  assert.throws(() => createStore(path.join(catalogDir, 'store')).put({ ...co.unit('cat-ss-appreciation-b3') }), /already exists/);
+});
+
+test('lineage: what an entry is made from, and what is made from a specification, by code', () => {
+  const lin = lineage([p.runDir, path.join(built.catalogDir, 'store')]);
+  const e = built.store.latest('cat-ss-appreciation-a4');
+  const from = lin.madeFrom(`${e.id}@${e.version}`);
+  assert.ok(from.includes(`ss-appreciation-a4@${run.latest('ss-appreciation-a4').version}`));
+  assert.ok(from.includes('pool-supervisor-support-writer-a@1'));
+  assert.ok(from.includes('spec-supervisor-support@4'));
+  const used = lin.usedBy('spec-supervisor-support@4');
+  assert.ok(used.includes(`${e.id}@${e.version}`));
+  assert.ok(used.includes('cat-ss-q-gender@1'));
+});
+
+test('cards: every card is indexed with its hash and licence as written, and a card quoting item texts is refused', () => {
+  const cards = fs.readdirSync(p.cardsDir).filter((f) => f.endsWith('.yaml'));
+  for (const f of cards) {
+    const e = built.store.latest(`cat-card-${f.replace(/\.yaml$/, '')}`);
+    assert.ok(e, f);
+    assert.deepEqual(validateFile(e, schemas), [], f);
+    const text = fs.readFileSync(path.join(p.cardsDir, f), 'utf8');
+    if (e.content.licence.commercial_use !== 'not stated on the card') assert.match(text, new RegExp(`commercial_use:\\s*"?${e.content.licence.commercial_use.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  }
+  const comparison = JSON.parse(fs.readFileSync(p.comparisonFile, 'utf8'));
+  const dir = tmp();
+  const bad = path.join(dir, 'bad.yaml');
+  fs.writeFileSync(bad, `id: bad\nname: Bad card\nnotes: "${comparison.items[0].quote}"\n`);
+  assert.throws(() => cardEntryContent(bad, dir, comparison), /never holds item texts/);
+});

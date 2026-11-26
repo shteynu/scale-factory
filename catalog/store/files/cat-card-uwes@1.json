@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-uwes",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "uwes",
+    "path": "docs/scale-factory-research-2026-11-26/cards/uwes.yaml",
+    "sha256": "2ad53284a8f103141a1b3b8f5a0a843be8a3e7a52967f6424286923226482012",
+    "name": "Utrecht Work Engagement Scale",
+    "abbreviation": "UWES (UWES-17 / UWES-9 / UWES-3)",
+    "items_total": 17,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "true",
+      "terms_url": "https://www.wilmarschaufeli.nl/downloads/"
+    },
+    "languages": {
+      "en": "original",
+      "he": "validated",
+      "ru": "validated"
+    },
+    "open_questions": 5,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

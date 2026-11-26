@@ -1,0 +1,151 @@
+{
+  "id": "cat-ss-q-gender",
+  "version": 1,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-gender",
+      "version": 3
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "question",
+    "construct": "supervisor-support",
+    "question_kind": "referent-gender",
+    "writer": "writer-q",
+    "source": {
+      "id": "ss-q-gender",
+      "version": 3
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "reviewed",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:35:12Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:39:01Z"
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "What is your supervisor's gender?",
+        "options": {
+          "male": "Male",
+          "female": "Female",
+          "other": "Another gender",
+          "nosay": "I prefer not to say"
+        }
+      },
+      "he": {
+        "waiting": [
+          "not translated: the unit is reviewed"
+        ]
+      },
+      "ru": {
+        "waiting": [
+          "not translated: the unit is reviewed"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-questions-supervisor-support-v1@1",
+          "review-questions-supervisor-support-v2@1",
+          "review-questions-supervisor-support-v3@1"
+        ],
+        "rights_checks": [],
+        "reworks": [],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1"
+        ],
+        "decisions": [
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1"
+        ]
+      },
+      "missing": [
+        "he: no final text (the unit is reviewed)",
+        "he: bilingual expert confirmation (people)",
+        "ru: no final text (the unit is reviewed)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-024",
+      "dq-029",
+      "dq-030",
+      "dq-037"
+    ],
+    "licence": "project's own; terms not set (dq-037)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-q-gender@3",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

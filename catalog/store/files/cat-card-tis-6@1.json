@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-tis-6",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "tis-6",
+    "path": "docs/scale-factory-research-2026-11-26/cards/tis-6.yaml",
+    "sha256": "5a702daad867169c860189f54c33fa7123d8495c3e69fd50e7317acad91765a1",
+    "name": "Turnover Intention Scale (6-item short form)",
+    "abbreviation": "TIS-6",
+    "items_total": 6,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "true",
+      "terms_url": "https://www.nature.com/articles/s41598-024-66671-0"
+    },
+    "languages": {
+      "en": "original",
+      "he": "not_found",
+      "ru": "not_found"
+    },
+    "open_questions": 5,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

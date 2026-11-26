@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-newcomer-adjustment",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "newcomer-adjustment",
+    "path": "docs/scale-factory-research-2026-11-26/cards/newcomer-adjustment.yaml",
+    "sha256": "003ac83f4a0ebcf9b0b549962acd946f296ee6f3dbe6f7f57d5efbc5c1e6c374",
+    "name": "Newcomer adjustment indicators (Bauer et al. 2007 framework)",
+    "abbreviation": "null",
+    "items_total": "null",
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "unclear",
+      "terms_url": "https://userpage.fu-berlin.de/~health/faq_gse.pdf"
+    },
+    "languages": {
+      "en": "original",
+      "he": "not_found",
+      "ru": "not_found"
+    },
+    "open_questions": 6,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

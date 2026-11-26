@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-qwi",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "qwi",
+    "path": "docs/scale-factory-research-2026-11-26/cards/qwi.yaml",
+    "sha256": "20c6dcb3e00aae930021d18cb3d0f2b1c33004347b153a61bb59f9e1d7255270",
+    "name": "Quantitative Workload Inventory",
+    "abbreviation": "QWI",
+    "items_total": 5,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "true",
+      "terms_url": "https://paulspector.com/assessments/pauls-no-cost-assessments/conditions-for-using-these-assessments/"
+    },
+    "languages": {
+      "en": "original",
+      "he": "validated",
+      "ru": "translated_unvalidated"
+    },
+    "open_questions": 4,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

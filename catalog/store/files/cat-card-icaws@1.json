@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-icaws",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "icaws",
+    "path": "docs/scale-factory-research-2026-11-26/cards/icaws.yaml",
+    "sha256": "d923c764ab61975011f07b52ad840f8d276e022aa9e67c3953e3a65063636fad",
+    "name": "Interpersonal Conflict at Work Scale",
+    "abbreviation": "ICAWS",
+    "items_total": 4,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "true",
+      "terms_url": "https://paulspector.com/assessments/pauls-no-cost-assessments/conditions-for-using-these-assessments/"
+    },
+    "languages": {
+      "en": "original",
+      "he": "validated",
+      "ru": "translated_unvalidated"
+    },
+    "open_questions": 4,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

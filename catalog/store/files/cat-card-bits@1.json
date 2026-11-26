@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-bits",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "bits",
+    "path": "docs/scale-factory-research-2026-11-26/cards/bits.yaml",
+    "sha256": "0b6fce331f3601fd2307362ffa115014441adf3d4c678c2f49b3fe93af21a738",
+    "name": "Bern Illegitimate Tasks Scale",
+    "abbreviation": "BITS",
+    "items_total": 8,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "unclear",
+      "terms_url": "not stated on the card"
+    },
+    "languages": {
+      "en": "original",
+      "he": "not_found",
+      "ru": "not_found"
+    },
+    "open_questions": 5,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

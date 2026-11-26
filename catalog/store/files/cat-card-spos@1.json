@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-spos",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "spos",
+    "path": "docs/scale-factory-research-2026-11-26/cards/spos.yaml",
+    "sha256": "b6f3413adf1a9c8d8c092b7bcd5dcbfbb55b6fb53ee89df05baae830954af345",
+    "name": "Survey of Perceived Organizational Support",
+    "abbreviation": "SPOS",
+    "items_total": 36,
+    "licence": {
+      "commercial_use": "free",
+      "permission_required": "false",
+      "terms_url": "https://web.archive.org/web/2012id_/http://www.psychology.uh.edu/POS/questionnaires.asp"
+    },
+    "languages": {
+      "en": "original",
+      "he": "translated_unvalidated",
+      "ru": "validated"
+    },
+    "open_questions": 5,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

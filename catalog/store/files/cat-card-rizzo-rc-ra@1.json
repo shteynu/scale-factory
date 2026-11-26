@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-rizzo-rc-ra",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "rizzo-rc-ra",
+    "path": "docs/scale-factory-research-2026-11-26/cards/rizzo-rc-ra.yaml",
+    "sha256": "aef7824bf63910b9e5017a64b5b4875bb95994e349d352ec6a472fa4a34447ad",
+    "name": "Role Conflict and Role Ambiguity Scales (Rizzo, House & Lirtzman)",
+    "abbreviation": "RC/RA (also called \"Role Questionnaire\", RQ)",
+    "items_total": 14,
+    "licence": {
+      "commercial_use": "unclear",
+      "permission_required": "unclear",
+      "terms_url": "not stated on the card"
+    },
+    "languages": {
+      "en": "original",
+      "he": "translated_unvalidated",
+      "ru": "not_found"
+    },
+    "open_questions": 4,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}

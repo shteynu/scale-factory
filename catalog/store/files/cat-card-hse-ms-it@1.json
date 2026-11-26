@@ -1,0 +1,54 @@
+{
+  "id": "cat-card-hse-ms-it",
+  "version": 1,
+  "schema": "catalog-card@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-card-1"
+  },
+  "inputs": [],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "card": "hse-ms-it",
+    "path": "docs/scale-factory-research-2026-11-26/cards/hse-ms-it.yaml",
+    "sha256": "2090b825781f1e9a4fcb17d400d7c6fbad025e53777bafe918c5ce7e93f1f841",
+    "name": "HSE Management Standards Indicator Tool",
+    "abbreviation": "MSIT (also HSE-MS IT, HSE Indicator Tool)",
+    "items_total": 35,
+    "licence": {
+      "commercial_use": "free",
+      "permission_required": "false",
+      "terms_url": "https://www.hse.gov.uk/help/copyright.htm ; https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    "languages": {
+      "en": "original",
+      "he": "not_found",
+      "ru": "translated_unvalidated"
+    },
+    "open_questions": 7,
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "card indexed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      }
+    ]
+  }
+}
