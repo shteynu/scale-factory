@@ -95,3 +95,54 @@ export function recordTranslationDecision(coordinator, ratingRefs, { id, at, que
     },
   });
 }
+
+/** The versions a person (or a provisional token) may choose for a split unit: the panelists' own choices but `none`. */
+export const CHOICE_TOKENS = ['proposed', 'alternative', 'a', 'b'];
+
+/**
+ * Code step (ADR-004): the choice for the split units of one language's
+ * translation-decision@2, as `translation-choice@1`. `choices` maps a split
+ * unit's blind id to a token; `basis` is a person's decision
+ * (`{ kind: 'decision', decision: { id, queue_entry, option, decided_by,
+ * delegated_under } }`) or the queue entry's provisional choice
+ * (`{ kind: 'provisional', queue_entry, provisional_choice,
+ * provisional_basis }`). Each chosen unit gets the forms the token names
+ * and the depends_on of that version plus the queue entry. A token that
+ * names no version, or a unit that is not split, is refused (returned,
+ * not stored); units with no choice are listed as left. Returns
+ * `{ ref, refused, left }`; `ref` is null when no unit is chosen.
+ */
+export function recordTranslationChoice(coordinator, decisionRef, { choices, basis, at, version = 1 }) {
+  const d = coordinator.file(decisionRef);
+  if (d.schema !== 'translation-decision@2') throw new Error(`${decisionRef.id}: a choice for split units needs a translation-decision@2`);
+  const recRef = d.content.reconciliation;
+  const reconciliation = coordinator.file(recRef);
+  const translations = { a: coordinator.file(reconciliation.content.translations.a), b: coordinator.file(reconciliation.content.translations.b) };
+  const queueEntry = d.content.queue_entry;
+  const splitIds = d.content.split.map((s) => s.unit);
+  const units = [];
+  const refused = [];
+  for (const unit of Object.keys(choices).filter((u) => !splitIds.includes(u))) refused.push({ unit, reason: `${unit} is not a split unit of ${d.id}` });
+  for (const unit of splitIds) {
+    const choice = choices[unit];
+    if (!choice) continue;
+    const resolved = CHOICE_TOKENS.includes(choice) ? resolveChoice(choice, unit, { reconciliation, translations }) : null;
+    if (!resolved) { refused.push({ unit, reason: `${choice} names no version of ${unit} in ${recRef.id}` }); continue; }
+    units.push({ unit, choice, final: resolved.forms, depends_on: [...new Set([...resolved.depends_on, queueEntry])].sort() });
+  }
+  const left = splitIds.filter((u) => !units.some((x) => x.unit === u) && !refused.some((x) => x.unit === u));
+  if (units.length === 0) return { ref: null, refused, left };
+  const ref = coordinator.intake({
+    id: `translation-choice-${d.content.packet.id}-${d.content.language}`,
+    version,
+    schema: 'translation-choice@1',
+    produced_by: { role: 'coordinator', skill: 'orchestration@item-pipeline.1' },
+    inputs: [decisionRef, recRef, ref_(translations.a), ref_(translations.b), d.content.packet],
+    produced_at: at,
+    status: 'done',
+    provisional: basis.kind === 'provisional',
+    content: { decision: decisionRef, packet: d.content.packet, reconciliation: recRef, language: d.content.language, queue_entry: queueEntry, basis, units, left },
+  });
+  return { ref, refused, left };
+}
+const ref_ = (f) => ({ id: f.id, version: f.version });

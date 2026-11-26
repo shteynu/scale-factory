@@ -77,21 +77,21 @@ const mentions = (text, token) => new RegExp(`(^|[^a-z0-9-])${token.replace(/[-]
 
 /** The TRAPD trail of a unit: every file in the run that rated, translated, decided or probed any version of it. */
 function trailOf(run, unitId, latest) {
-  const packets = run.usedBy(unitId).filter((f) => ['review-packet@1', 'translation-packet@1', 'translation-packet@2', 'rework-packet@1', 'question-set@1'].includes(f.schema));
+  const packets = run.usedBy(unitId).filter((f) => ['review-packet@1', 'translation-packet@1', 'translation-packet@2', 'rework-packet@1', 'rework-packet@2', 'question-set@1'].includes(f.schema));
   const out = { reviews: [], rights_checks: [], reworks: [], translation_packets: [], translations: [], reconciliations: [], panel_ratings: [], decisions: [], persona_reports: [] };
   const add = (key, f) => { if (key && !out[key].includes(refKey(f))) out[key].push(refKey(f)); };
   const unitInPacket = (p) => p.inputs.some((r) => r.id === unitId) || (p.content?.units ?? []).some((u) => u.id === blindId(p.id, unitId) || u.of === blindId(p.id, unitId));
   for (const p of packets) {
     if (p.schema === 'review-packet@1') {
       for (const f of run.usedBy(p.id)) add(f.schema === 'review@1' ? 'reviews' : f.schema === 'rights-check@1' ? 'rights_checks' : null, f);
-    } else if (p.schema === 'rework-packet@1') {
+    } else if (p.schema.startsWith('rework-packet@')) {
       for (const f of run.usedBy(p.id)) if (f.schema === 'item-rework@1') add('reworks', f);
     } else if (p.schema.startsWith('translation-packet') && unitInPacket(p)) {
       add('translation_packets', p);
       for (const f of run.usedBy(p.id)) {
         if (f.schema === 'translation@1') add('translations', f);
         if (f.schema === 'reconciliation@1') add('reconciliations', f);
-        if (f.schema.startsWith('translation-decision')) add('decisions', f);
+        if (f.schema.startsWith('translation-decision') || f.schema === 'translation-choice@1') add('decisions', f);
         if (f.schema === 'persona-report@1') add('persona_reports', f);
       }
     }

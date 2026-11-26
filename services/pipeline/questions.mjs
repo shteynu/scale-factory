@@ -1,4 +1,4 @@
-import { blindId, decidedIn, DECISION_SCHEMAS } from './item-pipeline.mjs';
+import { blindId, CHOICE_SCHEMA, choiceGuard, decidedIn, DECISION_SCHEMAS, TRANSLATION_CHOOSERS, unitDependsOn } from './item-pipeline.mjs';
 
 /**
  * The questionnaire units that are not items (ADR-002, Questions besides
@@ -32,9 +32,9 @@ function questionReviewedGuard(unit, { evidence }) {
   return null;
 }
 
-const questionTranslatedGuard = (unit, { evidence, read }) => decidedIn(unit.id, [unit.id, ...unit.content.options.map((o) => optionKey(unit.id, o.id))], evidence, {
-  read, texts: { [unit.id]: unit.content.text_en, ...Object.fromEntries(unit.content.options.map((o) => [optionKey(unit.id, o.id), o.text_en])) },
-});
+const questionKeys = (unit) => [unit.id, ...unit.content.options.map((o) => optionKey(unit.id, o.id))];
+const questionTexts = (unit) => ({ [unit.id]: unit.content.text_en, ...Object.fromEntries(unit.content.options.map((o) => [optionKey(unit.id, o.id), o.text_en])) });
+const questionTranslatedGuard = (unit, { evidence, read }) => decidedIn(unit.id, questionKeys(unit), evidence, { read, texts: questionTexts(unit) });
 
 /** A return to draft: a newer question set by the question's own writer that holds this question. */
 function questionReturnGuard(unit, { evidence }) {
@@ -51,6 +51,9 @@ export const questionPipeline = {
     { from: null, to: 'draft', by: ROLE('item-writing') },
     { from: 'draft', to: 'reviewed', by: CODE, guard: questionReviewedGuard },
     { from: 'reviewed', to: 'translated', by: ROLE('methodologist-panel'), provisional: true, guard: questionTranslatedGuard },
+    // ADR-004: a person's choice for split units, and the provisional choice the queue entry names.
+    { from: 'reviewed', to: 'translated', by: TRANSLATION_CHOOSERS, guard: choiceGuard('decision', questionKeys, questionTexts) },
+    { from: 'reviewed', to: 'translated', by: CODE, provisional: true, guard: choiceGuard('any', questionKeys, questionTexts) },
     { from: 'translated', to: 'interviewed', by: OWNER },
     { from: 'interviewed', to: 'in_pilot', by: OWNER },
     { from: 'in_pilot', to: 'verified', by: OWNER },
@@ -88,6 +91,23 @@ export const questionPipeline = {
       check: (out, inputs) => {
         const prev = inputs.find((f) => f.schema === 'question-set@1');
         return [...setProblems(out), ...(out.id === prev.id && out.version === prev.version + 1 ? [] : [`must be ${prev.id}@${prev.version + 1}`])];
+      },
+    },
+    // ADR-004 (ADR-002 open question 5): remarks from the translation stage, and a person's decision that reopens a
+    // question, go back to the question writer, who answers with a new version of the set.
+    'rework-questions': {
+      role: 'item-writing',
+      skill: 'item-writing@draft',
+      writer: QUESTION_WRITER,
+      accepts: [{ schema: 'question-set@1', status: 'draft' }, { schema: 'question-rework-packet@1', status: 'ready' }],
+      produces: [{ schema: 'question-set@1', status: 'draft' }],
+      check: (out, inputs) => {
+        const prev = inputs.find((f) => f.schema === 'question-set@1');
+        const packet = inputs.find((f) => f.schema === 'question-rework-packet@1');
+        const problems = [...setProblems(out), ...(out.id === prev.id && out.version === prev.version + 1 ? [] : [`must be ${prev.id}@${prev.version + 1}`])];
+        if (packet && !sameRef(packet.content.set, prev)) problems.push(`the packet is about ${packet.content.set.id}@${packet.content.set.version}, not ${prev.id}@${prev.version}`);
+        for (const q of packet?.content.questions ?? []) if (!out.content.questions.some((x) => x.id === q.id)) problems.push(`${q.id} is in the packet but not in the new set`);
+        return problems;
       },
     },
   },
@@ -167,30 +187,95 @@ export function questionUnits(coordinator, questionIds, packetId) {
   });
 }
 
-/** Code step after the panel's decisions in both languages: questions whose every unit is decided move to `translated`. */
-export function applyQuestionTranslations(coordinator, questionIds, decisionRefs) {
-  const decisions = decisionRefs.map((r) => coordinator.file(r)).filter((d) => DECISION_SCHEMAS.includes(d.schema));
+/**
+ * Code step after the panel's decisions in both languages: questions whose
+ * every unit is decided move to `translated`. A language's units may come
+ * from more than one file (the panel's decision and a choice for its split
+ * units, ADR-004); `decision` in the question names the choice when one
+ * was used. `actor`, `decision` (a log id) and `remarks` default to the
+ * panel's move.
+ */
+export function applyQuestionTranslations(coordinator, questionIds, decisionRefs, { actor = ROLE('methodologist-panel'), decision, remarks } = {}) {
+  const decisions = decisionRefs.map((r) => coordinator.file(r)).filter((d) => [...DECISION_SCHEMAS, CHOICE_SCHEMA].includes(d.schema));
   const moved = [];
   const held = [];
   for (const id of questionIds) {
     const unit = coordinator.unit(id);
     const translations = {};
-    for (const d of decisions) {
-      const find = (k) => d.content.units.find((u) => u.unit === blindId(d.content.packet.id, k));
+    for (const language of [...new Set(decisions.map((d) => d.content.language))]) {
+      const files = decisions.filter((d) => d.content.language === language);
+      const find = (k) => {
+        for (const d of files) {
+          const u = d.content.units.find((x) => x.unit === blindId(d.content.packet.id, k));
+          if (u) return { u, d };
+        }
+        return null;
+      };
       const main = find(id);
       const options = Object.fromEntries(unit.content.options.map((o) => [o.id, find(optionKey(id, o.id))]));
       if (!main || Object.values(options).some((o) => !o)) continue;
-      const dependsOn = [...new Set([main, ...Object.values(options)].flatMap((u) => u.depends_on))].sort();
-      translations[d.content.language] = { forms: main.final, options: Object.fromEntries(Object.entries(options).map(([k, u]) => [k, u.final])), decision: ref(d), depends_on: dependsOn };
+      const used = [main, ...Object.values(options)];
+      const dependsOn = unitDependsOn([...new Set(used.flatMap((x) => x.u.depends_on))].sort());
+      const source = used.find((x) => x.d.schema === CHOICE_SCHEMA)?.d ?? main.d;
+      translations[language] = { forms: main.u.final, options: Object.fromEntries(Object.entries(options).map(([k, x]) => [k, x.u.final])), decision: ref(source), depends_on: dependsOn };
     }
     const content = { ...unit.content, translations, evidence: [...unit.content.evidence, ...decisionRefs] };
-    const result = coordinator.transition(id, 'translated', ROLE('methodologist-panel'), {
+    const result = coordinator.transition(id, 'translated', actor, {
       evidence: decisionRefs,
       content,
-      remarks: 'Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners).',
+      ...(decision ? { decision } : {}),
+      remarks: remarks ?? 'Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners).',
     });
     if (result.ok) moved.push(id);
     else held.push({ id, reason: result.refusal.detail });
   }
   return { moved, held };
+}
+
+/** Remarks already carried to the question writer: `<file>@<version>|<unit>` and `decision:<dl>|<question>`. */
+export function carriedQuestionRemarks(store) {
+  const done = new Set();
+  for (const id of store.ids()) {
+    const f = store.latest(id);
+    if (f?.schema !== 'question-rework-packet@1') continue;
+    for (const q of f.content.questions) {
+      for (const r of q.remarks) {
+        if (r.decision) done.add(`decision:${r.decision.id}|${q.id}`);
+        else if (r.file) done.add(`${r.file.id}@${r.file.version}|${r.unit}`);
+      }
+    }
+  }
+  return done;
+}
+
+/** Question-rework packets that listed a question: its rework rounds. */
+export function questionReworkRounds(store, questionId) {
+  return store.ids().map((id) => store.latest(id)).filter((f) => f?.schema === 'question-rework-packet@1' && f.content.questions.some((q) => q.id === questionId)).length;
+}
+
+/**
+ * Code step (ADR-004): a question-rework packet for the question writer,
+ * with each question's open remarks (`remarks`: question id -> list of
+ * `{ from, file?, unit?, decision?, text }`). Returns its ref.
+ */
+export function buildQuestionReworkPacket(coordinator, setRef, remarks, { id, at }) {
+  const set = coordinator.file(setRef);
+  const questions = Object.keys(remarks).sort().map((qid) => {
+    const unit = coordinator.unit(qid);
+    return { id: qid, version: unit.version, status: unit.status, kind: unit.content.kind, text_en: unit.content.text_en, options: unit.content.options.map((o) => ({ id: o.id, text_en: o.text_en })), remarks: remarks[qid] };
+  });
+  const files = Object.values(remarks).flat().filter((r) => r.file).map((r) => r.file);
+  const units = questions.map((q) => ({ id: q.id, version: q.version }));
+  const inputs = [setRef, ...units, ...files].filter((r, i, all) => all.findIndex((o) => o.id === r.id && o.version === r.version) === i);
+  return coordinator.intake({
+    id,
+    version: 1,
+    schema: 'question-rework-packet@1',
+    produced_by: { role: 'coordinator', skill: 'orchestration@question-pipeline.1' },
+    inputs,
+    produced_at: at,
+    status: 'ready',
+    provisional: set.provisional || units.some((r) => coordinator.file(r).provisional),
+    content: { construct_spec: set.content.construct_spec, set: setRef, writer: set.content.writer, questions },
+  });
 }

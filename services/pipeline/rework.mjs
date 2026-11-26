@@ -12,7 +12,7 @@ import { blindId } from './item-pipeline.mjs';
  *   (dq-018), not a writer's.
  * - A remark is open while the item still has the text it was about and no
  *   rework packet has carried it to the writer yet.
- * - `buildReworkPackets` writes one `rework-packet@1` per writer, with only
+ * - `buildReworkPackets` writes one `rework-packet@1` (@2 when it carries a person's decision) per writer, with only
  *   that writer's items (item-writing, Independence).
  * - `applyRework` turns the writer's `item-rework@1` into new versions:
  *   `revise` -> a new version in `draft` with the new text and without the
@@ -108,13 +108,28 @@ export function remarkIndex(store) {
   return index;
 }
 
+const isReworkPacket = (f) => f?.schema === 'rework-packet@1' || f?.schema === 'rework-packet@2';
+
 /** Remarks already carried to a writer: `<file>@<version>|<unit>`. */
 function carried(store) {
   const done = new Set();
-  for (const file of latestFiles(store).filter((f) => f.schema === 'rework-packet@1')) {
-    for (const item of file.content.items) for (const r of item.remarks) done.add(`${key(r.file)}|${r.unit}`);
+  for (const file of latestFiles(store).filter(isReworkPacket)) {
+    for (const item of file.content.items) for (const r of item.remarks) if (r.file) done.add(`${key(r.file)}|${r.unit}`);
   }
   return done;
+}
+
+/**
+ * Persons' decisions already carried to a writer (ADR-004): `<dl>|<item id>`
+ * -> `{ packet, version }`, the packet that carried it and the item version
+ * it listed. A decision is carried once per item.
+ */
+export function carriedDecisions(store) {
+  const out = new Map();
+  for (const file of latestFiles(store).filter(isReworkPacket)) {
+    for (const item of file.content.items) if (item.person_decision) out.set(`${item.person_decision.id}|${item.id}`, { packet: ref(file), version: item.version });
+  }
+  return out;
 }
 
 /** Open remarks on the current text of an item. */
@@ -127,26 +142,39 @@ export function openRemarks(store, itemId, { index = remarkIndex(store), done = 
 }
 
 /** Open remarks on a source unit that is not an item (for the writer of the questions). */
-export function sourceRemarks(store, unitId) {
-  return (remarkIndex(store).get(`source:${unitId}`) ?? []).map(({ text_en, ...r }) => ({ ...r, text_en }));
+export function sourceRemarks(store, unitId, { index = remarkIndex(store) } = {}) {
+  return (index.get(`source:${unitId}`) ?? []).map(({ text_en, ...r }) => ({ ...r, text_en }));
 }
 
 /**
  * Code step: one rework packet per writer with open remarks. Idempotent: a
  * remark in a stored packet is no longer open. Returns the packet refs made.
+ *
+ * `person` (ADR-004) maps an item id to a person's decision that sends it to
+ * its writer: `{ decision: { id, queue_entry, option, decided_by,
+ * delegated_under, basis }, remarks? }` (a rework cap decided `rework`, a
+ * rights question decided `paraphrase`). Such an item is carried with its
+ * open remarks and the decision's remarks, once per decision, in a
+ * rework-packet@2.
  */
-export function buildReworkPackets(coordinator, { construct, at, skip = new Set() }) {
+export function buildReworkPackets(coordinator, { construct, at, skip = new Set(), person = new Map() }) {
   const store = coordinator.store;
   const index = remarkIndex(store);
   const done = carried(store);
+  const decided = carriedDecisions(store);
   const byWriter = new Map();
   for (const id of store.ids()) {
     const unit = store.latest(id);
     if (unit?.schema !== 'item@1' || unit.content.construct !== construct || skip.has(id)) continue;
-    const remarks = openRemarks(store, id, { index, done });
+    const p = person.get(id);
+    const decision = p && !decided.has(`${p.decision.id}|${id}`) ? p.decision : null;
+    const open = openRemarks(store, id, { index, done });
+    const extra = decision ? (p.remarks ?? []) : [];
+    const remarks = [...open, ...extra];
+    if (decision && remarks.length === 0) remarks.push({ from: 'decision', decision: decision.id, text: `${decision.queue_entry} decided ${decision.option} in ${decision.id}${decision.delegated_under ? ` (delegated under ${decision.delegated_under}; not the owner's own judgement)` : ''}: ${decision.basis ?? '(no basis given)'}` });
     if (remarks.length === 0) continue;
     if (!byWriter.has(unit.content.writer)) byWriter.set(unit.content.writer, []);
-    byWriter.get(unit.content.writer).push({ unit, remarks });
+    byWriter.get(unit.content.writer).push({ unit, remarks, decision });
   }
   const made = [];
   for (const [writer, entries] of [...byWriter.entries()].sort()) {
@@ -157,12 +185,13 @@ export function buildReworkPackets(coordinator, { construct, at, skip = new Set(
     const specs = new Set(entries.map(({ unit }) => key(coordinator.file(unit.content.pool).content.construct_spec)));
     if (specs.size !== 1) throw new Error(`${writer}: items to rework come from more than one specification`);
     const spec = coordinator.file(entries[0].unit.content.pool).content.construct_spec;
-    const remarkFiles = entries.flatMap((e) => e.remarks.map((r) => r.file));
+    const remarkFiles = entries.flatMap((e) => e.remarks.filter((r) => r.file).map((r) => r.file));
+    const withDecision = entries.some((e) => e.decision);
     const inputs = [...entries.map((e) => ref(e.unit)), ...remarkFiles].filter((r, i, all) => all.findIndex((o) => key(o) === key(r)) === i);
     made.push(coordinator.intake({
       id: `${prefix}${round}`,
       version: 1,
-      schema: 'rework-packet@1',
+      schema: withDecision ? 'rework-packet@2' : 'rework-packet@1',
       produced_by: { role: 'coordinator', skill: 'orchestration@item-pipeline.1' },
       inputs,
       produced_at: at,
@@ -171,9 +200,10 @@ export function buildReworkPackets(coordinator, { construct, at, skip = new Set(
       content: {
         construct_spec: spec,
         writer,
-        items: entries.sort((a, b) => a.unit.id.localeCompare(b.unit.id)).map(({ unit, remarks }) => ({
+        items: entries.sort((a, b) => a.unit.id.localeCompare(b.unit.id)).map(({ unit, remarks, decision }) => ({
           id: unit.id, version: unit.version, status: unit.status, facet: unit.content.facet, text_en: unit.content.text_en,
           response_type: unit.content.response_type, keying: unit.content.keying, rationale: unit.content.rationale, remarks,
+          ...(decision ? { person_decision: decision } : {}),
         })),
       },
     }));
@@ -209,9 +239,14 @@ export function applyRework(coordinator, reworkRef) {
       kept.push(entry.id);
       continue;
     }
-    const { translations, ...rest } = unit.content;
+    const { translations, ...base } = unit.content;
+    // A rewrite after a rights question (ADR-004): the writer's old resemblance flag was about the old text; the
+    // writer flags the new one again if it still resembles a published item.
+    const rightsRewrite = entry.action === 'revise' && listed.person_decision && listed.remarks.some((r) => r.from === 'rights');
+    const { close_to_existing: oldFlag, ...rest } = base;
     const content = {
       ...rest,
+      ...(oldFlag && !rightsRewrite ? { close_to_existing: oldFlag } : {}),
       ...(entry.action === 'revise' ? { text_en: entry.text_en, rationale: entry.rationale, keying: entry.keying ?? unit.content.keying } : {}),
       ...(entry.close_to_existing ? { close_to_existing: entry.close_to_existing } : {}),
       evidence: [...unit.content.evidence, reworkRef],

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation-choice@1",
+  "title": "A choice of translation for the panel's split units, one language",
+  "description": "Written by the coordinator (ADR-004) for the units a translation-decision@2 left split: per unit, the version chosen (the reconciliation's proposed or alternative forms, or translator a's or b's) and its forms, with depends_on naming the queue entry. The basis is a person's decided answer in the decision log (a delegated one names its delegation) or the queue entry's provisional choice (binding, Decisions and owners: a provisional choice of a translation is allowed); a provisional choice is provisional and waits for the bilingual experts.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation-choice@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "content": {
+          "type": "object",
+          "required": ["decision", "packet", "reconciliation", "language", "queue_entry", "basis", "units", "left"],
+          "additionalProperties": false,
+          "properties": {
+            "decision": { "$ref": "envelope@1#/$defs/ref" },
+            "packet": { "$ref": "envelope@1#/$defs/ref" },
+            "reconciliation": { "$ref": "envelope@1#/$defs/ref" },
+            "language": { "$ref": "translation@1#/$defs/language" },
+            "queue_entry": { "type": "string", "pattern": "^dq-[0-9]+$" },
+            "basis": {
+              "type": "object",
+              "required": ["kind"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": { "enum": ["decision", "provisional"] },
+                "decision": {
+                  "type": "object",
+                  "required": ["id", "queue_entry", "option", "decided_by", "delegated_under"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string", "pattern": "^dl-[0-9]+$" },
+                    "queue_entry": { "type": "string", "pattern": "^dq-[0-9]+$" },
+                    "option": { "type": ["string", "null"] },
+                    "decided_by": { "type": "string", "minLength": 1 },
+                    "delegated_under": { "type": ["string", "null"], "pattern": "^dl-[0-9]+$" }
+                  }
+                },
+                "queue_entry": { "type": "string", "pattern": "^dq-[0-9]+$" },
+                "provisional_choice": { "enum": ["proposed"] },
+                "provisional_basis": { "type": ["string", "null"] }
+              }
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["unit", "choice", "final", "depends_on"],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": { "$ref": "envelope@1#/$defs/id" },
+                  "choice": { "enum": ["proposed", "alternative", "a", "b"] },
+                  "final": { "$ref": "translation@1#/$defs/forms" },
+                  "depends_on": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^dq-[0-9]+$" } }
+                }
+              }
+            },
+            "left": { "type": "array", "items": { "$ref": "envelope@1#/$defs/id" } }
+          }
+        }
+      }
+    }
+  ]
+}

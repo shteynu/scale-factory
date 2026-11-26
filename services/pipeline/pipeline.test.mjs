@@ -144,7 +144,10 @@ test('a role cannot set a status, skip provenance, or drop the provisional flag'
 // Person gates
 
 test('no agent and no code can perform any transition the definition gives to a person', () => {
-  const personRules = itemPipeline.transitions.filter((t) => t.by.kind === 'person');
+  // A pair a person shares with code or a role (ADR-004: a rights or translation decision) is selected by the actor's
+  // kind; person-decisions.test.mjs shows that a non-person never reaches the person's rule there.
+  const shared = (t) => itemPipeline.transitions.some((o) => o.by.kind !== 'person' && o.from === t.from && o.to === t.to);
+  const personRules = itemPipeline.transitions.filter((t) => t.by.kind === 'person' && !shared(t));
   assert.ok(personRules.length >= 4);
   const agents = [
     ...new Set(itemPipeline.transitions.filter((t) => t.by.kind === 'role').map((t) => t.by.name)),

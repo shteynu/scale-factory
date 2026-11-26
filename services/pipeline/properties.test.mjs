@@ -189,7 +189,8 @@ function snapshot(dir, sub) {
  * to the next status, which shows the refusals were about the actor.
  */
 function proveUnreachable({ c, def, unitId }) {
-  const person = def.transitions.filter((t) => t.by.kind === 'person');
+  // Pairs shared with code or a role (ADR-004) are selected by the actor's kind; person-decisions.test.mjs covers them.
+  const person = def.transitions.filter((t) => t.by.kind === 'person' && !def.transitions.some((o) => o.by.kind !== 'person' && o.from === t.from && o.to === t.to));
   assert.ok(person.length >= 4, 'the definition gives at least the post-translation steps to a person');
   assert.ok(ROLE_NAMES.has('item-writing') && ROLE_NAMES.has('methodologist-panel') && ROLE_NAMES.has('scale-ip-guard'), 'the role list covers the skills');
   let attemptsMade = 0;
@@ -327,6 +328,21 @@ const SAMPLES = {
   'translation-packet@2': () => env('tpacket-qa', 'translation-packet@2', 'ready', [], {
     construct_spec: specRef, units: [{ id: 'u-1', kind: 'question', text_en: 'Question?' }, { id: 'u-2', kind: 'option', text_en: 'Yes', of: 'u-1' }],
   }, R('coordinator')),
+  // ADR-004
+  'rework-packet@2': () => env('rework-qa-2', 'rework-packet@2', 'ready', [], {
+    construct_spec: specRef, writer: 'writer-a',
+    items: [{ id: 'i-1', version: 1, status: 'draft', facet: 'f1', text_en: 'Text.', response_type: 'frequency', keying: 'positive', rationale: 'r', remarks: [{ from: 'rights', file: FILE_REF, unit: 'u-1', text: 'rewrite it' }],
+      person_decision: { id: 'dl-1', queue_entry: 'dq-1', option: 'paraphrase', decided_by: 'owner', delegated_under: null, basis: 'b' } }],
+  }, R('coordinator')),
+  'translation-choice@1': () => env('choice-qa', 'translation-choice@1', 'done', [], {
+    decision: FILE_REF, packet: FILE_REF, reconciliation: FILE_REF, language: 'he', queue_entry: 'dq-1',
+    basis: { kind: 'provisional', queue_entry: 'dq-1', provisional_choice: 'proposed', provisional_basis: null },
+    units: [{ unit: 'u-1', choice: 'proposed', final: { '*/*': 'x' }, depends_on: ['dq-1'] }], left: [],
+  }, R('coordinator')),
+  'question-rework-packet@1': () => env('qrework-qa', 'question-rework-packet@1', 'ready', [], {
+    construct_spec: specRef, set: FILE_REF, writer: 'writer-q',
+    questions: [{ id: 'q-1', version: 1, status: 'reviewed', kind: 'screening', text_en: 'Q?', options: [{ id: 'yes', text_en: 'Yes' }], remarks: [{ from: 'reconciliation', file: FILE_REF, unit: 'u-1', text: 'fix it' }] }],
+  }, R('coordinator')),
 };
 
 const OFF_SCHEMA = {
@@ -337,6 +353,9 @@ const OFF_SCHEMA = {
   'translation-rating@1': { missing: ['content.panelist', 'content.units', 'content.units.0.choice', 'content.open_for_expert'], wrong: [['content.units', 'x'], ['content.language', 5], ['content.units.0.reason', 9], ['content.open_for_expert', 'none']] },
   'translation-decision@2': { missing: ['content.ratings', 'content.split', 'content.queue_entry', 'content.units.0.final', 'content.units.0.reasons.cross-cultural'], wrong: [['content.units', 'x'], ['content.split', {}], ['content.ratings', 3], ['content.units.0.choices', 'a'], ['content.queue_entry', 5]] },
   'translation-packet@2': { missing: ['content.units', 'content.construct_spec', 'content.units.0.kind', 'content.units.1.text_en'], wrong: [['content.units', 'x'], ['content.units.0.text_en', 1], ['content.units.1.of', 7], ['content.construct_spec', 'spec']] },
+  'rework-packet@2': { missing: ['content.writer', 'content.items.0.remarks', 'content.items.0.person_decision.delegated_under', 'content.items.0.remarks.0.text'], wrong: [['content.items', 'not a list'], ['content.items.0.person_decision.id', 5], ['content.items.0.remarks.0.from', 'owner'], ['content.items.0.person_decision', 'dl-1']] },
+  'translation-choice@1': { missing: ['content.basis', 'content.units', 'content.queue_entry', 'content.units.0.final', 'content.basis.kind'], wrong: [['content.units', 'x'], ['content.basis.kind', 'majority'], ['content.units.0.choice', 'none'], ['content.left', 'none']] },
+  'question-rework-packet@1': { missing: ['content.set', 'content.questions', 'content.questions.0.remarks', 'content.questions.0.remarks.0.from'], wrong: [['content.questions', 'x'], ['content.questions.0.remarks.0.from', 'review'], ['content.questions.0.version', '1'], ['content.writer', 3]] },
 };
 
 function pathGet(obj, keys) {

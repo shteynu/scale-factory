@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
+import { delegationProblem, ownerRoles } from './decisions.mjs';
 
 /**
  * The coordinator of a pipeline, as code (orchestration skill).
@@ -24,7 +25,7 @@ import { loadSchemas, validateFile } from './schemas.mjs';
  * Definition shape:
  *   {
  *     name, unitSchema,
- *     transitions: [{ from: status|null, to, by: { kind: 'role'|'code'|'person', name },
+ *     transitions: [{ from: status|null, to, by: { kind: 'role'|'code'|'person', name, names? },
  *                     provisional?: true, guard?: (unit, ctx) => string|null }],
  *     steps: { <name>: { role, skill, accepts: [{ schema, status }],
  *                        produces: [{ schema, status }], timeoutMs?,
@@ -33,6 +34,21 @@ import { loadSchemas, validateFile } from './schemas.mjs';
  *                        check? ((output, inputs) => string[], problems an output has
  *                                relative to its inputs, such as units a translation misses) } },
  *   }
+ *
+ * Two rules may share `from -> to` when their actors are of different kinds
+ * (the panel's role and a person, for example); the actor's kind selects
+ * the rule. A person rule's `names` lists every person who may perform it
+ * (default `[name]`).
+ *
+ * `decisions` is the decision log (decisions.mjs, loadDecisionLog);
+ * `queue`, when given, is the queue (a Map, or a function returning one;
+ * decisions.mjs, loadQueue). A person's transition cites a log entry that
+ * is either decided by one of the rule's persons, or delegated: its
+ * `delegated_under` is a delegation by the owner, the rule's persons
+ * include `owner`, and its queue entry (the queue is needed) is decided in
+ * it and owned by the owner among others (ADR-004). A delegated transition
+ * is performed in the delegate's name and its remarks say so; it is never
+ * recorded as the owner's own judgement.
  */
 
 export class PipelineError extends Error {}
@@ -53,6 +69,7 @@ export function createCoordinator({
   schemas = loadSchemas(),
   contentChecks = {},
   decisions = new Map(),
+  queue = null,
   clock = () => new Date().toISOString(),
   budget = { calls: Infinity },
   maxAttempts = 3,
@@ -242,8 +259,34 @@ export function createCoordinator({
     return { ok: false, refusal };
   }
 
-  function findTransition(from, to) {
-    return definition.transitions.find((t) => t.from === from && t.to === to);
+  function findTransition(from, to, actor) {
+    const rules = definition.transitions.filter((t) => t.from === from && t.to === to);
+    return rules.find((t) => t.by.kind === actor?.kind) ?? rules[0];
+  }
+
+  /** Why a person's decision may not perform `rule` (null when it may), and whether it is delegated. */
+  function personProblem(rule, actor, decision) {
+    const names = rule.by.names ?? [rule.by.name];
+    const need = `${rule.from} -> ${rule.to} needs a decision-log entry decided by ${names.join(' or ')}`;
+    const logged = decision && decisions.get(decision);
+    if (!logged) return { problem: need };
+    if (actor.name !== logged.decided_by) return { problem: `${need}; the actor ${actor.name} did not decide ${decision}` };
+    const q = typeof queue === 'function' ? queue() : queue;
+    const entry = logged.queue_entry && q ? q.get(logged.queue_entry) : null;
+    if (logged.queue_entry && q && (!entry || entry.status !== 'decided' || entry.decided_in !== decision)) {
+      return { problem: `${need}; its queue entry ${logged.queue_entry} is not decided in ${decision}` };
+    }
+    if (names.includes(logged.decided_by)) {
+      if (entry && !ownerRoles(entry.owner).includes(String(logged.decided_by).toLowerCase())) return { problem: `${need}; ${logged.queue_entry} belongs to ${entry.owner}` };
+      return { delegated: null };
+    }
+    if (!logged.delegated_under) return { problem: need };
+    const bad = delegationProblem(logged, decisions);
+    if (bad) return { problem: `${need}; ${decision} is delegated, but ${bad}` };
+    if (!names.includes('owner')) return { problem: `${need}; a delegation by the owner does not reach it` };
+    if (!entry) return { problem: `${need}; a delegated decision needs its queue entry, owned by the owner` };
+    if (!ownerRoles(entry.owner).includes('owner')) return { problem: `${need}; ${logged.queue_entry} belongs to ${entry.owner}, not the owner` };
+    return { delegated: logged.delegated_under };
   }
 
   /**
@@ -255,16 +298,16 @@ export function createCoordinator({
   function authorize(unitId, to, actor, { evidence = [], decision } = {}) {
     const unit = store.latest(unitId);
     const from = unit ? unit.status : null;
-    const rule = findTransition(from, to);
+    const rule = findTransition(from, to, actor);
     if (!rule) return refuse(unitId, to, actor, 'no_such_transition', `${from ?? 'none'} -> ${to} is not in pipeline ${definition.name}`);
+    let delegated = null;
     if (rule.by.kind === 'person') {
       if (actor.kind !== 'person') {
         return refuse(unitId, to, actor, 'belongs_to_person', `${from} -> ${to} belongs to ${rule.by.name}; ${actor.kind} ${actor.name} may not perform it`);
       }
-      const logged = decision && decisions.get(decision);
-      if (!logged || logged.decided_by !== rule.by.name || actor.name !== rule.by.name) {
-        return refuse(unitId, to, actor, 'no_decision', `${from} -> ${to} needs a decision-log entry decided by ${rule.by.name}`);
-      }
+      const check = personProblem(rule, actor, decision);
+      if (check.problem) return refuse(unitId, to, actor, 'no_decision', check.problem);
+      delegated = check.delegated;
     } else if (actor.kind !== rule.by.kind || actor.name !== rule.by.name) {
       return refuse(unitId, to, actor, 'wrong_actor', `${from ?? 'none'} -> ${to} is performed by ${rule.by.kind} ${rule.by.name}`);
     }
@@ -272,7 +315,7 @@ export function createCoordinator({
       const problem = rule.guard(unit, { evidence: evidence.map(read), read });
       if (problem) return refuse(unitId, to, actor, 'guard_failed', problem);
     }
-    return { ok: true, rule, from, unit };
+    return { ok: true, rule, from, unit, delegated };
   }
 
   /**
@@ -286,6 +329,8 @@ export function createCoordinator({
     if (!result.ok) return result;
     const prev = result.unit;
     const at = clock();
+    // A delegated decision is marked on the transition itself, whatever the caller's remarks say.
+    if (result.delegated) remarks = [`Delegated decision ${decision} under ${result.delegated} (the owner's delegation), performed by ${actor.name}; not the owner's own judgement.`, remarks].filter(Boolean).join(' ');
     const event = {
       from: result.from,
       to,

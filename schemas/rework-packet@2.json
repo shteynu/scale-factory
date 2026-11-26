@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rework-packet@2",
+  "title": "Rework packet for one writer, with a person's decision",
+  "description": "Written by the coordinator for item-writing (role 2), Rework: as rework-packet@1, and an item may carry the person's decision that sends it back (ADR-004): one more round after the run budget (a rework cap decided `rework`, its basis holding the guidance) or a rewrite after a rights question decided `paraphrase` (a remark from `rights`). A delegated decision names its delegation. Replaces rework-packet@1 for packets that carry a decision; @1 files stay valid.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "rework-packet@2"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "construct_spec",
+            "writer",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "construct_spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "writer": {
+              "type": "string",
+              "pattern": "^writer-[a-z]$"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "version",
+                  "status",
+                  "facet",
+                  "text_en",
+                  "response_type",
+                  "keying",
+                  "rationale",
+                  "remarks"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "draft",
+                      "reviewed",
+                      "translated"
+                    ]
+                  },
+                  "facet": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "response_type": {
+                    "enum": [
+                      "frequency",
+                      "agreement",
+                      "intensity"
+                    ]
+                  },
+                  "keying": {
+                    "enum": [
+                      "positive",
+                      "reverse"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "remarks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "from",
+                        "text"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "from": {
+                          "enum": [
+                            "review",
+                            "persona",
+                            "reconciliation",
+                            "rights",
+                            "decision"
+                          ]
+                        },
+                        "file": {
+                          "$ref": "envelope@1#/$defs/ref"
+                        },
+                        "unit": {
+                          "$ref": "envelope@1#/$defs/id"
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "decision": {
+                          "type": "string",
+                          "pattern": "^dl-[0-9]+$"
+                        }
+                      }
+                    }
+                  },
+                  "person_decision": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "queue_entry",
+                      "option",
+                      "decided_by",
+                      "delegated_under",
+                      "basis"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^dl-[0-9]+$"
+                      },
+                      "queue_entry": {
+                        "type": "string",
+                        "pattern": "^dq-[0-9]+$"
+                      },
+                      "option": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "decided_by": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "delegated_under": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "pattern": "^dl-[0-9]+$"
+                      },
+                      "basis": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
