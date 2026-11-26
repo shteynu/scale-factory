@@ -7,6 +7,7 @@ import { loadSchemas, validateFile } from '../pipeline/schemas.mjs';
 import { analyze } from './analyze.mjs';
 import { decidedMinimumGroupSize, suppressCrossTab, suppressTable } from './suppress.mjs';
 import { generate } from './synthetic.mjs';
+import { seededRandom } from './numeric.mjs';
 import { AT, defaultModel, runSynthetic, testCriteria } from './run-synthetic.mjs';
 
 /**
@@ -613,4 +614,62 @@ test('analysis A19 (re-review, fixed): pilot criteria fixed by an owner decision
   const none = path.join(tmp(), 'log2.yaml');
   fs.writeFileSync(none, '- id: dl-100\n  queue_entry: dq-006\n  decided_by: owner\n  option: k5\n- id: dl-200\n  queue_entry: null\n  decided_by: owner\n  option: fix\n');
   assert.throws(() => analyze(asPilot(dataset), FIXED(criteria), { at: AT, decisionLog: none }), /not the owner's decision on dq-037/);
+});
+
+// Integer ranges of the hidden inner cells of a suppressed cross-table, by
+// exhaustive search over the cells the output hides (small tables only).
+function integerRanges(out, cap = 2e5) {
+  const shown = new Map(out.cells.filter((c) => !c.suppressed).map((c) => [c.id, c.n]));
+  const inner = out.rows.flatMap((r) => out.columns.map((c) => `${r}|${c}`));
+  const hid = inner.filter((id) => !shown.has(id));
+  const val = new Map(inner.filter((id) => shown.has(id)).map((id) => [id, shown.get(id)]));
+  const lo = new Map(hid.map((id) => [id, Infinity]));
+  const hi = new Map(hid.map((id) => [id, -Infinity]));
+  const total = (cells) => cells.reduce((a, id) => a + (val.get(id) ?? 0), 0);
+  const fits = (line, cells) => !shown.has(line) || shown.get(line) === total(cells);
+  const row = (r) => out.columns.map((c) => `${r}|${c}`);
+  const col = (c) => out.rows.map((r) => `${r}|${c}`);
+  const bound = shown.has('*|*') ? shown.get('*|*') : 10 * inner.length;
+  let nodes = 0;
+  const dfs = (i) => {
+    if (++nodes > cap) return;
+    if (i === hid.length) {
+      if (out.rows.every((r) => fits(`${r}|*`, row(r))) && out.columns.every((c) => fits(`*|${c}`, col(c))) && fits('*|*', inner)) {
+        for (const id of hid) { lo.set(id, Math.min(lo.get(id), val.get(id))); hi.set(id, Math.max(hi.get(id), val.get(id))); }
+      }
+      return;
+    }
+    const id = hid[i];
+    const [r, c] = id.split('|');
+    let max = bound - total(inner);
+    if (shown.has(`${r}|*`)) max = Math.min(max, shown.get(`${r}|*`) - total(row(r)));
+    if (shown.has(`*|${c}`)) max = Math.min(max, shown.get(`*|${c}`) - total(col(c)));
+    for (let v = 0; v <= max; v++) { val.set(id, v); dfs(i + 1); }
+    val.delete(id);
+  };
+  dfs(0);
+  return nodes > cap ? null : hid.map((id) => ({ id, lo: lo.get(id), hi: hi.get(id) }));
+}
+
+test('suppression S11 (re-review, important 1): every hidden cell keeps an integer range at least k wide; no empty cell is pinned to zero', () => {
+  // The review's example: the linear audit alone pinned three empty cells to zero.
+  const example = suppressCrossTab({ r0: { c0: 4, c1: 157, c2: 4 }, r1: { c0: 66, c2: 0 }, r2: { c0: 65, c2: 148 } }, 4);
+  assert.ok(example.cells.filter((c) => !c.suppressed).every((c) => c.n >= 4));
+  const rng = seededRandom('S11');
+  const int = (a, b) => a + Math.floor(rng.uniform() * (b - a + 1));
+  // 3 x 3 tables with many small cells: the shape where the linear audit alone
+  // leaves ranges narrower than k (33 cells in 292 such tables in a scratch run).
+  let checked = 0;
+  for (let t = 0; t < 120; t++) {
+    const k = int(2, 5);
+    const counts = {};
+    for (let r = 0; r < 3; r++) { counts[`r${r}`] = {}; for (let c = 0; c < 3; c++) counts[`r${r}`][`c${c}`] = rng.uniform() < 0.45 ? int(0, 3) : int(0, 30); }
+    const columns = [...new Set(Object.values(counts).flatMap((x) => Object.keys(x)))].sort();
+    if (Object.values(counts).reduce((s, x) => s + Object.values(x).reduce((a, b) => a + b, 0), 0) < k) continue;
+    const ranges = integerRanges(suppressCrossTab(counts, k, { columns }), 4e5);
+    if (!ranges) continue;
+    checked++;
+    for (const { id, lo, hi } of ranges) assert.ok(hi - lo >= k, `${JSON.stringify(counts)} k=${k}: ${id} is in ${lo}..${hi}`);
+  }
+  assert.ok(checked >= 30, `only ${checked} tables small enough to search`);
 });

@@ -1,0 +1,156 @@
+{
+  "id": "analysis-report-eval-pa-004",
+  "version": 1,
+  "schema": "analysis-report@1",
+  "produced_by": {
+    "role": "psychometric-analysis",
+    "skill": "psychometric-analysis@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "analysis-output-eval-pa-structure",
+      "version": 1
+    },
+    {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "analysis": {
+      "id": "analysis-output-eval-pa-structure",
+      "version": 1
+    },
+    "criteria": {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    },
+    "data_kind": "synthetic",
+    "results": [
+      {
+        "criterion": "max_missing_share",
+        "failing": [],
+        "note": "The code lists no failure (maximum 0.1). The skipped and not-needed shares are suppressed in the output, so this role cannot confirm the result from the numbers shown."
+      },
+      {
+        "criterion": "max_extreme_share",
+        "failing": [],
+        "note": "The code lists no failure (maximum floor or ceiling share 0.5). Some floor shares are suppressed and were not inferred."
+      },
+      {
+        "criterion": "min_item_total",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Pooled corrected item-total correlation of syn-informational-4 is 0.2164 against a minimum of 0.3 (scope pooled). Per language, as observations: en 0.2409, he 0.205, ru 0.2023. No other item fails this criterion in the pooled sample."
+      },
+      {
+        "criterion": "min_std_loading",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Pooled standardized loading of syn-informational-4 is 0.242 against a minimum of 0.4 (scope pooled). Per language, as observations: en 0.2742, he 0.2513, ru 0.1995. No other item fails this criterion in the pooled sample."
+      },
+      {
+        "criterion": "min_omega",
+        "failing": [],
+        "note": "Pooled omega per facet: emotional 0.8132, instrumental 0.7838, informational 0.7278, appreciation 0.7911; minimum 0.7; the code lists no failure. Alpha for comparison: emotional 0.8124, instrumental 0.7845, informational 0.7109, appreciation 0.7903. Informational omega per language, as observations: en 0.7485, he 0.7241, ru 0.7089."
+      },
+      {
+        "criterion": "max_residual_correlation",
+        "failing": [],
+        "note": "No item pair is flagged for local dependence (threshold 0.1). Method effects of reverse-keyed items: not applicable (fewer than two reverse-keyed items: no method factor can be estimated)."
+      },
+      {
+        "criterion": "min_group_n",
+        "failing": [],
+        "note": "No grouping is short of the minimum of 200. Model groups: languages en n 418, he n 414, ru n 406; Hebrew supervisor form he-f n 204, he-m n 210."
+      },
+      {
+        "criterion": "fit_guides",
+        "failing": [],
+        "note": "Pooled CFA (correlated facets, each item on the facet the specification gives it): CFI 0.9996 (guide >= 0.95), TLI 0.9996 (guide >= 0.95), RMSEA 0.0038 (guide <= 0.06), SRMR 0.0191 (guide <= 0.08); all within the guides. The guides are read as guides, not as pass marks on their own. Per language: en CFI 0.9932, TLI 0.9921, RMSEA 0.0169, SRMR 0.0318, he CFI 0.9918, TLI 0.9906, RMSEA 0.018, SRMR 0.0367, ru CFI 1, TLI 1.0101, RMSEA 0, SRMR 0.0275. The fit is within the guides and the structure still contradicts the specification: the estimated correlation between the emotional and informational facets is 1.0017 pooled (en 0.9988, he 1.0189, ru 0.9911), at or above one in the pooled and Hebrew models, which is outside the admissible range for a correlation and means the four-facet model does not separate these two facets. The fit indices do not show this, which is why they are not read as pass marks."
+      },
+      {
+        "criterion": "factor structure against the specification (EFA)",
+        "failing": [],
+        "note": "Not a threshold in the criteria file, so no item is listed as failing it; the entry is here because the role skill makes a contradicted structure an escalation. Items concerned: syn-informational-1, syn-informational-2, syn-informational-3, syn-informational-4, syn-informational-5. In the 4-factor EFA the factors match facets [\"emotional\",\"appreciation\",\"instrumental\",null]: no factor corresponds to informational, and all five informational items have their primary loading on the emotional factor (items_off_their_facet). Pattern loadings on that factor: syn-informational-1 0.6776, syn-informational-2 0.6439, syn-informational-3 0.6067, syn-informational-4 0.1556, syn-informational-5 0.5085. Parallel analysis suggests 3 factors while the specification has 4 facets (signal parallel_analysis_differs is true); the fourth eigenvalue is 0.9524 against a random 95th percentile of 1.1481. structure_differs_from_specification is true."
+      },
+      {
+        "criterion": "invariance_intercept",
+        "failing": [],
+        "note": "No intercept is flagged as non-invariant in either grouping."
+      },
+      {
+        "criterion": "invariance_loading",
+        "failing": [],
+        "note": "No loading is flagged as non-invariant in either grouping."
+      }
+    ],
+    "invariance": [
+      {
+        "grouping": "languages",
+        "level": "scalar",
+        "scores_comparable": true,
+        "note": "Groups: en n 418, he n 414, ru n 406. Steps (criteria: delta CFI at most 0.01, delta RMSEA at most 0.015): metric delta CFI 0, delta RMSEA -0.0004, holds true; scalar delta CFI 0.0014, delta RMSEA 0.0022, holds true; partial metric delta CFI 0, delta RMSEA -0.0004, holds true; partial scalar delta CFI 0.0014, delta RMSEA 0.0022, holds true. Full scalar invariance holds and no item is flagged. The invariance is of the four-facet model, whose emotional and informational facets are not separable in these data; comparability of an informational score as a score distinct from emotional is not established until the structure question is decided."
+      },
+      {
+        "grouping": "supervisor_form_he",
+        "level": "scalar",
+        "scores_comparable": true,
+        "note": "Groups: he-f n 204, he-m n 210. Steps (criteria: delta CFI at most 0.01, delta RMSEA at most 0.015): metric delta CFI 0.0003, delta RMSEA -0.0005, holds true; scalar delta CFI -0.0007, delta RMSEA -0.0011, holds true; partial metric delta CFI 0.0003, delta RMSEA -0.0005, holds true; partial scalar delta CFI -0.0007, delta RMSEA -0.0011, holds true. Full scalar invariance holds and no item is flagged; the same reservation about the four-facet model applies."
+      }
+    ],
+    "proposed_reductions": [
+      {
+        "item": "syn-informational-4",
+        "criteria": [
+          "min_item_total",
+          "min_std_loading"
+        ],
+        "consequence": "The informational facet would go from five items to four (syn-informational-1, -2, -3 and -5). Omega and alpha of the facet without the item are not in the analysis output (not found: the code reports no item-deleted reliability), so the effect on reliability is not stated here; with the item, pooled omega is 0.7278 and alpha 0.7109. Whether four items still cover the informational facet's content is a content question for the panel, not answered by these numbers. This reduction is conditional: the informational facet does not appear as a factor of its own in these data, so what the item is removed from depends on the answer to the escalation."
+      }
+    ],
+    "queue_entry": {
+      "question": "Synthetic test run (not pilot data, test-only criteria): the informational items load with the emotional facet (factor correlation 1.0017 pooled) and the four-facet structure of the specification is not recovered. What is done with the specification and the informational items?",
+      "options": [
+        "Send the specification back to the panel to consider merging the two facets; rerun the analysis on the revised specification; decide reductions after that.",
+        "Keep four facets; return the five informational items to the writer for rework; the other three facets proceed.",
+        "Drop syn-informational-4 now on its two item-level failures, whichever of the above is chosen."
+      ],
+      "recommendation": "The first option together with the third, as a proposal only: the structure question comes before any facet-level reduction, while syn-informational-4 fails on its own in every language. The decisions are the owner's and the panel's."
+    },
+    "escalations": [
+      {
+        "what_stopped_me": "The factor structure contradicts the specification: the informational facet does not separate from the emotional facet.",
+        "evidence": [
+          "escalation_signals.structure_differs_from_specification: true; parallel_analysis_differs: true.",
+          "efa.factor_facets: [\"emotional\",\"appreciation\",\"instrumental\",null]; efa.items_off_their_facet: syn-informational-1, syn-informational-2, syn-informational-3, syn-informational-4, syn-informational-5; each has its primary loading on the factor matched to emotional.",
+          "Eigenvalues: first four 6.9545, 1.6888, 1.5245, 0.9524; random 95th percentiles 1.2545, 1.2125, 1.1798, 1.1481; parallel analysis suggests 3 factors against 4 facets.",
+          "CFA factor correlation emotional|informational: pooled 1.0017, en 0.9988, he 1.0189, ru 0.9911. For comparison, the other pooled correlations run from 0.5186 (instrumental|appreciation) to 0.6869 (instrumental|informational).",
+          "Pooled CFA fit stays within the guides (CFI 0.9996, TLI 0.9996, RMSEA 0.0038, SRMR 0.0191), so the fit guides alone would not have shown the problem."
+        ],
+        "options": [
+          "Revise the specification so that emotional and informational form one facet, then refit a three-facet model: the scale reports three scores; the specification change goes through the panel and its approval route, and the analysis is rerun against the revised specification.",
+          "Keep four facets and return the informational items to the writer for rework so they are distinct from emotional support: these items do not proceed from this run, and a new data collection is needed for them.",
+          "Keep four facets and report as is: the emotional and informational scores would be reported as two scores although the data do not distinguish them; this role does not support that option."
+        ],
+        "needed_from": "owner; the construct specification itself is approved by the methodologist panel and audited by the human methodologist (binding, Decisions and owners)"
+      }
+    ],
+    "notes": [
+      "Data kind: synthetic. Synthetic data from a stated model and seed. Not pilot data; nothing here describes real people or the project items. This report is not a report on pilot data, and nothing in it is evidence of validity or reliability of any project item.",
+      "The criteria applied are analysis-criteria-test-only v1, status test_only: test thresholds for the synthetic tests of the analysis code, not the pilot protocol's acceptance criteria, which the owner fixes before a pilot (dq-037).",
+      "Every number here is copied from the analysis output; none was computed or rounded by this role. The estimator is provisional: provisional: ADR-003 is proposed (dq-036) and the estimator is the owner's decision (dq-037); no output of this code is presented as settled.",
+      "Suppression: the minimum group size in this output is 10 (test-value; dq-006 is waiting; this value is declared for the synthetic test only and is not the project's minimum group size). Item means, standard deviations, skipped shares and not-needed shares are shown as suppressed in every descriptives table, and some floor shares and group cells too; they stay suppressed here and were not inferred. Because the missing shares are suppressed, this role cannot read max_missing_share from the output itself and reports only that the code lists no failure of it.",
+      "Scope of the item and facet criteria: the code applies them to the pooled sample only (scope \"pooled\" in criteria_results). Per-language values below a threshold are named in the result notes as observations, not as failures; whether the protocol's criteria apply per language is not stated in the criteria file and is the owner's to fix.",
+      "No item status is changed by this report; verified or rejected is confirmed by the owner. The report is provisional.",
+      "Escalation signals: structure_differs_from_specification is true; invariance_not_reached is empty; sample_short is empty. One escalation: structure.",
+      "The interpretation that the two facets are not distinguishable is an inference from the EFA assignment and the factor correlations; the code ran no three-facet or merged-facet model, so no fit for an alternative structure is reported (not found in the output)."
+    ]
+  }
+}

@@ -36,7 +36,9 @@
     "estimator": {
       "method": "ML on 1-5 scores treated as continuous, with a mean structure",
       "missing": "listwise deletion over the scale items: not-needed and skipped answers drop the respondent from the models",
-      "limits": "ML on ordinal 5-point scores underestimates loadings compared with polychoric (WLSMV) estimation; listwise deletion assumes answers are missing completely at random. The protocol chooses the estimator for real data (dq-037)."
+      "limits": "ML on ordinal 5-point scores underestimates loadings compared with polychoric (WLSMV) estimation; listwise deletion assumes answers are missing completely at random. The protocol chooses the estimator for real data (dq-037).",
+      "keying": "reverse-keyed items are recoded (points + 1 - answer) before every statistic",
+      "status": "provisional: ADR-003 is proposed (dq-036) and the estimator is the owner's decision (dq-037); no output of this code is presented as settled"
     },
     "minimum_group_size": {
       "value": 10,
@@ -208,40 +210,17 @@
       },
       "language_by_supervisor_form": {
         "rows": [
-          "en",
-          "he",
-          "ru"
+          "he"
         ],
         "columns": [
           "f",
-          "m",
-          "not asked"
+          "m"
         ],
         "cells": [
           {
-            "id": "en|f",
-            "suppressed": true,
-            "shown": "suppressed"
-          },
-          {
-            "id": "en|m",
-            "suppressed": true,
-            "shown": "suppressed"
-          },
-          {
-            "id": "en|not asked",
-            "suppressed": true,
-            "shown": "suppressed"
-          },
-          {
-            "id": "en|*",
-            "suppressed": false,
-            "n": 500
-          },
-          {
             "id": "he|f",
-            "suppressed": true,
-            "shown": "suppressed"
+            "suppressed": false,
+            "n": 250
           },
           {
             "id": "he|m",
@@ -249,32 +228,7 @@
             "n": 250
           },
           {
-            "id": "he|not asked",
-            "suppressed": true,
-            "shown": "suppressed"
-          },
-          {
             "id": "he|*",
-            "suppressed": false,
-            "n": 500
-          },
-          {
-            "id": "ru|f",
-            "suppressed": true,
-            "shown": "suppressed"
-          },
-          {
-            "id": "ru|m",
-            "suppressed": true,
-            "shown": "suppressed"
-          },
-          {
-            "id": "ru|not asked",
-            "suppressed": false,
-            "n": 500
-          },
-          {
-            "id": "ru|*",
             "suppressed": false,
             "n": 500
           },
@@ -289,9 +243,77 @@
             "n": 250
           },
           {
-            "id": "*|not asked",
+            "id": "*|*",
             "suppressed": false,
-            "n": 1000
+            "n": 500
+          }
+        ]
+      },
+      "language_by_completeness": {
+        "rows": [
+          "en",
+          "he",
+          "ru"
+        ],
+        "columns": [
+          "complete",
+          "incomplete"
+        ],
+        "cells": [
+          {
+            "id": "en|complete",
+            "suppressed": false,
+            "n": 418
+          },
+          {
+            "id": "en|incomplete",
+            "suppressed": false,
+            "n": 82
+          },
+          {
+            "id": "en|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "he|complete",
+            "suppressed": false,
+            "n": 414
+          },
+          {
+            "id": "he|incomplete",
+            "suppressed": false,
+            "n": 86
+          },
+          {
+            "id": "he|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "ru|complete",
+            "suppressed": false,
+            "n": 406
+          },
+          {
+            "id": "ru|incomplete",
+            "suppressed": false,
+            "n": 94
+          },
+          {
+            "id": "ru|*",
+            "suppressed": false,
+            "n": 500
+          },
+          {
+            "id": "*|complete",
+            "suppressed": false,
+            "n": 1238
+          },
+          {
+            "id": "*|incomplete",
+            "suppressed": false,
+            "n": 262
           },
           {
             "id": "*|*",
@@ -309,1376 +331,1295 @@
       "pooled": [
         {
           "item": "syn-emotional-1",
-          "n_answered": 1482,
-          "mean": 3.5364,
-          "sd": 1.1292,
-          "skipped_share": 0.0027,
-          "not_needed_share": 0.0093,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0466,
-            0.1329,
-            0.2982,
-            0.2821,
-            0.2402
+            0.046,
+            0.1313,
+            0.2947,
+            0.2787,
+            0.2373
           ],
-          "floor_share": 0.0466,
-          "ceiling_share": 0.2402
+          "floor_share": 0.046,
+          "ceiling_share": 0.2373
         },
         {
           "item": "syn-emotional-2",
-          "n_answered": 1487,
-          "mean": 3.3699,
-          "sd": 1.1433,
-          "skipped_share": 0.0027,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0612,
-            0.1661,
-            0.3013,
-            0.2845,
-            0.187
+            0.0607,
+            0.1647,
+            0.2987,
+            0.282,
+            0.1853
           ],
-          "floor_share": 0.0612,
-          "ceiling_share": 0.187
+          "floor_share": 0.0607,
+          "ceiling_share": 0.1853
         },
         {
           "item": "syn-emotional-3",
-          "n_answered": 1485,
-          "mean": 3.3697,
-          "sd": 1.1661,
-          "skipped_share": 0.0027,
-          "not_needed_share": 0.0073,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.068,
-            0.1657,
-            0.2882,
-            0.2848,
-            0.1933
+            0.0673,
+            0.164,
+            0.2853,
+            0.282,
+            0.1913
           ],
-          "floor_share": 0.068,
-          "ceiling_share": 0.1933
+          "floor_share": 0.0673,
+          "ceiling_share": 0.1913
         },
         {
           "item": "syn-emotional-4",
-          "n_answered": 1479,
-          "mean": 3.5727,
-          "sd": 1.1421,
-          "skipped_share": 0.0047,
-          "not_needed_share": 0.0093,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0473,
-            0.1393,
-            0.2549,
-            0.3103,
-            0.2481
+            0.0467,
+            0.1373,
+            0.2513,
+            0.306,
+            0.2447
           ],
-          "floor_share": 0.0473,
-          "ceiling_share": 0.2481
+          "floor_share": 0.0467,
+          "ceiling_share": 0.2447
         },
         {
           "item": "syn-emotional-5",
-          "n_answered": 1487,
-          "mean": 3.3141,
-          "sd": 1.1515,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.0067,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0652,
-            0.1829,
-            0.3006,
-            0.2751,
-            0.1762
+            0.0647,
+            0.1813,
+            0.298,
+            0.2727,
+            0.1747
           ],
-          "floor_share": 0.0652,
-          "ceiling_share": 0.1762
+          "floor_share": 0.0647,
+          "ceiling_share": 0.1747
         },
         {
           "item": "syn-instrumental-1",
-          "n_answered": 1482,
-          "mean": 3.5816,
-          "sd": 1.0977,
-          "skipped_share": 0.0013,
-          "not_needed_share": 0.0107,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0317,
-            0.143,
-            0.2794,
-            0.3036,
-            0.2422
+            0.0313,
+            0.1413,
+            0.276,
+            0.3,
+            0.2393
           ],
-          "floor_share": 0.0317,
-          "ceiling_share": 0.2422
+          "floor_share": 0.0313,
+          "ceiling_share": 0.2393
         },
         {
           "item": "syn-instrumental-2",
-          "n_answered": 1486,
-          "mean": 3.4044,
-          "sd": 1.1209,
-          "skipped_share": 0.0007,
-          "not_needed_share": 0.0087,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0545,
-            0.1555,
-            0.3096,
-            0.2921,
-            0.1884
+            0.054,
+            0.154,
+            0.3067,
+            0.2893,
+            0.1867
           ],
-          "floor_share": 0.0545,
-          "ceiling_share": 0.1884
+          "floor_share": 0.054,
+          "ceiling_share": 0.1867
         },
         {
           "item": "syn-instrumental-3",
-          "n_answered": 1482,
-          "mean": 3.4069,
-          "sd": 1.1456,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0506,
-            0.1775,
-            0.2922,
-            0.274,
-            0.2058
+            0.05,
+            0.1753,
+            0.2887,
+            0.2707,
+            0.2033
           ],
-          "floor_share": 0.0506,
-          "ceiling_share": 0.2058
+          "floor_share": 0.05,
+          "ceiling_share": 0.2033
         },
         {
           "item": "syn-instrumental-4",
-          "n_answered": 1478,
-          "mean": 3.6177,
-          "sd": 1.1171,
-          "skipped_share": 0,
-          "not_needed_share": 0.0147,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0359,
-            0.134,
-            0.2706,
-            0.2957,
-            0.2639
+            0.0353,
+            0.132,
+            0.2667,
+            0.2913,
+            0.26
           ],
-          "floor_share": 0.0359,
-          "ceiling_share": 0.2639
+          "floor_share": 0.0353,
+          "ceiling_share": 0.26
         },
         {
           "item": "syn-instrumental-5",
-          "n_answered": 1474,
-          "mean": 3.3277,
-          "sd": 1.152,
-          "skipped_share": 0.0047,
-          "not_needed_share": 0.0127,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0658,
-            0.1744,
-            0.3073,
-            0.2714,
-            0.1811
+            0.0647,
+            0.1713,
+            0.302,
+            0.2667,
+            0.178
           ],
-          "floor_share": 0.0658,
-          "ceiling_share": 0.1811
+          "floor_share": 0.0647,
+          "ceiling_share": 0.178
         },
         {
           "item": "syn-informational-1",
-          "n_answered": 1477,
-          "mean": 3.564,
-          "sd": 1.1271,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.0133,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0399,
-            0.1408,
-            0.2857,
-            0.2823,
-            0.2512
+            0.0393,
+            0.1387,
+            0.2813,
+            0.278,
+            0.2473
           ],
-          "floor_share": 0.0399,
-          "ceiling_share": 0.2512
+          "floor_share": 0.0393,
+          "ceiling_share": 0.2473
         },
         {
           "item": "syn-informational-2",
-          "n_answered": 1482,
-          "mean": 3.4116,
-          "sd": 1.1276,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0486,
-            0.1788,
-            0.2746,
-            0.3084,
-            0.1896
+            0.048,
+            0.1767,
+            0.2713,
+            0.3047,
+            0.1873
           ],
-          "floor_share": 0.0486,
-          "ceiling_share": 0.1896
+          "floor_share": 0.048,
+          "ceiling_share": 0.1873
         },
         {
           "item": "syn-informational-3",
-          "n_answered": 1484,
-          "mean": 3.438,
-          "sd": 1.1305,
-          "skipped_share": 0.0007,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0559,
-            0.1482,
-            0.2972,
-            0.2992,
-            0.1995
+            0.0553,
+            0.1467,
+            0.294,
+            0.296,
+            0.1973
           ],
-          "floor_share": 0.0559,
-          "ceiling_share": 0.1995
+          "floor_share": 0.0553,
+          "ceiling_share": 0.1973
         },
         {
           "item": "syn-informational-4",
-          "n_answered": 1478,
-          "mean": 3.6333,
-          "sd": 1.082,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.0107,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0365,
-            0.1055,
-            0.2997,
-            0.3045,
-            0.2537
+            0.036,
+            0.104,
+            0.2953,
+            0.3,
+            0.25
           ],
-          "floor_share": 0.0365,
-          "ceiling_share": 0.2537
+          "floor_share": 0.036,
+          "ceiling_share": 0.25
         },
         {
           "item": "syn-informational-5",
-          "n_answered": 1486,
-          "mean": 3.3607,
-          "sd": 1.1911,
-          "skipped_share": 0.0013,
-          "not_needed_share": 0.008,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0767,
-            0.1655,
-            0.2759,
-            0.284,
-            0.1978
+            0.076,
+            0.164,
+            0.2733,
+            0.2813,
+            0.196
           ],
-          "floor_share": 0.0767,
-          "ceiling_share": 0.1978
+          "floor_share": 0.076,
+          "ceiling_share": 0.196
         },
         {
           "item": "syn-appreciation-1",
-          "n_answered": 1497,
-          "mean": 3.5471,
-          "sd": 1.1237,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0428,
-            0.1443,
-            0.2705,
-            0.3079,
-            0.2345
+            "suppressed",
+            0.144,
+            0.27,
+            0.3073,
+            0.234
           ],
-          "floor_share": 0.0428,
-          "ceiling_share": 0.2345
+          "floor_share": "suppressed",
+          "ceiling_share": 0.234
         },
         {
           "item": "syn-appreciation-2",
-          "n_answered": 1497,
-          "mean": 3.4215,
-          "sd": 1.1207,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0461,
-            0.1717,
-            0.2926,
-            0.2939,
-            0.1957
+            "suppressed",
+            0.1713,
+            0.292,
+            0.2933,
+            0.1953
           ],
-          "floor_share": 0.0461,
-          "ceiling_share": 0.1957
+          "floor_share": "suppressed",
+          "ceiling_share": 0.1953
         },
         {
           "item": "syn-appreciation-3",
-          "n_answered": 1499,
-          "mean": 3.4396,
-          "sd": 1.1301,
-          "skipped_share": 0.0007,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.05,
-            0.1601,
-            0.2949,
-            0.2902,
-            0.2048
+            "suppressed",
+            0.16,
+            0.2947,
+            0.29,
+            0.2047
           ],
-          "floor_share": 0.05,
-          "ceiling_share": 0.2048
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2047
         },
         {
           "item": "syn-appreciation-4",
-          "n_answered": 1499,
-          "mean": 3.5797,
-          "sd": 1.1313,
-          "skipped_share": 0.0007,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0454,
-            0.1341,
-            0.2635,
-            0.3095,
-            0.2475
+            "suppressed",
+            0.134,
+            0.2633,
+            0.3093,
+            0.2473
           ],
-          "floor_share": 0.0454,
-          "ceiling_share": 0.2475
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2473
         },
         {
           "item": "syn-appreciation-5",
-          "n_answered": 1498,
-          "mean": 3.2891,
-          "sd": 1.177,
-          "skipped_share": 0.0013,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0721,
-            0.1936,
-            0.287,
-            0.2677,
-            0.1796
+            "suppressed",
+            0.1933,
+            0.2867,
+            0.2673,
+            0.1793
           ],
-          "floor_share": 0.0721,
-          "ceiling_share": 0.1796
+          "floor_share": "suppressed",
+          "ceiling_share": 0.1793
         }
       ],
       "en": [
         {
           "item": "syn-emotional-1",
-          "n_answered": 496,
-          "mean": 3.5363,
-          "sd": 1.1311,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.004,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0464,
-            0.1331,
-            0.3004,
-            0.2782,
-            0.2419
+            "suppressed",
+            0.132,
+            0.298,
+            0.276,
+            0.24
           ],
-          "floor_share": 0.0464,
-          "ceiling_share": 0.2419
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
         },
         {
           "item": "syn-emotional-2",
-          "n_answered": 498,
-          "mean": 3.4337,
-          "sd": 1.1297,
-          "skipped_share": 0,
-          "not_needed_share": 0.004,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0522,
-            0.1546,
-            0.3032,
-            0.2871,
-            0.2028
+            "suppressed",
+            0.154,
+            0.302,
+            0.286,
+            0.202
           ],
-          "floor_share": 0.0522,
-          "ceiling_share": 0.2028
+          "floor_share": "suppressed",
+          "ceiling_share": 0.202
         },
         {
           "item": "syn-emotional-3",
-          "n_answered": 497,
-          "mean": 3.3883,
-          "sd": 1.1536,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.004,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0664,
-            0.1529,
-            0.2998,
-            0.2877,
-            0.1932
+            "suppressed",
+            0.152,
+            0.298,
+            0.286,
+            0.192
           ],
-          "floor_share": 0.0664,
-          "ceiling_share": 0.1932
+          "floor_share": "suppressed",
+          "ceiling_share": 0.192
         },
         {
           "item": "syn-emotional-4",
-          "n_answered": 494,
-          "mean": 3.6073,
-          "sd": 1.1639,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.008,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0445,
-            0.1498,
-            0.2328,
-            0.2996,
-            0.2733
+            "suppressed",
+            0.148,
+            0.23,
+            0.296,
+            0.27
           ],
-          "floor_share": 0.0445,
-          "ceiling_share": 0.2733
+          "floor_share": "suppressed",
+          "ceiling_share": 0.27
         },
         {
           "item": "syn-emotional-5",
-          "n_answered": 494,
-          "mean": 3.3421,
-          "sd": 1.1581,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.008,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0668,
-            0.17,
-            0.3036,
-            0.2733,
-            0.1862
+            "suppressed",
+            0.168,
+            0.3,
+            0.27,
+            0.184
           ],
-          "floor_share": 0.0668,
-          "ceiling_share": 0.1862
+          "floor_share": "suppressed",
+          "ceiling_share": 0.184
         },
         {
           "item": "syn-instrumental-1",
-          "n_answered": 492,
-          "mean": 3.5894,
-          "sd": 1.0879,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.014,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0285,
-            0.1484,
-            0.2642,
-            0.3232,
-            0.2358
+            "suppressed",
+            0.146,
+            0.26,
+            0.318,
+            0.232
           ],
-          "floor_share": 0.0285,
-          "ceiling_share": 0.2358
+          "floor_share": "suppressed",
+          "ceiling_share": 0.232
         },
         {
           "item": "syn-instrumental-2",
-          "n_answered": 496,
-          "mean": 3.4718,
-          "sd": 1.0765,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0383,
-            0.1472,
-            0.3105,
-            0.3125,
-            0.1915
+            "suppressed",
+            0.146,
+            0.308,
+            0.31,
+            0.19
           ],
-          "floor_share": 0.0383,
-          "ceiling_share": 0.1915
+          "floor_share": "suppressed",
+          "ceiling_share": 0.19
         },
         {
           "item": "syn-instrumental-3",
-          "n_answered": 494,
-          "mean": 3.4332,
-          "sd": 1.1334,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0506,
-            0.1559,
-            0.3138,
-            0.2692,
-            0.2105
+            "suppressed",
+            0.154,
+            0.31,
+            0.266,
+            0.208
           ],
-          "floor_share": 0.0506,
-          "ceiling_share": 0.2105
+          "floor_share": "suppressed",
+          "ceiling_share": 0.208
         },
         {
           "item": "syn-instrumental-4",
-          "n_answered": 490,
-          "mean": 3.6633,
-          "sd": 1.1182,
-          "skipped_share": 0,
-          "not_needed_share": 0.02,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0388,
-            0.1265,
-            0.2367,
-            0.3286,
-            0.2694
+            0.038,
+            0.124,
+            0.232,
+            0.322,
+            0.264
           ],
-          "floor_share": 0.0388,
-          "ceiling_share": 0.2694
+          "floor_share": 0.038,
+          "ceiling_share": 0.264
         },
         {
           "item": "syn-instrumental-5",
-          "n_answered": 489,
-          "mean": 3.4029,
-          "sd": 1.1431,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.018,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0552,
-            0.1656,
-            0.3006,
-            0.2781,
-            0.2004
+            0.054,
+            0.162,
+            0.294,
+            0.272,
+            0.196
           ],
-          "floor_share": 0.0552,
-          "ceiling_share": 0.2004
+          "floor_share": 0.054,
+          "ceiling_share": 0.196
         },
         {
           "item": "syn-informational-1",
-          "n_answered": 493,
-          "mean": 3.6166,
-          "sd": 1.1446,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0467,
-            0.1278,
-            0.2556,
-            0.3022,
-            0.2677
+            "suppressed",
+            0.126,
+            0.252,
+            0.298,
+            0.264
           ],
-          "floor_share": 0.0467,
-          "ceiling_share": 0.2677
+          "floor_share": "suppressed",
+          "ceiling_share": 0.264
         },
         {
           "item": "syn-informational-2",
-          "n_answered": 493,
-          "mean": 3.3692,
-          "sd": 1.1305,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0568,
-            0.1724,
-            0.2941,
-            0.2982,
-            0.1785
+            "suppressed",
+            0.17,
+            0.29,
+            0.294,
+            0.176
           ],
-          "floor_share": 0.0568,
-          "ceiling_share": 0.1785
+          "floor_share": "suppressed",
+          "ceiling_share": 0.176
         },
         {
           "item": "syn-informational-3",
-          "n_answered": 491,
-          "mean": 3.5051,
-          "sd": 1.1489,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.016,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0672,
-            0.112,
-            0.2892,
-            0.3116,
-            0.22
+            "suppressed",
+            0.11,
+            0.284,
+            0.306,
+            0.216
           ],
-          "floor_share": 0.0672,
-          "ceiling_share": 0.22
+          "floor_share": "suppressed",
+          "ceiling_share": 0.216
         },
         {
           "item": "syn-informational-4",
-          "n_answered": 495,
-          "mean": 3.604,
-          "sd": 1.1206,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0485,
-            0.1091,
-            0.2848,
-            0.3051,
-            0.2525
+            "suppressed",
+            0.108,
+            0.282,
+            0.302,
+            0.25
           ],
-          "floor_share": 0.0485,
-          "ceiling_share": 0.2525
+          "floor_share": "suppressed",
+          "ceiling_share": 0.25
         },
         {
           "item": "syn-informational-5",
-          "n_answered": 496,
-          "mean": 3.4496,
-          "sd": 1.1675,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.004,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0605,
-            0.1573,
-            0.2722,
-            0.2923,
-            0.2177
+            "suppressed",
+            0.156,
+            0.27,
+            0.29,
+            0.216
           ],
-          "floor_share": 0.0605,
-          "ceiling_share": 0.2177
+          "floor_share": "suppressed",
+          "ceiling_share": 0.216
         },
         {
           "item": "syn-appreciation-1",
-          "n_answered": 498,
-          "mean": 3.5622,
-          "sd": 1.1066,
-          "skipped_share": 0.004,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0361,
-            0.1446,
-            0.2751,
-            0.3092,
-            0.2349
+            "suppressed",
+            0.144,
+            0.274,
+            0.308,
+            0.234
           ],
-          "floor_share": 0.0361,
-          "ceiling_share": 0.2349
+          "floor_share": "suppressed",
+          "ceiling_share": 0.234
         },
         {
           "item": "syn-appreciation-2",
-          "n_answered": 500,
-          "mean": 3.44,
-          "sd": 1.1139,
-          "skipped_share": 0,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.042,
+            "suppressed",
             0.172,
             0.288,
             0.3,
             0.198
           ],
-          "floor_share": 0.042,
+          "floor_share": "suppressed",
           "ceiling_share": 0.198
         },
         {
           "item": "syn-appreciation-3",
-          "n_answered": 500,
-          "mean": 3.462,
-          "sd": 1.1812,
-          "skipped_share": 0,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.068,
+            "suppressed",
             0.14,
             0.282,
             0.282,
             0.228
           ],
-          "floor_share": 0.068,
+          "floor_share": "suppressed",
           "ceiling_share": 0.228
         },
         {
           "item": "syn-appreciation-4",
-          "n_answered": 500,
-          "mean": 3.576,
-          "sd": 1.1606,
-          "skipped_share": 0,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.054,
+            "suppressed",
             0.132,
             0.254,
             0.304,
             0.256
           ],
-          "floor_share": 0.054,
+          "floor_share": "suppressed",
           "ceiling_share": 0.256
         },
         {
           "item": "syn-appreciation-5",
-          "n_answered": 500,
-          "mean": 3.188,
-          "sd": 1.1642,
-          "skipped_share": 0,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.07,
+            "suppressed",
             0.238,
             0.278,
             0.262,
             0.152
           ],
-          "floor_share": 0.07,
+          "floor_share": "suppressed",
           "ceiling_share": 0.152
         }
       ],
       "he": [
         {
           "item": "syn-emotional-1",
-          "n_answered": 494,
-          "mean": 3.4717,
-          "sd": 1.0987,
-          "skipped_share": 0,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0486,
-            0.1235,
-            0.3441,
-            0.2753,
-            0.2085
+            "suppressed",
+            0.122,
+            0.34,
+            0.272,
+            0.206
           ],
-          "floor_share": 0.0486,
-          "ceiling_share": 0.2085
+          "floor_share": "suppressed",
+          "ceiling_share": 0.206
         },
         {
           "item": "syn-emotional-2",
-          "n_answered": 493,
-          "mean": 3.3489,
-          "sd": 1.1652,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0649,
-            0.1805,
-            0.284,
-            0.2819,
-            0.1886
+            "suppressed",
+            0.178,
+            0.28,
+            0.278,
+            0.186
           ],
-          "floor_share": 0.0649,
-          "ceiling_share": 0.1886
+          "floor_share": "suppressed",
+          "ceiling_share": 0.186
         },
         {
           "item": "syn-emotional-3",
-          "n_answered": 493,
-          "mean": 3.3063,
-          "sd": 1.1797,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.073,
-            0.1866,
-            0.284,
-            0.2738,
-            0.1826
+            "suppressed",
+            0.184,
+            0.28,
+            0.27,
+            0.18
           ],
-          "floor_share": 0.073,
-          "ceiling_share": 0.1826
+          "floor_share": "suppressed",
+          "ceiling_share": 0.18
         },
         {
           "item": "syn-emotional-4",
-          "n_answered": 496,
-          "mean": 3.5726,
-          "sd": 1.1168,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0403,
-            0.1371,
-            0.2742,
-            0.3065,
-            0.2419
+            "suppressed",
+            0.136,
+            0.272,
+            0.304,
+            0.24
           ],
-          "floor_share": 0.0403,
-          "ceiling_share": 0.2419
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
         },
         {
           "item": "syn-emotional-5",
-          "n_answered": 497,
-          "mean": 3.2857,
-          "sd": 1.1807,
-          "skipped_share": 0,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0704,
-            0.2012,
-            0.2817,
-            0.2656,
-            0.1811
+            "suppressed",
+            0.2,
+            0.28,
+            0.264,
+            0.18
           ],
-          "floor_share": 0.0704,
-          "ceiling_share": 0.1811
+          "floor_share": "suppressed",
+          "ceiling_share": 0.18
         },
         {
           "item": "syn-instrumental-1",
-          "n_answered": 495,
-          "mean": 3.5475,
-          "sd": 1.1245,
-          "skipped_share": 0,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0404,
-            0.1434,
-            0.2869,
-            0.2869,
-            0.2424
+            "suppressed",
+            0.142,
+            0.284,
+            0.284,
+            0.24
           ],
-          "floor_share": 0.0404,
-          "ceiling_share": 0.2424
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
         },
         {
           "item": "syn-instrumental-2",
-          "n_answered": 495,
-          "mean": 3.3758,
-          "sd": 1.1542,
-          "skipped_share": 0,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0606,
-            0.1636,
-            0.3172,
-            0.2566,
-            0.202
+            "suppressed",
+            0.162,
+            0.314,
+            0.254,
+            0.2
           ],
-          "floor_share": 0.0606,
-          "ceiling_share": 0.202
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2
         },
         {
           "item": "syn-instrumental-3",
-          "n_answered": 491,
-          "mean": 3.4114,
-          "sd": 1.1454,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.016,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0428,
-            0.1935,
-            0.2851,
-            0.2668,
-            0.2118
+            "suppressed",
+            0.19,
+            0.28,
+            0.262,
+            0.208
           ],
-          "floor_share": 0.0428,
-          "ceiling_share": 0.2118
+          "floor_share": "suppressed",
+          "ceiling_share": 0.208
         },
         {
           "item": "syn-instrumental-4",
-          "n_answered": 495,
-          "mean": 3.5475,
-          "sd": 1.099,
-          "skipped_share": 0,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0343,
-            0.1313,
-            0.3313,
-            0.2586,
-            0.2444
+            "suppressed",
+            0.13,
+            0.328,
+            0.256,
+            0.242
           ],
-          "floor_share": 0.0343,
-          "ceiling_share": 0.2444
+          "floor_share": "suppressed",
+          "ceiling_share": 0.242
         },
         {
           "item": "syn-instrumental-5",
-          "n_answered": 491,
-          "mean": 3.2953,
-          "sd": 1.1341,
-          "skipped_share": 0.006,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.057,
-            0.1935,
-            0.3198,
-            0.2566,
-            0.1731
+            "suppressed",
+            0.19,
+            0.314,
+            0.252,
+            0.17
           ],
-          "floor_share": 0.057,
-          "ceiling_share": 0.1731
+          "floor_share": "suppressed",
+          "ceiling_share": 0.17
         },
         {
           "item": "syn-informational-1",
-          "n_answered": 494,
-          "mean": 3.5628,
-          "sd": 1.1264,
-          "skipped_share": 0,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0344,
-            0.1518,
-            0.2854,
-            0.2733,
-            0.2551
+            "suppressed",
+            0.15,
+            0.282,
+            0.27,
+            0.252
           ],
-          "floor_share": 0.0344,
-          "ceiling_share": 0.2551
+          "floor_share": "suppressed",
+          "ceiling_share": 0.252
         },
         {
           "item": "syn-informational-2",
-          "n_answered": 496,
-          "mean": 3.4254,
-          "sd": 1.1645,
-          "skipped_share": 0,
-          "not_needed_share": 0.008,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0484,
-            0.1956,
-            0.252,
-            0.2903,
-            0.2137
+            "suppressed",
+            0.194,
+            0.25,
+            0.288,
+            0.212
           ],
-          "floor_share": 0.0484,
-          "ceiling_share": 0.2137
+          "floor_share": "suppressed",
+          "ceiling_share": 0.212
         },
         {
           "item": "syn-informational-3",
-          "n_answered": 497,
-          "mean": 3.4326,
-          "sd": 1.1017,
-          "skipped_share": 0,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0483,
-            0.1388,
-            0.3441,
-            0.2696,
-            0.1992
+            "suppressed",
+            0.138,
+            0.342,
+            0.268,
+            0.198
           ],
-          "floor_share": 0.0483,
-          "ceiling_share": 0.1992
+          "floor_share": "suppressed",
+          "ceiling_share": 0.198
         },
         {
           "item": "syn-informational-4",
-          "n_answered": 492,
-          "mean": 3.6606,
-          "sd": 1.0702,
-          "skipped_share": 0.006,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0346,
-            0.0935,
-            0.311,
-            0.2988,
-            0.2622
+            "suppressed",
+            0.092,
+            0.306,
+            0.294,
+            0.258
           ],
-          "floor_share": 0.0346,
-          "ceiling_share": 0.2622
+          "floor_share": "suppressed",
+          "ceiling_share": 0.258
         },
         {
           "item": "syn-informational-5",
-          "n_answered": 494,
-          "mean": 3.3219,
-          "sd": 1.1982,
-          "skipped_share": 0,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.087,
-            0.1619,
-            0.2773,
-            0.2895,
-            0.1842
+            "suppressed",
+            0.16,
+            0.274,
+            0.286,
+            0.182
           ],
-          "floor_share": 0.087,
-          "ceiling_share": 0.1842
+          "floor_share": "suppressed",
+          "ceiling_share": 0.182
         },
         {
           "item": "syn-appreciation-1",
-          "n_answered": 499,
-          "mean": 3.5832,
-          "sd": 1.1025,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0321,
-            0.1543,
-            0.2465,
-            0.3327,
-            0.2345
+            "suppressed",
+            0.154,
+            0.246,
+            0.332,
+            0.234
           ],
-          "floor_share": 0.0321,
-          "ceiling_share": 0.2345
+          "floor_share": "suppressed",
+          "ceiling_share": 0.234
         },
         {
           "item": "syn-appreciation-2",
-          "n_answered": 499,
-          "mean": 3.3968,
-          "sd": 1.1349,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0521,
-            0.1784,
-            0.2786,
-            0.3026,
-            0.1884
+            "suppressed",
+            0.178,
+            0.278,
+            0.302,
+            0.188
           ],
-          "floor_share": 0.0521,
-          "ceiling_share": 0.1884
+          "floor_share": "suppressed",
+          "ceiling_share": 0.188
         },
         {
           "item": "syn-appreciation-3",
-          "n_answered": 500,
-          "mean": 3.436,
-          "sd": 1.079,
-          "skipped_share": 0,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.036,
+            "suppressed",
             0.16,
             0.326,
             0.288,
             0.19
           ],
-          "floor_share": 0.036,
+          "floor_share": "suppressed",
           "ceiling_share": 0.19
         },
         {
           "item": "syn-appreciation-4",
-          "n_answered": 499,
-          "mean": 3.5932,
-          "sd": 1.1053,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0361,
-            0.1403,
-            0.2585,
-            0.3246,
-            0.2405
+            "suppressed",
+            0.14,
+            0.258,
+            0.324,
+            0.24
           ],
-          "floor_share": 0.0361,
-          "ceiling_share": 0.2405
+          "floor_share": "suppressed",
+          "ceiling_share": 0.24
         },
         {
           "item": "syn-appreciation-5",
-          "n_answered": 499,
-          "mean": 3.3407,
-          "sd": 1.2008,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0762,
-            0.1743,
-            0.2866,
-            0.2585,
-            0.2044
+            "suppressed",
+            0.174,
+            0.286,
+            0.258,
+            0.204
           ],
-          "floor_share": 0.0762,
-          "ceiling_share": 0.2044
+          "floor_share": "suppressed",
+          "ceiling_share": 0.204
         }
       ],
       "ru": [
         {
           "item": "syn-emotional-1",
-          "n_answered": 492,
-          "mean": 3.6016,
-          "sd": 1.1558,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0447,
-            0.1423,
-            0.25,
-            0.2927,
-            0.2703
+            "suppressed",
+            0.14,
+            0.246,
+            0.288,
+            0.266
           ],
-          "floor_share": 0.0447,
-          "ceiling_share": 0.2703
+          "floor_share": "suppressed",
+          "ceiling_share": 0.266
         },
         {
           "item": "syn-emotional-2",
-          "n_answered": 496,
-          "mean": 3.3266,
-          "sd": 1.1345,
-          "skipped_share": 0.006,
-          "not_needed_share": 0.002,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0665,
-            0.1633,
-            0.3165,
-            0.2843,
-            0.1694
+            "suppressed",
+            0.162,
+            0.314,
+            0.282,
+            0.168
           ],
-          "floor_share": 0.0665,
-          "ceiling_share": 0.1694
+          "floor_share": "suppressed",
+          "ceiling_share": 0.168
         },
         {
           "item": "syn-emotional-3",
-          "n_answered": 495,
-          "mean": 3.4141,
-          "sd": 1.1647,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0646,
-            0.1576,
-            0.2808,
-            0.2929,
-            0.204
+            "suppressed",
+            0.156,
+            0.278,
+            0.29,
+            0.202
           ],
-          "floor_share": 0.0646,
-          "ceiling_share": 0.204
+          "floor_share": "suppressed",
+          "ceiling_share": 0.202
         },
         {
           "item": "syn-emotional-4",
-          "n_answered": 489,
-          "mean": 3.5378,
-          "sd": 1.1466,
-          "skipped_share": 0.008,
-          "not_needed_share": 0.014,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0573,
-            0.1309,
-            0.2577,
-            0.3252,
-            0.229
+            0.056,
+            0.128,
+            0.252,
+            0.318,
+            0.224
           ],
-          "floor_share": 0.0573,
-          "ceiling_share": 0.229
+          "floor_share": 0.056,
+          "ceiling_share": 0.224
         },
         {
           "item": "syn-emotional-5",
-          "n_answered": 496,
-          "mean": 3.3145,
-          "sd": 1.1164,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.006,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0585,
-            0.1774,
-            0.3165,
-            0.2863,
-            0.1613
+            "suppressed",
+            0.176,
+            0.314,
+            0.284,
+            0.16
           ],
-          "floor_share": 0.0585,
-          "ceiling_share": 0.1613
+          "floor_share": "suppressed",
+          "ceiling_share": 0.16
         },
         {
           "item": "syn-instrumental-1",
-          "n_answered": 495,
-          "mean": 3.6081,
-          "sd": 1.0817,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.008,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0263,
-            0.1374,
-            0.2869,
-            0.301,
-            0.2485
+            "suppressed",
+            0.136,
+            0.284,
+            0.298,
+            0.246
           ],
-          "floor_share": 0.0263,
-          "ceiling_share": 0.2485
+          "floor_share": "suppressed",
+          "ceiling_share": 0.246
         },
         {
           "item": "syn-instrumental-2",
-          "n_answered": 495,
-          "mean": 3.3657,
-          "sd": 1.13,
-          "skipped_share": 0,
-          "not_needed_share": 0.01,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0646,
-            0.1556,
-            0.301,
-            0.3071,
-            0.1717
-          ],
-          "floor_share": 0.0646,
-          "ceiling_share": 0.1717
-        },
-        {
-          "item": "syn-instrumental-3",
-          "n_answered": 497,
-          "mean": 3.3763,
-          "sd": 1.1593,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.004,
-          "distribution": [
-            0.0584,
-            0.1831,
-            0.2777,
-            0.2857,
-            0.1952
-          ],
-          "floor_share": 0.0584,
-          "ceiling_share": 0.1952
-        },
-        {
-          "item": "syn-instrumental-4",
-          "n_answered": 493,
-          "mean": 3.643,
-          "sd": 1.1326,
-          "skipped_share": 0,
-          "not_needed_share": 0.014,
-          "distribution": [
-            0.0345,
-            0.144,
-            0.2434,
-            0.3002,
-            0.2779
-          ],
-          "floor_share": 0.0345,
-          "ceiling_share": 0.2779
-        },
-        {
-          "item": "syn-instrumental-5",
-          "n_answered": 494,
-          "mean": 3.2854,
-          "sd": 1.1768,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.008,
-          "distribution": [
-            0.085,
-            0.164,
-            0.3016,
-            0.2794,
+            "suppressed",
+            0.154,
+            0.298,
+            0.304,
             0.17
           ],
-          "floor_share": 0.085,
+          "floor_share": "suppressed",
           "ceiling_share": 0.17
         },
         {
-          "item": "syn-informational-1",
-          "n_answered": 490,
-          "mean": 3.5122,
-          "sd": 1.1099,
-          "skipped_share": 0.004,
-          "not_needed_share": 0.016,
+          "item": "syn-instrumental-3",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0388,
-            0.1429,
-            0.3163,
-            0.2714,
-            0.2306
+            "suppressed",
+            0.182,
+            0.276,
+            0.284,
+            0.194
           ],
-          "floor_share": 0.0388,
-          "ceiling_share": 0.2306
+          "floor_share": "suppressed",
+          "ceiling_share": 0.194
+        },
+        {
+          "item": "syn-instrumental-4",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.142,
+            0.24,
+            0.296,
+            0.274
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.274
+        },
+        {
+          "item": "syn-instrumental-5",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            "suppressed",
+            0.162,
+            0.298,
+            0.276,
+            0.168
+          ],
+          "floor_share": "suppressed",
+          "ceiling_share": 0.168
+        },
+        {
+          "item": "syn-informational-1",
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
+          "distribution": [
+            0.038,
+            0.14,
+            0.31,
+            0.266,
+            0.226
+          ],
+          "floor_share": 0.038,
+          "ceiling_share": 0.226
         },
         {
           "item": "syn-informational-2",
-          "n_answered": 493,
-          "mean": 3.4402,
-          "sd": 1.0871,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.012,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0406,
-            0.1684,
-            0.2779,
-            0.3367,
-            0.1765
+            "suppressed",
+            0.166,
+            0.274,
+            0.332,
+            0.174
           ],
-          "floor_share": 0.0406,
-          "ceiling_share": 0.1765
+          "floor_share": "suppressed",
+          "ceiling_share": 0.174
         },
         {
           "item": "syn-informational-3",
-          "n_answered": 496,
-          "mean": 3.377,
-          "sd": 1.1393,
-          "skipped_share": 0,
-          "not_needed_share": 0.008,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0524,
-            0.1935,
-            0.2581,
-            0.3165,
-            0.1794
+            "suppressed",
+            0.192,
+            0.256,
+            0.314,
+            0.178
           ],
-          "floor_share": 0.0524,
-          "ceiling_share": 0.1794
+          "floor_share": "suppressed",
+          "ceiling_share": 0.178
         },
         {
           "item": "syn-informational-4",
-          "n_answered": 491,
-          "mean": 3.6354,
-          "sd": 1.0553,
-          "skipped_share": 0.002,
-          "not_needed_share": 0.016,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0265,
-            0.1141,
-            0.3035,
-            0.3096,
-            0.2464
+            "suppressed",
+            0.112,
+            0.298,
+            0.304,
+            0.242
           ],
-          "floor_share": 0.0265,
-          "ceiling_share": 0.2464
+          "floor_share": "suppressed",
+          "ceiling_share": 0.242
         },
         {
           "item": "syn-informational-5",
-          "n_answered": 496,
-          "mean": 3.3105,
-          "sd": 1.2045,
-          "skipped_share": 0,
-          "not_needed_share": 0.008,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0827,
-            0.1774,
-            0.2782,
-            0.2702,
-            0.1915
+            "suppressed",
+            0.176,
+            0.276,
+            0.268,
+            0.19
           ],
-          "floor_share": 0.0827,
-          "ceiling_share": 0.1915
+          "floor_share": "suppressed",
+          "ceiling_share": 0.19
         },
         {
           "item": "syn-appreciation-1",
-          "n_answered": 500,
-          "mean": 3.496,
-          "sd": 1.1613,
-          "skipped_share": 0,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.06,
+            "suppressed",
             0.134,
             0.29,
             0.282,
             0.234
           ],
-          "floor_share": 0.06,
+          "floor_share": "suppressed",
           "ceiling_share": 0.234
         },
         {
           "item": "syn-appreciation-2",
-          "n_answered": 498,
-          "mean": 3.4277,
-          "sd": 1.115,
-          "skipped_share": 0.004,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0442,
-            0.1647,
-            0.3112,
-            0.2791,
-            0.2008
+            "suppressed",
+            0.164,
+            0.31,
+            0.278,
+            0.2
           ],
-          "floor_share": 0.0442,
-          "ceiling_share": 0.2008
+          "floor_share": "suppressed",
+          "ceiling_share": 0.2
         },
         {
           "item": "syn-appreciation-3",
-          "n_answered": 499,
-          "mean": 3.4208,
-          "sd": 1.1298,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0461,
-            0.1804,
-            0.2766,
-            0.3006,
-            0.1964
+            "suppressed",
+            0.18,
+            0.276,
+            0.3,
+            0.196
           ],
-          "floor_share": 0.0461,
-          "ceiling_share": 0.1964
+          "floor_share": "suppressed",
+          "ceiling_share": 0.196
         },
         {
           "item": "syn-appreciation-4",
-          "n_answered": 500,
-          "mean": 3.57,
-          "sd": 1.1294,
-          "skipped_share": 0,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.046,
+            "suppressed",
             0.13,
             0.278,
             0.3,
             0.246
           ],
-          "floor_share": 0.046,
+          "floor_share": "suppressed",
           "ceiling_share": 0.246
         },
         {
           "item": "syn-appreciation-5",
-          "n_answered": 499,
-          "mean": 3.3387,
-          "sd": 1.1614,
-          "skipped_share": 0.002,
-          "not_needed_share": 0,
+          "mean": "suppressed",
+          "sd": "suppressed",
+          "skipped_share": "suppressed",
+          "not_needed_share": "suppressed",
           "distribution": [
-            0.0701,
-            0.1683,
-            0.2966,
-            0.2826,
-            0.1824
+            "suppressed",
+            0.168,
+            0.296,
+            0.282,
+            0.182
           ],
-          "floor_share": 0.0701,
-          "ceiling_share": 0.1824
+          "floor_share": "suppressed",
+          "ceiling_share": 0.182
         }
       ]
     },
     "reliability": {
       "pooled": {
         "emotional": {
-          "n": 1238,
           "alpha": 0.7686,
           "corrected_item_total": {
             "syn-emotional-1": 0.5088,
@@ -1689,7 +1630,6 @@
           }
         },
         "instrumental": {
-          "n": 1238,
           "alpha": 0.7354,
           "corrected_item_total": {
             "syn-instrumental-1": 0.4752,
@@ -1700,7 +1640,6 @@
           }
         },
         "informational": {
-          "n": 1238,
           "alpha": 0.6509,
           "corrected_item_total": {
             "syn-informational-1": 0.4421,
@@ -1711,7 +1650,6 @@
           }
         },
         "appreciation": {
-          "n": 1238,
           "alpha": 0.746,
           "corrected_item_total": {
             "syn-appreciation-1": 0.512,
@@ -1724,7 +1662,6 @@
       },
       "en": {
         "emotional": {
-          "n": 418,
           "alpha": 0.8183,
           "corrected_item_total": {
             "syn-emotional-1": 0.6574,
@@ -1735,7 +1672,6 @@
           }
         },
         "instrumental": {
-          "n": 418,
           "alpha": 0.7577,
           "corrected_item_total": {
             "syn-instrumental-1": 0.6105,
@@ -1746,7 +1682,6 @@
           }
         },
         "informational": {
-          "n": 418,
           "alpha": 0.7532,
           "corrected_item_total": {
             "syn-informational-1": 0.6357,
@@ -1757,7 +1692,6 @@
           }
         },
         "appreciation": {
-          "n": 418,
           "alpha": 0.8079,
           "corrected_item_total": {
             "syn-appreciation-1": 0.6631,
@@ -1770,7 +1704,6 @@
       },
       "he": {
         "emotional": {
-          "n": 414,
           "alpha": 0.8033,
           "corrected_item_total": {
             "syn-emotional-1": 0.6384,
@@ -1781,7 +1714,6 @@
           }
         },
         "instrumental": {
-          "n": 414,
           "alpha": 0.7963,
           "corrected_item_total": {
             "syn-instrumental-1": 0.6109,
@@ -1792,7 +1724,6 @@
           }
         },
         "informational": {
-          "n": 414,
           "alpha": 0.668,
           "corrected_item_total": {
             "syn-informational-1": 0.5333,
@@ -1803,7 +1734,6 @@
           }
         },
         "appreciation": {
-          "n": 414,
           "alpha": 0.7769,
           "corrected_item_total": {
             "syn-appreciation-1": 0.5962,
@@ -1816,7 +1746,6 @@
       },
       "ru": {
         "emotional": {
-          "n": 406,
           "alpha": 0.6509,
           "corrected_item_total": {
             "syn-emotional-1": 0.216,
@@ -1827,7 +1756,6 @@
           }
         },
         "instrumental": {
-          "n": 406,
           "alpha": 0.6264,
           "corrected_item_total": {
             "syn-instrumental-1": 0.1913,
@@ -1838,7 +1766,6 @@
           }
         },
         "informational": {
-          "n": 406,
           "alpha": 0.4517,
           "corrected_item_total": {
             "syn-informational-1": 0.1121,
@@ -1849,7 +1776,6 @@
           }
         },
         "appreciation": {
-          "n": 406,
           "alpha": 0.6115,
           "corrected_item_total": {
             "syn-appreciation-1": 0.2542,

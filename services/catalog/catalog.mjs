@@ -176,7 +176,9 @@ function whyChanged(latest, previousSource) {
 const strip = ({ changelog, ...rest }) => rest;
 // Fields that follow the run after publication (decisions get made, findings arrive); not part of what was published.
 const LIVE = ['open_decisions', 'trail'];
-const published = (content) => Object.fromEntries(Object.entries(strip(content)).filter(([key]) => !LIVE.includes(key)));
+// A form's response format carries its own open decisions (nested); they are live too.
+const published = (content) => Object.fromEntries(Object.entries(strip(content)).filter(([key]) => !LIVE.includes(key))
+  .map(([key, value]) => (key === 'response_format' && value && typeof value === 'object' ? [key, { ...value, open_decisions: undefined }] : [key, value])));
 
 /**
  * Writes `content` as the next version of `entryId`, or nothing if unchanged.

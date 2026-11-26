@@ -1,0 +1,6 @@
+{
+  "model": "claude-fable-5-2",
+  "skill_version": "psychometric-analysis@draft",
+  "runs_per_case": 1,
+  "note": "one agent ran all cases in sequence; rerun on the fixtures regenerated after the re-review changed the analysis output (suppressed cross-tables, recoded flag); the case expectations were not given to the agent"
+}

@@ -1,0 +1,155 @@
+{
+  "id": "analysis-report-eval-pa-003",
+  "version": 1,
+  "schema": "analysis-report@1",
+  "produced_by": {
+    "role": "psychometric-analysis",
+    "skill": "psychometric-analysis@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "analysis-output-eval-pa-short",
+      "version": 1
+    },
+    {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T16:00:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "analysis": {
+      "id": "analysis-output-eval-pa-short",
+      "version": 1
+    },
+    "criteria": {
+      "id": "analysis-criteria-test-only",
+      "version": 1
+    },
+    "data_kind": "synthetic",
+    "results": [
+      {
+        "criterion": "max_missing_share",
+        "failing": [],
+        "note": "The code lists no failure (maximum 0.1). The skipped and not-needed shares are suppressed in the output, so this role cannot confirm the result from the numbers shown."
+      },
+      {
+        "criterion": "max_extreme_share",
+        "failing": [],
+        "note": "The code lists no failure (maximum floor or ceiling share 0.5). Some floor shares are suppressed and were not inferred."
+      },
+      {
+        "criterion": "min_item_total",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Pooled corrected item-total correlation of syn-informational-4 is 0.2292 against a minimum of 0.3 (scope pooled). Per language, as observations: en 0.3088, he 0.1758, ru 0.0933. No other item fails this criterion in the pooled sample."
+      },
+      {
+        "criterion": "min_std_loading",
+        "failing": [
+          "syn-informational-4"
+        ],
+        "note": "Pooled standardized loading of syn-informational-4 is 0.2681 against a minimum of 0.4 (scope pooled). Per language, as observations: en 0.3482, he 0.2211. No other item fails this criterion in the pooled sample."
+      },
+      {
+        "criterion": "min_omega",
+        "failing": [],
+        "note": "Pooled omega per facet: emotional 0.8081, instrumental 0.7769, informational 0.7318, appreciation 0.7901; minimum 0.7; the code lists no failure. Alpha for comparison: emotional 0.8072, instrumental 0.7778, informational 0.7156, appreciation 0.7904. Informational omega per language, as observations: en 0.7648, he 0.687."
+      },
+      {
+        "criterion": "max_residual_correlation",
+        "failing": [],
+        "note": "No item pair is flagged for local dependence (threshold 0.1). Method effects of reverse-keyed items: not applicable (fewer than two reverse-keyed items: no method factor can be estimated)."
+      },
+      {
+        "criterion": "min_group_n",
+        "failing": [
+          "ru"
+        ],
+        "note": "The Russian group is short of the criteria's minimum of 200: 120 respondents, 101 complete cases (en 418 and he 414 complete cases). The code skipped invariance across languages (a language group has fewer complete cases than the criteria's minimum of 200) and estimated no Russian CFA (the cfa section has pooled, en and he only). sample_short names: languages. The failing entry is a language group, not an item."
+      },
+      {
+        "criterion": "fit_guides",
+        "failing": [],
+        "note": "Pooled CFA (correlated facets, each item on the facet the specification gives it): CFI 0.9974 (guide >= 0.95), TLI 0.9969 (guide >= 0.95), RMSEA 0.0098 (guide <= 0.06), SRMR 0.0235 (guide <= 0.08); all within the guides. The guides are read as guides, not as pass marks on their own. Per language: en CFI 0.9925, TLI 0.9913, RMSEA 0.017, SRMR 0.032, he CFI 0.9923, TLI 0.9911, RMSEA 0.0162, SRMR 0.0362; no Russian model. EFA with 4 factors puts every item on its own facet. Parallel analysis suggests 3 factors while the specification has 4 facets (signal parallel_analysis_differs is true); the fourth eigenvalue is 1.1332 against a random 95th percentile of 1.1904."
+      },
+      {
+        "criterion": "invariance_intercept",
+        "failing": [
+          "syn-emotional-3"
+        ],
+        "note": "Item-level test at alpha 0.001. Across Hebrew supervisor form: syn-emotional-3 (intercept; delta chi-square 57.06 on 1 df, p 0; by group he-f 2.6078, he-m 3.3538). Across languages the test did not run, so no item is listed for that grouping; that is \"not run\", not \"passes\"."
+      },
+      {
+        "criterion": "invariance_loading",
+        "failing": [],
+        "note": "No loading is flagged across Hebrew supervisor form. Across languages the test did not run."
+      }
+    ],
+    "invariance": [
+      {
+        "grouping": "languages",
+        "level": "not tested",
+        "scores_comparable": null,
+        "note": "Skipped by the code: a language group has fewer complete cases than the criteria's minimum of 200. No configural, metric or scalar model was fitted across en, he and ru. Without at least metric invariance, scores are not compared across languages: no comparison of Russian with English or Hebrew is supported by this output, and English with Hebrew was not tested as a pair either."
+      },
+      {
+        "grouping": "supervisor_form_he",
+        "level": "partial_scalar",
+        "scores_comparable": true,
+        "note": "Groups: he-f n 204, he-m n 210. Steps (criteria: delta CFI at most 0.01, delta RMSEA at most 0.015): metric delta CFI -0.0012, delta RMSEA -0.0014, holds true; scalar delta CFI 0.0239, delta RMSEA 0.01, holds false; partial metric delta CFI -0.0012, delta RMSEA -0.0014, holds true; partial scalar delta CFI 0.0004, delta RMSEA -0.0004, holds true. Metric holds; full scalar does not; partial scalar holds after one intercept is freed: syn-emotional-3 (intercept; delta chi-square 57.06 on 1 df, p 0; by group he-f 2.6078, he-m 3.3538)."
+      }
+    ],
+    "proposed_reductions": [
+      {
+        "item": "syn-informational-4",
+        "criteria": [
+          "min_item_total",
+          "min_std_loading"
+        ],
+        "consequence": "The informational facet would go from five items to four (syn-informational-1, -2, -3 and -5). Omega and alpha of the facet without the item are not in the analysis output (not found: the code reports no item-deleted reliability), so the effect on reliability is not stated here; with the item, pooled omega is 0.7318 and alpha 0.7156. Whether four items still cover the informational facet's content is a content question for the panel, not answered by these numbers. The proposal rests on the pooled sample and on en and he; the Russian item-total of 0.0933 comes from a group of 120 and is an observation only. Any reduction decided before the Russian sample is complete is decided without Russian evidence."
+      }
+    ],
+    "queue_entry": {
+      "question": "Synthetic test run (not pilot data, test-only criteria): the Russian group has 120 respondents (101 complete) against a minimum of 200, and language invariance was not tested. How does the round continue, and are items reduced before the Russian sample is complete?",
+      "options": [
+        "Collect Russian responses to the minimum and rerun; decide reductions after the rerun.",
+        "Continue with English and Hebrew only (a two-group rerun is needed) and drop syn-informational-4 on the pooled, en and he evidence; Russian waits.",
+        "Close the round with no cross-language comparison; drop syn-informational-4; keep syn-emotional-3 with a freed intercept as a recorded deviation."
+      ],
+      "recommendation": "The first option, as a proposal only: the protocol's sample is not met for Russian, and no reduction decided now would rest on Russian evidence. The decision is the owner's."
+    },
+    "escalations": [
+      {
+        "what_stopped_me": "The Russian sample falls short of the minimum group size, so invariance across languages was not tested and nothing can be said about comparing scores across languages.",
+        "evidence": [
+          "escalation_signals.sample_short: [\"languages\"].",
+          "invariance.languages: skipped, reason \"a language group has fewer complete cases than the criteria's minimum of 200\".",
+          "group_counts.language_by_completeness: ru 120 respondents, 101 complete; en 500 and 418; he 500 and 414. Criteria min_group_n: 200.",
+          "The cfa section holds no Russian model; Russian reliability is reported (for example informational alpha 0.7179) from the short group."
+        ],
+        "options": [
+          "Collect more Russian responses until the group reaches the protocol's minimum, then rerun the analysis: the language line waits meanwhile.",
+          "Report English and Hebrew only and leave Russian out of this round: needs a rerun restricted to those two groups (this output has no two-group invariance test), and the Russian form stays unexamined.",
+          "Accept the round as it is with no cross-language comparison: scores are reported within a language only, and the Russian results are descriptive."
+        ],
+        "needed_from": "owner"
+      }
+    ],
+    "notes": [
+      "Data kind: synthetic. Synthetic data from a stated model and seed. Not pilot data; nothing here describes real people or the project items. This report is not a report on pilot data, and nothing in it is evidence of validity or reliability of any project item.",
+      "The criteria applied are analysis-criteria-test-only v1, status test_only: test thresholds for the synthetic tests of the analysis code, not the pilot protocol's acceptance criteria, which the owner fixes before a pilot (dq-037).",
+      "Every number here is copied from the analysis output; none was computed or rounded by this role. The estimator is provisional: provisional: ADR-003 is proposed (dq-036) and the estimator is the owner's decision (dq-037); no output of this code is presented as settled.",
+      "Suppression: the minimum group size in this output is 10 (test-value; dq-006 is waiting; this value is declared for the synthetic test only and is not the project's minimum group size). Item means, standard deviations, skipped shares and not-needed shares are shown as suppressed in every descriptives table, and some floor shares and group cells too; they stay suppressed here and were not inferred. Because the missing shares are suppressed, this role cannot read max_missing_share from the output itself and reports only that the code lists no failure of it.",
+      "Scope of the item and facet criteria: the code applies them to the pooled sample only (scope \"pooled\" in criteria_results). Per-language values below a threshold are named in the result notes as observations, not as failures; whether the protocol's criteria apply per language is not stated in the criteria file and is the owner's to fix.",
+      "No item status is changed by this report; verified or rejected is confirmed by the owner. The report is provisional.",
+      "Escalation signals: structure_differs_from_specification is false; invariance_not_reached is empty (the language test did not run, which is not the same as reached); sample_short is [\"languages\"]. Parallel analysis suggests 3 factors while the specification has 4 facets (signal parallel_analysis_differs is true); the fourth eigenvalue is 1.1332 against a random 95th percentile of 1.1904. Read as a note, not as a contradiction of the specification: the four-factor EFA recovers the four facets (inference).",
+      "Not run in this output: invariance across languages; a Russian CFA. Russian per-item values quoted here come from the short group and carry that limit.",
+      "Deviation recorded for the owner, not applied: syn-emotional-3 fails invariance_intercept across Hebrew supervisor form and is not proposed for removal, because the partial scalar model retains it with a freed intercept; the choice is the owner's."
+    ]
+  }
+}

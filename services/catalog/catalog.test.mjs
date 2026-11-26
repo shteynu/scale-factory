@@ -201,3 +201,24 @@ test('catalog (re-review, test gap): an entry version a stored bundle used is ma
   const unusedEntry = report.find((r) => r.action === 'updated' && r.entry.startsWith('cat-form-'));
   assert.ok(unusedEntry, 'the form follows its member');
 });
+
+test('catalog (re-review, minor): a queue change naming a published form\'s translation decision is stale live fields, not a held form', () => {
+  const decisions = new Map([['dl-900', { decided_by: 'owner', option: 'publish' }]]);
+  const catalogDir = tmp();
+  buildCatalog({ ...p, catalogDir, at: AT });
+  const formId = 'cat-form-supervisor-support-interview-candidate';
+  const dir = path.join(catalogDir, 'store');
+  const forms = createCoordinator({ dir, definition: definitions['catalog-form@1'], clock: () => AT, decisions });
+  const items = createCoordinator({ dir, definition: definitions['catalog-item@1'], clock: () => AT, decisions });
+  // The members first, then a build so the form names their published versions, then the form.
+  for (const m of forms.unit(formId).content.items) assert.equal(items.transition(m.entry.id, 'published', { kind: 'person', name: 'owner' }, { decision: 'dl-900' }).ok, true);
+  buildCatalog({ ...p, catalogDir, at: '2026-11-26T17:00:00Z' });
+  assert.equal(forms.unit(formId).status, 'draft');
+  assert.equal(forms.transition(formId, 'published', { kind: 'person', name: 'owner' }, { decision: 'dl-900' }).ok, true);
+  const he = forms.unit(formId).content.response_format.sources[1].id;
+  const queueFile = path.join(tmp(), 'queue.yaml');
+  fs.writeFileSync(queueFile, `${fs.readFileSync(p.queueFile, 'utf8')}\n- id: dq-901\n  kind: choose\n  question: 'Test entry naming ${he}.'\n  status: waiting\n`);
+  const report = buildCatalog({ ...p, queueFile, catalogDir, at: '2026-11-26T18:00:00Z' });
+  const r = report.find((x) => x.entry === formId);
+  assert.equal(r.action, 'live_fields_stale', JSON.stringify(r));
+});

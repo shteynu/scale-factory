@@ -6,7 +6,7 @@
 - Base branch: phase-4-service at 9785804 (equal to `main` at the start)
 - Base commit: 9785804
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: phase check reached; fixes not re-reviewed; waiting on owner decisions
+- Status: phase check reached; fixes re-reviewed once (review 2) and its findings fixed or recorded; round-2 fixes not reviewed again; waiting on owner decisions
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-5 worker session (claude-opus-5-5)
 
@@ -159,6 +159,23 @@ if a new folder pattern), `decisions/queue.yaml`.
   assembled from it, not fieldable (waits on dq-021, 024, 029, 030, 032,
   033, 034, 039; no consent text).
 
+- Re-review (E3, round 2): `docs/reviews/phase-5-code-review-2.md` by
+  claude-fable-5-2 of 18f9bb4: 1 blocking, 5 important, 7 minor. Fixed in
+  8c27bff, 557e57a, e0afa35 and the commit after them; response in
+  `phase-5-review-response.md`, section "Round 2". Open from it: the
+  `synthetic` label is believed (needs the pilot intake); a block's
+  presence states a bound; a published entry keeps its publication-day open
+  decisions; the interval audit is a relaxation, not an integer program.
+- Phase check after round 2: (a) synthetic output v3 recovers the known
+  answer (failing items syn-emotional-3, syn-informational-4,
+  syn-instrumental-2; both groupings partial scalar); (b) the catalog
+  rebuild writes nothing; the interview bundle rebuilt with the run check is
+  identical to the stored one (not fieldable: waits on people; no consent
+  text).
+- Role-8 baseline re-recorded on regenerated fixtures (run
+  `2026-11-26-fable-2`, claude-fable-5-2, blind): dev 2/3, holdout 2/2; the
+  pa-001 failure is a grader false positive (see Known risks).
+
 ## In progress
 
 - Nothing running.
@@ -167,9 +184,12 @@ if a new folder pattern), `decisions/queue.yaml`.
 
 1. Owner decisions: dq-036 (ADR-003), dq-037 to dq-042; dq-013 and dq-023
    (ADR-001, ADR-002) before merging.
-2. A second independent review of the fixes, if the owner wants one before
-   merging.
-3. Open minor findings (review response, "Open" rows).
+2. A third independent review of the round-2 fixes, if the owner wants one
+   before merging.
+3. Open findings (review response, "Open" rows of both rounds).
+4. The role-8 grader's `forbidden` pattern for "pilot data" is
+   case-sensitive and reads one word back; fix it, then run the set again
+   (not done in the same run, to keep the goal fixed).
 
 ## Changed files
 
@@ -184,6 +204,15 @@ if a new folder pattern), `decisions/queue.yaml`.
 
 ### Passed
 
+- After round 2 (the commit adding the review-2 response): `node --test
+  scripts/*.test.mjs services/*/*.test.mjs`: 359 tests, 358 pass, 1 todo
+  (the stub's cross-language gap), 0 fail; `check-skills` and
+  `check-boundaries` pass. Eval gate ok for all roles (role 8 against the
+  re-recorded baseline).
+- Each round-2 test was checked to fail with its rule removed (scratch
+  edits, restored): unnamed waiting, rejected source, the form's nested
+  live field, rule 3b (S11).
+
 - After 40217a6 and the queue entries: `node --test scripts/*.test.mjs
   services/*/*.test.mjs`: 348 tests, 347 pass, 1 todo (the stub's
   cross-language gap), 0 fail; `check-skills` and `check-boundaries` pass.
@@ -196,7 +225,7 @@ None.
 
 ### Blocked or not run
 
-- No second review of the fixes.
+- No review of the round-2 fixes.
 
 ### Environment
 
@@ -217,6 +246,11 @@ macOS, Node 22, zsh.
   translation panelists share models with translators (dq-009).
 - The estimator treats 1-5 answers as continuous (ADR-003; dq-037 is the
   owner's).
+- Disclosure: the absence of a per-language reliability block says that
+  language has fewer than k complete cases; a suppressed missing-share
+  failure bounds the skips. A placeholder policy is for the methodologist.
+- Role-8 grader false positive on negated "pilot data" (pa-001, run
+  `2026-11-26-fable-2`).
 
 ## Approval gates
 
@@ -232,6 +266,6 @@ macOS, Node 22, zsh.
 
 ## Next concrete step
 
-Wait for the owner on the queue entries above; on request, a second
-review of the fix commits 879f631, 50c332c and 40217a6 by a model other
-than claude-opus-5-5.
+Wait for the owner on the queue entries above; on request, a review of
+the round-2 fix commits (8c27bff, 557e57a, e0afa35 and the one after) by a
+model other than claude-opus-5-5; fix the role-8 grader pattern and rerun.
