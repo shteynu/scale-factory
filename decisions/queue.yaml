@@ -370,3 +370,19 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+
+- id: dq-028
+  kind: choose
+  question: "ss-appreciation-b5@4 (\"My supervisor told me that my contribution was valuable for our work.\") is still returned after 2 rework rounds (run budget): he reconciler: Both translators flagged \"our work\" as ambiguous (the work of the respondent and the supervisor, or of the whole team) and kept the ambiguity in Hebrew; the item writer may want to say which is meant.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-b5@4.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r2@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-b5]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-b5|rework-cap"
