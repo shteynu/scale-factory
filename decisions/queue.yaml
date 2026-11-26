@@ -475,3 +475,58 @@
   opened_at: 2026-11-26
   status: waiting
   driver_key: "translation-decision-tpacket-supervisor-support-r3-ru"
+
+- id: dq-035
+  kind: approve
+  question: 'Approve ADR-003 (the pilot analysis as dependency-free code tested on synthetic data with a known answer; the catalog as a coordinator store of entries with envelopes, versions and lineage; a deterministic bundle assembler with an added interview purpose)?'
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: 'Phase 5 code can be merged after ADR-001 and ADR-002 (dq-013, dq-023)'}
+    - {id: revise, summary: 'Change the design first (for example, run the analysis in R)', consequence: 'The analysis service or the catalog is redone; the phase-5 check is run again'}
+  evidence: [docs/adr/adr-003-analysis-catalog-bundle.md]
+  recommendation: {option: approve, by: phase-5 worker session, rationale: 'Runs in the existing gate with no dependencies, and the recovery test checks the analysis against a known answer. Its estimator (ML on 1-5 scores, listwise deletion) is weaker than WLSMV and FIML for the real pilot; that choice is dq-036.'}
+  affects: [services/analysis/, services/catalog/, services/bundle/, catalog/, schemas/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-036
+  kind: approve
+  question: 'Fix the pilot acceptance criteria and the estimator in the pilot protocol (binding, Decisions and owners: owner, on the panel''s proposal, no provisional). The phase-5 synthetic tests use thresholds of their own (services/analysis/criteria/test-only.json: corrected item-total r >= .30, standardized loading >= .40, omega >= .70, fit guides CFI/TLI >= .95, RMSEA <= .06, SRMR <= .08, invariance step change CFI <= .010 and RMSEA <= .015, item-level freeing p < .001, residual correlation <= .10, at least 200 per language group). They are conventional values taken as assumptions, not checked against a source in this repository, and they are not the protocol''s criteria.'
+  options:
+    - {id: panel-proposes, summary: 'Have the methodologist panel propose criteria and an estimator (ordinal WLSMV, FIML for not-needed answers), then fix them', consequence: 'The analysis code adds what the protocol asks for; the recovery test is rerun with the fixed criteria'}
+    - {id: adopt-test-values, summary: 'Adopt the test thresholds and the ML estimator as the protocol''s', consequence: 'No new code; ordinal answers are treated as continuous and not-needed answers are dropped listwise'}
+  evidence: [services/analysis/criteria/test-only.json, .agents/skills/psychometric-analysis/SKILL.md, docs/adr/adr-003-analysis-catalog-bundle.md]
+  recommendation: {option: panel-proposes, by: phase-5 worker session, rationale: 'The skill gives the proposal to the panel and the decision to the owner; the estimator matters for 5-point answers and the not-needed option.'}
+  provisional_choice: null
+  affects: [psychometric-analysis, services/analysis/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-037
+  kind: approve
+  question: 'Licence of the project''s own items and scales (scale-catalog-keeping: an item carries "its licence (the project''s own)"). No terms are set in the repository; the catalog writes "project''s own; terms not set (dq-037)" on every entry.'
+  options:
+    - {id: proprietary, summary: 'All rights reserved by the owner', consequence: 'Clients use the items under the owner''s contract'}
+    - {id: open, summary: 'An open licence (for example CC BY 4.0 or CC BY-NC 4.0)', consequence: 'Others may reuse the items under its terms'}
+  evidence: [.agents/skills/scale-catalog-keeping/SKILL.md, catalog/store/]
+  recommendation: {option: null, by: phase-5 worker session, rationale: 'A rights question is the owner''s (binding); no recommendation.'}
+  provisional_choice: null
+  affects: [catalog/, scale-catalog-keeping]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-038
+  kind: approve
+  question: 'Consent text and demographic questions for a bundle (bundle-assembly, Order: instructions and consent first; demographic questions the binding allows, at the end). No consent text exists, and the binding allows no demographic question. The phase-5 interview bundle carries a waiting consent block and no demographics.'
+  options:
+    - {id: write, summary: 'The owner supplies or approves a consent text (with the responsible researcher where required, dq-005) and lists the allowed demographics in the binding', consequence: 'The bundle can be completed; demographics follow personal-data-handling, Minimum'}
+    - {id: none, summary: 'No demographics; consent handled outside the questionnaire', consequence: 'The consent block is removed from the bundle specification'}
+  evidence: [.agents/skills/bundle-assembly/SKILL.md, .agents/skills/scale-factory-binding/SKILL.md]
+  recommendation: {option: write, by: phase-5 worker session, rationale: 'Cognitive interviews and the pilot involve real people; consent is not an agent''s text to write.'}
+  provisional_choice: null
+  affects: [bundle-assembly, services/bundle/]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
