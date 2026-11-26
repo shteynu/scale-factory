@@ -6,7 +6,7 @@
 - Base branch: phase-3-languages, then main once dq-013 is decided
 - Base commit: 612e851
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: in progress
+- Status: stopped on a block (translation round 2 waits for the user); phase check not met
 - Last updated: 2026-11-26
 - Last agent/tool: Claude Code (desktop app), phase-4 worker session
 
@@ -162,21 +162,34 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   6); the six QA defect tests are gated.
 - Run (a5dd7b7): question set v3 stored; dq-025 written by the driver
   (ss-appreciation-b3 still returned after two rework rounds).
+- Run: question set v3 accepted (all five questions reviewed); translation
+  round 2 packet `tpacket-supervisor-support-r2` (12 items, 5 questions,
+  32 units); Hebrew b and Russian b stored (840b416). Hebrew a and Russian
+  a blocked (see Blocked).
+- Second E3 review (fable, `docs/reviews/phase-4-code-review-2.md`):
+  returned, 1 new blocking (from the order binding), 9 important. Fixed or
+  put to the owner (ae3de9f; `docs/reviews/phase-4-review-response.md`);
+  dq-026 (non-blind reviews r2/r3, provisional: stand), dq-027 (whether
+  applying a person's answer by code belongs to phase 4). Driver test
+  through round 2 on a temp copy with fabricated agent files: the reworked
+  items and the questions reach `translated`, provisional, with a split
+  waiting under its entry. That is a test, not the real run.
 
 ## In progress
 
-- Independent code review (E3, fable) and property tests from the
-  specification (E4, sonnet), by subagents.
-- Run: question review v3 (opus). Then translation round 2 (12 reworked
-  items and the accepted questions).
-- Independent re-review of the fixes (E3, fable) ->
-  `docs/reviews/phase-4-code-review-2.md`.
+- Nothing running. Translation round 2 waits for the user (Blocked).
 
 ## Remaining
 
-1. Fix the re-review's findings, if any.
-2. Run the chain on supervisor-support to `translated`; phase check;
-   hand-over.
+1. When the user answers the permission question: the two a translations
+   of round 2 (re-dispatch the Hebrew order; store or discard the held
+   Russian file), then the reconcilers, the six panel ratings, apply, the
+   personas. The driver orders each step.
+2. dq-027: if `build`, a person-side decision format the driver reads,
+   person transitions for the expert choice and the caps, routing of
+   question remarks.
+3. Phase check after round 2 is applied in the real run; a re-review of
+   the second round of fixes (not done).
 
 ## Changed files
 
@@ -193,6 +206,10 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
 - Same command after rework, questions, panel adjudication and the driver,
   2026-11-26: 129 tests, 128 pass, 1 todo, 0 fail; skills check passed;
   boundaries check passed (42 modules).
+- Same command after the second review's fixes (ae3de9f), 2026-11-26:
+  195 tests, 194 pass, 1 todo, 0 fail; skills and boundaries checks
+  passed. The driver on the real run: nothing to do, nothing held, every
+  waiting item under a queue entry (dq-014 x11, dq-018 x3, dq-025).
 - Same command after the review fixes (eb6a430), 2026-11-26: 192 tests,
   191 pass, 1 todo (the stub's cross-language gap), 0 fail; skills check
   passed (22 kit skills after the owner's pin 4460584); boundaries check
@@ -247,10 +264,14 @@ None yet.
 
 ## Questions requiring an owner decision
 
-- dq-007, dq-008, dq-013, dq-016 to dq-025.
+- dq-007, dq-008, dq-013, dq-016 to dq-027; the permission question on the
+  round-2 a translators (put to the user by the managing session).
 
 ## Next concrete step
 
-Run `node services/pipeline/run.mjs supervisor-support`, hand its orders
-to subagents on the ordered models, and repeat until the reworked items and
-the questions reach `translated` or wait on a person.
+Wait for the user's answer on the refused reads. If the Hebrew order may
+be re-dispatched, send `runs/supervisor-support/orders/translation-he-a-tpacket-supervisor-support-r2.md`
+to a fable subagent with a brief that does not forbid the round-1 decision;
+handle `runs/supervisor-support/agent-output-held/` as the user says; then
+run `node services/pipeline/run.mjs supervisor-support` and follow its
+orders.
