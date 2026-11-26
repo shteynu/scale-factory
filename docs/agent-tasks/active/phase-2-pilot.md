@@ -6,9 +6,9 @@
 - Base branch: phase-1-core, then main once dq-013 is decided
 - Base commit: 921222c
 - Current HEAD: the commit that adds this file
-- Status: in progress; retrieval stub and supervisor-support corpus done; both branches pushed
+- Status: in progress; stub, corpus and E9 quality set done
 - Last updated: 2026-11-26
-- Last agent/tool: Claude Code (desktop app), corpus session
+- Last agent/tool: Claude Code (desktop app), phase-2 worker session
 
 ## Objective
 
@@ -73,6 +73,16 @@ run shows.
   processing; paid and library sources listed as owner requests in
   `corpus/README.md`; `services/retrieval-stub/corpus.test.mjs` checks the
   stub loads it. Corpus version 2de734544e509aed.
+- E9 quality set: `evals/retrieval/supervisor-support.json`, 23 questions
+  (definition, distinction, framework, measurement, school, paraphrase,
+  cross-language), expected evidence as source + verbatim quote;
+  `services/retrieval-stub/quality.mjs` scores any implementation through
+  the interface only (a hit finds an entry when its span covers at least half
+  of the quote); baseline on the stub in `evals/retrieval/baseline-stub.json`:
+  recall@8 0.6957, MRR 0.6014; paraphrase and cross-language 0 (lexical stub).
+  Finding: q-ss-001 ("how is perceived supervisor support defined") misses
+  the Kurtessis definition in the top 8. Not tuned: the set measures, it is
+  not a target. `quality.test.mjs` gates on a drop from the baseline.
 
 ## In progress
 
@@ -83,7 +93,6 @@ Nothing.
 1. Owner requests from `corpus/README.md`: the paid and library sources
    (above all P6, Eisenberger et al. 2002, perceived supervisor support) and
    the Russian Smirnova 2015 article blocked by the network filter.
-2. E9 question set (section 5 of the draft) for the corpus, with a baseline.
 3. Construct analysis (role 1) -> `construct-spec@1`, with a citation check
    wired into the coordinator.
 4. Panel (D13) on the specification, provisional.
@@ -108,6 +117,8 @@ Nothing.
 
 - Same command after the corpus, 2026-11-26: 57 of 57 tests; skills check
   passed.
+- Same command after the E9 quality set, 2026-11-26: 63 of 63 tests;
+  skills check passed.
 
 ### Failed
 
@@ -149,7 +160,8 @@ None yet.
 
 ## Next concrete step
 
-Write the E9 question set (section 5 of the ADR-E9 draft) for the
-supervisor-support corpus: questions with expected evidence as a source and
-a quote, never a fragment id; measure recall@k and MRR on the stub and
-record the baseline.
+Construct analysis (role 1) for supervisor support: read
+`.agents/skills/construct-analysis/SKILL.md`, write `construct-spec@1`
+with every citation from the stub, and add a citation check to the
+coordinator that runs `verify_quote` on every citation before the
+specification can be approved.

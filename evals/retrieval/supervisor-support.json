@@ -1,0 +1,197 @@
+{
+  "set": "retrieval-supervisor-support",
+  "description": "E9 quality set for the supervisor-support corpus (ADR-E9 draft, section 5). Expected evidence is a source and a verbatim quote, never a fragment id. Tags: definition, distinction, framework, measurement, school, paraphrase (wording differs from the source, so lexical search is expected to struggle), cross-language (query in Hebrew or Russian, evidence in English; the stub cannot do it, the contract requires it).",
+  "written_by": "phase-2-pilot worker session, 2026-11-26, from passages read in corpus/",
+  "default_k": 8,
+  "questions": [
+    {
+      "id": "q-ss-001",
+      "query": "how is perceived supervisor support defined",
+      "tags": ["definition"],
+      "expected": [
+        { "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Perceived supervisor support refers to employees' view that their supervisor values their contributions and cares about their well-being" }
+      ]
+    },
+    {
+      "id": "q-ss-002",
+      "query": "general supervisor support emotional and instrumental support from the supervisor",
+      "tags": ["definition"],
+      "expected": [
+        { "source_id": "kossek-2011-workplace-social-support", "quote": "General supervisor support involves general expressions of concern by the supervisor (i.e., emotional support) or tangible assistance (i.e., instrumental support)" }
+      ]
+    },
+    {
+      "id": "q-ss-003",
+      "query": "definition of supervisor work-family support",
+      "tags": ["definition", "distinction"],
+      "expected": [
+        { "source_id": "kossek-2011-workplace-social-support", "quote": "Supervisor work-family support is defined as perceptions that one's supervisor cares about an individual's work-family well-being" }
+      ]
+    },
+    {
+      "id": "q-ss-004",
+      "query": "is supervisor support more strongly related to POS than coworker or team support",
+      "tags": ["distinction"],
+      "expected": [
+        { "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Supervisor support was strongly related to POS" },
+        { "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "perceived support from supervisors is very strongly related to POS" }
+      ]
+    },
+    {
+      "id": "q-ss-005",
+      "query": "why employees read treatment by their supervisor as treatment by the organization",
+      "tags": ["distinction"],
+      "expected": [
+        { "source_id": "stinglhamber-caesens-2020-pos", "quote": "because supervisors are representatives or agents of the organization" },
+        { "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "interactions with other members who are seen as representatives of the organization" }
+      ]
+    },
+    {
+      "id": "q-ss-006",
+      "query": "supervisor's organizational embodiment",
+      "tags": ["definition", "distinction"],
+      "expected": [
+        { "source_id": "stinglhamber-caesens-2020-pos", "quote": "defined as the extent to which employees identify their supervisor with the organization" }
+      ]
+    },
+    {
+      "id": "q-ss-007",
+      "query": "abusive supervision hostile behavior of the supervisor",
+      "tags": ["distinction"],
+      "expected": [
+        { "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Abusive supervision refers to subordinates' subjective assessment of the supervisor's hostile behavior" }
+      ]
+    },
+    {
+      "id": "q-ss-008",
+      "query": "leader consideration versus initiating structure",
+      "tags": ["distinction"],
+      "expected": [
+        { "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Leader consideration, the extent to which the leader is supportive and shows concern for subordinates' well-being" }
+      ]
+    },
+    {
+      "id": "q-ss-009",
+      "query": "workplace social support definition",
+      "tags": ["definition"],
+      "expected": [
+        { "source_id": "kossek-2011-workplace-social-support", "quote": "Workplace social support is defined as the degree to which individuals perceive that their well-being is valued by workplace sources" }
+      ]
+    },
+    {
+      "id": "q-ss-010",
+      "query": "HSE Management Standards support from line management",
+      "tags": ["framework"],
+      "expected": [
+        { "source_id": "hse-management-standards-support", "quote": "the encouragement, sponsorship and resources provided by the organisation, line management and colleagues" },
+        { "source_id": "hse-management-standards-overview", "quote": "the encouragement, sponsorship and resources provided by the organisation, line management and colleagues" }
+      ]
+    },
+    {
+      "id": "q-ss-011",
+      "query": "regular constructive feedback for employees",
+      "tags": ["framework"],
+      "expected": [
+        { "source_id": "hse-management-standards-support", "quote": "Employees receive regular and constructive feedback" }
+      ]
+    },
+    {
+      "id": "q-ss-012",
+      "query": "support items should ask about support when it was needed",
+      "tags": ["measurement"],
+      "expected": [
+        { "source_id": "burr-2019-copsoq-iii", "quote": "now stressing that people should report their level of support when they needed support" }
+      ]
+    },
+    {
+      "id": "q-ss-013",
+      "query": "respondents who never required help from their boss cannot be told apart from those who got little help",
+      "tags": ["measurement", "paraphrase"],
+      "expected": [
+        { "source_id": "burr-2019-copsoq-iii", "quote": "Formerly it was not possible to distinguish between low support and no need for support" }
+      ]
+    },
+    {
+      "id": "q-ss-014",
+      "query": "what is perceived organizational support",
+      "tags": ["definition"],
+      "expected": [
+        { "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "Perceived organizational support (POS) refers to employee perceptions regarding the extent to which their employer" },
+        { "source_id": "eisenberger-2010-pos-slides", "quote": "global belief concerning extent to which organization values their contributions and cares about their well-being" }
+      ]
+    },
+    {
+      "id": "q-ss-015",
+      "query": "people oriented rather than task oriented leadership and organizational support",
+      "tags": ["distinction"],
+      "expected": [
+        { "source_id": "qicwd-2020-pos-umbrella-summary", "quote": "stronger connections to POS are found for leadership behavior that is people oriented, rather than task oriented" }
+      ]
+    },
+    {
+      "id": "q-ss-016",
+      "query": "teachers perceived supervisor support and organizational citizenship behavior",
+      "tags": ["school"],
+      "expected": [
+        { "source_id": "holsblat-elte-dissertation-teachers-ocb", "quote": "as the workers felt perceived supervisor support, they performed more OCB" }
+      ]
+    },
+    {
+      "id": "q-ss-017",
+      "query": "teachers isolated from colleagues and from the school principal",
+      "tags": ["school"],
+      "expected": [
+        { "source_id": "holsblat-elte-dissertation-teachers-ocb", "quote": "teachers are for the most part isolated from their work colleagues and from the school principal" }
+      ]
+    },
+    {
+      "id": "q-ss-018",
+      "query": "Kottke and Sharafinski measure of perceived supervisory support",
+      "tags": ["measurement"],
+      "expected": [
+        { "source_id": "worley-2009-spos-which-measure", "quote": "perceived supervisory support (Hutchison, 1997; Kottke & Sharafinski, 1988)" }
+      ]
+    },
+    {
+      "id": "q-ss-019",
+      "query": "work-family-specific support and work-to-family conflict compared with general support",
+      "tags": ["distinction"],
+      "expected": [
+        { "source_id": "kossek-2011-workplace-social-support", "quote": "work-family-specific support is more strongly related to work to family conflict than general support" }
+      ]
+    },
+    {
+      "id": "q-ss-020",
+      "query": "does my boss appreciate what I do and worry about how I am doing",
+      "tags": ["definition", "paraphrase"],
+      "expected": [
+        { "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Perceived supervisor support refers to employees' view that their supervisor values their contributions and cares about their well-being" }
+      ]
+    },
+    {
+      "id": "q-ss-021",
+      "query": "как определяется воспринимаемая поддержка со стороны руководителя",
+      "tags": ["definition", "cross-language"],
+      "expected": [
+        { "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Perceived supervisor support refers to employees' view that their supervisor values their contributions and cares about their well-being" }
+      ]
+    },
+    {
+      "id": "q-ss-022",
+      "query": "איך מוגדרת תמיכה נתפסת של הממונה הישיר",
+      "tags": ["definition", "cross-language"],
+      "expected": [
+        { "source_id": "kurtessis-2017-pos-meta-analysis", "quote": "Perceived supervisor support refers to employees' view that their supervisor values their contributions and cares about their well-being" }
+      ]
+    },
+    {
+      "id": "q-ss-023",
+      "query": "general supervisor support",
+      "filters": { "constructs": ["work-family-support"] },
+      "tags": ["definition"],
+      "expected": [
+        { "source_id": "kossek-2011-workplace-social-support", "quote": "General supervisor support involves general expressions of concern by the supervisor" }
+      ]
+    }
+  ]
+}
