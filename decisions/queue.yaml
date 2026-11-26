@@ -118,7 +118,7 @@
   options: []
   evidence: [.agents/skills/scale-factory-binding/SKILL.md]
   recommendation: {option: null, by: setup session, rationale: Needs the owner's model access and budget; the only fixed rule is that writer and reviewer differ}
-  provisional_choice: 'For the phase-2 supervisor-support run only (phase-2 worker session, 2026-11-26): construct analyst claude-opus-5-5; panel psychometrician claude-fable-5-2, subject expert claude-sonnet-5-5, cross-cultural expert claude-haiku-5-5; writer-a claude-sonnet-5-5, writer-b claude-fable-5-2; reviewer claude-opus-5-5 (differs from both writers). Phase 3 (supervisor-support translation): translator-a claude-fable-5-2 and translator-b claude-sonnet-5-5 in both languages; reconciler claude-opus-5-5; adjudicator (panel, provisional) claude-opus-5-5 in a separate instance from the reconciler, since the two other models translated; personas claude-haiku-5-5 (differs from writers and translators). Chosen from the models the Claude Code client offers to subagents; not a recommendation for later runs.'
+  provisional_choice: 'For the phase-2 supervisor-support run only (phase-2 worker session, 2026-11-26): construct analyst claude-opus-5-5; panel psychometrician claude-fable-5-2, subject expert claude-sonnet-5-5, cross-cultural expert claude-haiku-5-5; writer-a claude-sonnet-5-5, writer-b claude-fable-5-2; reviewer claude-opus-5-5 (differs from both writers). Phase 3 (supervisor-support translation): translator-a claude-fable-5-2 and translator-b claude-sonnet-5-5 in both languages; reconciler claude-opus-5-5; adjudicator (panel, provisional) claude-opus-5-5 in a separate instance from the reconciler, since the two other models translated; personas claude-haiku-5-5 (differs from writers and translators). Phase 4 (supervisor-support, from the driver): the assignment moves to runs/supervisor-support/models.json, whose distinct pairs the driver enforces; the same models per role as above; writer-q (the questions) claude-sonnet-5-5 (differs from the reviewer); the panel rates translations with its spec-panel models (psychometrician claude-fable-5-2, subject expert claude-sonnet-5-5, cross-cultural claude-haiku-5-5), so two panelists share a model with a translator (fable with translator-a, sonnet with translator-b); the panelists see translator letters, not models. Chosen from the models the Claude Code client offers to subagents; not a recommendation for later runs.'
   affects: [scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
@@ -296,5 +296,18 @@
   provisional_choice: keep
   affects: [spec-supervisor-support, item-writing, item-translation]
   owner: human methodologist at audit; owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-023
+  kind: approve
+  question: 'Approve ADR-002 (the driver services/pipeline/run.mjs that runs every ready step from the store and writes orders for agents; rework of returned items; the questions besides the items as question@1 units; translation adjudication by the three panelists combined by code; the E9 interface as the only access to the corpus, with a gate)?'
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: Phase 4 code can be merged with ADR-001 once dq-013 is decided}
+    - {id: revise, summary: Change the design first, consequence: The driver or the new schemas are redone; the supervisor-support run waits on the new choice}
+  evidence: [docs/adr/adr-002-service-driver-rework-panel.md, services/pipeline/service.test.mjs, services/retrieval/contract.test.mjs]
+  recommendation: {option: approve, by: phase-4 worker session, rationale: 'It removes the manual steps the phase-2/3 run needed, keeps agents outside the coordinator, and the gate properties are tested. Open questions in the record: keep on a translated item without a new version; the contract-test ingestion layout; no provisional choice on a split panel.'}
+  affects: [services/pipeline/, services/retrieval/, schemas/]
+  owner: owner
   opened_at: 2026-11-26
   status: waiting

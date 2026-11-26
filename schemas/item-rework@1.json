@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "item-rework@1",
+  "title": "A writer's rework of returned items",
+  "description": "Output of item-writing (role 2), Rework: for every item of the rework packet, revise (new English text and rationale) or keep (the note says why the remark is wrong). The facet and response type do not change; an item for another facet is a new item.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "item-rework@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "packet",
+            "writer",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "writer": {
+              "type": "string",
+              "pattern": "^writer-[a-z]$"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "action",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "action": {
+                    "enum": [
+                      "revise",
+                      "keep"
+                    ]
+                  },
+                  "text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "keying": {
+                    "enum": [
+                      "positive",
+                      "reverse"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "close_to_existing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

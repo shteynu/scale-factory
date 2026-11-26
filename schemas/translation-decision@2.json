@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation-decision@2",
+  "title": "The panel's combined choice of translation, one language",
+  "description": "Written by the coordinator from the three panelists' translation-rating@1 files (methodologist-panel, Combining): a unit whose three choices give the same forms is decided, provisionally (binding, Decisions and owners: the panel with the cross-cultural panelist chooses; bilingual experts confirm); every other unit is split and goes to a person. Replaces translation-decision@1, whose files stay valid.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation-decision@2"
+        },
+        "status": {
+          "const": "done"
+        },
+        "provisional": {
+          "const": true
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "packet",
+            "reconciliation",
+            "language",
+            "ratings",
+            "units",
+            "split",
+            "open_for_expert",
+            "queue_entry"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "reconciliation": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "language": {
+              "$ref": "translation@1#/$defs/language"
+            },
+            "ratings": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "envelope@1#/$defs/ref"
+              }
+            },
+            "units": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "choices",
+                  "final",
+                  "reasons",
+                  "depends_on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "choices": {
+                    "type": "object",
+                    "required": [
+                      "psychometrician",
+                      "subject-expert",
+                      "cross-cultural"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "psychometrician": {
+                        "enum": [
+                          "proposed",
+                          "alternative",
+                          "a",
+                          "b",
+                          "none"
+                        ]
+                      },
+                      "subject-expert": {
+                        "enum": [
+                          "proposed",
+                          "alternative",
+                          "a",
+                          "b",
+                          "none"
+                        ]
+                      },
+                      "cross-cultural": {
+                        "enum": [
+                          "proposed",
+                          "alternative",
+                          "a",
+                          "b",
+                          "none"
+                        ]
+                      }
+                    }
+                  },
+                  "final": {
+                    "$ref": "translation@1#/$defs/forms"
+                  },
+                  "reasons": {
+                    "type": "object",
+                    "required": [
+                      "psychometrician",
+                      "subject-expert",
+                      "cross-cultural"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "psychometrician": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "subject-expert": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "cross-cultural": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "depends_on": {
+                    "$ref": "translation@1#/$defs/depends_on"
+                  }
+                }
+              }
+            },
+            "split": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "choices",
+                  "reasons"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "choices": {
+                    "type": "object",
+                    "required": [
+                      "psychometrician",
+                      "subject-expert",
+                      "cross-cultural"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "psychometrician": {
+                        "enum": [
+                          "proposed",
+                          "alternative",
+                          "a",
+                          "b",
+                          "none"
+                        ]
+                      },
+                      "subject-expert": {
+                        "enum": [
+                          "proposed",
+                          "alternative",
+                          "a",
+                          "b",
+                          "none"
+                        ]
+                      },
+                      "cross-cultural": {
+                        "enum": [
+                          "proposed",
+                          "alternative",
+                          "a",
+                          "b",
+                          "none"
+                        ]
+                      }
+                    }
+                  },
+                  "reasons": {
+                    "type": "object",
+                    "required": [
+                      "psychometrician",
+                      "subject-expert",
+                      "cross-cultural"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "psychometrician": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "subject-expert": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "cross-cultural": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "open_for_expert": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "queue_entry": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^dq-[0-9]+$"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

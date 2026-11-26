@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question-set@1",
+  "title": "Questions besides the items",
+  "description": "Output of item-writing (role 2) for the questionnaire units that are not items: the instruction, the screening question, and the questions about the supervisor the referent rule and the Hebrew gender strategy (dq-007) need. Each with its answer options and routing.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "question-set@1"
+        },
+        "status": {
+          "const": "draft"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "construct_spec",
+            "writer",
+            "questions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "construct_spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "writer": {
+              "type": "string",
+              "pattern": "^writer-[a-z]$"
+            },
+            "questions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "kind",
+                  "text_en",
+                  "options",
+                  "rationale"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "kind": {
+                    "enum": [
+                      "instruction",
+                      "screening",
+                      "referent-role",
+                      "referent-gender"
+                    ]
+                  },
+                  "text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "text_en"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "$ref": "envelope@1#/$defs/id"
+                        },
+                        "text_en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  },
+                  "routing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

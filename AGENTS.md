@@ -67,6 +67,10 @@ Routing by task:
 - Starting, resuming, saving progress, handoff →
   `.agents/skills/shared/task-tracker/SKILL.md` (task files under
   `docs/agent-tasks/active/`).
+- Running the pipeline for a construct → `node services/pipeline/run.mjs <construct>`
+  (ADR-002): it runs code steps, stores agent outputs, and writes an order
+  per agent step to `runs/<construct>/orders/`; hand each order to a
+  subagent on the order's model, then run it again.
 - Coordinating sessions in an autonomous run →
   `.agents/skills/shared/session-management/SKILL.md` (kit, from the next
   pin; until then the binding's `Autonomous operation`).

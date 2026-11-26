@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "item@1",
   "title": "Item record (the unit of work)",
-  "description": "Written only by the coordinator. Status and transitions follow scale-domain-foundations, Item statuses.",
+  "description": "Written only by the coordinator. Status and transitions follow scale-domain-foundations, Item statuses. `rework_notes` records each rework by the writer (item-writing, Rework), newest last; a revised item drops its old `translations`.",
   "allOf": [
     {
       "$ref": "envelope@1"
@@ -127,6 +127,37 @@
                     "depends_on": {
                       "$ref": "translation@1#/$defs/depends_on"
                     }
+                  }
+                }
+              }
+            },
+            "rework_notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "rework",
+                  "action",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "rework": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  },
+                  "action": {
+                    "enum": [
+                      "revise",
+                      "keep"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "previous_text_en": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 }
               }

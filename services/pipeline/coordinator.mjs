@@ -29,7 +29,9 @@ import { loadSchemas, validateFile } from './schemas.mjs';
  *     steps: { <name>: { role, skill, accepts: [{ schema, status }],
  *                        produces: [{ schema, status }], timeoutMs?,
  *                        writer? (the output's content.writer must equal it),
- *                        content? ({ key: value } the output's content must carry) } },
+ *                        content? ({ key: value } the output's content must carry),
+ *                        check? ((output, inputs) => string[], problems an output has
+ *                                relative to its inputs, such as units a translation misses) } },
  *   }
  */
 
@@ -114,6 +116,7 @@ export function createCoordinator({
       if (out.inputs.map(refKey).sort().join(',') !== inputKeys) errors.push(`${label}: inputs do not list exactly the files it was given`);
       if (inheritsProvisional && !out.provisional) errors.push(`${label}: an input is provisional, so the output must be provisional too`);
       if (out.transitions?.length) errors.push(`${label}: a role does not write transitions; the coordinator does`);
+      if (step.check) errors.push(...step.check(out, inputs).map((e) => `${label}: ${e}`));
     }
     return errors;
   }
@@ -203,6 +206,23 @@ export function createCoordinator({
     throw new PipelineError('unreachable');
   }
 
+  /**
+   * The checks `runStep` would run on `outputs` for this step and these
+   * inputs, without calling a role or writing anything: for an agent to
+   * check its file before handing it back. Returns error messages.
+   */
+  function checkStep(stepName, inputRefs, outputs) {
+    const step = definition.steps[stepName];
+    if (!step) return [`no step "${stepName}" in pipeline ${definition.name}`];
+    let inputs;
+    try {
+      inputs = inputRefs.map(read);
+    } catch (error) {
+      return [error.message];
+    }
+    return checkOutputs(stepName, step, inputs, outputs);
+  }
+
   /** Stores a file that comes from outside the pipeline (an owner's input, a fixture), after validation. */
   function intake(file) {
     putValidated(file);
@@ -290,6 +310,7 @@ export function createCoordinator({
   return {
     store,
     runStep,
+    checkStep,
     intake,
     transition,
     file: read,

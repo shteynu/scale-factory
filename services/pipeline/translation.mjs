@@ -1,4 +1,5 @@
 import { blindId } from './item-pipeline.mjs';
+import { questionUnits } from './questions.mjs';
 
 /**
  * Translation in the item pipeline (TRAPD, multilingual-equivalence): the
@@ -37,7 +38,7 @@ function unitProblems(label, forms, dependsOn, language) {
   return out;
 }
 
-/** Content check for translation@1, reconciliation@1 and translation-decision@1. */
+/** Content check for translation@1, reconciliation@1 and translation-decision@1 and @2. */
 export function formsCheck(file) {
   const { language, units = [] } = file.content ?? {};
   const out = [];
@@ -50,7 +51,7 @@ export function formsCheck(file) {
       out.push(...unitProblems(`${u.unit} proposed`, u.proposed, u.depends_on, language));
       if (u.alternative) out.push(...unitProblems(`${u.unit} alternative`, u.alternative, u.depends_on, language));
     }
-    if (file.schema === 'translation-decision@1') out.push(...unitProblems(`${u.unit} final`, u.final, u.depends_on, language));
+    if (file.schema.startsWith('translation-decision@')) out.push(...unitProblems(`${u.unit} final`, u.final, u.depends_on, language));
   }
   return out;
 }
@@ -59,6 +60,7 @@ export const translationChecks = {
   'translation@1': formsCheck,
   'reconciliation@1': formsCheck,
   'translation-decision@1': formsCheck,
+  'translation-decision@2': formsCheck,
 };
 
 /** Units of a translation-side file that do not match the packet's units exactly. */
@@ -122,6 +124,40 @@ export function buildTranslationPacket(coordinator, itemIds, { id, at, source, v
   });
 }
 
+/**
+ * Code step for a later TRAPD round (translation-packet@2): reviewed items
+ * not yet translated and reviewed questions with their options, under blind
+ * ids. The anchors and the not-needed option were decided in round 1; the
+ * translators read that round's decisions for consistency.
+ */
+export function buildRoundTranslationPacket(coordinator, { itemIds = [], questionIds = [], id, at }) {
+  const items = itemIds.map((itemId) => {
+    const unit = coordinator.unit(itemId);
+    if (unit.status !== 'reviewed') throw new Error(`${itemId} is ${unit.status}; only reviewed items are translated`);
+    return unit;
+  });
+  const questions = questionIds.map((q) => coordinator.unit(q));
+  const specOf = (u) => (u.schema === 'item@1' ? coordinator.file(u.content.pool).content.construct_spec : coordinator.file(u.content.set).content.construct_spec);
+  const specs = new Set([...items, ...questions].map((u) => { const r = specOf(u); return `${r.id}@${r.version}`; }));
+  if (specs.size !== 1) throw new Error(`${id}: units from more than one specification`);
+  const units = [
+    ...items.map((u) => ({ id: blindId(id, u.id), kind: 'item', facet: u.content.facet, text_en: u.content.text_en, offers_not_needed: u.content.facet !== 'appreciation' })).sort((a, b) => a.id.localeCompare(b.id)),
+    ...questionUnits(coordinator, questionIds, id),
+  ];
+  const all = [...items, ...questions];
+  return coordinator.intake({
+    id,
+    version: 1,
+    schema: 'translation-packet@2',
+    produced_by: { role: 'coordinator', skill: 'orchestration@item-pipeline.1' },
+    inputs: all.map((u) => ({ id: u.id, version: u.version })),
+    produced_at: at,
+    status: 'ready',
+    provisional: all.some((u) => u.provisional),
+    content: { construct_spec: specOf(all[0]), units },
+  });
+}
+
 /** The decision's final forms for an item, by its alias in the decision's packet. */
 export function finalFor(decision, itemId) {
   const alias = blindId(decision.content.packet.id, itemId);
@@ -136,6 +172,8 @@ export function finalFor(decision, itemId) {
 export function applyTranslations(coordinator, itemIds, decisionRefs) {
   const decisions = decisionRefs.map((r) => coordinator.file(r));
   const moved = [];
+  // Idempotent: only items still waiting move.
+  itemIds = itemIds.filter((id) => coordinator.unit(id).status === 'reviewed');
   const held = [];
   for (const id of itemIds) {
     const unit = coordinator.unit(id);

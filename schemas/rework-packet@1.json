@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rework-packet@1",
+  "title": "Rework packet for one writer",
+  "description": "Written by the coordinator for item-writing (role 2), Rework: the writer's own items that came back, each at its current version with every open remark and the file it came from. One writer per packet (item-writing, Independence).",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "rework-packet@1"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "construct_spec",
+            "writer",
+            "items"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "construct_spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "writer": {
+              "type": "string",
+              "pattern": "^writer-[a-z]$"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "version",
+                  "status",
+                  "facet",
+                  "text_en",
+                  "response_type",
+                  "keying",
+                  "rationale",
+                  "remarks"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "draft",
+                      "reviewed",
+                      "translated"
+                    ]
+                  },
+                  "facet": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "response_type": {
+                    "enum": [
+                      "frequency",
+                      "agreement",
+                      "intensity"
+                    ]
+                  },
+                  "keying": {
+                    "enum": [
+                      "positive",
+                      "reverse"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "remarks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "from",
+                        "file",
+                        "text"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "from": {
+                          "enum": [
+                            "review",
+                            "persona",
+                            "reconciliation"
+                          ]
+                        },
+                        "file": {
+                          "$ref": "envelope@1#/$defs/ref"
+                        },
+                        "unit": {
+                          "$ref": "envelope@1#/$defs/id"
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

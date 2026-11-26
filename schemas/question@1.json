@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question@1",
+  "title": "Question record (a unit of work besides the items)",
+  "description": "Written only by the coordinator (question-pipeline.1). Statuses and transitions as for items (scale-domain-foundations, Item statuses).",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "required": [
+        "transitions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "question@1"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "translated",
+            "interviewed",
+            "in_pilot",
+            "verified",
+            "rejected"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "construct",
+            "kind",
+            "text_en",
+            "options",
+            "rationale",
+            "set",
+            "writer",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "construct": {
+              "$ref": "envelope@1#/$defs/id"
+            },
+            "kind": {
+              "enum": [
+                "instruction",
+                "screening",
+                "referent-role",
+                "referent-gender"
+              ]
+            },
+            "text_en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "text_en"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "routing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "set": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "writer": {
+              "type": "string",
+              "pattern": "^writer-[a-z]$"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "envelope@1#/$defs/ref"
+              }
+            },
+            "translations": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "he": {
+                  "type": "object",
+                  "required": [
+                    "forms",
+                    "options",
+                    "decision",
+                    "depends_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "forms": {
+                      "$ref": "translation@1#/$defs/forms"
+                    },
+                    "options": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "$ref": "translation@1#/$defs/forms"
+                      }
+                    },
+                    "decision": {
+                      "$ref": "envelope@1#/$defs/ref"
+                    },
+                    "depends_on": {
+                      "$ref": "translation@1#/$defs/depends_on"
+                    }
+                  }
+                },
+                "ru": {
+                  "type": "object",
+                  "required": [
+                    "forms",
+                    "options",
+                    "decision",
+                    "depends_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "forms": {
+                      "$ref": "translation@1#/$defs/forms"
+                    },
+                    "options": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "$ref": "translation@1#/$defs/forms"
+                      }
+                    },
+                    "decision": {
+                      "$ref": "envelope@1#/$defs/ref"
+                    },
+                    "depends_on": {
+                      "$ref": "translation@1#/$defs/depends_on"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

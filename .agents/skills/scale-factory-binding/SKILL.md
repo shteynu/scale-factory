@@ -83,7 +83,8 @@ calibration, no panel decision leaves provisional status.
 | Decision log | `decisions/log.yaml` |
 | Task files | `docs/agent-tasks/active/` |
 | File schemas, one file per schema version (draft, ADR-001 proposed) | `schemas/` |
-| Coordinator and item pipeline (draft, ADR-001 proposed) | `services/pipeline/` |
+| Coordinator, pipelines and the driver, services/pipeline/run.mjs (draft, ADR-001 and ADR-002 proposed) | `services/pipeline/` |
+| Brief templates the driver renders into orders | `services/pipeline/briefs/` |
 | Catalog | `catalog/` (planned) |
 | Retrieval interface (E9): the only way code reaches the corpus; contract tests; quality set runner | `services/retrieval/` |
 | Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
@@ -96,7 +97,8 @@ calibration, no panel decision leaves provisional status.
 
 Writer and reviewer run on different models so their errors do not
 coincide; the three panelists on different models where available. The
-concrete assignment is `open`.
+concrete assignment is `open` (dq-009); a run's provisional assignment is
+`runs/<construct>/models.json`, whose `distinct` pairs the driver enforces.
 
 ## Values
 

@@ -1,0 +1,34 @@
+{
+  "note": "Model per role for the supervisor-support run (dq-009, provisional; chosen from the models the Claude Code client offers to subagents). The driver writes the model into each order and refuses an assignment that breaks `distinct`. Phase 2/3 assignments are kept; writer-q (the questions) and the panel's translation ratings are new in phase 4.",
+  "queue_entry": "dq-009",
+  "roles": {
+    "analyst": "claude-opus-5-5",
+    "panel-psychometrician": "claude-fable-5-2",
+    "panel-subject-expert": "claude-sonnet-5-5",
+    "panel-cross-cultural": "claude-haiku-5-5",
+    "writer-a": "claude-sonnet-5-5",
+    "writer-b": "claude-fable-5-2",
+    "writer-q": "claude-sonnet-5-5",
+    "reviewer": "claude-opus-5-5",
+    "translator-a": "claude-fable-5-2",
+    "translator-b": "claude-sonnet-5-5",
+    "reconciler": "claude-opus-5-5",
+    "persona": "claude-haiku-5-5"
+  },
+  "distinct": [
+    ["writer-a", "writer-b"],
+    ["writer-a", "reviewer"],
+    ["writer-b", "reviewer"],
+    ["writer-q", "reviewer"],
+    ["translator-a", "translator-b"],
+    ["translator-a", "reconciler"],
+    ["translator-b", "reconciler"],
+    ["panel-psychometrician", "panel-subject-expert"],
+    ["panel-psychometrician", "panel-cross-cultural"],
+    ["panel-subject-expert", "panel-cross-cultural"],
+    ["persona", "translator-a"],
+    ["persona", "translator-b"],
+    ["persona", "writer-a"],
+    ["persona", "writer-b"]
+  ]
+}

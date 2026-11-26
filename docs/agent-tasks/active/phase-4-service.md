@@ -96,17 +96,52 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   verification matrix and to a gate inventory in `AGENTS.md`; binding
   `Paths` names the interface.
 
+- ADR-002 (`docs/adr/adr-002-service-driver-rework-panel.md`, proposed,
+  dq-023): driver, rework, questions, panel adjudication, E9 interface; three
+  open questions in the record.
+- Schemas: `rework-packet@1`, `item-rework@1`, `question-set@1`,
+  `question@1`, `translation-rating@1`, `translation-decision@2`,
+  `translation-packet@2` (kinds question and option, `of`); `item@1` gains
+  optional `rework_notes`. Steps accept packet @1 and @2 and decision @1
+  and @2 (consumer first).
+- Coordinator: `step.check(output, inputs)` (contract checks relative to the
+  inputs, e.g. packet coverage, now refused before storing instead of after);
+  `checkStep` (the same checks without storing, for `--check`).
+- Rework (`rework.mjs`): remarks from review returns, persona flags
+  (`return_to: writer`) and reconcilers' `source_feedback`, on the current
+  text, open until carried; one `rework-packet@1` per writer; steps
+  `rework-items-a/-b`; `applyRework` (revise -> new draft version without
+  old translations; keep -> new draft version only if in draft); every
+  return to draft guarded by the writer's rework of that version; review
+  rounds `packet-<c>-r<n>` from item versions. Cap: 2 rework rounds per item.
+- Questions (`questions.mjs`): `question-pipeline.1`, `write-questions`
+  (writer-q), `review-questions`, `revise-questions`, guards, options
+  translated as units of their own; `buildRoundTranslationPacket`.
+- Panel adjudication (`panel-translation.mjs`): steps
+  `rate-translation-<lang>-<panelist>`; combination by forms (unanimous ->
+  decided, provisional; else split -> person, queue entry written by the
+  driver); single-instance `adjudicate-<lang>` steps retired (files kept).
+- Driver (`run.mjs`): passes until no progress; code steps recorded in the
+  attempts log; orders rendered from `services/pipeline/briefs/` (11
+  templates) with the model from `runs/supervisor-support/models.json`
+  (distinct pairs enforced); `--check <order>`; status report.
+  `pilot-run.mjs` removed (replaced). On a copy of the phase-3 store it
+  orders exactly: rework by writer-a (8 items: 4 review returns, 4
+  translation-stage points), by writer-b (5: 3 and 2), and the question set.
+- Tests: `services/pipeline/service.test.mjs` (12).
+- Queue: dq-009 updated (phase-4 models), dq-023 (ADR-002) added.
+
 ## In progress
 
-- ADR-002 and the new schemas.
+- Independent code review (E3) and property tests from the specification
+  (E4), by subagents; the supervisor-support run (rework orders and the
+  question set) in parallel.
 
 ## Remaining
 
-1. (in progress)
-2. Rework step, question pipeline, panel adjudication of translations.
-3. Driver (`run.mjs`) with orders and the model assignment (dq-009).
-4. Independent code review (E3) and property tests (E4); fix findings.
-5. Run the chain on supervisor-support; phase check; hand-over.
+1. Fix review findings.
+2. Run the chain on supervisor-support to `translated`; phase check;
+   hand-over.
 
 ## Changed files
 
@@ -120,6 +155,9 @@ adjudication), E8 (boundary gate), E9 (interface and contract tests).
   after the E9 interface and the gate, 2026-11-26: 117 tests, 116 pass, 1
   todo (cross-language search on the stub), 0 fail; skills check passed;
   boundaries check passed (38 modules).
+- Same command after rework, questions, panel adjudication and the driver,
+  2026-11-26: 129 tests, 128 pass, 1 todo, 0 fail; skills check passed;
+  boundaries check passed (42 modules).
 
 ### Failed
 
@@ -141,6 +179,9 @@ None yet.
 
 - Inherited from phase 3: one panel instance adjudicated the 19 phase-3
   items (dq-021).
+- Two translation panelists share a model with a translator (dq-009).
+- The driver's recognition of earlier rounds relies on file content and id
+  prefixes (`packet-<c>`, `tpacket-<c>`, `rework-<c>-`).
 
 ## Approval gates
 
@@ -152,5 +193,6 @@ None yet.
 
 ## Next concrete step
 
-Write ADR-002 (proposed) and the schemas for rework, questions and the
-panel's translation ratings.
+Run `node services/pipeline/run.mjs supervisor-support`, hand its orders
+to subagents on the ordered models, and repeat until the reworked items and
+the questions reach `translated` or wait on a person.
