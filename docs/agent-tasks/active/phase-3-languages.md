@@ -80,10 +80,20 @@ coordinator's guard on `reviewed -> translated`; schemas for the new files.
   probe, translationKey. Packet `tpacket-supervisor-support@1`: 26 units
   (19 items, instruction, 5 anchors, not-needed).
 - The dry run's stub move to `translated` now goes through stub decisions.
+- Translations (T): he-a fable, he-b sonnet, ru-a fable, ru-b sonnet; 26
+  units each, all pass the coordinator's checks; stored through
+  translate-<lang>-<t>. All four give the instruction and the 19 items
+  `*/m` + `*/f` (supervisor gender, dq-007) and no respondent-gendered form.
+  Points for the reconcilers: Russian feminine referent («моя
+  руководительница» in b, «мой руководитель» + feminine verb in a); Hebrew
+  referent «הממונה»; «מפקח» may read as the Ministry inspector; source
+  ambiguities in "how I was doing at work" and "more work than I could
+  manage"; terms for well-being, leader consideration and LMX are the
+  translators' own, unchecked.
 
 ## In progress
 
-- Four translators (he/ru x a fable, b sonnet).
+- Reconcilers (opus), he and ru.
 
 ## Remaining
 
@@ -134,5 +144,6 @@ None yet.
 
 ## Next concrete step
 
-When the four translation files exist: `pilot-run.mjs supervisor-support
-translate`, then the reconcilers (opus, one per language).
+When `agent-output/reconciliation-<lang>.json` exist: `pilot-run.mjs
+supervisor-support reconcile`, then adjudicators (opus, separate instance;
+briefs/adjudicator.md), then `adjudicate`.

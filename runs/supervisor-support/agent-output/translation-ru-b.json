@@ -1,0 +1,454 @@
+{
+  "id": "translation-supervisor-support-ru-b",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:39:19Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    },
+    "language": "ru",
+    "translator": "translator-b",
+    "strategy": "Formal «вы» (dq-008) throughout; supervisor-gender forms */m and */f for the instruction and all 19 items (past verbs and «мой/моя руководитель/руководительница» agree with the supervisor), anchors and not-needed option one form (*/*); no form agrees with the respondent's gender (first-person past verbs replaced by impersonal constructions); imperfective verbs for frequency.",
+    "terms": [
+      {
+        "en": "support (supervisor support)",
+        "target": "поддержка",
+        "note": "Used in the construct name «поддержка со стороны руководителя»; facets are named with it only in the concept list, not in item text."
+      },
+      {
+        "en": "well-being",
+        "target": "благополучие",
+        "note": "Fixed for any later text that needs the term; the items instead say «как у меня дела на работе». Not «самочувствие», which suggests physical health."
+      },
+      {
+        "en": "immediate supervisor",
+        "target": "непосредственный руководитель",
+        "note": "«Руководитель» (not «начальник», «шеф», «босс») for supervisor in all units; feminine «руководительница»."
+      },
+      {
+        "en": "leader consideration",
+        "target": "внимание руководителя к сотрудникам (чуткость, учёт потребностей подчинённых)",
+        "note": "A style or behaviour of the leader toward people in general; distinct from leader-member exchange, which concerns one relationship."
+      },
+      {
+        "en": "leader-member exchange",
+        "target": "обмен «руководитель — подчинённый» (качество отношений руководителя с конкретным сотрудником)",
+        "note": "The quality of the relationship within a pair; the distinction from leader consideration is that consideration is the leader's general behaviour, exchange is the dyad. Literal «обмен» alone is opaque; the gloss is needed."
+      },
+      {
+        "en": "emotional support (facet concept)",
+        "target": "эмоциональная поддержка: внимание к человеку и участие",
+        "note": "Concept, not a label; item text uses «заботу» and «серьёзно относился»."
+      },
+      {
+        "en": "instrumental support (facet concept)",
+        "target": "практическая помощь в работе",
+        "note": "Not «инструментальная», which sounds like tools."
+      },
+      {
+        "en": "informational support (facet concept)",
+        "target": "информация и полезная обратная связь по работе",
+        "note": "Not «информационная поддержка», which sounds like IT help."
+      },
+      {
+        "en": "appreciation (facet concept)",
+        "target": "признание вклада сотрудника",
+        "note": "«Вклад» for \"contribution\". Not «оценка» (evaluation/appraisal, excluded from the construct)."
+      },
+      {
+        "en": "workload",
+        "target": "нагрузка",
+        "note": "Used for workload in the instrumental item."
+      },
+      {
+        "en": "task",
+        "target": "задача",
+        "note": "Used in all items with \"task\"."
+      }
+    ],
+    "units": [
+      {
+        "unit": "instruction",
+        "forms": {
+          "*/m": "Вопросы ниже касаются вашего непосредственного руководителя: человека, который распределяет и контролирует большую часть вашей ежедневной работы. Подумайте о последних трёх месяцах: как часто ваш руководитель делал следующее? Если вы работаете с этим руководителем менее трёх месяцев, ориентируйтесь на время с начала вашей работы с ним.",
+          "*/f": "Вопросы ниже касаются вашей непосредственной руководительницы: человека, который распределяет и контролирует большую часть вашей ежедневной работы. Подумайте о последних трёх месяцах: как часто ваша руководительница делала следующее? Если вы работаете с этой руководительницей менее трёх месяцев, ориентируйтесь на время с начала вашей работы с ней."
+        },
+        "notes": [
+          "Formal «вы» (dq-008). Imperatives («Подумайте», «ориентируйтесь») and present tense «работаете» do not agree with the respondent's gender; \"have worked\" is rendered as present «работаете» to avoid «проработали/проработала».",
+          "The supervisor noun and past verb differ by the supervisor's gender, so the unit has */m and */f. Feminine form uses «руководительница»; a feminine verb after masculine-form «руководитель» is common in speech but was not used.",
+          "\"the one person\" is rendered «человека» (a person), without «единственного», to keep the sentence light; the English «the one person who assigns and oversees most of your daily work» still reads as one person.",
+          "Time frame «последних трёх месяцев» matches \"past three months\"; the fallback for under three months is kept as «с начала вашей работы с ним/ней»."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "anchor-1",
+        "forms": {
+          "*/*": "Никогда"
+        },
+        "notes": [
+          "Anchor set: Никогда / Редко / Иногда / Часто / Всегда, all single adverbs, evenly spaced; «всегда» and «никогда» are no stronger than English \"always\" and \"never\" (both are the plain absolute words in Russian too)."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-2",
+        "forms": {
+          "*/*": "Редко"
+        },
+        "notes": [
+          "Anchor set: Никогда / Редко / Иногда / Часто / Всегда, all single adverbs, evenly spaced; «всегда» and «никогда» are no stronger than English \"always\" and \"never\" (both are the plain absolute words in Russian too).",
+          "«Редко» is distinct from «Иногда»; the pair does not merge or swap."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-3",
+        "forms": {
+          "*/*": "Иногда"
+        },
+        "notes": [
+          "Anchor set: Никогда / Редко / Иногда / Часто / Всегда, all single adverbs, evenly spaced; «всегда» and «никогда» are no stronger than English \"always\" and \"never\" (both are the plain absolute words in Russian too)."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-4",
+        "forms": {
+          "*/*": "Часто"
+        },
+        "notes": [
+          "Anchor set: Никогда / Редко / Иногда / Часто / Всегда, all single adverbs, evenly spaced; «всегда» and «никогда» are no stronger than English \"always\" and \"never\" (both are the plain absolute words in Russian too)."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-5",
+        "forms": {
+          "*/*": "Всегда"
+        },
+        "notes": [
+          "Anchor set: Никогда / Редко / Иногда / Часто / Всегда, all single adverbs, evenly spaced; «всегда» and «никогда» are no stronger than English \"always\" and \"never\" (both are the plain absolute words in Russian too)."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "not-needed",
+        "forms": {
+          "*/*": "Мне это не требовалось / не было повода"
+        },
+        "notes": [
+          "\"I did not need this / there was no occasion\" → «Мне это не требовалось / не было повода». It speaks of need and occasion, not frequency, so it does not read as «Никогда». «Повода» (occasion) is used rather than «случая», which could be read as an incident or case.",
+          "Impersonal «мне ... не требовалось» is not gendered. The slash is kept as in the source."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "forms": {
+          "*/m": "Мой руководитель благодарил меня за проделанную работу.",
+          "*/f": "Моя руководительница благодарила меня за проделанную работу."
+        },
+        "notes": [
+          "\"work I did\" rendered as «проделанную работу» so no past verb agrees with the respondent. Imperfective used for every supervisor verb because the question asks how often.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "forms": {
+          "*/m": "Когда мне требовалось больше времени на выполнение задачи, мой руководитель давал мне это время.",
+          "*/f": "Когда мне требовалось больше времени на выполнение задачи, моя руководительница давала мне это время."
+        },
+        "notes": [
+          "«Мне требовалось» (impersonal) instead of a first-person past verb, which would agree with the respondent's gender.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "forms": {
+          "*/m": "Когда мне хотелось улучшить свою работу, мой руководитель давал мне совет, который можно применить на практике.",
+          "*/f": "Когда мне хотелось улучшить свою работу, моя руководительница давала мне совет, который можно применить на практике."
+        },
+        "notes": [
+          "\"advice I could use\" rendered with an impersonal «можно применить», avoiding «я мог/могла». «Мне хотелось» avoids a gendered first-person verb.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "forms": {
+          "*/m": "Когда мне нужно было знать, правильно ли я выполняю задачу, мой руководитель говорил мне об этом.",
+          "*/f": "Когда мне нужно было знать, правильно ли я выполняю задачу, моя руководительница говорила мне об этом."
+        },
+        "notes": [
+          "«Выполняю» is present tense and not gendered.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-44043860b286",
+        "forms": {
+          "*/m": "Когда мне это было нужно, мой руководитель объяснял мне, как я могу выполнить задачу лучше.",
+          "*/f": "Когда мне это было нужно, моя руководительница объясняла мне, как я могу выполнить задачу лучше."
+        },
+        "notes": [
+          "Source says \"told me how I could do a task better\"; «объяснял» chosen over «говорил», which would sound like an order rather than help-giving feedback. Meaning kept: feedback on how to do the work, not appraisal. «Мне это было нужно» carries the need condition.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "forms": {
+          "*/m": "Когда мне это было нужно, мой руководитель серьёзно относился к моим рабочим проблемам.",
+          "*/f": "Когда мне это было нужно, моя руководительница серьёзно относилась к моим рабочим проблемам."
+        },
+        "notes": [
+          "\"took my work problems seriously\" → «серьёзно относился к моим рабочим проблемам»; «рабочие проблемы» is the usual phrase for problems at work.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "forms": {
+          "*/m": "Когда что-то мешало моей работе, мой руководитель помогал это устранить.",
+          "*/f": "Когда что-то мешало моей работе, моя руководительница помогала это устранить."
+        },
+        "notes": [
+          "\"blocked my work\" → «мешало моей работе» (hindered); a literal «блокировало» would read as IT jargon.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "forms": {
+          "*/m": "Когда объём работы превышал мои возможности, мой руководитель уменьшал мою нагрузку.",
+          "*/f": "Когда объём работы превышал мои возможности, моя руководительница уменьшала мою нагрузку."
+        },
+        "notes": [
+          "\"had more work than I could manage\" → «объём работы превышал мои возможности», avoiding «я не мог/не могла справиться».",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "forms": {
+          "*/m": "Мой руководитель упоминал о моём вкладе в присутствии других людей.",
+          "*/f": "Моя руководительница упоминала о моём вкладе в присутствии других людей."
+        },
+        "notes": [
+          "«Вклад» for \"contribution\" (appreciation facet), as in the term list. «В присутствии других людей» for \"in front of other people\" (neutral, not «публично», which is stronger).",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "forms": {
+          "*/m": "Когда мне не хватало чего-то необходимого для работы, мой руководитель обеспечивал меня этим.",
+          "*/f": "Когда мне не хватало чего-то необходимого для работы, моя руководительница обеспечивала меня этим."
+        },
+        "notes": [
+          "\"got it for me\" → «обеспечивал меня этим» (made sure I had it); «доставал» would be colloquial.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "forms": {
+          "*/m": "Мой руководитель сообщал мне об изменениях, которые затрагивали мою работу, достаточно заблаговременно, чтобы можно было подготовиться.",
+          "*/f": "Моя руководительница сообщала мне об изменениях, которые затрагивали мою работу, достаточно заблаговременно, чтобы можно было подготовиться."
+        },
+        "notes": [
+          "\"early enough for me to prepare\" → impersonal «чтобы можно было подготовиться», avoiding «чтобы я успел/успела».",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "forms": {
+          "*/m": "Когда мне хотелось поговорить о трудности на работе, мой руководитель находил для меня время.",
+          "*/f": "Когда мне хотелось поговорить о трудности на работе, моя руководительница находила для меня время."
+        },
+        "notes": [
+          "\"a difficulty at work\" kept as a single difficulty: «о трудности на работе».",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "forms": {
+          "*/m": "Мой руководитель говорил, что одно из моих действий было полезным.",
+          "*/f": "Моя руководительница говорила, что одно из моих действий было полезным."
+        },
+        "notes": [
+          "\"something I did\" → «одно из моих действий» to avoid «то, что я сделал/сделала». Slight narrowing to one action; the English is also singular.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "forms": {
+          "*/m": "Мой руководитель признавал мои дополнительные усилия.",
+          "*/f": "Моя руководительница признавала мои дополнительные усилия."
+        },
+        "notes": [
+          "\"extra effort I had made\" → «мои дополнительные усилия», avoiding «которые я приложил/приложила». «Признавал» keeps the sense of acknowledging, not praising.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "forms": {
+          "*/m": "Когда мне нужна была информация для работы, мой руководитель предоставлял её мне.",
+          "*/f": "Когда мне нужна была информация для работы, моя руководительница предоставляла её мне."
+        },
+        "notes": [
+          "«Предоставлял» (provided) for \"gave\"; plain «давал» would also do.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-c6f310892589",
+        "forms": {
+          "*/m": "Когда у меня возникал вопрос по работе, мой руководитель давал мне чёткий ответ.",
+          "*/f": "Когда у меня возникал вопрос по работе, моя руководительница давала мне чёткий ответ."
+        },
+        "notes": [
+          "\"had a question\" → «возникал вопрос» (subject is the question, so no gendered agreement).",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "forms": {
+          "*/m": "Мой руководитель проявлял заботу о том, как у меня дела на работе.",
+          "*/f": "Моя руководительница проявляла заботу о том, как у меня дела на работе."
+        },
+        "notes": [
+          "\"showed concern\" → «проявлял заботу»; \"how I was doing at work\" → «как у меня дела на работе» (general, not a clinical well-being term).",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "forms": {
+          "*/m": "Когда мне было трудно на работе, мой руководитель проявлял заботу обо мне.",
+          "*/f": "Когда мне было трудно на работе, моя руководительница проявляла заботу обо мне."
+        },
+        "notes": [
+          "Same word «забота» as the sibling item i-c800da0ac29d for \"concern\"; the English items differ in that the other has no need condition.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "forms": {
+          "*/m": "Когда мне было непонятно, как выполнить задачу, мой руководитель объяснял мне это.",
+          "*/f": "Когда мне было непонятно, как выполнить задачу, моя руководительница объясняла мне это."
+        },
+        "notes": [
+          "\"was unsure how to do\" → «было непонятно, как выполнить» (not clear to me), avoiding «я не знал/не знала»; slightly stronger than \"unsure\", flagged.",
+          "Russian forms vary with the supervisor's gender (verb and «мой/моя», «руководитель/руководительница»); no form agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      }
+    ],
+    "escalations": []
+  }
+}

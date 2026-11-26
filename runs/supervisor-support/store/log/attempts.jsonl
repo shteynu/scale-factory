@@ -25,3 +25,7 @@
 {"step":"review-items","key":"5dd4aae3f056dac8c62069a10b4eb1fc","ok":true,"reused":true,"at":"2026-11-26T10:27:26Z"}
 {"step":"check-rights","key":"126b066dff4a5ad191ab9e414b7fda54","ok":true,"reused":true,"at":"2026-11-26T10:27:26Z"}
 {"step":"intake","ok":true,"outputs":["tpacket-supervisor-support@1"],"at":"2026-11-26T10:36:56Z"}
+{"step":"translate-he-a","key":"1edc5f9834c30ea2658ed8e0529f7287","attempt":1,"ok":true,"outputs":["translation-supervisor-support-he-a@1"],"at":"2026-11-26T10:40:43Z"}
+{"step":"translate-he-b","key":"196565fb90eb84a5dccd0eace4c75ebf","attempt":1,"ok":true,"outputs":["translation-supervisor-support-he-b@1"],"at":"2026-11-26T10:40:43Z"}
+{"step":"translate-ru-a","key":"bb29aaed6d3aac017d33240b15fb1927","attempt":1,"ok":true,"outputs":["translation-supervisor-support-ru-a@1"],"at":"2026-11-26T10:40:43Z"}
+{"step":"translate-ru-b","key":"f8553aa290121903d1a1ec8225f49281","attempt":1,"ok":true,"outputs":["translation-supervisor-support-ru-b@1"],"at":"2026-11-26T10:40:43Z"}

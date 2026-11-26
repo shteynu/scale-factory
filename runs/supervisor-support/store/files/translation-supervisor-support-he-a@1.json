@@ -1,0 +1,466 @@
+{
+  "id": "translation-supervisor-support-he-a",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T10:40:34Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-a",
+    "strategy": "dq-007 provisional choice, versions on two axes. Respondent axis: no unit needs respondent versions; first-person past verbs (נזקקתי, רציתי, עשיתי), impersonal constructions (היה לי צורך, היה לי קשה, כשחושבים, יש לחשוב) and words spelled the same for both genders in unpointed text (שלך, עליך, התחלת, עושה) replace gendered ones (צריך/צריכה, בטוח/בטוחה, imperatives). Supervisor axis: the instruction and all 19 items have */m and */f; the referent is \"הממונה שלי\", spelled the same for both, so the forms differ only in the past verb and, in three units, a pronoun or adjective. Anchors and the not-needed option are */*. No slash forms and no vowel points anywhere. The identical-spelling device depends on unpointed text; if the text is ever pointed or read aloud, those words need respondent versions.",
+    "terms": [
+      {
+        "en": "support",
+        "target": "תמיכה",
+        "note": "Concept term for specification, catalog and reports. It does not appear in any item or in the instruction, as in the source."
+      },
+      {
+        "en": "well-being",
+        "target": "רווחה (רווחת העובד)",
+        "note": "My proposal, not checked against Hebrew survey or research practice. \"רווחה\" alone also means welfare services, hence \"רווחת העובד\" or \"רווחה נפשית\" in running text. \"שלומוּת\" is the other candidate I know of, less familiar to respondents. Not used in any item."
+      },
+      {
+        "en": "leader consideration",
+        "target": "התחשבות המנהיג בעובדים",
+        "note": "My proposal, not checked against Hebrew literature. Distinction to keep: a leadership style, how the leader treats subordinates in general, one direction."
+      },
+      {
+        "en": "leader-member exchange",
+        "target": "יחסי חליפין בין מנהיג לעובד (LMX)",
+        "note": "My proposal, not checked against Hebrew literature. Distinction to keep: the quality of a two-way relationship of mutual trust and respect; the word \"חליפין\" (exchange) carries the two directions that \"התחשבות\" lacks."
+      },
+      {
+        "en": "immediate supervisor",
+        "target": "הממונה הישיר / הממונה הישירה; in items: הממונה שלי",
+        "note": "\"ממונה\" is spelled the same for a man and a woman. Chosen over \"מנהל/ת\", which in schools means the principal. Referent role examples for the role question: in schools מנהל/ת בית הספר, רכז/ת (מקצוע או שכבה), המורה שעובדים איתו/איתה ביום-יום (for an assistant); in businesses ראש צוות, מנהל/ת משמרת, מנהל/ת ישיר/ה."
+      },
+      {
+        "en": "emotional support (facet concept)",
+        "target": "אכפתיות והקשבה",
+        "note": "Concept: the supervisor shows they care and listens. The label \"תמיכה רגשית\" exists but stays out of item text; items use \"הראה שאכפת לו/לה\"."
+      },
+      {
+        "en": "instrumental support (facet concept)",
+        "target": "עזרה מעשית",
+        "note": "Practical help with the work. Not the literal \"תמיכה אינסטרומנטלית\"."
+      },
+      {
+        "en": "informational support (facet concept)",
+        "target": "מידע ומשוב לצורך העבודה",
+        "note": "Not the literal \"תמיכה אינפורמטיבית\". \"משוב\" here is help-giving feedback, not \"הערכה\" or \"חוות דעת\" (appraisal), which the specification excludes."
+      },
+      {
+        "en": "appreciation of contributions (facet concept)",
+        "target": "הכרה בתרומה",
+        "note": "Not the literal \"הערכה\": it means both appreciation and evaluation or appraisal, and appraisal is outside the construct."
+      },
+      {
+        "en": "showed concern",
+        "target": "הראה שאכפת לו / הראתה שאכפת לה",
+        "note": "Fixed for i-c800da0ac29d and i-cd47133dc1e2. \"דאגה\" avoided: it reads as worry."
+      },
+      {
+        "en": "when I needed (need condition)",
+        "target": "כשנזקקתי ל... / כשנזקקתי לכך",
+        "note": "Fixed for all need-conditioned items and echoed by the not-needed option. Exception: before an infinitive, \"כשהיה לי צורך לדעת\"."
+      },
+      {
+        "en": "task",
+        "target": "משימה",
+        "note": "Fixed for all items."
+      },
+      {
+        "en": "my work",
+        "target": "העבודה שלי",
+        "note": "Analytic possessive throughout (not \"עבודתי\"), for a plain register."
+      },
+      {
+        "en": "how often",
+        "target": "באיזו תדירות",
+        "note": "Instruction only."
+      }
+    ],
+    "units": [
+      {
+        "unit": "instruction",
+        "forms": {
+          "*/m": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם התחלת לעבוד עם הממונה הזה לפני פחות משלושה חודשים, יש לחשוב על התקופה שמאז תחילת העבודה איתו.",
+          "*/f": "השאלות שלהלן עוסקות בממונה הישירה שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשתה הממונה שלך כל אחד מהדברים הבאים? אם התחלת לעבוד עם הממונה הזאת לפני פחות משלושה חודשים, יש לחשוב על התקופה שמאז תחילת העבודה איתה."
+        },
+        "notes": [
+          "Respondent: no respondent-gendered form. \"שלך\", \"עליך\" and \"התחלת\" are spelled identically for a man and a woman in unpointed text, and each reader reads them in their own gender; the two \"think\" requests are impersonal (\"כשחושבים\", \"יש לחשוב\") instead of an imperative (חשוב / חשבי).",
+          "Supervisor: forms differ in הישיר/הישירה, עשה/עשתה, הזה/הזאת, איתו/איתה. In the */f form \"שמטיל ... ומפקח\" stays masculine because it agrees with the noun \"האדם\" (the person), not with the supervisor; a reconciler may prefer \"מי שמטילה ... ומפקחת\", which loses \"the one person\".",
+          "\"ממונה\" rather than \"מנהל/מנהלת\": in schools \"מנהל/ת\" is read as the principal, which would wrongly fix the referent for assistants and staff under a coordinator.",
+          "Hazard: the verb \"מפקח על\" (oversees) can remind school staff of \"מפקח/ת\", the Ministry inspector. Kept because it is the plain equivalent of \"oversees\" and its object here is the work; worth a probe in teacher interviews.",
+          "\"assigns\" is rendered \"מטיל עליך\" (puts on you); \"מקצה\" is used for resources rather than work and reads bureaucratic.",
+          "\"how often\" = \"באיזו תדירות\", matching the frequency anchors. Time frame kept as three months, in words, so the line has no digits or left-to-right segments.",
+          "\"If you have worked with this supervisor for less than three months\" is rendered as \"if you started working with this supervisor less than three months ago\"; same condition, and it avoids a present-tense verb about the respondent (עובד/עובדת)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "anchor-1",
+        "forms": {
+          "*/*": "אף פעם"
+        },
+        "notes": [
+          "Set: אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד. The two \"לעיתים ...\" labels are parallel around the midpoint \"לפעמים\".",
+          "\"אף פעם\" is the everyday \"never\"; \"מעולם לא\" and \"כלל לא\" were avoided as stronger or as intensity rather than frequency."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-2",
+        "forms": {
+          "*/*": "לעיתים רחוקות"
+        },
+        "notes": [
+          "Set: אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד. The two \"לעיתים ...\" labels are parallel around the midpoint \"לפעמים\"."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-3",
+        "forms": {
+          "*/*": "לפעמים"
+        },
+        "notes": [
+          "Set: אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד. The two \"לעיתים ...\" labels are parallel around the midpoint \"לפעמים\"."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-4",
+        "forms": {
+          "*/*": "לעיתים קרובות"
+        },
+        "notes": [
+          "Set: אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד. The two \"לעיתים ...\" labels are parallel around the midpoint \"לפעמים\"."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "anchor-5",
+        "forms": {
+          "*/*": "תמיד"
+        },
+        "notes": [
+          "Set: אף פעם / לעיתים רחוקות / לפעמים / לעיתים קרובות / תמיד. The two \"לעיתים ...\" labels are parallel around the midpoint \"לפעמים\".",
+          "\"תמיד\" is the plain \"always\"; no intensifier (not \"תמיד, בלי יוצא מן הכלל\")."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "not-needed",
+        "forms": {
+          "*/*": "לא נזקקתי לכך / לא היה מקרה כזה"
+        },
+        "notes": [
+          "\"לא נזקקתי\" is not gendered (\"לא הייתי צריך/צריכה\" would be) and uses the same verb as the need condition in the items, so the option visibly answers \"כשנזקקתי\".",
+          "\"there was no occasion\" = \"לא היה מקרה כזה\" (there was no such case). It speaks about the situation, not about the supervisor, so it should not read as \"never\"; to be confirmed bilingually and in interviews, as the handoff note asks."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-09181ff59ae1",
+        "forms": {
+          "*/m": "הממונה שלי הודה לי על עבודה שעשיתי.",
+          "*/f": "הממונה שלי הודתה לי על עבודה שעשיתי."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"עבודה שעשיתי\" is indefinite, as in \"work I did\"."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-1da599e66fb9",
+        "forms": {
+          "*/m": "כשנזקקתי לזמן נוסף למשימה, הממונה שלי נתן לי זמן נוסף.",
+          "*/f": "כשנזקקתי לזמן נוסף למשימה, הממונה שלי נתנה לי זמן נוסף."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"נזקקתי\" for \"I needed\": first-person past, not gendered; avoids \"הייתי צריך/צריכה\". Slightly more formal than English \"needed\".",
+          "The repetition of \"זמן נוסף\" follows the source."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-30286e5a0c06",
+        "forms": {
+          "*/m": "כשרציתי לשפר את העבודה שלי, הממונה שלי נתן לי עצה שיכולתי להשתמש בה.",
+          "*/f": "כשרציתי לשפר את העבודה שלי, הממונה שלי נתנה לי עצה שיכולתי להשתמש בה."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"advice\" is uncountable in English; singular \"עצה\" (one piece of advice per occasion) fits a frequency answer. Plural \"עצות\" is the alternative.",
+          "\"I could use\" kept literal (\"שיכולתי להשתמש בה\"); \"מועילה\" (useful) would be smoother but shifts from what I could do to a quality of the advice."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-37a00a8d9dc7",
+        "forms": {
+          "*/m": "כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמר לי זאת.",
+          "*/f": "כשהיה לי צורך לדעת אם אני עושה משימה נכון, הממונה שלי אמרה לי זאת."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"needed to know\" = \"היה לי צורך לדעת\"; \"נזקקתי לדעת\" is not natural Hebrew and \"הייתי צריך/צריכה\" is respondent-gendered.",
+          "\"עושה\" is spelled the same for a man and a woman; \"מבצע/מבצעת\" would need two respondent forms.",
+          "Source is elliptical: \"told me\" (told me whether). Hebrew needs an object, so \"אמר לי זאת\" (told me that)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-44043860b286",
+        "forms": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי אמר לי איך אוכל לבצע משימה טוב יותר.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי אמרה לי איך אוכל לבצע משימה טוב יותר."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"נזקקתי\" for \"I needed\": first-person past, not gendered; avoids \"הייתי צריך/צריכה\". Slightly more formal than English \"needed\".",
+          "\"how I could\" = \"איך אוכל\" (first person, not gendered); \"איך אני יכול/יכולה\" was avoided."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-44b730cfebe8",
+        "forms": {
+          "*/m": "כשנזקקתי לכך, הממונה שלי התייחס ברצינות לבעיות שלי בעבודה.",
+          "*/f": "כשנזקקתי לכך, הממונה שלי התייחסה ברצינות לבעיות שלי בעבודה."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"נזקקתי\" for \"I needed\": first-person past, not gendered; avoids \"הייתי צריך/צריכה\". Slightly more formal than English \"needed\".",
+          "\"my work problems\" = \"הבעיות שלי בעבודה\" (my problems at work), the reading the facet definition gives (\"problems at work\")."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-4b6352f13a65",
+        "forms": {
+          "*/m": "כשמשהו חסם את העבודה שלי, הממונה שלי עזר להסיר את המכשול.",
+          "*/f": "כשמשהו חסם את העבודה שלי, הממונה שלי עזרה להסיר את המכשול."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"remove it\": Hebrew \"להסיר אותו\" after \"משהו\" reads oddly, so the pronoun is replaced by \"את המכשול\" (the obstacle). No meaning added, but one noun more than the source.",
+          "\"blocked\" = \"חסם\"; \"עיכב\" (delayed) would be weaker."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-4df541bee3c7",
+        "forms": {
+          "*/m": "כשהייתה לי יותר עבודה ממה שיכולתי להספיק, הממונה שלי הפחית את עומס העבודה שלי.",
+          "*/f": "כשהייתה לי יותר עבודה ממה שיכולתי להספיק, הממונה שלי הפחיתה את עומס העבודה שלי."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "Source ambiguity: \"more work than I could manage\" can mean more than I could get done (quantity and time) or more than I could cope with. Translated as the first, \"להספיק\"; the second reading would be \"ממה שיכולתי לעמוד בו\". For the reconciler and the writer."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-566254ab85b2",
+        "forms": {
+          "*/m": "הממונה שלי הזכיר את התרומה שלי בפני אנשים אחרים.",
+          "*/f": "הממונה שלי הזכירה את התרומה שלי בפני אנשים אחרים."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"mentioned\" = \"הזכיר\", neutral like the source; \"ציין\" leans toward praise (\"ציין לשבח\") and would make the item easier to endorse only for explicit praise.",
+          "\"contribution\" = \"תרומה\", the term fixed for the facet concept."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-7c62ca8f6724",
+        "forms": {
+          "*/m": "כשהיה חסר לי משהו שנזקקתי לו לעבודה שלי, הממונה שלי השיג אותו בשבילי.",
+          "*/f": "כשהיה חסר לי משהו שנזקקתי לו לעבודה שלי, הממונה שלי השיגה אותו בשבילי."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"נזקקתי\" for \"I needed\": first-person past, not gendered; avoids \"הייתי צריך/צריכה\". Slightly more formal than English \"needed\"."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-80298ecd0c83",
+        "forms": {
+          "*/m": "הממונה שלי הודיע לי מספיק מוקדם על שינויים שהשפיעו על העבודה שלי, כדי שאוכל להתכונן.",
+          "*/f": "הממונה שלי הודיעה לי מספיק מוקדם על שינויים שהשפיעו על העבודה שלי, כדי שאוכל להתכונן."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "Word order changed: \"מספיק מוקדם\" is placed next to the verb, because at the end of the Hebrew sentence it would attach to \"השפיעו\" (affected early enough). \"מספיק מוקדם ... כדי שאוכל\" keeps \"early enough for me to\".",
+          "\"told me about\" = \"הודיע לי על\" (informed, let me know); \"סיפר לי\" sounds like telling a story, \"עדכן אותי\" is \"updated\".",
+          "Source tense: \"changes that affected my work\" is past while the telling comes before the change takes effect. Kept as past (\"שהשפיעו\") and not repaired; \"שנגעו לעבודה שלי\" (that concerned my work) would remove the oddity. For the writer."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-9d8cfdc76037",
+        "forms": {
+          "*/m": "כשרציתי לדבר על קושי בעבודה, הממונה שלי מצא זמן בשבילי.",
+          "*/f": "כשרציתי לדבר על קושי בעבודה, הממונה שלי מצאה זמן בשבילי."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"found time for me\" kept literal (\"מצא זמן בשבילי\"); \"פינה לי זמן\" (made time) is the idiomatic alternative and slightly stronger."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-a9faeff3070e",
+        "forms": {
+          "*/m": "הממונה שלי אמר שמשהו שעשיתי היה מועיל.",
+          "*/f": "הממונה שלי אמרה שמשהו שעשיתי היה מועיל."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"useful\" = \"מועיל\"; \"שימושי\" is said of objects and tools."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-ac0b2c03251e",
+        "forms": {
+          "*/m": "הממונה שלי הכיר במאמץ מעבר לרגיל שהשקעתי.",
+          "*/f": "הממונה שלי הכירה במאמץ מעבר לרגיל שהשקעתי."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"extra effort\" = \"מאמץ מעבר לרגיל\" (effort beyond the usual). \"מאמץ נוסף\" reads as \"one more effort\" and \"מאמץ יתר\" as over-exertion.",
+          "\"acknowledged\" = \"הכיר ב\". Hazard: in Hebrew it can be read as inner recognition, while the English implies the supervisor showed it. An observable alternative is \"נתן ביטוי להכרה במאמץ\", longer and more formal. For the reconciler and interviews.",
+          "\"הכיר\" / \"הכירה\" without vowel points can also be read as \"knew, was acquainted with\"; the preposition \"ב\" settles it."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b489fb2d35fc",
+        "forms": {
+          "*/m": "כשנזקקתי למידע לצורך העבודה שלי, הממונה שלי נתן לי אותו.",
+          "*/f": "כשנזקקתי למידע לצורך העבודה שלי, הממונה שלי נתנה לי אותו."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"נזקקתי\" for \"I needed\": first-person past, not gendered; avoids \"הייתי צריך/צריכה\". Slightly more formal than English \"needed\"."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-c6f310892589",
+        "forms": {
+          "*/m": "כשהייתה לי שאלה על העבודה שלי, הממונה שלי נתן לי תשובה ברורה.",
+          "*/f": "כשהייתה לי שאלה על העבודה שלי, הממונה שלי נתנה לי תשובה ברורה."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-c800da0ac29d",
+        "forms": {
+          "*/m": "הממונה שלי הראה שאכפת לו איך הולך לי בעבודה.",
+          "*/f": "הממונה שלי הראתה שאכפת לה איך הולך לי בעבודה."
+        },
+        "notes": [
+          "Forms differ in the verb and in לו/לה.",
+          "\"showed concern\" = \"הראה שאכפת לו\" (showed that he cares), fixed for both items that use it. \"הביע דאגה\" reads as worry, as if something were wrong with the respondent or their work.",
+          "Source ambiguity: \"how I was doing at work\" can mean my well-being at work or how my work was going. \"איך הולך לי בעבודה\" keeps both readings and is not gendered (\"איך אני מרגיש/ה\", \"מסתדר/ת\" are). A well-being-only version would be \"מה שלומי בעבודה\". For the reconciler and the writer.",
+          "Register: \"איך הולך לי\" is conversational, like \"how I was doing\"."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-cd47133dc1e2",
+        "forms": {
+          "*/m": "כשהיה לי קשה בעבודה, הממונה שלי הראה שאכפת לו ממני.",
+          "*/f": "כשהיה לי קשה בעבודה, הממונה שלי הראתה שאכפת לה ממני."
+        },
+        "notes": [
+          "Forms differ in the verb and in לו/לה.",
+          "\"had a hard time\" = \"היה לי קשה\" (impersonal, not gendered).",
+          "\"showed concern for me\" = \"הראה שאכפת לו ממני\", same term as in i-c800da0ac29d."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-d6821d8cf612",
+        "forms": {
+          "*/m": "כשלא ידעתי בוודאות איך לבצע משימה, הממונה שלי הסביר לי זאת.",
+          "*/f": "כשלא ידעתי בוודאות איך לבצע משימה, הממונה שלי הסבירה לי זאת."
+        },
+        "notes": [
+          "Only the verb differs between the two forms; \"הממונה שלי\" is spelled the same for a male and a female supervisor.",
+          "\"was unsure\" = \"לא ידעתי בוודאות\" (did not know for certain), to avoid \"לא הייתי בטוח/בטוחה\", which needs respondent forms. Slightly more formal than the source.",
+          "\"explained it\": \"it\" can be the task or how to do it; \"זאת\" keeps the same openness."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    ],
+    "escalations": []
+  }
+}
