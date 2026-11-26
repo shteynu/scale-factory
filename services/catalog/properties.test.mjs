@@ -168,7 +168,7 @@ test('catalog C6: the project\'s own licence reads "terms not set (dq-038)" and 
   assert.doesNotMatch(text.replace(/"project's own; terms not set \(dq-038\)"/g, ''), /CC BY|MIT|Apache|GPL|free for/i);
 });
 
-test('catalog C7: a rejected item stays in the catalog, with its reason', { todo: 'defect D8: the entry of a source whose current status is rejected keeps source_status but not the transition\'s reason (status_history has from, to, by, at only; "why" of a first entry is "catalogued from ..."), so scale-catalog-keeping "Rejected items stay in the catalog with their reasons" is not met; input: a unit moved translated -> rejected by the owner with remarks "dropped: double-barrelled in Russian"' }, () => {
+test('catalog C7 (D8, fixed): a rejected item stays in the catalog, with its reason', () => {
   const runDir = runCopy();
   const id = sourceUnits.find((u) => u.schema === 'item@1' && u.status === 'translated').id;
   bump(runDir, id, { to: 'rejected', by: OWNER, remarks: 'dropped: double-barrelled in Russian' });
@@ -333,9 +333,11 @@ test('catalog I1: a published entry is held when its source changes, never rewri
   const before = fingerprint(path.join(b.catalogDir, 'store'));
   for (const at of [T1, T2]) {
     const report = buildCatalog({ ...p, runDir, cardsDir: cards, catalogDir: b.catalogDir, at });
-    assert.deepEqual(report.filter((r) => r.action === 'held').map((r) => r.entry), [`cat-${id}`]);
-    assert.match(report.find((r) => r.action === 'held').reason, /never rewritten/);
-    assert.ok(report.filter((r) => r.entry !== `cat-${id}`).every((r) => r.action === 'unchanged'), 'nothing else moves');
+    // After E3: the form that holds the entry is held with it, so it never pairs the old entry with the new source.
+    const form = 'cat-form-supervisor-support-interview-candidate';
+    assert.deepEqual(report.filter((r) => r.action === 'held').map((r) => r.entry), [`cat-${id}`, form]);
+    assert.match(report.find((r) => r.entry === `cat-${id}`).reason, /never rewritten/);
+    assert.ok(report.filter((r) => r.entry !== `cat-${id}` && r.entry !== form).every((r) => r.action === 'unchanged'), 'nothing else moves');
   }
   assert.deepEqual(fingerprint(path.join(b.catalogDir, 'store')), before, 'not one byte of the store changed');
   const s = createStore(path.join(b.catalogDir, 'store'));

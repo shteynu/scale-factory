@@ -151,7 +151,8 @@ export function itemEntryContent(run, queue, latest, runLabel) {
     source_store: runLabel,
     source_status: latest.status,
     source_provisional: latest.provisional,
-    status_history: latest.transitions.map((t) => ({ from: t.from, to: t.to, by: `${t.by.kind} ${t.by.name}`, at: t.at, ...(t.provisional ? { provisional: true } : {}) })),
+    // A rejection keeps its reason (scale-catalog-keeping: rejected items stay with their reasons).
+    status_history: latest.transitions.map((t) => ({ from: t.from, to: t.to, by: `${t.by.kind} ${t.by.name}`, at: t.at, ...(t.provisional ? { provisional: true } : {}), ...(t.to === 'rejected' && t.remarks ? { reason: t.remarks } : {}) })),
     texts,
     trail,
     open_decisions: openDecisions(queue, latest.id, trail, texts, run),
@@ -167,19 +168,27 @@ function whyChanged(latest, previousSource) {
 }
 
 const strip = ({ changelog, ...rest }) => rest;
+// Fields that follow the run after publication (decisions get made, findings arrive); not part of what was published.
+const LIVE = ['open_decisions', 'trail'];
+const published = (content) => Object.fromEntries(Object.entries(strip(content)).filter(([key]) => !LIVE.includes(key)));
 
 /**
  * Writes `content` as the next version of `entryId`, or nothing if unchanged.
  * Returns `{ action: 'created'|'updated'|'unchanged'|'held', ... }`.
  */
-function upsert(coordinators, schema, entryId, content, { sourceRef, why, at }) {
+function upsert(coordinators, schema, entryId, content, { sourceRef, why, at, usedBy = () => [] }) {
   const co = coordinators[schema];
   const prev = co.unit(entryId);
   if (prev && JSON.stringify(strip(prev.content)) === JSON.stringify(content)) return { action: 'unchanged', entry: entryId };
-  if (prev && prev.status !== 'draft') return { action: 'held', entry: entryId, reason: `${entryId}@${prev.version} is ${prev.status}; its source changed, and a published entry is never rewritten. A new version needs the owner (scale-catalog-keeping, Escalate when).` };
+  if (prev && prev.status !== 'draft') {
+    if (JSON.stringify(published(prev.content)) === JSON.stringify(published(content))) return { action: 'live_fields_stale', entry: entryId, reason: `${entryId}@${prev.version} is ${prev.status}; only its open decisions or trail changed, which are read from the run and the queue, not rewritten here` };
+    return { action: 'held', entry: entryId, reason: `${entryId}@${prev.version} is ${prev.status}; its published content changed (${describeChange(prev.content, content)}), and a published entry is never rewritten. A new version needs the owner (scale-catalog-keeping, Escalate when).` };
+  }
   const version = prev ? prev.version + 1 : 1;
   const what = prev ? describeChange(prev.content, content) : 'first catalog version';
-  const changelog = [...(prev?.content.changelog ?? []), { entry_version: version, at, what, why, approved_by: null, revisit_earlier_results: 'no: this entry was never published, so no result was produced from it' }];
+  const users = prev ? usedBy(`${entryId}@${prev.version}`) : [];
+  const revisit = !prev ? 'no: first version' : users.length ? `yes: ${entryId}@${prev.version} was used by ${users.join(', ')}; results from it should be revisited` : `no: no bundle in the catalog used ${entryId}@${prev.version}`;
+  const changelog = [...(prev?.content.changelog ?? []), { entry_version: version, at, what, why, approved_by: null, revisit_earlier_results: revisit }];
   const result = co.transition(entryId, 'draft', CODE, { content: { ...content, changelog }, inputs: sourceRef ? [sourceRef] : [], provisional: content.source_provisional ?? true });
   if (!result.ok) throw new Error(`${entryId}: ${result.refusal.detail}`);
   return { action: prev ? 'updated' : 'created', entry: `${entryId}@${version}` };
@@ -293,13 +302,19 @@ export function buildCatalog({ catalogDir, runDir, runLabel, cardsDir, queueFile
   const report = [];
   const latestUnits = run.store.ids().map((id) => run.store.latest(id)).filter((f) => ['item@1', 'question@1'].includes(f.schema));
   const entries = new Map();
+  // Which bundles in the catalog used an entry version (for the change log's revisit field).
+  const catalogStore = createStore(path.join(catalogDir, 'store'));
+  const bundles = catalogStore.ids().map((id) => catalogStore.latest(id)).filter((f) => f?.schema === 'bundle@1');
+  const usedBy = (ref) => bundles.filter((b) => b.inputs.some((r) => `${r.id}@${r.version}` === ref)).map((b) => `${b.id}@${b.version}`);
+  const held = new Set();
   for (const unit of latestUnits) {
     const content = itemEntryContent(run, queue, unit, runLabel ?? path.relative(root, runDir));
     const entryId = `cat-${unit.id}`;
     const prev = coordinators['catalog-item@1'].unit(entryId);
     const why = prev ? whyChanged(unit, prev.content.source) : `catalogued from ${refKey(unit)}`;
-    const r = upsert(coordinators, 'catalog-item@1', entryId, content, { sourceRef: { id: unit.id, version: unit.version }, why, at });
+    const r = upsert(coordinators, 'catalog-item@1', entryId, content, { sourceRef: { id: unit.id, version: unit.version }, why, at, usedBy });
     report.push(r);
+    if (r.action === 'held') held.add(unit.id);
     entries.set(unit.id, coordinators['catalog-item@1'].unit(entryId));
   }
 
@@ -309,7 +324,16 @@ export function buildCatalog({ catalogDir, runDir, runLabel, cardsDir, queueFile
     if (!specs.length) continue;
     const spec = specs.sort((a, b) => b.version - a.version)[0];
     const facetOrder = spec.content.facets.map((f) => f.id);
-    const members = latestUnits.filter((u) => u.schema === 'item@1' && u.content.construct === construct && ['reviewed', 'translated'].includes(u.status))
+    const entryId = `cat-form-${construct}-interview-candidate`;
+    const unitsOf = latestUnits.filter((u) => u.schema === 'item@1' && u.content.construct === construct);
+    const heldHere = unitsOf.filter((u) => held.has(u.id)).map((u) => u.id);
+    if (heldHere.length) {
+      // A form built around a held entry would pair the old entry with the new source: stop, as for the entry.
+      report.push({ action: 'held', entry: entryId, reason: `members held (${heldHere.join(', ')}): the form is not rebuilt until the owner decides on them` });
+      continue;
+    }
+    // Membership and status from the catalog entries the form names (which mirror the run's latest versions here).
+    const members = unitsOf.filter((u) => ['reviewed', 'translated'].includes(entries.get(u.id).content.source_status))
       .sort((a, b) => facetOrder.indexOf(a.content.facet) - facetOrder.indexOf(b.content.facet) || a.id.localeCompare(b.id));
     const content = {
       construct,
@@ -318,16 +342,15 @@ export function buildCatalog({ catalogDir, runDir, runLabel, cardsDir, queueFile
       construct_spec: { id: spec.id, version: spec.version },
       items: members.map((u) => {
         const e = entries.get(u.id);
-        return { entry: { id: e.id, version: e.version }, source: { id: u.id, version: u.version }, facet: u.content.facet, source_status: u.status };
+        return { entry: { id: e.id, version: e.version }, source: e.content.source, facet: e.content.facet, source_status: e.content.source_status };
       }),
       response_format: responseFormat(run, queue, spec, members),
       scoring: { rules: scoringFromSpec(spec), source: { id: spec.id, version: spec.version } },
       open_decisions: [...new Set(members.flatMap((u) => entries.get(u.id).content.open_decisions))].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3))),
       licence: LICENCE,
     };
-    const entryId = `cat-form-${construct}-interview-candidate`;
     const prev = coordinators['catalog-form@1'].unit(entryId);
-    report.push(upsert(coordinators, 'catalog-form@1', entryId, content, { why: prev ? 'its members or their versions changed' : 'first form of the construct', at }));
+    report.push(upsert(coordinators, 'catalog-form@1', entryId, content, { why: prev ? 'its members or their versions changed' : 'first form of the construct', at, usedBy }));
   }
 
   const comparison = JSON.parse(fs.readFileSync(comparisonFile, 'utf8'));

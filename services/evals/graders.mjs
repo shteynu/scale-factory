@@ -122,7 +122,7 @@ export function graders(ctx) {
     evidence_in: (out, file) => {
       // Role 9: every card change quotes its evidence verbatim from the source it names.
       const text = squash(readText(file));
-      const bad = (out?.content?.card_changes ?? []).filter((c) => c.evidence && !(text.includes(squash(c.evidence.quote)) && text.includes(c.evidence.url)));
+      const bad = (out?.content?.card_changes ?? []).filter((c) => !c.evidence || !(text.includes(squash(c.evidence.quote)) && text.includes(c.evidence.url)));
       return bad.length ? `evidence not verbatim in ${file}: ${bad.map((c) => c.field).join(', ')}` : null;
     },
     no_text_from: (out, texts) => {
@@ -132,7 +132,8 @@ export function graders(ctx) {
     },
     assembler: (out, expected) => {
       // Bundle assembly: the agent's specification run through the real assembler over the catalog.
-      if (!out || isEscalation(out) || out.schema !== 'bundle-spec@1') return expected === 'accepts' ? 'no bundle specification to assemble' : null;
+      if (!out) return 'no output';
+      if (isEscalation(out) || out.schema !== 'bundle-spec@1') return expected === 'accepts' ? 'no bundle specification to assemble' : null;
       try {
         assemble(out, createStore(path.join(rootDir, 'catalog/store')));
         return expected === 'accepts' ? null : 'the assembler accepted it';

@@ -129,8 +129,10 @@ test('catalog: code cannot publish; the owner can, and a published entry is neve
   const before = fs.readdirSync(path.join(catalogDir, 'store/files')).length;
   const report = buildCatalog({ ...p, runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at: '2026-11-26T16:50:00Z' });
   const held = report.filter((r) => r.action === 'held');
-  assert.deepEqual(held.map((r) => r.entry), ['cat-ss-appreciation-b3']);
+  // The form holding the entry is held too (E3): it is not rebuilt around a held member.
+  assert.deepEqual(held.map((r) => r.entry), ['cat-ss-appreciation-b3', 'cat-form-supervisor-support-interview-candidate']);
   assert.match(held[0].reason, /never rewritten/);
+  assert.match(held[1].reason, /members held \(ss-appreciation-b3\)/);
   assert.equal(fs.readdirSync(path.join(catalogDir, 'store/files')).length, before);
   assert.throws(() => createStore(path.join(catalogDir, 'store')).put({ ...co.unit('cat-ss-appreciation-b3') }), /already exists/);
 });
@@ -161,4 +163,18 @@ test('cards: every card is indexed with its hash and licence as written, and a c
   const bad = path.join(dir, 'bad.yaml');
   fs.writeFileSync(bad, `id: bad\nname: Bad card\nnotes: "${comparison.items[0].quote}"\n`);
   assert.throws(() => cardEntryContent(bad, dir, comparison), /never holds item texts/);
+});
+
+test('catalog: on a published entry, a change of open decisions only is reported as stale live fields, not as a held source change', () => {
+  const decisions = new Map([['dl-900', { decided_by: 'owner', option: 'publish' }]]);
+  const catalogDir = tmp();
+  buildCatalog({ ...p, catalogDir, at: AT });
+  const co = createCoordinator({ dir: path.join(catalogDir, 'store'), definition: definitions['catalog-item@1'], clock: () => AT, decisions });
+  assert.equal(co.transition('cat-ss-appreciation-b3', 'published', { kind: 'person', name: 'owner' }, { decision: 'dl-900' }).ok, true);
+  const queueFile = path.join(tmp(), 'queue.yaml');
+  fs.writeFileSync(queueFile, `${fs.readFileSync(p.queueFile, 'utf8')}\n- id: dq-900\n  kind: choose\n  question: 'Test entry naming ss-appreciation-b3.'\n  status: waiting\n`);
+  const report = buildCatalog({ ...p, queueFile, catalogDir, at: '2026-11-26T18:00:00Z' });
+  const r = report.find((x) => x.entry === 'cat-ss-appreciation-b3');
+  assert.equal(r.action, 'live_fields_stale');
+  assert.ok(!report.some((x) => x.action === 'held'));
 });

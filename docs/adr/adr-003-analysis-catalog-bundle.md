@@ -80,10 +80,14 @@ Option 1, with the limits of the estimator recorded in every output.
   never chooses or changes them. The criteria used by the tests are
   `test-only` thresholds, not the protocol's.
 - Group aggregates pass through a suppression function with `k` and
-  complementary suppression before any output is written; the size of a
-  suppressed group is shown as `< k`. `k` is a required argument; for
-  synthetic data it is a declared test value; for pilot data the code
-  reads the decision log and refuses while dq-006 is undecided.
+  complementary suppression (with an exact linear-recovery audit across
+  sums) before any output is written; a suppressed cell shows
+  `suppressed`, never a size or a bound. Group sizes appear only in the
+  suppressed count tables; an answer share whose numerator is below `k`
+  is suppressed too. `k` is a required argument; for synthetic data it is
+  a declared test value; for pilot data the code reads it from the
+  decision log and refuses while dq-006 is undecided (amended after the
+  phase-5 code review).
 - Output is `analysis-output@1` (code). The psychometrician agent (role 8)
   reads it and writes `analysis-report@1`; it changes no status.
 
