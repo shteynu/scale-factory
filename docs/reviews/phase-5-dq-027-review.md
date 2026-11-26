@@ -237,3 +237,170 @@ the queue unchanged.
 - Outside this change and seen in passing: P1 reports eleven rejected items
   as waiting on dq-014, which the queue marks decided (dl-016).
 - Concurrency: two driver runs at once on one store or queue.
+
+## Re-review (2026-11-27)
+
+- **Change:** the fix commit d719fb7, read as
+  `git diff c0fa9d0 d719fb7 -- services schemas docs/adr/adr-004-person-decisions.md`,
+  with the log and queue of commit 9955081 (dl-038 to dl-043).
+- **Commit reviewed:** `d719fb7` (the working tree, clean).
+- **Reviewer:** the same, model `claude-fable-5-2`; wrote no product code or
+  tests.
+- **Read against:** the first review above, and the coordinating session's
+  scope ruling as given to me: a delegated answer stands where the entry's
+  owner is the owner alone, or the owner with the human methodologist as the
+  only co-owner (then provisional, "methodologist's confirmation at audit:
+  not yet"); any other co-owner waits; a delegated `independent` on a rights
+  entry stays refused.
+- **Verdict: pass to the next gate, with three important points to settle
+  first or to carry as known.** No blocking finding is left. Of the 18
+  findings: 15 fixed, 3 partly fixed, 0 not fixed. New: 3 important, 4
+  minor. The dry check below shows what the real driver run would do.
+
+The ruling itself is the delegate's reading of its own delegation: dl-009
+says "whose owner is the project owner alone". The code now follows the
+ruling exactly, marks every such decision provisional, and ADR-004 open
+question 1 puts the ruling to the owner. I did not judge the ruling; it
+stays the owner's to confirm.
+
+### What was run
+
+- `node --test services/pipeline/person-decisions.test.mjs` on d719fb7:
+  20 tests, 20 pass, 0 fail.
+- `node scripts/check-skills.mjs` and `node scripts/check-boundaries.mjs`:
+  both pass.
+- Every stored file under `runs/supervisor-support/store/files` and
+  `catalog/store/files` (303 files) against the changed schemas: all valid.
+- The dry check (below) and the first review's probes again, on temporary
+  copies; new probes for the scope function, `supersedes`, the rounds
+  counter and the owner's own `independent`.
+- The first review's three breaks again, in copies of a scratch clone at
+  d719fb7: each now fails exactly one test (M1 the changed-English-text
+  case, M2 the provisional choice on a decided entry, M3 the later answer
+  over a stored choice).
+
+### The 18 findings
+
+| Finding | Now | Evidence |
+| --- | --- | --- |
+| Blocking 1: delegation scope; a delegated translation choice as a person's | Fixed, per the ruling | One function, `delegationScope` (`decisions.mjs:174-180`), used by `acceptDecision` and the coordinator. Probe: a delegated `unit_choices` on dq-033 is held (`decision_not_accepted`, "waiting: delegated answer on a co-owned entry"), no choice file, the item stays `reviewed`. `TRANSLATION_CHOOSERS` takes no delegated answer (`delegable: false`), and `applyChoices` holds one even on an owner-alone entry. The five decisions on methodologist-co-owned entries carry `provisional: true` and the audit mark in the report lines, the packets' `person_decision` and the packets' envelope. dq-024 is not routed (a note says why). |
+| Blocking 2: a delegated answer clears a rights question | Fixed | Held as `delegated_rights_clearance`; the three items stay in draft and are reported waiting on dq-018 (probe). The rule `draft -> reviewed` is `OWNER_OWN` (`delegable: false`). An owner's own `independent` still works. |
+| Important 1: delegate identity | Fixed | `decided_by: writer-b` under dl-009 is held: "decided by writer-b, not by the delegate dl-009 names" (probe). A delegated entry dated before its delegation is refused. |
+| Important 2: authority and content of the provisional `proposed` | Partly | The choice file and the report line now name an authority and, per unit, the panelists who chose otherwise. The authority check and the substance are new important 3 below. |
+| Important 3: `drop` not honoured downstream | Fixed | dq-032 `drop` with dq-033 `proposed`: ss-appreciation-a5 stays `reviewed`; dropped ids are filtered before `apply-translations`, `applyChoices` and new packets (probe). |
+| Important 4: no report line for a rights `independent`; vacuous test | Fixed | The second run still shows three lines for dq-018, built from the stored step (probe); the test asserts `length === 3` on two runs. |
+| Important 5: the extra round is never used up | Fixed | After `keep` on two non-draft items the lines read "1 of 1 given by decision ... answered by its writer"; a superseding entry (my dl-950 over dl-043) gives no second round (probe). |
+| Important 6: rights rewrite closed with no mark | Fixed | `rights_history` on the item, `rights_marks` and the entry in `open_decisions` in the catalog, a report line on every run (read; the commit's test covers it). No path clears the mark yet (new minor 3). |
+| Important 7: tests that pass with the rule removed | Fixed | The three breaks each fail a test now; new tests cover a delegated `unit_choices`, a wrong delegate, the text change, `not_built`, a rights `drop`, one language by a person and the other provisional, a unit that is not split, and the report lines. The rights chain `<item>|rights|2` still has no test. |
+| Minor 1: log reader guesses at block values | Fixed | A folded value and an empty field with lines below are refused; `option` is unquoted. |
+| Minor 2: `decided_by: owner` with `delegated_under` | Fixed | Any entry with `delegated_under` is delegated; this one is refused as not by the delegate (probe). |
+| Minor 3: schema holes | Fixed | As content checks (`choiceCheck`, `packetChecks`) rather than in the schemas; every file the dry check wrote passes them. |
+| Minor 4: the guard does not tie the cited decision to the choice | Fixed | `choiceGuard` needs a used choice resting on the cited decision; one transition citing one decision is now stated in ADR-004. |
+| Minor 5: steps recorded as done when refused | Partly | Refusals are now held on every run from the stored steps; the step is still not tried again. |
+| Minor 6: a cap decision replaced a rights rewrite | Fixed | The cap round waits until the rights rewrite is carried (read). |
+| Minor 7: translated while its text is with its writer | Partly | Fixed for items (ss-appreciation-a5 waits, and moves after the writer's `keep`). Not for questions: see new minor 2. |
+| Minor 8: partial `unit_choices`; basis compared by wording | Fixed | Compared by kind and id; the `left` case is stated in ADR-004. |
+| Minor 9: header, `rightsEntryNaming`, case | Fixed | The header is reworded; the rights entry is found by its question and `affects`; both places compare exactly. |
+
+### New findings
+
+- Severity: important
+  Where: `services/pipeline/run.mjs` (`reopening`, the `superseded` set), `services/pipeline/decisions.mjs:183-187` (`lineage`)
+  What: `supersedes` is taken from any log entry, with no check that the entry is itself accepted, by whom it is decided, or that it answers the same queue entry.
+  Failure scenario: Probe: the owner's own dl-901 (no queue entry) reopens ss-q-gender; a second entry dl-902, `decided_by: writer-b`, `supersedes: dl-901`. The owner's reopening is not routed, with no decision remark in the question-rework packet, nothing in `held` and no note. Any session that appends a log entry cancels a person's decision silently. In `lineage`, an entry that names a decision on another queue entry as superseded inherits its "already carried", so its own round is never given.
+  Suggested fix: Honour `supersedes` only from an entry that is accepted for the same queue entry (or, with no queue entry, decided by the owner), and only over an entry with the same `queue_entry`; hold anything else by name.
+  Status: confirmed (probe) for the reopening; plausible for `lineage`
+
+- Severity: important
+  Where: `services/pipeline/coordinator.mjs` (`personProblem`: `rule.by.delegable === false`), `services/pipeline/item-pipeline.mjs` and `services/pipeline/questions.mjs` (`translated -> interviewed`, `interviewed -> in_pilot`, `in_pilot -> verified` by `OWNER`); asserted in `services/pipeline/person-decisions.test.mjs:262-275`
+  What: A person rule takes a delegated answer unless it says otherwise, and the scope function looks only at the entry's owner, not at the kind of decision. The owner's later transitions (binding: admit items to the pilot, accept as verified: owner, no provisional; cognitive interviews: live participants) therefore pass on a delegated decision.
+  Failure scenario: The commit's own test moves a translated item to `interviewed` in the delegate's name on an owner-alone entry (`done.ok === true`), and again on a methodologist-co-owned one. The driver performs none of these transitions today, so nothing in the run is affected; the coordinator is the gate and it is open. This was already so in 770ea98 and I did not report it then.
+  Suggested fix: Make delegation opt-in per rule (`delegable: true`), and give it to no rule until one needs it: no person rule the driver uses takes a delegated answer now. Change the test to a refusal.
+  Status: confirmed (the commit's test)
+
+- Severity: important
+  Where: `services/pipeline/decisions.mjs:262-272` (`provisionalAuthority`), `services/pipeline/run.mjs` (provisional branch of `applyChoices`)
+  What: The authority of a provisional choice is any `dl-N` mentioned in the free text of `provisional_basis` that is the owner's delegation; the scope function is not asked. The provisional `proposed` therefore stands on the bilingual experts' entries under dl-009, where a delegated answer would wait.
+  Failure scenario: The dry check: dq-029, dq-030 and dq-033 (`bilingual experts; owner`) each get a choice with `authority: dl-009`. In six of the ten units the cross-cultural panelist chose `alternative`, in two of them with the subject expert; this is now shown (`panel_otherwise`) and provisional, and the entries stay waiting. Whether a delegated provisional choice on an experts' entry is inside the ruling ("any other co-owner sends the entry to waiting") is not stated in what I was given, and ADR-004 open question 6 leaves the substance to the owner. Typing "dl-009" into the field is the whole check.
+  Suggested fix: Say in the ruling whether provisional choices on experts' entries are covered. If yes, record that as a log entry and have `provisionalAuthority` require a log entry that names the queue entry, not a mention in free text. If no, leave the three entries waiting.
+  Status: confirmed (dry check)
+
+- Severity: minor
+  Where: `services/pipeline/decisions.mjs:127-131` (`ownerRoles`), `:174-180`
+  What: The scope function reads the owner field after parentheses are removed, so a co-owner written in parentheses disappears.
+  Failure scenario: `owner (with the bilingual experts)` gives `{ ok: true, audit: false }`: in scope as the owner alone. No entry in the queue is written that way today. `owner and human methodologist` and `owner / bilingual experts` fail closed.
+  Suggested fix: In `delegationScope`, refuse an owner field that holds parentheses beside `owner`, or parse the parenthesised text as roles too.
+  Status: confirmed (probe)
+
+- Severity: minor
+  Where: `services/pipeline/run.mjs` (`applyChoices`, `questionIds`; the waiting lines after it)
+  What: A question is moved to `translated` on a provisional choice in the same run that sends it to the question writer, and an item held back for its writer is reported with the wrong reason.
+  Failure scenario: The dry check: ss-q-gender and ss-q-role are listed in `qrework-supervisor-support-r1` and move to `translated`. ss-appreciation-a5 is reported as "the he panel split on it; a person chooses" on dq-033, while it waits for its writer's answer and a provisional choice is stored.
+  Suggested fix: Hold questions that an unanswered question-rework packet lists, as items are held; word the waiting line by the real cause.
+  Status: confirmed (dry check)
+
+- Severity: minor
+  Where: `services/pipeline/rework.mjs` (`rights_history`), `services/catalog/catalog.mjs` (`openDecisions`)
+  What: Nothing clears a rights mark: no decision or transition records that the owner looked at the new text, so the catalog lists a decided entry (dq-018) among the open decisions for good.
+  Failure scenario: After the owner confirms a rewrite, the item and its catalog entry still say "passed only the automated check, not the owner".
+  Suggested fix: State it in ADR-004's "What it does not do", or add the owner's confirmation as a decision the driver reads.
+  Status: plausible (read)
+
+- Severity: minor
+  Where: `services/pipeline/decisions.mjs:36-39`
+  What: One unreadable field in any log entry now stops the whole driver with an error, for every construct.
+  Failure scenario: A person writes `basis:` on one line and the text below; `drive` throws before any step. This is the refusal the first review asked for; the cost is that it is not limited to that entry.
+  Suggested fix: Keep it, and say so in the binding's or the queue's notes for people who write log entries; or hold the one entry and go on.
+  Status: plausible (read)
+
+### Dry check before the real run
+
+A copy of `runs/supervisor-support` and `decisions/` at d719fb7, the driver
+run twice.
+
+First run, what it would do:
+
+- Two rework packets (`rework-packet@2`):
+  `rework-supervisor-support-writer-a-r3` with ss-appreciation-a4 (dl-042)
+  and ss-appreciation-a5 (dl-043);
+  `rework-supervisor-support-writer-b-r4` with ss-appreciation-b3 (dl-039),
+  ss-appreciation-b5 (dl-041) and the three rights rewrites
+  ss-appreciation-b2, ss-emotional-b1, ss-instrumental-b1 (dl-022). The four
+  cap decisions carry `provisional: true` and the audit mark; dl-022 does not
+  (owner-alone entry).
+- One question-rework packet, `qrework-supervisor-support-r1`, for ss-q-role
+  and ss-q-gender, with remarks from the translation stage only. dl-023 is
+  not routed; a note says dq-024 is waiting.
+- Three provisional choices, `translation-choice-tpacket-supervisor-support-r2-he`
+  (2 units), `-r2-ru` (7 units), `-r3-he` (1 unit), each `provisional: true`,
+  `authority: dl-009`, with `panel_otherwise` per unit.
+- Four units move `reviewed -> translated` by code, provisionally:
+  ss-emotional-b3, ss-emotional-b4, ss-q-gender, ss-q-role.
+  ss-appreciation-a5 stays `reviewed` until its writer answers.
+- Three orders: `rework-supervisor-support-writer-a-r3-answer`,
+  `rework-supervisor-support-writer-b-r4-answer`,
+  `questions-supervisor-support-v4`.
+- `held` is empty. Waiting: ss-appreciation-a5 on dq-033, and eleven rejected
+  items on dq-014 (as before this change). No queue entry is added; the
+  queue file is unchanged.
+- Status after it: items 24 translated, 15 draft, 1 reviewed; questions 5
+  translated; everything provisional.
+- All ten new files are valid against the schemas.
+
+Second run: nothing done, the same decisions, orders and held, the queue
+unchanged.
+
+Before the real run, the three provisional choices are the part to be sure
+of (new important 3): they are what moves units on the experts' entries.
+
+### Not checked
+
+- The ruling itself, and whether the owner confirms it.
+- `pipeline.test.mjs`, `properties.test.mjs`, `service.test.mjs` and the
+  catalog, bundle and analysis tests were not run in this round; the catalog
+  and bundle were not rebuilt with a `rights_history` item.
+- Delegated decisions on owner-alone entries outside the driver's four kinds
+  (the analysis and the bundle read the log themselves): dl-009 excludes
+  some of them by name (dq-038, dq-039, dq-012), and the scope function
+  does not know that.
+- A full round with real agents after these packets.
