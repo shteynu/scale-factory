@@ -87,3 +87,14 @@
   scope_not_covered: The pipeline roles' models stay provisional under dq-009; a change to the levels or pairs that the code review asks for goes back to the owner.
   overrides_provisional: false
   reopens: []
+
+- id: dl-044
+  queue_entry: dq-045
+  question: Raise persona's effort to high, not below the writers its flags feed, or keep it at medium as a recorded exception?
+  decided_by: owner
+  decided_at: 2026-11-27
+  option: raise
+  basis: 'The owner first wrote "реши сам" (decide yourself); the agent applied its recommendation, raise, as the provisional choice, merged into main (shteynu/scale-factory#7). The owner then wrote: "Подтверждаю dq-045" (I confirm dq-045).'
+  scope_not_covered: The pipeline roles' models stay provisional under dq-009. Numbered dl-044 because the phase-5 branch already uses dl-009 to dl-043.
+  overrides_provisional: false
+  reopens: []
