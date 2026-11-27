@@ -1,0 +1,45 @@
+# The project gate (AGENTS.md, Verification matrix): the row for schemas/,
+# services/ and scripts/, which also covers the row for skills, AGENTS.md,
+# the binding and the kit pin. It runs on every push and on pull requests
+# into main.
+#
+# - The kit submodule is public (dl-006), so the checkout needs no token.
+# - fetch-depth 0: the driver tests read the run as of pinned commits
+#   (services/pipeline/service.test.mjs, dq-035), which a shallow clone lacks.
+# - No dependencies: the gate is Node 22 built-ins only.
+#
+# Blind spots: it does not run the kit's own gate (that runs in
+# shteynu/agent-skills), and it checks no agent output for quality.
+
+name: gate
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test scripts/*.test.mjs services/*/*.test.mjs
+      - name: Skills check
+        run: node scripts/check-skills.mjs
+      - name: Boundaries check
+        run: node scripts/check-boundaries.mjs

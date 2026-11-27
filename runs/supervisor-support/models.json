@@ -1,5 +1,5 @@
 {
-  "note": "Model per role for the supervisor-support run (dq-009, provisional; chosen from the models the Claude Code client offers to subagents). The driver writes the model into each order and refuses an assignment that breaks `distinct`. Phase 2/3 assignments are kept; writer-q (the questions) and the panel's translation ratings are new in phase 4. Effort per role is new (dq-044, confirmed by the owner as dl-008): the driver writes it into each order next to the model, and refuses a level the client does not offer or an `effort_not_below` pair whose first role runs at lower effort than the second. Pairs added after the code review: each panelist not below the reconciler, whose reconciliation it rates, and the analyst not below the writers its specification feeds. Persona at medium below the writers whose rework its flags feed is an open conflict with the kit rule (dq-045).",
+  "note": "Model per role for the supervisor-support run (dq-009, provisional; chosen from the models the Claude Code client offers to subagents). The driver writes the model into each order and refuses an assignment that breaks `distinct`. Phase 2/3 assignments are kept; writer-q (the questions) and the panel's translation ratings are new in phase 4. Effort per role is new (dq-044, confirmed by the owner as dl-008): the driver writes it into each order next to the model, and refuses a level the client does not offer or an `effort_not_below` pair whose first role runs at lower effort than the second. Pairs added after the code review: each panelist not below the reconciler, whose reconciliation it rates, and the analyst not below the writers its specification feeds. Persona runs at high, not below the writers whose rework its flags feed (dq-045, confirmed by the owner as dl-044).",
   "queue_entry": "dq-009",
   "roles": {
     "analyst": "claude-opus-5-5",
@@ -44,7 +44,7 @@
     "translator-a": "high",
     "translator-b": "high",
     "reconciler": "high",
-    "persona": "medium"
+    "persona": "high"
   },
   "effort_not_below": [
     ["reviewer", "writer-a"],
@@ -66,6 +66,9 @@
     ["panel-cross-cultural", "reconciler"],
     ["analyst", "writer-a"],
     ["analyst", "writer-b"],
-    ["analyst", "writer-q"]
+    ["analyst", "writer-q"],
+    ["persona", "writer-a"],
+    ["persona", "writer-b"],
+    ["persona", "writer-q"]
   ]
 }

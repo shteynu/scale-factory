@@ -118,7 +118,8 @@ A run whose file sets no effort has its orders say `inherited`: the handing
 session's own effort. An order shows the assigned effort only; the session
 that hands it records the model and effort the client actually applied in
 its run register or task file (session-management `Choosing the worker`).
-Persona below the writers is an open conflict with the kit rule (dq-045).
+Persona runs at high, not below the writers its flags feed (dq-045,
+confirmed by the owner as dl-044).
 
 Development roles (`Autonomous operation`) take their model and effort from
 this table; development-factory `Where each role runs` and

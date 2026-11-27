@@ -506,3 +506,14 @@
   scope_note: 'The coordinating session ruled that the delegation covers entries whose only co-owner is the human methodologist, who acts only at calibration and audit at the end (binding, Decisions and owners); the decision made now is the owner''s part and stays provisional until the audit. Restated from dl-029 with this mark; the decision itself is unchanged.'
   overrides_provisional: false
   reopens: [ss-appreciation-a5]
+
+- id: dl-044
+  queue_entry: dq-045
+  question: Raise persona's effort to high, not below the writers its flags feed, or keep it at medium as a recorded exception?
+  decided_by: owner
+  decided_at: 2026-11-27
+  option: raise
+  basis: 'The owner first wrote "реши сам" (decide yourself); the agent applied its recommendation, raise, as the provisional choice, merged into main (shteynu/scale-factory#7). The owner then wrote: "Подтверждаю dq-045" (I confirm dq-045).'
+  scope_not_covered: The pipeline roles' models stay provisional under dq-009. Numbered dl-044 because the phase-5 branch already uses dl-009 to dl-043.
+  overrides_provisional: false
+  reopens: []

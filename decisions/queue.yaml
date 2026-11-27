@@ -661,11 +661,12 @@
     - {id: keep, summary: "Persona stays at medium, recorded as an exception to the rule", consequence: "Cheaper persona orders; their flags feed the writers from lower effort"}
   evidence: [runs/supervisor-support/models.json, services/pipeline/rework.mjs, services/pipeline/run.mjs, .agents/skills/shared/session-management/SKILL.md]
   recommendation: {option: raise, by: pipeline-effort session, rationale: "The rule exists so that work feeding other work is not the weak link, and the persona already runs on the smallest model."}
-  provisional_choice: keep
+  provisional_choice: raise
   affects: [runs/supervisor-support/models.json]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  note: "2026-11-26: the owner wrote «реши сам» (decide yourself). The agent applied its recommendation, raise, as the provisional choice: persona at high with pairs not below writer-a, writer-b and writer-q. It stays waiting until the owner logs it. 2026-11-27: the owner wrote «Подтверждаю dq-045» (dl-044)."
+  status: decided
 
 - id: dq-046
   kind: approve

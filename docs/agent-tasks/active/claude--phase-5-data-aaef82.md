@@ -217,6 +217,12 @@ if a new folder pattern), `decisions/queue.yaml`.
   r4 and r5 (haiku).
 - Escalation recorded: the Russian «пол» / «Другой» concept question, as a
   note on dq-024 with a pointer from dq-050.
+- 2026-11-27, by the owner's coordinating session: main (d79f298) merged
+  into this branch. It brings persona effort at high (dq-045, confirmed by
+  the owner as dl-044, numbered after this branch's dl-043) and CI
+  (`.github/workflows/gate.yml`). Conflicts resolved: dq-045 takes main's
+  decided entry; dl-044 follows dl-043. Gate on the merge: 383 tests, 382
+  pass, 1 todo, 0 fail; both checks pass.
 
 ## In progress
 
