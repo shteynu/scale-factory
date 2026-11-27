@@ -5,7 +5,7 @@
 - Branch: add-ci (from main at 629ac0b)
 - Base branch: main
 - Base commit: 629ac0b
-- Status: workflow added; first run on GitHub pending
+- Status: done; merged into main (bcd5e90); green on GitHub on add-ci (run 46003092292) and on main (run 46003152362)
 - Last updated: 2026-11-27
 
 ## Objective
@@ -38,4 +38,4 @@ file and the docs that said there was no CI.
 
 ## Next concrete step
 
-Check the first run on GitHub; the owner merges add-ci into main.
+None on this line. Requiring the gate on main is the owner's repository setting.
