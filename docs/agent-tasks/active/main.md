@@ -111,7 +111,7 @@ owner decisions, so none is started:
 - `schemas/`, `catalog/` and `services/retrieval-stub/` do not exist yet.
   The binding marks them planned.
 - The E9 retrieval contract is waiting for approval (dq-004).
-- There is no CI, because it needs access to the private kit (dq-012).
+- CI runs the project gate on every push (`.github/workflows/gate.yml`, added on add-ci after the kit became public, dl-006).
 - Cloud sessions' access to the private submodule has not been checked.
 
 ## Changed files

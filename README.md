@@ -55,11 +55,13 @@ project plugin `agent-skills@shteynu` (`.claude/settings.json`).
 ## Checks
 
 ```bash
-node --test scripts/*.test.mjs && node scripts/check-skills.mjs
+node --test scripts/*.test.mjs services/*/*.test.mjs && node scripts/check-skills.mjs && node scripts/check-boundaries.mjs
 ```
 
 The gate runs the kit's tree checks over project and kit skills together,
 and checks that the binding's kit pin matches the submodule, that
 `AGENTS.md` routes to every project skill, and that the binding's paths
-exist. There is no CI yet. Since the kit became public (dl-006, closing
-dq-012), CI needs no token to read it.
+exist. CI (`.github/workflows/gate.yml`) runs the same gate on every push
+and on pull requests into main. The kit is public (dl-006, closing dq-012),
+so the checkout needs no token; it fetches the full history, because the
+driver tests read pinned commits (dq-035).
