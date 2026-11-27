@@ -1,0 +1,41 @@
+# Add CI: the project gate on GitHub Actions
+
+## Metadata
+
+- Branch: add-ci (from main at 629ac0b)
+- Base branch: main
+- Base commit: 629ac0b
+- Status: workflow added; first run on GitHub pending
+- Last updated: 2026-11-27
+
+## Objective
+
+The owner asked for CI («Добавь CI»). The kit became public (dl-006,
+closing dq-012), so a GitHub Actions run can check out the submodule with
+no token.
+
+## Plan
+
+Factory intake: small, kind feature, topology `this-session`; one workflow
+file and the docs that said there was no CI.
+
+## Completed
+
+- `.github/workflows/gate.yml`: on every push and on pull requests into
+  main, Node 22, checkout with submodules and full history (the driver
+  tests read 492a402 and db56b9b, dq-035), then the tests, check-skills and
+  check-boundaries. Read-only token permissions; a newer push on the same
+  ref cancels the older run.
+- README `Checks`: the full gate command and the CI note; AGENTS.md
+  verification matrix: CI runs the second row; `main.md`: the "no CI"
+  line replaced.
+
+## Open
+
+- The kit's own gate is not run here; it belongs in shteynu/agent-skills.
+- Branch protection on main (requiring the gate) is a repository setting
+  for the owner.
+
+## Next concrete step
+
+Check the first run on GitHub; the owner merges add-ci into main.

@@ -99,6 +99,9 @@ rule and blind spots:
 | `scripts/check-skills.mjs` | Kit-layer skills written here, a kit pin that differs from the binding, a project skill `AGENTS.md` does not route to, a missing path in the binding's `Paths` | the script; the binding's `Kit version` and `Paths` |
 | `scripts/check-boundaries.mjs` | An import of `services/retrieval-stub/` from outside `services/retrieval/` and the stub itself | the script; skills plan section 9, phase 4 (search through the E9 interface) |
 
+CI (`.github/workflows/gate.yml`) runs the second row's command on every
+push and on pull requests into main; a red run is a failed gate.
+
 The kit's own gate runs from `.agents/skills/shared/` with
 `node --test scripts/*.test.mjs && node scripts/check-skill-tree.mjs`.
 
