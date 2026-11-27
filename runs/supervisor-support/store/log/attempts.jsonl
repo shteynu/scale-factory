@@ -195,3 +195,4 @@
 {"step":"probe-he-teacher","key":"123d6dd0c23a7c14d29180bc8ce66204","attempt":1,"ok":true,"outputs":["personas-he-teacher-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:33:18Z"}
 {"step":"probe-ru-immigrant","key":"43431725bbccd9ca43332d5048b42665","attempt":1,"ok":true,"outputs":["personas-ru-immigrant-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:33:18Z"}
 {"step":"probe-ru-newcomer","key":"a15fa2e2ab96472f20c35e6be3f3d77c","attempt":1,"ok":true,"outputs":["personas-ru-newcomer-tpacket-supervisor-support-r5@1"],"at":"2026-11-26T23:33:18Z"}
+{"step":"probe-he-newcomer","key":"6659b3efb515e91ce80a091bc5c6d357","attempt":1,"ok":true,"outputs":["personas-he-newcomer-tpacket-supervisor-support-r4@2"],"at":"2026-11-27T14:07:23Z"}

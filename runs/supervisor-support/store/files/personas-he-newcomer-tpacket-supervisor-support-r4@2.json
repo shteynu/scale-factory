@@ -1,0 +1,100 @@
+{
+  "id": "personas-he-newcomer-tpacket-supervisor-support-r4",
+  "version": 2,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "personas-he-newcomer-tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-27T14:06:46Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "Two months into a job in a logistics company, reading Hebrew as a first language. Has little history with the supervisor to report on; unsure whether the shift lead or the department manager is meant; the shift lead is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-168200303e07",
+        "restatement": "When I needed help with a task, my direct supervisor worked on the task together with me.",
+        "answer": "Simulated: I have only been in the job two months and have not needed help with a task so far, so I would pick the not-needed option if there is one. If I had needed help, I would be thinking of the shift lead who gives me my tasks, but I am not certain the question means the shift lead.",
+        "unsure": "הממונה שלי",
+        "time_frame": "Makes sense for me: the context says that for a supervisor of fewer than three months, the period since they became my supervisor is the one to think about, which is my two months.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "restatement": "When I needed to talk about a difficulty at work, my direct supervisor gave me attention.",
+        "answer": "Simulated: I have not had a work difficulty that I needed to discuss with my supervisor in these two months, so I would pick the not-needed option if there is one. If I had, I would think of the shift lead and choose the frequency that fits that one conversation.",
+        "unsure": "הממונה שלי",
+        "time_frame": "Makes sense for me: the context covers my situation of two months with a new supervisor.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-96715348e54d",
+        "restatement": "My direct supervisor told me that the work I do is important.",
+        "answer": "Simulated: I cannot recall this being said to me in my two months, so I would choose one of the rarest frequency options. I am thinking of the shift lead, but I am not sure the question means the shift lead.",
+        "unsure": "הממונה שלי",
+        "time_frame": "Makes sense for me: the context covers my two months with this supervisor.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-b74474997367",
+        "restatement": "What is the gender of the person who gives me most of my daily work and supervises it?",
+        "answer": "Simulated: the shift lead is a man, so I would choose the option for man. I am not sure the question means the shift lead rather than the department manager.",
+        "unsure": "הממונה שלך",
+        "time_frame": "Not applicable: the question asks about a fixed attribute and has no time frame of its own.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "restatement": "The supervisor is a man.",
+        "answer": "Simulated: this is the option I would choose, because the shift lead is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame of its own.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "restatement": "The supervisor is a woman.",
+        "answer": "Simulated: I would not choose this, because the shift lead is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame of its own.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "restatement": "The supervisor has a gender other than man or woman.",
+        "answer": "Simulated: I would not choose this; nothing I know about my supervisor points to it.",
+        "unsure": "",
+        "time_frame": "Not applicable: an answer option has no time frame of its own.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}
