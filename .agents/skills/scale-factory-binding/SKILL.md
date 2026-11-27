@@ -96,7 +96,7 @@ calibration, no panel decision leaves provisional status.
 | Synthetic analysis run (not pilot data) | `runs/synthetic-supervisor-support/` |
 | Retrieval interface (E9): the only way code reaches the corpus; contract tests; quality set runner | `services/retrieval/` |
 | Retrieval stub (lexical only, temporary, against the E9 draft) | `services/retrieval-stub/` |
-| Corpus of source texts for the stub (supervisor support; rights provisional, dq-015) | `corpus/` |
+| Corpus of source texts for the stub (supervisor support; kept while the repository is private, dl-020; a rights review before it is made public) | `corpus/` |
 | Evaluation sets and baselines (E5 role sets, E9 quality set) | `evals/` |
 | Pipeline runs: analyst drafts, agent outputs, coordinator stores | `runs/` |
 | Run registers of autonomous runs, one file per run, written by the managing session (session-management `The run register`) | `docs/agent-tasks/runs/` (planned) |
@@ -146,9 +146,9 @@ subagent or in a session the owner starts.
 
 | Value | Setting |
 | --- | --- |
-| Minimum group size for any reported aggregate | `open` |
+| Minimum group size for any reported aggregate | 10 (dq-006; decided under the owner's delegation, dl-014) |
 | Minimum quote length for the quote check | 20 characters, proposed; `open` for Hebrew |
-| Rights-guard similarity threshold | `open`; 0.6 provisional (dq-016) |
+| Rights-guard similarity threshold | 0.6 (dq-016; decided under the owner's delegation, dl-021) |
 | Item pool size per facet | three to five times the target |
 | Pilot sample | hundreds per language; exact size set in the pilot protocol |
 | Worker sessions writing at once in an autonomous run | `open`; the kit default of two applies until the owner sets one |

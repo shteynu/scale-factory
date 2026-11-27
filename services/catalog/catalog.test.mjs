@@ -50,16 +50,24 @@ test('catalog: every item and question of the run has an entry with its real sta
 });
 
 test('catalog: texts, waiting languages, the TRAPD trail with missing pieces, and open queue entries', () => {
-  const translated = built.store.latest('cat-ss-appreciation-a4').content;
+  // The run moves on: take a translated item from the run store, not a fixed one.
+  const translatedUnit = units.find((u) => u.schema === 'item@1' && u.status === 'translated');
+  assert.ok(translatedUnit, 'the run has a translated item');
+  const translated = built.store.latest(`cat-${translatedUnit.id}`).content;
   assert.ok(translated.texts.he.forms['*/m'] && translated.texts.he.forms['*/f']);
   assert.ok(translated.texts.he.depends_on.includes('dq-007'));
-  assert.ok(translated.open_decisions.includes('dq-031'), 'the rework-cap entry naming the item');
+  const waits = (id) => new RegExp(`^- id: ${id}\\n(?:  .*\\n)*?  status: waiting$`, 'm').test(fs.readFileSync(p.queueFile, 'utf8'));
+  const a4 = built.store.latest('cat-ss-appreciation-a4').content;
+  assert.equal(a4.open_decisions.includes('dq-031'), waits('dq-031'), 'the rework-cap entry naming the item is open exactly while it waits');
   assert.ok(translated.open_decisions.includes('dq-038'), 'the licence of the project items');
   assert.ok(translated.trail.files.translations.length >= 4 && translated.trail.files.decisions.length >= 2);
   assert.ok(translated.trail.missing.includes('cognitive interviews (live participants; not done)'));
   const gender = built.store.latest('cat-ss-q-gender').content;
-  assert.deepEqual(gender.texts.he, { waiting: ['not translated: the unit is reviewed'] });
-  assert.ok(gender.open_decisions.includes('dq-024') && gender.open_decisions.includes('dq-029'));
+  const genderUnit = run.latest('ss-q-gender');
+  if (genderUnit.status === 'translated') assert.ok(Object.keys(gender.texts.he.forms).length > 0, 'a translated question shows its Hebrew forms');
+  else assert.deepEqual(gender.texts.he, { waiting: [`not translated: the unit is ${genderUnit.status}`] });
+  assert.equal(gender.open_decisions.includes('dq-024'), waits('dq-024'));
+  assert.ok(gender.open_decisions.includes('dq-029'));
   assert.equal(built.store.latest('cat-ss-appreciation-a4').content.licence, "project's own; terms not set (dq-038)");
 });
 
@@ -97,16 +105,18 @@ test('catalog: a changed source makes a new entry version with a change log reco
   const catalogDir = tmp();
   buildCatalog({ ...p, catalogDir, at: AT });
   const report = buildCatalog({ ...p, runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at: '2026-11-26T16:40:00Z' });
-  assert.deepEqual(report.filter((r) => r.action === 'updated').map((r) => r.entry), ['cat-ss-appreciation-b3@2']);
+  const b3 = run.latest('ss-appreciation-b3');
+  const member = ['reviewed', 'translated'].includes(b3.status);
+  assert.deepEqual(report.filter((r) => r.action === 'updated').map((r) => r.entry), ['cat-ss-appreciation-b3@2', ...(member ? ['cat-form-supervisor-support-interview-candidate@2'] : [])], 'the item, and the form only when the item is its member');
   const s = createStore(path.join(catalogDir, 'store'));
   const v2 = s.get('cat-ss-appreciation-b3', 2);
   assert.ok(s.get('cat-ss-appreciation-b3', 1), 'the earlier version still resolves');
   const log = v2.content.changelog.at(-1);
   assert.equal(log.entry_version, 2);
-  assert.match(log.what, /source ss-appreciation-b3@5 -> ss-appreciation-b3@6/);
+  assert.match(log.what, new RegExp(`source ss-appreciation-b3@${b3.version} -> ss-appreciation-b3@${b3.version + 1}`));
   assert.match(log.why, /test rework/);
   assert.equal(log.approved_by, null);
-  assert.deepEqual(v2.inputs.map((r) => `${r.id}@${r.version}`), ['cat-ss-appreciation-b3@1', 'ss-appreciation-b3@6']);
+  assert.deepEqual(v2.inputs.map((r) => `${r.id}@${r.version}`), ['cat-ss-appreciation-b3@1', `ss-appreciation-b3@${b3.version + 1}`]);
 });
 
 test('catalog: code cannot publish; the owner can, and a published entry is never rewritten', () => {
@@ -184,9 +194,15 @@ test('catalog (re-review, test gap): an entry version a stored bundle used is ma
   fs.cpSync(path.join(p.root, 'catalog/store'), path.join(catalogDir, 'store'), { recursive: true });
   const bundleFile = fs.readdirSync(path.join(catalogDir, 'store/files')).find((f) => f.startsWith('bundle-bundle-spec-'));
   const bundle = JSON.parse(fs.readFileSync(path.join(catalogDir, 'store/files', bundleFile), 'utf8'));
-  const used = bundle.inputs.find((r) => r.id.startsWith('cat-ss-') && !r.id.startsWith('cat-ss-q-'));
-  // A later bundle version that no longer uses the entry: the earlier version still counts.
-  createStore(path.join(catalogDir, 'store')).put({ ...bundle, version: bundle.version + 1, inputs: bundle.inputs.filter((r) => r.id !== used.id) });
+  const store0 = createStore(path.join(catalogDir, 'store'));
+  const first = bundle.inputs.find((r) => r.id.startsWith('cat-ss-') && !r.id.startsWith('cat-ss-q-'));
+  // The catalog may have moved past the stored bundle: a bundle version that
+  // used the entry's newest version, then a later one that no longer uses it;
+  // the earlier bundle version still counts.
+  const used = { id: first.id, version: store0.latest(first.id).version };
+  const usedBy = { ...bundle, version: bundle.version + 1, inputs: bundle.inputs.map((r) => (r.id === used.id ? used : r)) };
+  store0.put(usedBy);
+  store0.put({ ...bundle, version: bundle.version + 2, inputs: bundle.inputs.filter((r) => r.id !== used.id) });
   const s = createStore(path.join(catalogDir, 'store'));
   const sourceId = s.get(used.id, used.version).content.source.id;
   const runDir = copyRunWithNewVersion(sourceId, {
@@ -197,7 +213,7 @@ test('catalog (re-review, test gap): an entry version a stored bundle used is ma
   const updated = report.find((r) => r.action === 'updated' && r.entry.startsWith(`${used.id}@`));
   assert.ok(updated, JSON.stringify(report.filter((r) => r.action !== 'unchanged')));
   const entry = createStore(path.join(catalogDir, 'store')).latest(used.id);
-  assert.match(entry.content.changelog.at(-1).revisit_earlier_results, new RegExp(`^yes: ${used.id}@${used.version} was used by ${bundle.id}@${bundle.version}\\b`));
+  assert.match(entry.content.changelog.at(-1).revisit_earlier_results, new RegExp(`^yes: ${used.id}@${used.version} was used by ${usedBy.id}@${usedBy.version}\\b`));
   const unusedEntry = report.find((r) => r.action === 'updated' && r.entry.startsWith('cat-form-'));
   assert.ok(unusedEntry, 'the form follows its member');
 });

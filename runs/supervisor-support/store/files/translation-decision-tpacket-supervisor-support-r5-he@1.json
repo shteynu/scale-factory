@@ -1,0 +1,170 @@
+{
+  "id": "translation-decision-tpacket-supervisor-support-r5-he",
+  "version": 1,
+  "schema": "translation-decision@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "rating-he-psychometrician-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "rating-he-subject-expert-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "rating-he-cross-cultural-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:30:47Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "he",
+    "ratings": [
+      {
+        "id": "rating-he-psychometrician-tpacket-supervisor-support-r5",
+        "version": 1
+      },
+      {
+        "id": "rating-he-subject-expert-tpacket-supervisor-support-r5",
+        "version": 1
+      },
+      {
+        "id": "rating-he-cross-cultural-tpacket-supervisor-support-r5",
+        "version": 1
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "מה המגדר של הממונה עליך ישירות?"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (translator a's wording, מה המגדר של הממונה עליך ישירות?). This question is a routing variable: its answer selects the male-supervisor or female-supervisor form of every Hebrew item, so two properties matter for measurement. (1) The stem must not lean toward an answer. b's הממונה הישיר שלך puts a masculine adjective in the very question that asks the gender; that is the masculine default dq-007's provisional choice rejects, and b flagged it itself. The proposed wording carries no gender (ממונה is spelled the same for a man and a woman in unpointed Hebrew, ישירות does not agree, עליך is spelled the same for both respondent genders). (2) The referent must be the same person the items are about. The proposed wording keeps 'immediate' (ישירות) as the source has it; the alternative הממונה שלך drops it, and the specification's population text shows why the qualifier matters (a teaching assistant's immediate supervisor is the teacher, not the principal): an answer about a different manager would select the wrong item form. The alternative relies on the screening question having defined the term, but the Hebrew screening question is not among my inputs, so I cannot check that it carries the definition. Cost accepted: the referent is worded differently from the round 1 instruction (הממונה הישיר / הישירה שלך); same person, same difficulty and directness, analytic של is plain form register. My inference, not a checked fact: a Hebrew reader takes הממונה עליך ישירות as the same person; this goes to the expert.",
+          "subject-expert": "The question selects the supervisor-gender forms, so it cannot itself use the gendered adjective of the round 1 term (הישיר / הישירה); b's הישיר is a masculine default in the one question that asks the gender, which dq-007's provisional choice rejects. a's הממונה עליך ישירות is a common workplace phrase for a direct line manager in Israeli schools and businesses, is spelled the same for a man and a woman, keeps 'immediate' (ישירות), and for a school respondent still points at the one person who assigns and oversees the daily work. The alternative (הממונה שלך) drops 'immediate'; the screening question defines the term, but the source word is kept here at no cost in naturalness. Same difficulty and directness as the English.",
+          "cross-cultural": "Proposed (translator a's question, מה המגדר של הממונה עליך ישירות?). It keeps the source's 'immediate' (ישירות) and asks the supervisor's gender without a gendered form, a slash form or a masculine default, as dq-007's provisional choice requires. b's מהו מגדר הממונה הישיר שלך keeps 'immediate' but uses the masculine adjective as a generic default, which dq-007 rejects. The alternative מה המגדר של הממונה שלך also keeps the question, but drops 'immediate', which the source has."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "גבר"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (גבר; a and b are identical). It answers a question worded with מגדר, as both translators independently chose; the alternative זכר is the sex term and the name of the grammatical gender, so it shifts what the option records from gender toward sex. A noun, with no respondent or supervisor agreement, so one form serves everyone. Chosen together with אישה for the Female option; the pair is not mixed.",
+          "subject-expert": "Both translations are identical. גבר is the natural answer in a Hebrew workplace form to a question about מגדר; זכר would read as the sex term, clinical for a person.",
+          "cross-cultural": "Proposed (גבר); a and b are identical. The question asks gender (מגדר), and גבר is the noun that pairs with it. The alternative זכר is the sex term, so it would change what the option names. The option keeps the source meaning and needs no gendered agreement."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "אישה"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (אישה; a and b are identical). Pair of גבר, the same reason: it answers the מגדר question, while the alternative נקבה is the sex term and, per both translators, reads as clinical when said of a person, which changes the tone of the option. A noun, no agreement. Chosen together with גבר for the Male option.",
+          "subject-expert": "Both translations are identical. אישה pairs with גבר under the same question; נקבה said of a person reads as clinical and must not be mixed with גבר.",
+          "cross-cultural": "Proposed (אישה); a and b are identical. It is the pair of גבר, so the two options share one register. The alternative נקבה is the sex term and goes with זכר, not with גבר."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "מגדר אחר"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (מגדר אחר; a and b are identical, no alternative offered). It repeats the question's noun as the English 'Another gender' does, so the option reads as a gender category and not as a bare 'other'; אחר agrees with the noun מגדר, not with a person, so one form serves everyone. The meaning and directness of the source are kept.",
+          "subject-expert": "Both translations are identical. מגדר אחר repeats the question's noun as the English does, and one form serves every respondent and supervisor.",
+          "cross-cultural": "Proposed (מגדר אחר); a and b are identical. It repeats the question's noun as the source does, and אחר agrees with מגדר, so one form serves every respondent. No alternative was offered and none is needed for meaning."
+        },
+        "depends_on": []
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "choices": {
+          "psychometrician": "proposed",
+          "subject-expert": "proposed",
+          "cross-cultural": "proposed"
+        },
+        "final": {
+          "*/*": "אעדיף לא לציין"
+        },
+        "reasons": {
+          "psychometrician": "Proposed (translator a's wording, אעדיף לא לציין). Both versions avoid the respondent-gendered present (מעדיף / מעדיפה) without a slash form, as dq-007's provisional choice requires, and both function as the decline option, so a respondent would pick either in the same cases. The proposed wording keeps 'prefer' and the plain register of the source and of the rest of the form, and uses the same gender-free first-person future as the round 1 items (אוכל). b's אין ברצוני לציין is correct but more formal and firmer ('I do not wish to'), a shift in directness that could make a decline option less comfortable to choose and so change who uses it. The slight tentativeness of the future form ('I would prefer') is a smaller departure from the source than b's.",
+          "subject-expert": "אעדיף לא לציין keeps 'prefer' of the source, avoids the respondent-gendered present, and is plain form register like the rest of the questionnaire. b's אין ברצוני לציין is correct but more bureaucratic and firmer than 'I prefer not to say'. Both decline equally on a workplace form, so the difference is small; a is closer to the source in tone and directness.",
+          "cross-cultural": "Proposed (אעדיף לא לציין). It keeps 'prefer' and the plain register of 'I prefer not to say', and its first-person future carries no respondent gender, as dq-007 requires. b's אין ברצוני לציין is correct and gender-free, but it drops 'prefer' and reads firmer, which shifts the option's directness. Both decline to answer, so the function is the same."
+        },
+        "depends_on": []
+      }
+    ],
+    "split": [],
+    "open_for_expert": [
+      "psychometrician: i-f82e9e1dc5d9: is הממונה עליך ישירות natural Hebrew, and is it read as the same person as הממונה הישיר / הישירה שלך in the instruction and as the person defined in the screening question? The Hebrew screening question was not among the inputs, so consistency with it is not checked.",
+      "psychometrician: i-f82e9e1dc5d9: if the expert prefers the round 1 noun phrase, does מה המגדר של הממונה שלך? (the alternative, without 'immediate') still point respondents to the immediate supervisor only, including where the formal manager and the daily supervisor differ (teaching assistants, matrix or project work)? I did not choose it because that depends on the unchecked screening question.",
+      "psychometrician: i-f82e9e1dc5d9: is מגדר understood by all respondent groups (school and business staff, including Russian-speaking staff who chose the Hebrew version), or would some read it as unfamiliar where מין is expected? מין was not chosen because it changes what is asked.",
+      "psychometrician: i-60ae29aa087b and i-9bc7b10ce50c: confirm גבר / אישה as the usual answers to a gender question on a Hebrew form, against זכר / נקבה. Whichever pair is confirmed, both options change together and are never mixed.",
+      "psychometrician: i-1dad4f4a27bd: confirm אעדיף לא לציין against אעדיף שלא לציין (more normative in written Hebrew) and אעדיף לא לומר (closer to 'say'), and that the future form reads as declining to answer and not as hesitation.",
+      "psychometrician: Not a wording point, recorded so it is not lost: which item form is shown after 'Another gender' and 'I prefer not to say' waits on dq-024 (owner, with the bilingual experts) and has no provisional choice; and the whole question exists in Hebrew only under dq-007's provisional choice (status waiting), so these choices fall away if dq-007 changes.",
+      "subject-expert: i-f82e9e1dc5d9: confirm that הממונה עליך ישירות is read as the same person as the instruction's הממונה הישיר / הישירה שלך, and that it sounds natural to school staff (a teaching assistant naming the teacher they work with) and business staff. The Hebrew screening question was not among the inputs, so wording consistency with it is unchecked.",
+      "subject-expert: i-f82e9e1dc5d9: confirm that מגדר is understood by all respondent groups, including Russian-speaking staff who chose the Hebrew version.",
+      "subject-expert: i-f82e9e1dc5d9: if the item writer later changes the source to 'your supervisor's', הממונה שלך would then be the form to use; not a choice for now.",
+      "subject-expert: i-60ae29aa087b and i-9bc7b10ce50c: confirm גבר / אישה against זכר / נקבה; the pair must change together.",
+      "subject-expert: i-1dad4f4a27bd: judge אעדיף לא לציין against אעדיף שלא לציין and אעדיף לא לומר, and against the near-source אני מעדיף/ה form, which would need the respondent's gender known before this question.",
+      "subject-expert: The form to show for the answers Another gender and I prefer not to say waits on dq-024 (owner, with the bilingual experts); not a translation matter.",
+      "cross-cultural: Rating status: this is one panelist's provisional choice, alone and not verified; no native speaker has read these units.",
+      "cross-cultural: i-f82e9e1dc5d9: confirm that הממונה עליך ישירות reads naturally and names the same person as the instruction's הממונה הישיר / הישירה שלך; the instruction has שלך, not עליך. The Hebrew screening question is not among the inputs, so this consistency is unchecked.",
+      "cross-cultural: i-f82e9e1dc5d9: confirm that מגדר (gender, not מין, sex) is understood by all respondent groups, including Russian-speaking staff who chose Hebrew.",
+      "cross-cultural: i-f82e9e1dc5d9: confirm whether the alternative מה המגדר של הממונה שלך (which drops 'immediate') loses anything, given that the screening question has already defined the term.",
+      "cross-cultural: i-60ae29aa087b and i-9bc7b10ce50c: confirm the pair גבר / אישה; the alternative pair זכר / נקבה changes both options together and must not be mixed.",
+      "cross-cultural: i-f9484211cf64: confirm that מגדר אחר reads naturally as an answer. The form shown after this answer waits on dq-024 and is not decided here.",
+      "cross-cultural: i-1dad4f4a27bd: confirm אעדיף לא לציין against אעדיף שלא לציין and אעדיף לא לומר, and that the future form does not read weaker than 'prefer'. The form shown after this answer waits on dq-024.",
+      "cross-cultural: dq-007 is still waiting. None of these five units carries a gendered form. The question exists in Hebrew only under dq-007's provisional choice; if that choice changes, the question is dropped from the Hebrew version, not retranslated. This rating does not decide dq-007."
+    ],
+    "queue_entry": null
+  }
+}

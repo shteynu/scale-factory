@@ -1,8 +1,7 @@
 # ADR-001: Pipeline files, schemas and the coordinator
 
-- **Status:** proposed, waiting for the owner (dq-013). Code built on it in
-  branch `phase-1-core` is provisional; merging it to `main` is the owner's
-  decision.
+- **Status:** accepted by the owner, 2026-11-26 (dl-034, dq-013), as the
+  record stood; later changes are new records.
 - **Date:** 2026-11-26.
 - **Skills:** pipeline-artifacts (U2), human-gates (U3), orchestration (E6),
   architecture-decisions (E1), qa-testing (E4); scale-domain-foundations (D1).

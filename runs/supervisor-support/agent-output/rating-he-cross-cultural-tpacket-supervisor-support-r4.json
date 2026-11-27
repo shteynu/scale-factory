@@ -1,0 +1,102 @@
+{
+  "id": "rating-he-cross-cultural-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-cross-cultural",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:18:13Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "cross-cultural",
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "choice": "proposed",
+        "reason": "Proposed (translator a's דיבר טובות על התרומה שלי). Both versions keep the favourable content of 'spoke well of' and the opening 'in front of other people' (בפני אנשים אחרים). a's wording says only that the supervisor said good things about the contribution, which is what the appreciation facet asks for. b's דיבר יפה על is idiomatic but can also be heard as 'spoke politely' (manner), a reading the English does not carry. The round-1 terms are kept, and the item stays distinct from the round-1 final with הזכיר (mentioned). Directness is the same as the English."
+      },
+      {
+        "unit": "i-168200303e07",
+        "choice": "proposed",
+        "reason": "Proposed (translator a's עבד יחד איתי על המשימה). Both versions keep the need condition (כשנזקקתי לעזרה), the practical joint work on the task, and the supervisor as the subject of the past verb only. a avoids עבד עליה, which next to a feminine referent can be heard for a moment as the slang 'fooled her', a reading the English does not have. The repeated noun is a small cost in style, and round-1 finals repeat a noun in the same way. Directness is the same as the English."
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "choice": "proposed",
+        "reason": "Identical in both translations, so the reconciler's proposal is taken. It keeps the need condition (כשהיה לי צורך לדבר), the difficulty at work (קושי בעבודה), and the supervisor giving attention (הקדיש לי תשומת לב). The English 'their attention' is open between listening, giving time and full attention, and the Hebrew collocation stays open in the same range. No meaning is lost, and the item stays apart from the round-1 final with כשרציתי לדבר. Directness is the same."
+      },
+      {
+        "unit": "i-96715348e54d",
+        "choice": "proposed",
+        "reason": "Identical in both translations, so the reconciler's proposal is taken. It keeps the present tense of 'the work I do' (העבודה שאני עושה), the claim that the work is important (חשובה), and the supervisor as the subject of the past verb only (dq-007). No need condition is added, as the source has none. Directness is the same."
+      },
+      {
+        "unit": "i-b74474997367",
+        "choice": "proposed",
+        "reason": "Proposed (translator a's מה המגדר של הממונה שלך?). Both versions ask the same question about the supervisor's gender with מגדר, and both have one form with no word that agrees with the supervisor, which a question that collects that gender needs. a's מה is the plain register of the round-1 instruction; b's מהו is slightly more formal. The difference is minor and either serves; the plain form is chosen for consistency with the rest of the packet."
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "choice": "proposed",
+        "reason": "Identical in both translations: גבר. It is the usual option under a question worded with מגדר, and matches the question's term. זכר would fit a question about מין (sex), which the question does not ask. Same meaning as 'Male'; directness is the same."
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "choice": "proposed",
+        "reason": "Identical in both translations: אישה, the standard spelling, paired with גבר. Same meaning as 'Female'; directness is the same."
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "choice": "proposed",
+        "reason": "Identical in both translations: מגדר אחר. It repeats the question's term, as the English repeats 'gender', and names a category without an adjective that agrees with the respondent. Same meaning as 'Another gender'; directness is the same."
+      },
+      {
+        "unit": "i-335bbea015db",
+        "choice": "proposed",
+        "reason": "Proposed (translator a's אעדיף שלא לומר). Both versions keep the meaning of declining to give the answer, and both use the first-person future אעדיף, which is one form for both respondent genders (the usual מעדיף/ה would need respondent versions or a slash form, which dq-007 does not allow). לומר is the closer match to 'say'; b's לציין (state) is a common alternative with the same meaning. The future form is slightly more tentative than 'I prefer', which the reconciler also notes; this is a small difference in directness, not in meaning."
+      }
+    ],
+    "open_for_expert": [
+      "Status: this is one panelist's provisional choice. No native speaker has read the text, and the panel's other choices are not known to this rating; the coordinator combines them.",
+      "Unit i-0642c8e0f564: confirm that דיבר טובות על reads as natural written Hebrew for 'spoke well of' and is not elevated. The alternative דיבר יפה על is idiomatic but can be heard as 'spoke politely'. Confirm also that the opening בפני אנשים אחרים keeps both readings of the English.",
+      "Unit i-168200303e07: confirm that the repeated noun (עבד יחד איתי על המשימה) reads acceptably, and that עזרה is the right register for 'assistance' (סיוע is the more official alternative).",
+      "Unit i-29d65556ce8c: confirm that הקדיש לי תשומת לב keeps the English range of 'gave me their attention' (listening, giving time, full attention).",
+      "Unit i-96715348e54d: עושה is pronounced differently by men and women and is unpointed here, so one written form serves both respondent genders. If the items are ever read aloud or pointed, this unit needs respondent forms. Confirm that the supervisor-gendered forms and this device read naturally under dq-007.",
+      "Unit i-b74474997367: the unvocalized ממונה may be read as masculine by habit, so the question may seem to presuppose a male supervisor. dq-007 allows no slash form and the text has no vowel points. Confirm whether this matters, and whether מגדר (gender) or מין (sex) is the term respondents, including school support staff, expect.",
+      "Units i-4153ba18c926 and i-0050620f8b84: confirm that גבר and אישה are the expected answers to a question worded with מגדר, and not זכר and נקבה.",
+      "Unit i-eadce80c1b6e: confirm that מגדר אחר is the wording Israeli respondents expect for 'Another gender'.",
+      "Unit i-335bbea015db: confirm that the first-person future אעדיף reads as natural and not stiff in a questionnaire, and whether לומר (chosen here) or לציין is expected. The usual respondent-gendered form is not used under dq-007.",
+      "Routing, not translation: the wording of 'Another gender' and 'I prefer not to say' is settled by this rating, but what a respondent who picks either of them sees is open under dq-024 and is not decided here."
+    ]
+  }
+}

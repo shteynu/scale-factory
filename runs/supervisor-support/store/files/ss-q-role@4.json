@@ -1,0 +1,223 @@
+{
+  "id": "ss-q-role",
+  "version": 4,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-role",
+      "version": 3
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    },
+    {
+      "id": "translation-choice-tpacket-supervisor-support-r2-he",
+      "version": 1
+    },
+    {
+      "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:04:09Z",
+  "status": "translated",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:12Z",
+      "evidence": [
+        "questions-supervisor-support@2"
+      ]
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:39:01Z",
+      "evidence": [
+        "review-questions-supervisor-support-v2@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:04:09Z",
+      "evidence": [
+        "translation-decision-tpacket-supervisor-support-r2-he@1",
+        "translation-decision-tpacket-supervisor-support-r2-ru@1",
+        "translation-choice-tpacket-supervisor-support-r2-he@1",
+        "translation-choice-tpacket-supervisor-support-r2-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional choice for split units; the bilingual experts confirm or change it (binding, Decisions and owners). translation-choice-tpacket-supervisor-support-r2-he@1: provisional choice of dq-030 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translation-choice-tpacket-supervisor-support-r2-ru@1: provisional choice of dq-029 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "referent-role",
+    "text_en": "Which of these best describes your supervisor's role?",
+    "options": [
+      {
+        "id": "principal",
+        "text_en": "School principal or deputy principal"
+      },
+      {
+        "id": "coordinator",
+        "text_en": "Coordinator"
+      },
+      {
+        "id": "teacher",
+        "text_en": "Teacher"
+      },
+      {
+        "id": "manager",
+        "text_en": "Manager or team leader"
+      },
+      {
+        "id": "owner",
+        "text_en": "Business owner or senior executive"
+      },
+      {
+        "id": "other",
+        "text_en": "Other (please specify)"
+      }
+    ],
+    "routing": "Reached after the gender question, so the Hebrew role options can follow the supervisor form chosen there. Any answer: continue to the tenure question. The role, and the text of an Other answer, are recorded with the response. If the gender answer was Another gender or I prefer not to say, the form of the Hebrew options is the one decided in dq-024.",
+    "rationale": "Changed as the review returned: the question now follows the gender question so gendered Hebrew role nouns can agree with it (dq-007), and Other asks for a specification so the role is usable in analysis; the options are the same.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 2
+    },
+    "writer": "writer-q",
+    "evidence": [
+      {
+        "id": "questions-supervisor-support",
+        "version": 2
+      },
+      {
+        "id": "review-questions-supervisor-support-v2",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+        "version": 1
+      },
+      {
+        "id": "translation-choice-tpacket-supervisor-support-r2-he",
+        "version": 1
+      },
+      {
+        "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+        "version": 1
+      }
+    ],
+    "translations": {
+      "he": {
+        "forms": {
+          "*/*": "איזו מהאפשרויות הבאות מתארת בצורה הטובה ביותר את התפקיד של הממונה שלך?"
+        },
+        "options": {
+          "principal": {
+            "*/m": "מנהל בית ספר או סגן מנהל",
+            "*/f": "מנהלת בית ספר או סגנית מנהלת"
+          },
+          "coordinator": {
+            "*/m": "רכז",
+            "*/f": "רכזת"
+          },
+          "teacher": {
+            "*/*": "מורה"
+          },
+          "manager": {
+            "*/m": "מנהל או ראש צוות",
+            "*/f": "מנהלת או ראשת צוות"
+          },
+          "owner": {
+            "*/m": "בעל העסק או מנהל בכיר",
+            "*/f": "בעלת העסק או מנהלת בכירה"
+          },
+          "other": {
+            "*/*": "תפקיד אחר (נא לפרט)"
+          }
+        },
+        "decision": {
+          "id": "translation-choice-tpacket-supervisor-support-r2-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Что из перечисленного лучше всего описывает роль вашего руководителя?",
+          "*/f": "Что из перечисленного лучше всего описывает роль вашей руководительницы?"
+        },
+        "options": {
+          "principal": {
+            "*/*": "Директор школы или заместитель директора"
+          },
+          "coordinator": {
+            "*/*": "Координатор"
+          },
+          "teacher": {
+            "*/*": "Учитель"
+          },
+          "manager": {
+            "*/*": "Менеджер или руководитель группы"
+          },
+          "owner": {
+            "*/*": "Владелец бизнеса или руководитель высшего звена"
+          },
+          "other": {
+            "*/*": "Другое (укажите)"
+          }
+        },
+        "decision": {
+          "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      }
+    }
+  }
+}

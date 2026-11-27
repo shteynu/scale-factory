@@ -1,0 +1,237 @@
+{
+  "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "reconciliation@1",
+  "produced_by": {
+    "role": "translation-reconciliation",
+    "skill": "translation-reconciliation@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:14:37Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "language": "ru",
+    "translations": {
+      "a": {
+        "id": "translation-ru-a-tpacket-supervisor-support-r4",
+        "version": 1
+      },
+      "b": {
+        "id": "translation-ru-b-tpacket-supervisor-support-r4",
+        "version": 1
+      }
+    },
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "differences": [],
+        "proposed": {
+          "*/m": "В присутствии других людей мой руководитель хорошо отзывался о моём вкладе.",
+          "*/f": "В присутствии других людей моя руководительница хорошо отзывалась о моём вкладе."
+        },
+        "proposed_from": "a",
+        "reason": "Versions a and b are identical in both forms, so a and b give the same text. Consistency with the round-1 choices: «в присутствии других людей» and «вклад» are the round-1 wordings (i-566254ab85b2 «упоминал о моём вкладе в присутствии других людей»); the phrase stands first here because the English source puts it first. Supervisor forms follow round 1 (*/m «мой руководитель … отзывался», */f «моя руководительница … отзывалась», full agreement); nothing agrees with the respondent. «хорошо отзывался о» is no stronger than 'spoke well of' («хвалил» would be stronger; both translators avoided it).",
+        "open_points": [
+          "Whether «хорошо отзывался о моём вкладе» is a natural collocation: «отзываться о» usually takes a person or a piece of work, and translator a notes that bare «вклад» is a little more abstract in Russian than 'contribution' (people more often say «вклад в работу»). Both kept it bare for consistency with round 1 and not to add content.",
+          "Register of «в присутствии других людей» against the plainer «при других людях» (translator a's alternative); the round-1 choice was «в присутствии других людей»."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-168200303e07",
+        "differences": [],
+        "proposed": {
+          "*/m": "Когда мне нужна была помощь с задачей, мой руководитель работал над ней вместе со мной.",
+          "*/f": "Когда мне нужна была помощь с задачей, моя руководительница работала над ней вместе со мной."
+        },
+        "proposed_from": "a",
+        "reason": "Versions a and b are identical in both forms. The need condition is kept in the item, as in the English and the packet (offers_not_needed: true), with the impersonal round-1 construction «мне нужна была …» (as in round-1 i-b489fb2d35fc «Когда мне нужна была информация для работы»), so no respondent-gendered form appears. «задача» is the round-1 term; «вместе со мной» keeps joint work rather than doing the task for the respondent. Supervisor forms follow round 1.",
+        "open_points": [
+          "'assistance' and 'help' both become «помощь»; both translators note that Russian has no neutral word between them at this register («содействие» is bureaucratic). A native speaker should confirm the slight loss of formality does not matter.",
+          "Whether «помощь с задачей» (conversational, short) reads naturally on a workplace form, against the more bookish «помощь в выполнении задачи» that translator a rejected for length and difficulty."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "differences": [],
+        "proposed": {
+          "*/m": "Когда мне нужно было поговорить о трудности на работе, мой руководитель уделял мне внимание.",
+          "*/f": "Когда мне нужно было поговорить о трудности на работе, моя руководительница уделяла мне внимание."
+        },
+        "proposed_from": "a",
+        "reason": "Versions a and b are identical in both forms. «мне нужно было поговорить» keeps 'needed' and is kept distinct from round-1 i-9d8cfdc76037 «мне хотелось поговорить о трудности на работе» ('wanted'), as both translators note; «трудность на работе» is singular as in the source and in round 1. «уделял мне внимание» is the standard collocation and keeps the breadth of 'gave me their attention' without narrowing it to listening («выслушивал»). Supervisor forms follow round 1; the English neutral 'their' needs no Russian possessive.",
+        "open_points": [
+          "Whether «уделял мне внимание» after a need clause reads as attention given on those occasions (the English sense) and not as general attentiveness; a native speaker and the cognitive interviews should check it.",
+          "«о трудности» (singular, as in the source and round 1) against the more idiomatic plural «о трудностях», which translator a notes but does not use because it changes the number."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-96715348e54d",
+        "differences": [],
+        "proposed": {
+          "*/m": "Мой руководитель говорил мне, что работа, которую я делаю, важна.",
+          "*/f": "Моя руководительница говорила мне, что работа, которую я делаю, важна."
+        },
+        "proposed_from": "a",
+        "reason": "Versions a and b are identical in both forms. No need clause, as for every appreciation item (packet offers_not_needed: false; round-1 appreciation items such as i-09181ff59ae1 have none). Imperfective «говорил» reads as repeated behaviour for the frequency anchors; «работа, которую я делаю» avoids «моя работа», which could be read as 'my job'; «важна» is no stronger than 'important'. The respondent's verb is present tense, so no respondent forms; supervisor forms follow round 1.",
+        "open_points": [
+          "Whether «работа, которую я делаю» sounds natural or heavy to a native speaker, against the shorter «моя работа» that both translators avoided because of the 'my job' reading."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b74474997367",
+        "differences": [
+          {
+            "kind": "meaning",
+            "description": "b adds «непосредственный» («ваш непосредственный руководитель»); the English says only 'your supervisor', and a renders it as «ваш руководитель». b's reason: it is the round-1 instruction term and points to the same person as the items. A reader with more than one person over them (matrix or project work, which the specification names) could answer about a different person under the plain wording if this question is shown before the instruction that defines the immediate supervisor; translator a notes it must be shown before that instruction, because the round-1 instruction itself has male and female forms.",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "Какого пола ваш руководитель?"
+        },
+        "proposed_from": "a",
+        "reason": "a keeps the source wording; b's qualifier adds what the English does not say. Whether the question should name the immediate supervisor is a question about the source and its position in the questionnaire, so it goes to source_feedback, not into the Russian alone. Both versions use formal lower-case «ваш» (dq-008), consistent with the round-1 instruction («вашего непосредственного руководителя», «ваш руководитель»), and both use the masculine «руководитель» as the generic role name, because the supervisor's gender is not yet known; this is the one place where a masculine default cannot be avoided by forms. The question takes options in the genitive («Какого пола …?» — «Мужского»), which is how a's options are written; see the option units.",
+        "alternative": {
+          "*/*": "Какого пола ваш непосредственный руководитель?"
+        },
+        "open_points": [
+          "Whether to name «непосредственный руководитель» here (b) or keep the plain «ваш руководитель» (a); it depends on whether the English source adds 'immediate' and on where the question stands relative to the instruction (source_feedback).",
+          "Question form against the form-label «Пол вашего руководителя:» (translator a's alternative), which would take nominative options (Мужской / Женский / Другой). Whichever is chosen, the question and all four options must be in one grammatical pattern.",
+          "'gender' is «пол» in both versions; both translators flag that «пол» covers 'sex' and 'gender' and that «гендер» is a less familiar loanword. Whether «пол» is acceptable next to the 'Another gender' option is for the bilingual experts (see the escalation)."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a «Мужского» (genitive) against b «Мужской» (nominative). Both translations ask «Какого пола …?», which asks for the genitive; a's option answers it in the matching case, b's option is in the case of a form label («Пол: мужской») and does not agree with the question as it is worded. b's note says the nominative agrees with «пол»; it agrees with the noun but not with the question «Какого пола», so b's question and options are not one pattern.",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "Мужского"
+        },
+        "proposed_from": "a",
+        "reason": "The English options answer the English question directly; in Russian that function is kept only when the option is in the case the question asks for. With the proposed question «Какого пола ваш руководитель?», the genitive «Мужского» is the matching answer. b's «Мужской» belongs with the alternative form-label question «Пол вашего руководителя:»; it is the alternative only together with that question and with the other options in the nominative.",
+        "alternative": {
+          "*/*": "Мужской"
+        },
+        "open_points": [
+          "Whether genitive options standing alone («Мужского», «Женского») look natural on a Russian form, or whether the familiar form-label pattern («Пол …:» with «Мужской / Женский») reads better; this decides the case of all four options and the wording of the question together."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a «Женского» (genitive) against b «Женский» (nominative), the same difference as in the male option: a answers «Какого пола …?» in the matching case, b does not.",
+            "keeps_source": "a"
+          }
+        ],
+        "proposed": {
+          "*/*": "Женского"
+        },
+        "proposed_from": "a",
+        "reason": "Parallel with the proposed «Мужского» and in the case the proposed question asks for. b's «Женский» is the alternative only with the form-label question and nominative options throughout.",
+        "alternative": {
+          "*/*": "Женский"
+        },
+        "open_points": [
+          "The same case decision as for the male option; the two must not differ."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "differences": [
+          {
+            "kind": "format",
+            "description": "a «Другого пола» (genitive, with the noun) against b «Другой» (nominative, without the noun). Case: as in the male and female options, a's matches the question «Какого пола …?» and b's does not.",
+            "keeps_source": "a"
+          },
+          {
+            "kind": "wording",
+            "description": "a repeats the noun («пола») in this option only, as the English names 'gender' in this option only ('Another gender' against 'Male', 'Female'); b leaves the noun out so that the option is parallel with the others. A reader understands the same option either way."
+          }
+        ],
+        "proposed": {
+          "*/*": "Другого пола"
+        },
+        "proposed_from": "a",
+        "reason": "a is in the case the proposed question asks for and keeps the source's shape (the noun named in this option only); translator a notes that bare «Другого» is hard to read on its own. b's «Другой» is the alternative only with the form-label question and nominative options throughout; mixing a's genitive options with b's nominative one would be a defect.",
+        "alternative": {
+          "*/*": "Другой"
+        },
+        "open_points": [
+          "Both translators flag that «пол» is commonly understood as one of two, so the option may puzzle some respondents or read as marked; «другого гендера» is closer to the English concept but uses a loanword. This is the concept question in the escalation, for the bilingual experts and the cognitive interviews.",
+          "Within the genitive set, «Другого пола» (a, the source's shape) against the fully parallel bare «Другого», which translator a mentions but does not use.",
+          "Which item form a respondent who picks this option sees is dq-024 (owner, with the bilingual experts); nothing here decides it."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-335bbea015db",
+        "differences": [],
+        "proposed": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "proposed_from": "a",
+        "reason": "Versions a and b are identical. First-person present without a pronoun, so it does not agree with the respondent's gender («предпочёл бы / предпочла бы» would) and does not address the reader; no final full stop, as on the round-1 anchors. It fits either case pattern of the question, so it does not change with the case decision.",
+        "open_points": [
+          "«не отвечать» against «не указывать», the other common form wording that translator a names; both translators chose «не отвечать»."
+        ],
+        "depends_on": []
+      }
+    ],
+    "source_feedback": [
+      {
+        "unit": "i-b74474997367",
+        "note": "Both translators worked around the same feature of the English question 'What is your supervisor's gender?': it names only 'your supervisor', while in Hebrew and Russian it must come before the instruction that defines the immediate supervisor, because that instruction already has male and female forms (translator a). Translator b added «непосредственный» for that reason; translator a kept the plain wording and flagged the position for the assembler. Both also had to use a generic masculine noun, since the question is asked before the gender is known. Proposed for the item's writer: decide whether the English question says 'your immediate supervisor' (in all three languages), and record where the question stands relative to the screening question and the instruction."
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "note": "Both translators flagged that 'Another gender' does not sit easily under the word Russian forms use for gender («пол», commonly read as one of two), and neither found a Russian wording that is both familiar and as specific as the English ('Другого пола' and 'Другой' are both noted as possibly unexpected; «гендер» is a marked loanword). The English option set is the cause, not either translation; the writer and the owner should know the option may not carry as written (see the escalation)."
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "note": "Both translators noted that 'gave me their attention' is open in English: translator a between paying some attention and giving full attention or listening, translator b between attention to the respondent and attention to the difficulty; translator a also notes that 'at work' can attach to 'a difficulty' or to 'talk'. Both kept the breadth in «уделял мне внимание … о трудности на работе». The writer may want to state which reading is meant, since the emotional facet is defined as showing concern and listening."
+      }
+    ],
+    "escalations": [
+      "Escalation:\n- Role: translation-reconciliation (role 6, Russian)\n- Unit of work: i-eadce80c1b6e ('Another gender'), with its question i-b74474997367, packet tpacket-supervisor-support-r4@1\n- What stopped me: both translators report that the concept of a gender other than male and female may not carry under «пол», the word Russian forms use, so the option may puzzle or read as marked to Russian-speaking respondents; this is a concept question the reconciler cannot settle.\n- Evidence: translation-ru-a-tpacket-supervisor-support-r4@1, unit i-eadce80c1b6e note 'Concept flag: «пол» is commonly understood in Russian as one of two'; translation-ru-b-tpacket-supervisor-support-r4@1, same unit, note 'A reader who thinks of «пол» as only two categories may find «Другой» unexpected'; translator a's i-b74474997367 note that 'Another gender' may read oddly with «пол».\n- Options I see: (1) keep «пол» with «Другого пола» (proposed here): familiar question word, the option may read as marked; (2) use «гендер» in the question or the option: closer to the English concept, a less familiar loanword that changes register; (3) keep the option set and test it in the Russian cognitive interviews before choosing: no change now, the risk stays until the interviews. None chosen; it bears on dq-024, which decides which item form this answer shows.\n- Needed from: owner, with the bilingual experts (dq-024); the cognitive interviews in Russian.\nThe proposals for all units stand meanwhile and are provisional."
+    ]
+  }
+}

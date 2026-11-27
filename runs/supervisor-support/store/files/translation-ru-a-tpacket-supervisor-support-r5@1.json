@@ -1,0 +1,101 @@
+{
+  "id": "translation-ru-a-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:23:52Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "ru",
+    "translator": "translator-a",
+    "strategy": "Formal вы in lower case (dq-008). The question is asked before the supervisor's gender is known, so it has one form (*/*) and names the supervisor with the round-1 term in its generic form, непосредственный руководитель. The four options are translated as one set in the genitive (Мужского, Женского, Другого), so that each one answers the question «Какого пола …?»; the fourth option is a first-person present phrase, which does not agree with the respondent's gender. No unit has respondent-gendered or supervisor-gendered forms.",
+    "terms": [
+      {
+        "en": "immediate supervisor",
+        "target": "непосредственный руководитель",
+        "note": "Round-1 term, kept. Here in its generic (grammatically masculine) form only, because this question is what later selects руководитель or руководительница."
+      },
+      {
+        "en": "gender",
+        "target": "пол",
+        "note": "The established word on Russian forms for both 'sex' and 'gender'. The loanword гендер is academic and marked in everyday Russian, and less familiar on a workplace form."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "forms": {
+          "*/*": "Какого пола ваш непосредственный руководитель?"
+        },
+        "notes": [
+          "One form: the supervisor's gender is not known when this question is shown, so it cannot have */m and */f forms.",
+          "руководитель is used as the generic noun for a person of either gender, which is standard Russian; the feminine руководительница is the marked form and appears only after a 'female' answer. Alternative not chosen: «ваш непосредственный руководитель (руководительница)», which is heavier and makes the round-1 term look like two terms.",
+          "'gender' is rendered пол, not гендер (see terms). The English 'gender' can be read as gender identity or as sex; пол is read mostly as sex (as on documents), so the Russian leans to that reading. For the routing purpose (choosing the grammatical form of the items) both readings give the same answer in most cases.",
+          "Kept as a question, as in the source. Alternative not chosen: the imperative «Укажите пол вашего непосредственного руководителя», which would call for nominative options (Мужской, Женский).",
+          "ваш in lower case: formal вы for a form, not a letter to one person."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "forms": {
+          "*/*": "Мужского"
+        },
+        "notes": [
+          "Genitive, so that it answers «Какого пола …?» (мужского пола). Alternatives not chosen: nominative Мужской, the usual label after «Пол:», which does not answer this question grammatically; Мужчина, which would break the parallel with the third option."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "forms": {
+          "*/*": "Женского"
+        },
+        "notes": [
+          "Genitive, parallel to Мужского; answers «Какого пола …?»."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "forms": {
+          "*/*": "Другого"
+        },
+        "notes": [
+          "Genitive, parallel to the first two options (другого пола); the noun is left out as in them, so the three read as one set.",
+          "Because 'gender' is пол in the question, this option reads as 'of another sex', which is less usual on Russian-language forms than 'another gender' is on English ones; some respondents may find it odd. Alternatives not chosen: Другое (neuter, the common 'other' on forms, but it does not answer the question), Другого гендера (introduces a second term that the question does not use). For the reconciler and the bilingual experts to weigh."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "forms": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "notes": [
+          "The standard Russian survey wording for 'prefer not to say'. First-person present, so it does not agree with the respondent's gender; я is dropped, as is natural in an answer option. The literal «Предпочитаю не говорить» reads as a calque.",
+          "The English leaves open whether the respondent does not want to tell or does not know the supervisor's gender; the Russian keeps the same meaning (declining to answer) and adds no 'do not know'."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}

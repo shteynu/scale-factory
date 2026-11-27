@@ -1,0 +1,128 @@
+{
+  "id": "qrework-supervisor-support-r1",
+  "version": 1,
+  "schema": "question-rework-packet@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 3
+    },
+    {
+      "id": "ss-q-gender",
+      "version": 3
+    },
+    {
+      "id": "ss-q-role",
+      "version": 3
+    },
+    {
+      "id": "personas-ru-immigrant-tpacket-supervisor-support-r2",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:04:08Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 3
+    },
+    "writer": "writer-q",
+    "questions": [
+      {
+        "id": "ss-q-gender",
+        "version": 3,
+        "status": "reviewed",
+        "kind": "referent-gender",
+        "text_en": "What is your supervisor's gender?",
+        "options": [
+          {
+            "id": "male",
+            "text_en": "Male"
+          },
+          {
+            "id": "female",
+            "text_en": "Female"
+          },
+          {
+            "id": "other",
+            "text_en": "Another gender"
+          },
+          {
+            "id": "nosay",
+            "text_en": "I prefer not to say"
+          }
+        ],
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-ru-tpacket-supervisor-support-r2",
+              "version": 1
+            },
+            "unit": "i-598a36a68d38",
+            "text": "ru reconciler: Both translators flagged the same point in this unit: the routing note says the gender question is asked only in Hebrew and leaves Russian to dq-024, while the round-1 Russian items (panel's final) and every round-2 Russian item have male- and female-supervisor forms. If those forms stay, the Russian version needs this question and its routing; the note should then name Russian, or the Russian forms be dropped. For the question writer, with dq-024."
+          }
+        ]
+      },
+      {
+        "id": "ss-q-role",
+        "version": 3,
+        "status": "reviewed",
+        "kind": "referent-role",
+        "text_en": "Which of these best describes your supervisor's role?",
+        "options": [
+          {
+            "id": "principal",
+            "text_en": "School principal or deputy principal"
+          },
+          {
+            "id": "coordinator",
+            "text_en": "Coordinator"
+          },
+          {
+            "id": "teacher",
+            "text_en": "Teacher"
+          },
+          {
+            "id": "manager",
+            "text_en": "Manager or team leader"
+          },
+          {
+            "id": "owner",
+            "text_en": "Business owner or senior executive"
+          },
+          {
+            "id": "other",
+            "text_en": "Other (please specify)"
+          }
+        ],
+        "remarks": [
+          {
+            "from": "persona",
+            "file": {
+              "id": "personas-ru-immigrant-tpacket-supervisor-support-r2",
+              "version": 1
+            },
+            "unit": "i-e9aa7aa23128",
+            "option": "principal",
+            "text": "ru persona immigrant (simulated): The school option does not apply to a reader whose supervisor works in a hospital laboratory; the other options are the only ones that could fit. Writer to check whether the school-only role options fit the population of the construct."
+          }
+        ]
+      }
+    ]
+  }
+}

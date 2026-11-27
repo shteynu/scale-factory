@@ -1,0 +1,96 @@
+{
+  "id": "personas-he-sales-manager-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:21:11Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "sales-manager",
+      "description": "A sales manager in a mid-size Israeli company, reading in Hebrew. Thinks in targets and quarterly numbers; reads quickly on a phone; may read 'support' as budget or resources. Reports to a regional director, a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-168200303e07",
+        "restatement": "When I needed help with a task, my supervisor (male form) worked on the task together with me.",
+        "answer": "Often or sometimes. I was thinking of times my regional director sat down with me on a target that was behind. I would rate it high.",
+        "unsure": "",
+        "time_frame": "Makes sense. 'When I needed help' is a general condition with no fixed period, so a manager can answer it for recent months or for the whole job.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "restatement": "When I needed to talk about a difficulty at work, my supervisor (male form) gave me his attention.",
+        "answer": "Often or sometimes. I was thinking of bringing a stuck account to him and whether he really listened. The verb is a little formal, but the meaning is clear.",
+        "unsure": "",
+        "time_frame": "Makes sense. No fixed period is needed; the condition 'when I needed to talk' sets the occasion.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-96715348e54d",
+        "restatement": "My supervisor (male form) told me that the work I do is important.",
+        "answer": "Agree or sometimes. I was thinking of a quarterly review where he said my numbers mattered. A manager reads this as general praise.",
+        "unsure": "",
+        "time_frame": "Makes sense. The item has no time frame and a reader takes it as a general statement about the past or the present.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b74474997367",
+        "restatement": "What is the gender of your supervisor?",
+        "answer": "Male. My regional director is a man, and he is the person I report to.",
+        "unsure": "",
+        "time_frame": "Not applicable. This is a fact question about the current supervisor; it asks for no period.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "restatement": "Man (the answer option for the supervisor's gender).",
+        "answer": "I would choose this option, because my regional director is a man.",
+        "unsure": "",
+        "time_frame": "Not applicable. This is an answer option with no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "restatement": "Woman (the answer option for the supervisor's gender).",
+        "answer": "I would choose this only if my supervisor were a woman. It does not apply to me, but I understand the option as the counterpart to 'man'.",
+        "unsure": "",
+        "time_frame": "Not applicable. This is an answer option with no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "restatement": "Another gender (the answer option for the supervisor's gender).",
+        "answer": "I would choose this only if the supervisor's gender were neither man nor woman. It does not apply to me, but the option is clear.",
+        "unsure": "",
+        "time_frame": "Not applicable. This is an answer option with no time frame.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

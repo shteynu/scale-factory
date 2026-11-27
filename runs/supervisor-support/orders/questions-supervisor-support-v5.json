@@ -1,0 +1,22 @@
+{
+  "pipeline": "question",
+  "step": "rework-questions",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 4
+    },
+    {
+      "id": "qrework-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/questions-supervisor-support-v5.json",
+  "file": {
+    "id": "questions-supervisor-support",
+    "version": 5
+  },
+  "model": "claude-sonnet-5-5",
+  "effort": "high",
+  "role": "writer-q"
+}

@@ -1,0 +1,196 @@
+{
+  "id": "translation-he-a-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:12:17Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-a",
+    "strategy": "dq-007 provisional choice, applied as in the round-1 Hebrew finals. Supervisor axis: each item has the supervisor as the subject of a past verb, so each item has a male-supervisor form (*/m) and a female-supervisor form (*/f); the referent stays הממונה שלי, which is written the same for both. Respondent axis: no form agrees with the respondent in writing - first-person past verbs (נזקקתי), the impersonal היה לי צורך instead of הייתי צריך/צריכה, the unvocalized present עושה, and a first-person future (אעדיף) in the prefer-not-to-say option - so no unit needs respondent versions. The supervisor-gender question and its options cannot depend on the answer they collect, so they are written with no word that agrees with the supervisor and have one form (*/*). Register: a plain workplace form, no vowel points, no digits or Latin text in any line. Wording follows the round-1 finals where the same English recurs (הממונה שלי, התרומה שלי, בפני אנשים אחרים, קושי בעבודה, משימה, כשנזקקתי ל..., כשהיה לי צורך ...).",
+    "terms": [
+      {
+        "en": "my supervisor / your supervisor",
+        "target": "הממונה שלי / הממונה שלך",
+        "note": "Kept from the round-1 finals. ממונה is written the same for a man and a woman without vowel points, and שלך the same for a male and a female reader."
+      },
+      {
+        "en": "my contribution",
+        "target": "התרומה שלי",
+        "note": "Kept from the round-1 finals."
+      },
+      {
+        "en": "in front of other people",
+        "target": "בפני אנשים אחרים",
+        "note": "Kept from the round-1 finals, where the same Hebrew phrase is used with the supervisor mentioning the contribution."
+      },
+      {
+        "en": "when I needed (+ noun) / when I needed to (+ verb)",
+        "target": "כשנזקקתי ל... / כשהיה לי צורך ל...",
+        "note": "Both patterns are in the round-1 finals (כשנזקקתי לזמן נוסף; כשהיה לי צורך לדעת). נזקקתי takes a noun; before an infinitive the impersonal היה לי צורך is used, which also avoids the respondent-gendered הייתי צריך/צריכה."
+      },
+      {
+        "en": "a difficulty at work",
+        "target": "קושי בעבודה",
+        "note": "Kept from the round-1 finals."
+      },
+      {
+        "en": "task",
+        "target": "משימה",
+        "note": "Kept from the round-1 finals."
+      },
+      {
+        "en": "gender",
+        "target": "מגדר",
+        "note": "New in this packet. מגדר is the Hebrew term for gender; מין is sex and also means 'kind'. The options גבר, אישה and מגדר אחר are chosen to answer a question worded with מגדר."
+      },
+      {
+        "en": "support; well-being",
+        "target": "not used in this packet",
+        "note": "No unit of this packet contains either word, so no term is set or changed here."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "forms": {
+          "*/m": "בפני אנשים אחרים, הממונה שלי דיבר טובות על התרומה שלי.",
+          "*/f": "בפני אנשים אחרים, הממונה שלי דיברה טובות על התרומה שלי."
+        },
+        "notes": [
+          "'spoke well of' is דיבר טובות על (said good things about). שיבח את התרומה שלי (praised) is shorter but stronger and more direct than the English; דיבר בשבח is literary.",
+          "'In front of other people' is בפני אנשים אחרים, as in the round-1 finals. The English can mean that other people were present, or that the supervisor was speaking to them; בפני covers both readings, as the English does. בנוכחות אנשים אחרים would fix the first reading only.",
+          "The phrase is kept at the start of the sentence, as in the source. Hebrew also allows it at the end (הממונה שלי דיבר טובות על התרומה שלי בפני אנשים אחרים), as a round-1 final with the same phrase does; the meaning is the same.",
+          "The English does not say whether the respondent was present; the Hebrew does not either.",
+          "Two forms because the past verb agrees with the supervisor (דיבר / דיברה). Nothing agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-168200303e07",
+        "forms": {
+          "*/m": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד יחד איתי על המשימה.",
+          "*/f": "כשנזקקתי לעזרה במשימה, הממונה שלי עבדה יחד איתי על המשימה."
+        },
+        "notes": [
+          "'assistance' is עזרה. סיוע is the closer dictionary match but reads more official in Hebrew than 'assistance' does in English; for the reconciler to weigh.",
+          "'worked on it with me': the noun is repeated (על המשימה) in place of the pronoun. With the pronoun the text would be עבד עליה יחד איתי, and עבד על plus a person is common slang for 'fooled'; next to a female referent עבד עליה / עבדה עליה can be misread for a moment. The repetition changes no meaning; round-1 finals also repeat a noun in the same position (זמן נוסף).",
+          "'with me' is יחד איתי, so that the reading is joint work on the task; עבד איתי alone can also mean 'worked with me' in general.",
+          "Two forms because the past verb agrees with the supervisor (עבד / עבדה). נזקקתי is not gendered."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "forms": {
+          "*/m": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדיש לי תשומת לב.",
+          "*/f": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדישה לי תשומת לב."
+        },
+        "notes": [
+          "'When I needed to talk' is כשהיה לי צורך לדבר, the pattern of the round-1 final כשהיה לי צורך לדעת. כשנזקקתי לדבר is avoided: without vowel points לדבר after נזקקתי also reads as 'the thing'. הייתי צריך/צריכה is avoided because it agrees with the respondent (dq-007).",
+          "A round-1 final has the neighbouring wording כשרציתי לדבר על קושי בעבודה ('when I wanted to talk'). This unit says 'needed', so צורך is kept and the two items stay different in the same way as in English.",
+          "'gave me their attention' is הקדיש לי תשומת לב, the usual Hebrew collocation. It is indefinite; the English 'their attention' can be read as full attention. הקדיש לי את מלוא תשומת הלב would say more than the source; נתן לי את תשומת הלב שלו is literal and not natural; הקשיב לי (listened) and היה קשוב אליי (was attentive) are narrower or describe a state. For the reconciler to weigh.",
+          "The English is ambiguous in a small way: 'at work' can attach to 'a difficulty' or to 'talk'. The Hebrew קושי בעבודה keeps the same double reading; the first is the likely one in both languages.",
+          "Singular 'their' needs no possessive in Hebrew, so the supervisor's gender shows only in the verb (הקדיש / הקדישה). Nothing agrees with the respondent."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-96715348e54d",
+        "forms": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שאני עושה חשובה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שאני עושה חשובה."
+        },
+        "notes": [
+          "'the work I do' is העבודה שאני עושה, in the present as in the source. עושה is pronounced differently by a man and a woman but written the same without vowel points, so the text does not agree with the respondent. העבודה שלי (my work) would avoid the verb but drops 'I do'.",
+          "חשובה agrees with העבודה, not with a person.",
+          "The English does not say to whom the work is important; the Hebrew does not either.",
+          "Two forms because the past verb agrees with the supervisor (אמר / אמרה)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b74474997367",
+        "forms": {
+          "*/*": "מה המגדר של הממונה שלך?"
+        },
+        "notes": [
+          "One form: the question cannot depend on the answer it collects, so it has no word that agrees with the supervisor. ממונה is written the same for a man and a woman without vowel points; הישיר / הישירה of the round-1 instruction is left out here because it would show a gender, and the English question does not say 'immediate' either.",
+          "A reader may still pronounce the unvocalized ממונה as masculine by habit. The only written ways to prevent that are a slash form or vowel points; dq-007 rejects slash forms, so this is left for the reconciler and the bilingual experts.",
+          "שלך is written the same for a male and a female reader, so there is no respondent form.",
+          "'gender' is מגדר, not מין (sex). The options are chosen to answer a question worded with מגדר; if מין is preferred, the options change with it (see the option units).",
+          "The routing in the packet note (which answers pick which item form, and the open dq-024 for the last two options) is not part of the text shown and is not translated."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "forms": {
+          "*/*": "גבר"
+        },
+        "notes": [
+          "'Male' as an answer to מה המגדר של הממונה שלך? is גבר (man), the usual Hebrew option under מגדר. זכר is the literal 'male'; it answers a question about מין (sex) and belongs with נקבה, which reads as clinical when said of a named person. If the reconciler prefers זכר / נקבה, the question's term should change to מין together with them."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "forms": {
+          "*/*": "אישה"
+        },
+        "notes": [
+          "'Female' is אישה (woman), paired with גבר; see the note on the 'Male' option for זכר / נקבה.",
+          "Spelled אישה, the standard spelling without vowel points."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "forms": {
+          "*/*": "מגדר אחר"
+        },
+        "notes": [
+          "Repeats the question's term מגדר, as the English repeats 'gender'. אחר alone would be shorter but less clear in a list after גבר and אישה."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-335bbea015db",
+        "forms": {
+          "*/*": "אעדיף שלא לומר"
+        },
+        "notes": [
+          "The usual Hebrew survey wording agrees with the respondent (אני מעדיף / אני מעדיפה, or the slash form מעדיף/ה). dq-007 says to avoid respondent-gendered forms where natural Hebrew allows and rejects slash forms, so the first-person future אעדיף is used: it is not gendered and is common in this meaning (as in אעדיף שלא להגיב). It keeps the first person of the source and of the round-1 not-needed option (לא נזקקתי לכך).",
+          "The future form is slightly more formal than the English 'I prefer'. If the reconciler finds it stiff, the alternative is two respondent forms, m/*: אני מעדיף שלא לומר and f/*: אני מעדיפה שלא לומר, which would make this the only unit that needs the respondent's gender.",
+          "'say' is לומר. לציין (to state) and לענות (to answer) are also common in Hebrew forms; לומר is closest to the source."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}

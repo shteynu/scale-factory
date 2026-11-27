@@ -1,0 +1,20 @@
+{
+  "step": "probe-ru-immigrant",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "personas-ru-immigrant-tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T23:33:18Z"
+}

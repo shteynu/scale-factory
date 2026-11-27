@@ -1,0 +1,155 @@
+{
+  "id": "translation-he-b-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:11:03Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "he",
+    "translator": "translator-b",
+    "strategy": "Hebrew gender strategy per dq-007 (provisional): no respondent-gendered forms. Items whose past verb has the supervisor as subject get two forms, */m (masculine verb) and */f (feminine verb), chosen by the supervisor-gender question; the rest of each sentence is identical in both forms. First-person past verbs and impersonal constructions are used for the respondent (כשנזקקתי, כשהיה לי צורך), and words that are spelled the same for both respondent genders without vowel points (שאני עושה). The need condition is rendered as כשנזקקתי / כשהיה לי צורך, matching the round-1 not-needed option לא נזקקתי לכך. Terms follow the round-1 choices (ממונה, תרומה). Plain workplace register, analytic possessive (שלי) as in round 1. The supervisor-gender question and its options are not gendered by the respondent and have one form. Everything is provisional (dq-007) and is not verified by a native speaker.",
+    "terms": [
+      {
+        "en": "supervisor",
+        "target": "הממונה (שלי / שלך)",
+        "note": "The round-1 term. Chosen over מנהל/ת, which school staff read as the principal. Gender is carried by the verb in the item (הקדיש / הקדישה), not by the noun."
+      },
+      {
+        "en": "contribution",
+        "target": "התרומה שלי",
+        "note": "Round-1 and specification sense: what the employee contributes, not praise of the person."
+      },
+      {
+        "en": "needed / need",
+        "target": "נזקקתי / היה לי צורך",
+        "note": "נזקקתי echoes the round-1 not-needed option (לא נזקקתי לכך). Where \"needed to\" is followed by an infinitive (talk), כשהיה לי צורך is used because נזקקתי לדבר is heavy. Both are first-person or impersonal, so not gendered."
+      },
+      {
+        "en": "gender (supervisor-gender question)",
+        "target": "המגדר",
+        "note": "מגדר, not מין, since the question is about gender as the respondent knows it, not about sex."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "forms": {
+          "*/m": "בפני אנשים אחרים, הממונה שלי דיבר יפה על התרומה שלי.",
+          "*/f": "בפני אנשים אחרים, הממונה שלי דיברה יפה על התרומה שלי."
+        },
+        "notes": [
+          "דיבר יפה על is the plain workplace equivalent of \"spoke well of\"; the more literary דיבר בשבח was not used. The English opens with \"In front of other people\" and Hebrew keeps that opening, so the public setting is the first thing read, as in the source. בפני אנשים אחרים is the phrase round 1 used for the same idea. Appreciation item: no need condition, as in the source (offers_not_needed is false). The gendered form depends only on the supervisor's gender (dq-007)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-168200303e07",
+        "forms": {
+          "*/m": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד איתי עליה.",
+          "*/f": "כשנזקקתי לעזרה במשימה, הממונה שלי עבדה איתי עליה."
+        },
+        "notes": [
+          "עזרה for \"assistance\": plain register, and the item facet is practical help. נזקקתי carries the need condition and is first-person past, so not gendered by the respondent. \"worked on it with me\" is עבד איתי עליה, where עליה refers back to the feminine המשימה; Hebrew needs an explicit pronoun, so the English \"it\" is kept as a pronoun and not repeated as a noun. The English does not say whether the supervisor took part in the doing or only in the working-out; Hebrew keeps the same joint-work reading. Not-needed option applies (offers_not_needed is true)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "forms": {
+          "*/m": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדיש לי תשומת לב.",
+          "*/f": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדישה לי תשומת לב."
+        },
+        "notes": [
+          "\"needed to talk\" is כשהיה לי צורך לדבר, impersonal and not gendered; נזקקתי לדבר would be awkward. The source says \"gave me their attention\", which could mean listening, giving time, or both. הקדיש לי תשומת לב is as open as the English and avoids a possessive pronoun, so no gender marking appears on a pronoun for the supervisor (the English uses singular \"their\"). Round 1 used the item wording \"wanted to talk\" (כשרציתי לדבר) for a different, earlier item; here the source says \"needed\", so the need wording is kept. Not-needed option applies (offers_not_needed is true)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-96715348e54d",
+        "forms": {
+          "*/m": "הממונה שלי אמר לי שהעבודה שאני עושה חשובה.",
+          "*/f": "הממונה שלי אמרה לי שהעבודה שאני עושה חשובה."
+        },
+        "notes": [
+          "Present tense שאני עושה as in the source (\"the work I do\"). עושה is spelled the same for a male and a female respondent without vowel points, so no respondent forms are needed (the same device as round 1). חשובה agrees with העבודה, not with a person. Appreciation item: no need condition (offers_not_needed is false). If the text were ever pointed or read aloud, עושה would need respondent forms."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b74474997367",
+        "forms": {
+          "*/*": "מהו המגדר של הממונה שלך?"
+        },
+        "notes": [
+          "One form: הממונה שלך carries no respondent or supervisor gender in a question about the supervisor, and מהו is the neutral question word. מגדר (gender) is used, as the English says \"gender\". The question is asked once, before the items, and its answer selects the */m or */f form of the items; the routing for the last two options is not decided (dq-024) and is not part of the translation."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "forms": {
+          "*/*": "גבר"
+        },
+        "notes": [
+          "גבר and אישה are the usual options for a gender question in an Israeli form; זכר and נקבה are used for sex and for animals, so they were not used. Option of i-b74474997367."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "forms": {
+          "*/*": "אישה"
+        },
+        "notes": [
+          "The pair of גבר. The spelling אישה is the current standard. Option of i-b74474997367."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "forms": {
+          "*/*": "מגדר אחר"
+        },
+        "notes": [
+          "\"Another gender\" is מגדר אחר: it names the category as the question does, and does not use a gendered adjective for the respondent. Option of i-b74474997367."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-335bbea015db",
+        "forms": {
+          "*/*": "אעדיף שלא לציין"
+        },
+        "notes": [
+          "The English \"I prefer not to say\" would normally be אני מעדיף/ה שלא לציין, which is gendered by the respondent and needs a slash form that dq-007 rejects. The first-person future אעדיף is the same for both genders, so the option stays one form; it is a normal polite way to decline in Hebrew forms. Slightly more tentative than the English present (\"would prefer\"); the meaning, declining to answer, is the same. Option of i-b74474997367."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}

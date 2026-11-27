@@ -1,0 +1,80 @@
+{
+  "id": "personas-he-sales-manager-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:32:07Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "sales-manager",
+      "description": "A sales manager in a mid-size Israeli company, reading in Hebrew. Thinks in targets and quarterly numbers; reads quickly on a phone; may read 'support' as budget or resources. Reports to a regional director, a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "restatement": "Asks for the gender of the person who is directly over me, my direct manager.",
+        "answer": "Pick the gender of my direct boss, the one I report to day to day.",
+        "unsure": "",
+        "time_frame": "Makes sense: it asks about the current manager, in the present tense.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "restatement": "Male: my direct manager is a man.",
+        "answer": "Choose this if my direct manager is a man, for example a regional director like mine.",
+        "unsure": "",
+        "time_frame": "Makes sense: a single answer option, no time element of its own.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "restatement": "Female: my direct manager is a woman.",
+        "answer": "Choose this if my direct manager is a woman.",
+        "unsure": "",
+        "time_frame": "Makes sense: a single answer option, no time element of its own.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "restatement": "Another gender: my direct manager's gender is something other than man or woman.",
+        "answer": "Choose this if my direct manager's gender is neither man nor woman.",
+        "unsure": "",
+        "time_frame": "Makes sense: a single answer option, no time element of its own.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "restatement": "I prefer not to say what my direct manager's gender is.",
+        "answer": "Choose this to skip the question; I would rather not give that detail.",
+        "unsure": "",
+        "time_frame": "Makes sense: a single answer option, no time element of its own.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

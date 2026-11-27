@@ -1,7 +1,7 @@
 # ADR-003: Pilot analysis as code, the catalog as a store, a deterministic assembler
 
-- **Status:** proposed, waiting for the owner (dq-036). Code built on it in
-  branch `claude/phase-5-data-aaef82` is provisional.
+- **Status:** accepted by the owner, 2026-11-26 (dl-036, dq-036), as the
+  record stood; later changes are new records.
 - **Date:** 2026-11-26.
 - **Builds on:** ADR-001 (proposed, dq-013): files with an envelope, schemas
   in `schemas/`, the coordinator as code; ADR-002 (proposed, dq-023): the

@@ -1,0 +1,201 @@
+{
+  "id": "ss-appreciation-b3",
+  "version": 7,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b3",
+      "version": 6
+    },
+    {
+      "id": "review-packet-supervisor-support-r5-v1",
+      "version": 1
+    },
+    {
+      "id": "rights-packet-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:09:47Z",
+  "status": "reviewed",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T10:27:26Z",
+      "evidence": [
+        "review-packet-supervisor-support@1",
+        "rights-packet-supervisor-support@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T10:49:37Z",
+      "evidence": [
+        "translation-decision-supervisor-support-he@1",
+        "translation-decision-supervisor-support-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    },
+    {
+      "from": "translated",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r1-answer@1",
+        "rework-supervisor-support-writer-b-r1@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the persona remark (he newcomer, simulated) in part. Accepted: the respondent cannot report what the supervisor says about them when they are absent; 'in front of other people' was meant as 'with me there' but did not say so, so the text now states that the respondent was present (a noun phrase, 'in my presence', is available in Hebrew and Russian, with no gendered first-person verb). Not accepted: the missing not-needed option. The specification (response_type) gives appreciation items neither the need condition nor that option, and for a respondent to whom this did not happen in the window, including a newcomer, 'never' is the fitting anchor; short tenure is handled by the spec's time-frame rule, not by the item."
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:11Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r3-answer@1",
+        "rework-supervisor-support-writer-b-r3@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the review remark (i-1ab277239661): the setting now comes first and 'to other people' is gone, so 'other people' can no longer attach to 'contribution' as help given to others. 'When I was present' is dropped because 'in front of other people' already implies the respondent witnessed it. Content (public recognition), facet, keying and response type unchanged."
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:07:33Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r4-answer@1",
+        "rework-supervisor-support-writer-b-r4@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the review remark and the guidance of dl-039: 'mentioned' is replaced by 'spoke well of', a verb that carries recognition and still reports a fact the respondent witnessed; the public setting ('in front of other people') is unchanged. I chose 'spoke well of' over 'acknowledged' because 'acknowledged' can still be read neutrally in English, and over 'praised' because its plain Russian rendering shifts the register."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:09:47Z",
+      "evidence": [
+        "review-packet-supervisor-support-r5-v1@1",
+        "rights-packet-supervisor-support-r5@1"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "text_en": "In front of other people, my supervisor spoke well of my contribution.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "The supervisor speaking well of the respondent's contribution in front of others shows it was noticed and valued and gives the approval and esteem the definition refers to; the respondent reports only what they witnessed; no need condition.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "review-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-supervisor-support-ru",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-b-r1-answer",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-b-r3-answer",
+        "version": 1
+      },
+      {
+        "id": "rework-supervisor-support-writer-b-r4-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r5-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r5",
+        "version": 1
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r1-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the persona remark (he newcomer, simulated) in part. Accepted: the respondent cannot report what the supervisor says about them when they are absent; 'in front of other people' was meant as 'with me there' but did not say so, so the text now states that the respondent was present (a noun phrase, 'in my presence', is available in Hebrew and Russian, with no gendered first-person verb). Not accepted: the missing not-needed option. The specification (response_type) gives appreciation items neither the need condition nor that option, and for a respondent to whom this did not happen in the window, including a newcomer, 'never' is the fitting anchor; short tenure is handled by the spec's time-frame rule, not by the item.",
+        "previous_text_en": "My supervisor mentioned my contribution in front of other people."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r3-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the review remark (i-1ab277239661): the setting now comes first and 'to other people' is gone, so 'other people' can no longer attach to 'contribution' as help given to others. 'When I was present' is dropped because 'in front of other people' already implies the respondent witnessed it. Content (public recognition), facet, keying and response type unchanged.",
+        "previous_text_en": "My supervisor mentioned my contribution to other people when I was present."
+      },
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r4-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the review remark and the guidance of dl-039: 'mentioned' is replaced by 'spoke well of', a verb that carries recognition and still reports a fact the respondent witnessed; the public setting ('in front of other people') is unchanged. I chose 'spoke well of' over 'acknowledged' because 'acknowledged' can still be read neutrally in English, and over 'praised' because its plain Russian rendering shifts the register.",
+        "previous_text_en": "In front of other people, my supervisor mentioned my contribution."
+      }
+    ]
+  }
+}

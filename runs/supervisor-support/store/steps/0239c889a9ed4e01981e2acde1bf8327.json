@@ -1,0 +1,20 @@
+{
+  "step": "probe-he-newcomer",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "personas-he-newcomer-tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T23:33:18Z"
+}

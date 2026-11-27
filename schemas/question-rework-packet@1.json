@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question-rework-packet@1",
+  "title": "Rework packet for the question writer",
+  "description": "Written by the coordinator (ADR-004; ADR-002 open question 5): the questions of a set that came back from the translation stage (a reconciler's source feedback, a simulated persona's flag, a panelist's remark) or that a person's decision reopens, each at its current version with every open remark and where it came from. The question writer answers with a new version of the set (question-set@1).",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "question-rework-packet@1"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "construct_spec",
+            "set",
+            "writer",
+            "questions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "construct_spec": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "set": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "writer": {
+              "type": "string",
+              "pattern": "^writer-[a-z]$"
+            },
+            "questions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "version",
+                  "status",
+                  "kind",
+                  "text_en",
+                  "options",
+                  "remarks"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "status": {
+                    "enum": [
+                      "draft",
+                      "reviewed",
+                      "translated"
+                    ]
+                  },
+                  "kind": {
+                    "enum": [
+                      "instruction",
+                      "screening",
+                      "referent-role",
+                      "referent-gender",
+                      "referent-tenure"
+                    ]
+                  },
+                  "text_en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "text_en"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "$ref": "envelope@1#/$defs/id"
+                        },
+                        "text_en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  },
+                  "remarks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "from",
+                        "text"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "from": {
+                          "enum": [
+                            "reconciliation",
+                            "persona",
+                            "decision"
+                          ]
+                        },
+                        "file": {
+                          "$ref": "envelope@1#/$defs/ref"
+                        },
+                        "unit": {
+                          "$ref": "envelope@1#/$defs/id"
+                        },
+                        "option": {
+                          "$ref": "envelope@1#/$defs/id"
+                        },
+                        "decision": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "queue_entry",
+                            "option",
+                            "decided_by",
+                            "delegated_under",
+                            "basis"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^dl-[0-9]+$"
+                            },
+                            "queue_entry": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^dq-[0-9]+$"
+                            },
+                            "option": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "decided_by": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delegated_under": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^dl-[0-9]+$"
+                            },
+                            "basis": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "provisional": {
+                              "const": true
+                            },
+                            "audit": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

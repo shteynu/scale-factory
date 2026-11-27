@@ -1,0 +1,80 @@
+{
+  "id": "personas-he-newcomer-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:32:15Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "Two months into a job in a logistics company, reading Hebrew as a first language. Has little history with the supervisor to report on; unsure whether the shift lead or the department manager is meant; the shift lead is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "restatement": "It asks what the gender is of the person who directly oversees me at work.",
+        "answer": "Male. My shift lead is a man and he is the one who gives me my daily tasks. I was thinking of him, though I am not sure the question means him and not the department manager.",
+        "unsure": "הממונה עליך ישירות",
+        "time_frame": "Yes. It asks about who is over me now, and I am two months in, so the present is right.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "restatement": "The answer is 'man'.",
+        "answer": "Would choose this, since my shift lead is a man.",
+        "unsure": "",
+        "time_frame": "No time frame in this option; it is a plain answer and fits the present question.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "restatement": "The answer is 'woman'.",
+        "answer": "Would not choose this; my supervisor is a man. I would pick it only if my supervisor were a woman.",
+        "unsure": "",
+        "time_frame": "No time frame in this option; it fits the present question.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "restatement": "The answer is 'another gender', meaning a gender that is neither man nor woman.",
+        "answer": "Would not choose this; my supervisor is a man. I would pick it only if my supervisor's gender were neither.",
+        "unsure": "",
+        "time_frame": "No time frame in this option; it fits the present question.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "restatement": "The answer is 'I would prefer not to state it', a way to decline to answer the gender question.",
+        "answer": "Would not choose this; I would answer 'man' for my supervisor. I would pick it only if I did not want to say.",
+        "unsure": "",
+        "time_frame": "No time frame in this option; it fits the present question.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

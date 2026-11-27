@@ -1,0 +1,94 @@
+{
+  "id": "ss-appreciation-b2",
+  "version": 2,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b2",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r4-answer",
+      "version": 1
+    },
+    {
+      "id": "rework-supervisor-support-writer-b-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:07:33Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:07:33Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r4-answer@1",
+        "rework-supervisor-support-writer-b-r4@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the rights remark (dl-022, paraphrase): the content is the same, the supervisor stating that the respondent's work is valued, but the wording no longer uses 'valuable' or 'contribution' and does not follow the 'values my contribution' item I had recalled. 'The work I do is important' is kept in the present so it reads as the respondent's work in general, not one finished job. The new text does not remind me of a particular published item; this is from memory, not checked against any published text."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "appreciation",
+    "text_en": "My supervisor told me that the work I do is important.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "The supervisor saying that the respondent's work is important is a direct expression that their contributions are noticed and valued, the core of the definition; no need condition.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-b-r4-answer",
+        "version": 1
+      }
+    ],
+    "rights_history": [
+      {
+        "queue_entry": "dq-018",
+        "decision": "dl-022",
+        "option": "paraphrase",
+        "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+        "delegated_under": "dl-009",
+        "previous_version": 1,
+        "previous_text_en": "My supervisor told me that my work was valuable.",
+        "mark": "Rewritten after the rights question dq-018 was answered by a rewrite under dl-022 (delegated under dl-009; not the owner's own judgement); the new text passed only the automated check, not the owner."
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r4-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the rights remark (dl-022, paraphrase): the content is the same, the supervisor stating that the respondent's work is valued, but the wording no longer uses 'valuable' or 'contribution' and does not follow the 'values my contribution' item I had recalled. 'The work I do is important' is kept in the present so it reads as the respondent's work in general, not one finished job. The new text does not remind me of a particular published item; this is from memory, not checked against any published text.",
+        "previous_text_en": "My supervisor told me that my work was valuable."
+      }
+    ]
+  }
+}

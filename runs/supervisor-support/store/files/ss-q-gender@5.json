@@ -1,0 +1,147 @@
+{
+  "id": "ss-q-gender",
+  "version": 5,
+  "schema": "question@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@question-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-q-gender",
+      "version": 4
+    },
+    {
+      "id": "questions-supervisor-support",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-26T23:07:40Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T11:28:14Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:35:12Z",
+      "evidence": [
+        "questions-supervisor-support@2"
+      ]
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T11:39:01Z",
+      "evidence": [
+        "review-questions-supervisor-support-v2@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:04:09Z",
+      "evidence": [
+        "translation-decision-tpacket-supervisor-support-r2-he@1",
+        "translation-decision-tpacket-supervisor-support-r2-ru@1",
+        "translation-choice-tpacket-supervisor-support-r2-he@1",
+        "translation-choice-tpacket-supervisor-support-r2-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional choice for split units; the bilingual experts confirm or change it (binding, Decisions and owners). translation-choice-tpacket-supervisor-support-r2-he@1: provisional choice of dq-030 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translation-choice-tpacket-supervisor-support-r2-ru@1: provisional choice of dq-029 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them."
+    },
+    {
+      "from": "translated",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:07:40Z",
+      "evidence": [
+        "questions-supervisor-support@4"
+      ]
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "kind": "referent-gender",
+    "text_en": "What is your supervisor's gender?",
+    "options": [
+      {
+        "id": "male",
+        "text_en": "Male"
+      },
+      {
+        "id": "female",
+        "text_en": "Female"
+      },
+      {
+        "id": "other",
+        "text_en": "Another gender"
+      },
+      {
+        "id": "nosay",
+        "text_en": "I prefer not to say"
+      }
+    ],
+    "routing": "Asked in the language versions whose items vary by the supervisor's gender: Hebrew (dq-007, provisional choice) and Russian, because the Russian items as they stand have male-supervisor and female-supervisor forms and need this answer to pick one. Not asked in English, whose items do not change. If the Russian supervisor-gender forms are dropped (dq-024), the Russian version does not ask it. male: the male-supervisor form of the Hebrew and Russian items. female: the female-supervisor form. other or nosay: the form to show, in Hebrew and in Russian, is queue entry dq-024 (owner, with the bilingual experts); there is no provisional choice, so these two answers wait on that decision. Continue to the role question on any answer.",
+    "rationale": "Answers the reconciliation remark (ru reconciler, unit i-598a36a68d38): accepted. The routing now names Russian next to Hebrew, since the Russian items have supervisor-gender forms that need this question, and says the question is not asked in Russian if those forms are dropped (dq-024). Question text and options are kept: the remark does not touch them. Whether Russian keeps its gender forms, and the form for another gender or no answer, stay with dq-024; nothing is decided here.",
+    "set": {
+      "id": "questions-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-q",
+    "evidence": [
+      {
+        "id": "questions-supervisor-support",
+        "version": 2
+      },
+      {
+        "id": "review-questions-supervisor-support-v2",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r2-ru",
+        "version": 1
+      },
+      {
+        "id": "translation-choice-tpacket-supervisor-support-r2-he",
+        "version": 1
+      },
+      {
+        "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+        "version": 1
+      },
+      {
+        "id": "questions-supervisor-support",
+        "version": 4
+      }
+    ]
+  }
+}

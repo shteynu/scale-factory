@@ -1,0 +1,80 @@
+{
+  "id": "rating-he-cross-cultural-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-cross-cultural",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:29:41Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "cross-cultural",
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "choice": "proposed",
+        "reason": "Proposed (translator a's question, מה המגדר של הממונה עליך ישירות?). It keeps the source's 'immediate' (ישירות) and asks the supervisor's gender without a gendered form, a slash form or a masculine default, as dq-007's provisional choice requires. b's מהו מגדר הממונה הישיר שלך keeps 'immediate' but uses the masculine adjective as a generic default, which dq-007 rejects. The alternative מה המגדר של הממונה שלך also keeps the question, but drops 'immediate', which the source has."
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "choice": "proposed",
+        "reason": "Proposed (גבר); a and b are identical. The question asks gender (מגדר), and גבר is the noun that pairs with it. The alternative זכר is the sex term, so it would change what the option names. The option keeps the source meaning and needs no gendered agreement."
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "choice": "proposed",
+        "reason": "Proposed (אישה); a and b are identical. It is the pair of גבר, so the two options share one register. The alternative נקבה is the sex term and goes with זכר, not with גבר."
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "choice": "proposed",
+        "reason": "Proposed (מגדר אחר); a and b are identical. It repeats the question's noun as the source does, and אחר agrees with מגדר, so one form serves every respondent. No alternative was offered and none is needed for meaning."
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "choice": "proposed",
+        "reason": "Proposed (אעדיף לא לציין). It keeps 'prefer' and the plain register of 'I prefer not to say', and its first-person future carries no respondent gender, as dq-007 requires. b's אין ברצוני לציין is correct and gender-free, but it drops 'prefer' and reads firmer, which shifts the option's directness. Both decline to answer, so the function is the same."
+      }
+    ],
+    "open_for_expert": [
+      "Rating status: this is one panelist's provisional choice, alone and not verified; no native speaker has read these units.",
+      "i-f82e9e1dc5d9: confirm that הממונה עליך ישירות reads naturally and names the same person as the instruction's הממונה הישיר / הישירה שלך; the instruction has שלך, not עליך. The Hebrew screening question is not among the inputs, so this consistency is unchecked.",
+      "i-f82e9e1dc5d9: confirm that מגדר (gender, not מין, sex) is understood by all respondent groups, including Russian-speaking staff who chose Hebrew.",
+      "i-f82e9e1dc5d9: confirm whether the alternative מה המגדר של הממונה שלך (which drops 'immediate') loses anything, given that the screening question has already defined the term.",
+      "i-60ae29aa087b and i-9bc7b10ce50c: confirm the pair גבר / אישה; the alternative pair זכר / נקבה changes both options together and must not be mixed.",
+      "i-f9484211cf64: confirm that מגדר אחר reads naturally as an answer. The form shown after this answer waits on dq-024 and is not decided here.",
+      "i-1dad4f4a27bd: confirm אעדיף לא לציין against אעדיף שלא לציין and אעדיף לא לומר, and that the future form does not read weaker than 'prefer'. The form shown after this answer waits on dq-024.",
+      "dq-007 is still waiting. None of these five units carries a gendered form. The question exists in Hebrew only under dq-007's provisional choice; if that choice changes, the question is dropped from the Hebrew version, not retranslated. This rating does not decide dq-007."
+    ]
+  }
+}

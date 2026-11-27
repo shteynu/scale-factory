@@ -1,0 +1,78 @@
+{
+  "id": "rating-he-subject-expert-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:29:21Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "choice": "proposed",
+        "reason": "The question selects the supervisor-gender forms, so it cannot itself use the gendered adjective of the round 1 term (הישיר / הישירה); b's הישיר is a masculine default in the one question that asks the gender, which dq-007's provisional choice rejects. a's הממונה עליך ישירות is a common workplace phrase for a direct line manager in Israeli schools and businesses, is spelled the same for a man and a woman, keeps 'immediate' (ישירות), and for a school respondent still points at the one person who assigns and oversees the daily work. The alternative (הממונה שלך) drops 'immediate'; the screening question defines the term, but the source word is kept here at no cost in naturalness. Same difficulty and directness as the English."
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "choice": "proposed",
+        "reason": "Both translations are identical. גבר is the natural answer in a Hebrew workplace form to a question about מגדר; זכר would read as the sex term, clinical for a person."
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "choice": "proposed",
+        "reason": "Both translations are identical. אישה pairs with גבר under the same question; נקבה said of a person reads as clinical and must not be mixed with גבר."
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "choice": "proposed",
+        "reason": "Both translations are identical. מגדר אחר repeats the question's noun as the English does, and one form serves every respondent and supervisor."
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "choice": "proposed",
+        "reason": "אעדיף לא לציין keeps 'prefer' of the source, avoids the respondent-gendered present, and is plain form register like the rest of the questionnaire. b's אין ברצוני לציין is correct but more bureaucratic and firmer than 'I prefer not to say'. Both decline equally on a workplace form, so the difference is small; a is closer to the source in tone and directness."
+      }
+    ],
+    "open_for_expert": [
+      "i-f82e9e1dc5d9: confirm that הממונה עליך ישירות is read as the same person as the instruction's הממונה הישיר / הישירה שלך, and that it sounds natural to school staff (a teaching assistant naming the teacher they work with) and business staff. The Hebrew screening question was not among the inputs, so wording consistency with it is unchecked.",
+      "i-f82e9e1dc5d9: confirm that מגדר is understood by all respondent groups, including Russian-speaking staff who chose the Hebrew version.",
+      "i-f82e9e1dc5d9: if the item writer later changes the source to 'your supervisor's', הממונה שלך would then be the form to use; not a choice for now.",
+      "i-60ae29aa087b and i-9bc7b10ce50c: confirm גבר / אישה against זכר / נקבה; the pair must change together.",
+      "i-1dad4f4a27bd: judge אעדיף לא לציין against אעדיף שלא לציין and אעדיף לא לומר, and against the near-source אני מעדיף/ה form, which would need the respondent's gender known before this question.",
+      "The form to show for the answers Another gender and I prefer not to say waits on dq-024 (owner, with the bilingual experts); not a translation matter."
+    ]
+  }
+}

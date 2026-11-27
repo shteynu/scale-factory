@@ -1,0 +1,113 @@
+{
+  "id": "personas-ru-newcomer-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:21:00Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "newcomer",
+      "description": "A recent immigrant three months into a job as a teaching assistant in a school, reading in Russian. Unsure who the immediate supervisor is: the class teacher they work with daily, or the principal. The class teacher is a man.",
+      "forms_read": "*/m"
+    },
+    "probes": [
+      {
+        "unit": "i-0642c8e0f564",
+        "restatement": "In front of other people, my supervisor (the male class teacher, in my reading) spoke well of my work.",
+        "answer": "Sometimes. I think of the class teacher speaking well of a lesson I ran in the staff room. Three months in I have had a few such moments, so the anchors fit.",
+        "unsure": "",
+        "time_frame": "Fits. Three months is enough history to answer about the frequency anchors.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-168200303e07",
+        "restatement": "When I needed help with a task, my supervisor (the class teacher) worked on it together with me.",
+        "answer": "Often. When I was stuck on a plan for a class, the class teacher sat down with me and we did it together.",
+        "unsure": "",
+        "time_frame": "Fits. The condition 'when I needed' lets me answer from the weeks I have worked.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "restatement": "When I needed to talk about a difficulty at work, my supervisor gave me attention.",
+        "answer": "Sometimes. I think of the class teacher listening when I came with a problem about a pupil. I am not sure whether 'gave me attention' means listened, or just being friendly in general, so I would answer from the listening case.",
+        "unsure": "уделял мне внимание",
+        "time_frame": "Fits. The need clause limits the answer to the occasions I have had.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-96715348e54d",
+        "restatement": "My supervisor (the class teacher) has told me more than once that the work I do is important.",
+        "answer": "Sometimes. The class teacher has said things like this at the end of a week. I answer on the frequency anchors.",
+        "unsure": "",
+        "time_frame": "Fits. Repeated telling over the months I have worked matches the frequency anchors.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b74474997367",
+        "restatement": "I am asked the gender of my supervisor. It is not clear to me which person that is: the class teacher I work with daily, or the principal above them.",
+        "answer": "Мужского. I would answer for the class teacher, the person I work with every day. If the question meant the principal I would have to stop and think, and the answer could differ.",
+        "unsure": "ваш руководитель",
+        "time_frame": "Not applicable: a fixed attribute, so no time frame is needed.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "restatement": "The answer is male, the gender of the supervisor.",
+        "answer": "Мужского. This is the class teacher I work with every day.",
+        "unsure": "",
+        "time_frame": "Not applicable: a fixed attribute, so no time frame is needed.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "restatement": "The answer is female, the gender of the supervisor.",
+        "answer": "Женского. I would choose this only if I meant the principal, and I would still need to decide which of the two I mean.",
+        "unsure": "",
+        "time_frame": "Not applicable: a fixed attribute, so no time frame is needed.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-335bbea015db",
+        "restatement": "I do not want to say what the gender of my supervisor is.",
+        "answer": "Предпочитаю не отвечать. I would choose this if I did not want to say, or was not sure who the supervisor is.",
+        "unsure": "",
+        "time_frame": "Not applicable: a fixed attribute, so no time frame is needed.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-b74474997367",
+        "reason": "The question asks for the gender of 'your supervisor' without saying which supervisor. A newcomer with a class teacher they work with daily and a principal above them cannot tell which person is meant, so the answer can change which item form they are routed to. The restatement did not depart from the question as written, but the referent is undefined for this reader. The writer should decide what the question refers to, in all three languages; the Russian reconciler cannot settle it from the Russian text alone.",
+        "return_to": "writer",
+        "quote": "Какого пола ваш руководитель?"
+      }
+    ],
+    "escalations": [
+      "Escalation: Role: respondent-personas (simulated probe, not data about people). Unit of work: tpacket-supervisor-support-r4, ru, the four supervisor item units (i-0642c8e0f564, i-168200303e07, i-29d65556ce8c, i-96715348e54d), the referent question i-b74474997367 and its options. What stopped me: for this persona the referent 'мой руководитель' / 'ваш руководитель' is unclear (class teacher or principal), so every supervisor item and the gender question depend on a choice the persona cannot make from the text. Evidence: the flag on i-b74474997367 (quote 'Какого пола ваш руководитель?') and the persona description. Options I see: (a) the writer defines the referent in the instruction and in the question, in all three languages, before the items; (b) the items keep the plain 'руководитель' and the reader is left to decide, with the consequence that answers may mix two different people. Needed from: the writer, for the source wording (the immediate-supervisor point is already passed to source_feedback in the reconciliation; this probe adds a newcomer reading of it). This is one persona only; it is not evidence about how real newcomers read it, and it should be checked in the Russian cognitive interviews."
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "pipeline": "item",
+  "step": "rate-translation-he-cross-cultural",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/rating-he-cross-cultural-tpacket-supervisor-support-r5.json",
+  "file": {
+    "id": "rating-he-cross-cultural-tpacket-supervisor-support-r5",
+    "version": 1
+  },
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "role": "panel-cross-cultural"
+}

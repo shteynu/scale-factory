@@ -20,6 +20,17 @@ remark and where it came from (the reviewer, a simulated persona, a
 reconciler's feedback on the English source). Do not open the files the
 remarks name.
 
+An item may also carry `person_decision`: a person's decision (from the
+decision log; a delegated decision names its delegation) that sends it back
+to you. After the run budget was spent, a decision `rework` gives one more
+round, and its `basis` holds the guidance for it: follow it. After a
+rights question, a decision `paraphrase` (a remark `from: rights`) means the
+text is too close to a published item: write new wording of the same
+content that does not follow that item, and set `close_to_existing` again
+if the new text still reminds you of one. A decision marked `provisional`
+with an `audit` note is applied as given; the methodologist confirms it
+later, and you do nothing different for it.
+
 For each item choose:
 - `revise`: write a new `text_en` (and a new `rationale`; `keying` only if it
   changes) that answers the remarks. Keep the facet and response type; an

@@ -1,7 +1,7 @@
 # ADR-002: The service - one driver, rework, questions, panel adjudication, the E9 interface
 
-- **Status:** proposed, waiting for the owner (dq-023). Code built on it in
-  branch `phase-4-service` is provisional.
+- **Status:** accepted by the owner, 2026-11-26 (dl-035, dq-023), as the
+  record stood; ADR-004 (proposed, dq-046) is new and not covered.
 - **Date:** 2026-11-26.
 - **Builds on:** ADR-001 (proposed, dq-013): files with an envelope,
   schemas in `schemas/`, the coordinator as code.

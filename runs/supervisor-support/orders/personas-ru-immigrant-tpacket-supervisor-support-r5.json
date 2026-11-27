@@ -1,0 +1,22 @@
+{
+  "pipeline": "item",
+  "step": "probe-ru-immigrant",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/personas-ru-immigrant-tpacket-supervisor-support-r5.json",
+  "file": {
+    "id": "personas-ru-immigrant-tpacket-supervisor-support-r5",
+    "version": 1
+  },
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "role": "persona"
+}

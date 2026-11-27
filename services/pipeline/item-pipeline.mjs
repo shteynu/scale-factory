@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { loadSchemas } from './schemas.mjs';
 
 /**
  * The item pipeline of the scale factory, as data plus the coordinator code
@@ -12,6 +13,17 @@ import { createHash } from 'node:crypto';
 const ROLE = (name) => ({ kind: 'role', name });
 const CODE = { kind: 'code', name: 'coordinator' };
 const OWNER = { kind: 'person', name: 'owner' };
+/**
+ * Person rules take no delegated answer unless they opt in (`delegable: true`; coordinator.mjs, personProblem).
+ * None does: the answers ADR-004 lets a delegate give (a rework-cap answer, a rights `paraphrase` or `drop`) perform
+ * no person transition, and the only delegated input the choosers' rule could take, a delegated `unit_choices`, is
+ * refused. The rights clearance is the owner's own (binding, rights questions, owner).
+ */
+const OWNER_OWN = OWNER;
+/** A person's choice of a translation (binding: the bilingual experts confirm or choose; the owner); never a delegated answer. */
+export const TRANSLATION_CHOOSERS = { kind: 'person', name: 'bilingual experts', names: ['bilingual experts', 'owner'] };
+/** The rework packets the item writers read: @2 adds a person's decision per item (ADR-004). */
+export const REWORK_PACKETS = [{ schema: 'rework-packet@1', status: 'ready' }, { schema: 'rework-packet@2', status: 'ready' }];
 
 /** The respondent-personas set by the language each persona reads (respondent-personas, The personas). */
 export const PERSONAS = { he: ['teacher', 'sales-manager', 'newcomer'], ru: ['immigrant', 'newcomer'] };
@@ -51,7 +63,7 @@ function ratingInputsCheck(out, inputs) {
 
 /** A rework answers every item of its packet exactly once, and a revision carries the new text and rationale. */
 export function reworkCoverage(out, inputs) {
-  const packet = inputs.find((f) => f.schema === 'rework-packet@1');
+  const packet = inputs.find((f) => f.schema.startsWith('rework-packet@'));
   const problems = [];
   if (!packet) return ['no rework packet among the inputs'];
   if (out.content.packet.id !== packet.id || out.content.packet.version !== packet.version) problems.push('names another packet');
@@ -103,7 +115,33 @@ function reviewedGuard(unit, { evidence }) {
   return null;
 }
 
+/**
+ * `draft -> reviewed` by the owner on a rights question decided
+ * `independent` (ADR-004): the content review accepted the item and a rights
+ * check ran; the doubt (the check's flag, the writer's resemblance flag) is
+ * what the person's decision answers.
+ */
+function rightsDecidedGuard(unit, { evidence }) {
+  const reviews = findings(evidence, 'review@1', unit.id, 'ratings');
+  const rights = findings(evidence, 'rights-check@1', unit.id, 'results');
+  if (reviews.length === 0) return `${unit.id}: no content review in the evidence`;
+  if (rights.length === 0) return `${unit.id}: no rights check in the evidence`;
+  if (!reviews.every((r) => r.verdict === 'accept')) return `${unit.id}: the content review did not accept it; a rights decision does not override it`;
+  return null;
+}
+
 export const DECISION_SCHEMAS = ['translation-decision@1', 'translation-decision@2'];
+/** A choice for split units, by a person or provisional (ADR-004): it holds units like a decision. */
+export const CHOICE_SCHEMA = 'translation-choice@1';
+
+/**
+ * The decisions a unit's translation may name in its depends_on (the
+ * translation schema's list). A choice file's depends_on also names its queue
+ * entry; the unit keeps the schema's list and names the choice file as its
+ * `decision`, which records the entry (ADR-004).
+ */
+const UNIT_DEPENDS = loadSchemas()['translation@1'].$defs.depends_on.items.enum;
+export const unitDependsOn = (list) => list.filter((d) => UNIT_DEPENDS.includes(d));
 
 /**
  * `reviewed -> translated`: a panel decision in each target language that
@@ -114,7 +152,7 @@ export const DECISION_SCHEMAS = ['translation-decision@1', 'translation-decision
  * the packet it decided holds that text: a unit revised after its packet was
  * built is translated in a later round, never with the old text's wording.
  */
-export function decidedIn(unitId, keys, evidence, { read, texts } = {}) {
+export function decidedIn(unitId, keys, evidence, { read, texts, holds = (f) => DECISION_SCHEMAS.includes(f.schema) } = {}) {
   const about = (d, key) => {
     if (!read || texts?.[key] === undefined) return true;
     const packet = read(d.content.packet);
@@ -122,7 +160,7 @@ export function decidedIn(unitId, keys, evidence, { read, texts } = {}) {
     return !unit || unit.text_en === texts[key];
   };
   for (const language of ['he', 'ru']) {
-    const decisions = evidence.filter((f) => DECISION_SCHEMAS.includes(f.schema) && f.content.language === language);
+    const decisions = evidence.filter((f) => holds(f) && f.content.language === language);
     if (decisions.length === 0) return `${unitId}: no panel decision on the ${language} translation in the evidence`;
     for (const key of keys) {
       const holding = decisions.filter((d) => d.content.units.some((u) => u.unit === blindId(d.content.packet.id, key)));
@@ -139,6 +177,30 @@ export function decidedIn(unitId, keys, evidence, { read, texts } = {}) {
 }
 
 const translatedGuard = (unit, { evidence, read }) => decidedIn(unit.id, [unit.id], evidence, { read, texts: { [unit.id]: unit.content.text_en } });
+
+/**
+ * A guard for `reviewed -> translated` on a choice for split units
+ * (ADR-004): the unit's keys are decided by the panel's decisions or by a
+ * translation-choice@1 file whose basis is of the given kind
+ * (`decision`: a person's decided answer; `any`: also a provisional one),
+ * at least one key by a choice, each with the packet's current English
+ * text as `decidedIn` checks. A person's transition (`decision` given) needs
+ * a used choice that rests on the decision it cites.
+ */
+export function choiceGuard(kind, keysOf, textsOf) {
+  const usable = (f) => f.schema === CHOICE_SCHEMA && (kind === 'any' || f.content.basis.kind === kind);
+  return (unit, { evidence, read, decision }) => {
+    const keys = keysOf(unit);
+    const choices = evidence.filter(usable);
+    const holdsUnit = (c) => keys.some((k) => c.content.units.some((u) => u.unit === blindId(c.content.packet.id, k)));
+    const used = choices.filter(holdsUnit);
+    if (!used.length) return `${unit.id}: no ${kind === 'decision' ? 'decided ' : ''}translation choice in the evidence holds it`;
+    if (kind === 'decision' && decision && !used.some((c) => c.content.basis.decision?.id === decision)) return `${unit.id}: no translation choice it uses rests on ${decision}`;
+    return decidedIn(unit.id, keys, evidence, { read, texts: textsOf(unit), holds: (f) => DECISION_SCHEMAS.includes(f.schema) || usable(f) });
+  };
+}
+const itemKeys = (unit) => [unit.id];
+const itemTexts = (unit) => ({ [unit.id]: unit.content.text_en });
 
 /**
  * `<any status before verified> -> draft`: a return, performed only on the
@@ -169,6 +231,11 @@ export const itemPipeline = {
     { from: null, to: 'draft', by: ROLE('item-writing') },
     { from: 'draft', to: 'reviewed', by: CODE, guard: reviewedGuard },
     { from: 'reviewed', to: 'translated', by: ROLE('methodologist-panel'), provisional: true, guard: translatedGuard },
+    // ADR-004: a person's choice for split units, and the provisional choice the queue entry names (binding: a
+    // provisional choice of a translation is allowed); a rights question decided `independent` by the owner.
+    { from: 'reviewed', to: 'translated', by: TRANSLATION_CHOOSERS, guard: choiceGuard('decision', itemKeys, itemTexts) },
+    { from: 'reviewed', to: 'translated', by: CODE, provisional: true, guard: choiceGuard('any', itemKeys, itemTexts) },
+    { from: 'draft', to: 'reviewed', by: OWNER_OWN, guard: rightsDecidedGuard },
     { from: 'translated', to: 'interviewed', by: OWNER },
     { from: 'interviewed', to: 'in_pilot', by: OWNER },
     { from: 'in_pilot', to: 'verified', by: OWNER },
@@ -197,7 +264,7 @@ export const itemPipeline = {
       role: 'item-writing',
       skill: 'item-writing@draft',
       writer: `writer-${w}`,
-      accepts: [{ schema: 'rework-packet@1', status: 'ready' }],
+      accepts: REWORK_PACKETS,
       produces: [{ schema: 'item-rework@1', status: 'done' }],
       check: reworkCoverage,
     }])),
@@ -328,13 +395,16 @@ export function packetKey(coordinator, packetRef) {
  * `reviewed`; the rest stay in `draft` with the evidence attached, and the
  * reason is returned so the writer gets the remarks.
  */
-export function advanceReviewed(coordinator, itemIds, evidenceRefs) {
+export function advanceReviewed(coordinator, itemIds, evidenceRefs, { decision } = {}) {
   const moved = [];
   const held = [];
+  // With a person's decision (a rights question decided `independent`, ADR-004) the person performs it, in their own name.
+  const actor = decision ? { kind: 'person', name: decision.decided_by } : { kind: 'code', name: 'coordinator' };
+  const remarks = decision ? `Rights question ${decision.queue} decided ${decision.option} in ${decision.id}: ${decision.basis ?? '(no basis given)'}` : undefined;
   for (const id of itemIds) {
     const unit = coordinator.unit(id);
     const content = { ...unit.content, evidence: [...unit.content.evidence, ...evidenceRefs] };
-    const result = coordinator.transition(id, 'reviewed', { kind: 'code', name: 'coordinator' }, { evidence: evidenceRefs, content });
+    const result = coordinator.transition(id, 'reviewed', actor, { evidence: evidenceRefs, content, ...(decision ? { decision: decision.id, remarks } : {}) });
     if (result.ok) moved.push(id);
     else held.push({ id, reason: result.refusal.detail });
   }

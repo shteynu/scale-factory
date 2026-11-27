@@ -1,0 +1,204 @@
+{
+  "id": "rework-supervisor-support-writer-b-r4",
+  "version": 1,
+  "schema": "rework-packet@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b2",
+      "version": 1
+    },
+    {
+      "id": "ss-appreciation-b3",
+      "version": 5
+    },
+    {
+      "id": "ss-appreciation-b5",
+      "version": 5
+    },
+    {
+      "id": "ss-emotional-b1",
+      "version": 1
+    },
+    {
+      "id": "ss-instrumental-b1",
+      "version": 1
+    },
+    {
+      "id": "rights-packet-supervisor-support",
+      "version": 1
+    },
+    {
+      "id": "review-packet-supervisor-support-r3-v1",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r2",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:04:08Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-b",
+    "items": [
+      {
+        "id": "ss-appreciation-b2",
+        "version": 1,
+        "status": "draft",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was valuable.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "A direct statement that the supervisor values the employee's contributions, the core of the definition; no need condition.",
+        "remarks": [
+          {
+            "from": "rights",
+            "file": {
+              "id": "rights-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-8918b4f8b802",
+            "text": "ss-appreciation-b2: the writer flagged a resemblance (Possibly the 'values my contribution' item of the SPOS and its supervisor adaptations (agreement format); recalled from memory, not checked against the published text.); rights question for the owner. dq-018 decided paraphrase in dl-022 (delegated under dl-009; not the owner's own judgement): The coordinating session chose the conservative option for all three items; each is rewritten through its writer, then review and rights again."
+          }
+        ],
+        "person_decision": {
+          "id": "dl-022",
+          "queue_entry": "dq-018",
+          "option": "paraphrase",
+          "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+          "delegated_under": "dl-009",
+          "basis": "The coordinating session chose the conservative option for all three items; each is rewritten through its writer, then review and rights again."
+        }
+      },
+      {
+        "id": "ss-appreciation-b3",
+        "version": 5,
+        "status": "draft",
+        "facet": "appreciation",
+        "text_en": "In front of other people, my supervisor mentioned my contribution.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Mention of the respondent's contribution in front of others shows it was noticed and gives the approval and esteem the definition refers to; the respondent reports only what they witnessed; no need condition.",
+        "remarks": [
+          {
+            "from": "review",
+            "file": {
+              "id": "review-packet-supervisor-support-r3-v1",
+              "version": 1
+            },
+            "unit": "i-ae1b6c350de1",
+            "text": "'Mentioned my contribution' does not say the contribution was valued: a supervisor can mention it neutrally or critically, and the plain Hebrew and Russian renderings of 'mention' are just as neutral, so the item may not measure appreciation. Fix: use a verb that carries recognition while staying factual (for example 'acknowledged' or 'spoke well of'), keeping the public setting."
+          }
+        ],
+        "person_decision": {
+          "id": "dl-039",
+          "queue_entry": "dq-025",
+          "option": "rework",
+          "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+          "delegated_under": "dl-009",
+          "provisional": true,
+          "audit": "methodologist's confirmation at audit: not yet",
+          "basis": "One more round. Guidance for the rework packet: use a verb that carries recognition while staying factual, keeping the public setting (the reviewer's fix in dq-025)."
+        }
+      },
+      {
+        "id": "ss-appreciation-b5",
+        "version": 5,
+        "status": "translated",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my contribution was valuable for our work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Being told that one's contribution is valuable is the supervisor expressing that the contribution is noticed and valued, which every employee can receive whatever they did; no need condition.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-he-tpacket-supervisor-support-r2",
+              "version": 1
+            },
+            "unit": "i-1169bca27700",
+            "text": "he reconciler: Both translators flagged \"our work\" as ambiguous (the work of the respondent and the supervisor, or of the whole team) and kept the ambiguity in Hebrew; the item writer may want to say which is meant."
+          }
+        ],
+        "person_decision": {
+          "id": "dl-041",
+          "queue_entry": "dq-028",
+          "option": "rework",
+          "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+          "delegated_under": "dl-009",
+          "provisional": true,
+          "audit": "methodologist's confirmation at audit: not yet",
+          "basis": "One more round. Guidance for the rework packet: name whose work is meant, and keep the item distinct from ss-appreciation-a4 and from i-566254ab85b2 (the reconcilers' remark in dq-028)."
+        }
+      },
+      {
+        "id": "ss-emotional-b1",
+        "version": 1,
+        "status": "draft",
+        "facet": "emotional",
+        "text_en": "When I had a problem at work, my supervisor listened to me.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Covers the 'listens to the employee's problems at work' part of the definition; the need condition is in the item.",
+        "remarks": [
+          {
+            "from": "rights",
+            "file": {
+              "id": "rights-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-4266663e595b",
+            "text": "ss-emotional-b1: the rights check flagged it. dq-018 decided paraphrase in dl-022 (delegated under dl-009; not the owner's own judgement): The coordinating session chose the conservative option for all three items; each is rewritten through its writer, then review and rights again."
+          }
+        ],
+        "person_decision": {
+          "id": "dl-022",
+          "queue_entry": "dq-018",
+          "option": "paraphrase",
+          "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+          "delegated_under": "dl-009",
+          "basis": "The coordinating session chose the conservative option for all three items; each is rewritten through its writer, then review and rights again."
+        }
+      },
+      {
+        "id": "ss-instrumental-b1",
+        "version": 1,
+        "status": "draft",
+        "facet": "instrumental",
+        "text_en": "When I needed help with a task, my supervisor helped me with it.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "Direct practical assistance with a task, the definition's own example of tangible help; the need condition is in the item.",
+        "remarks": [
+          {
+            "from": "rights",
+            "file": {
+              "id": "rights-packet-supervisor-support",
+              "version": 1
+            },
+            "unit": "i-47417cd5727d",
+            "text": "ss-instrumental-b1: the writer flagged a resemblance (Possibly the COPSOQ III Social Support from Supervisor item on getting help from the supervisor if needed; recalled from memory, not checked against the published text.); rights question for the owner. dq-018 decided paraphrase in dl-022 (delegated under dl-009; not the owner's own judgement): The coordinating session chose the conservative option for all three items; each is rewritten through its writer, then review and rights again."
+          }
+        ],
+        "person_decision": {
+          "id": "dl-022",
+          "queue_entry": "dq-018",
+          "option": "paraphrase",
+          "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+          "delegated_under": "dl-009",
+          "basis": "The coordinating session chose the conservative option for all three items; each is rewritten through its writer, then review and rights again."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "rework-supervisor-support-writer-a-r3",
+  "version": 1,
+  "schema": "rework-packet@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-a4",
+      "version": 6
+    },
+    {
+      "id": "ss-appreciation-a5",
+      "version": 7
+    },
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r3",
+      "version": 1
+    },
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:04:08Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-a",
+    "items": [
+      {
+        "id": "ss-appreciation-a4",
+        "version": 6,
+        "status": "translated",
+        "facet": "appreciation",
+        "text_en": "My supervisor acknowledged my contribution to the work.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers the supervisor's acknowledgement of what the employee contributes to the work, with no emphasis word that could be read as a contrast with the team.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-he-tpacket-supervisor-support-r3",
+              "version": 1
+            },
+            "unit": "i-190335a44786",
+            "text": "he reconciler: Both translators independently flagged the same ambiguity in 'my contribution to the work': 'the work' can be the shared work of the team or unit, or the respondent's own job. Both kept it open in Hebrew (לעבודה, no possessive) rather than resolving it. The writer should say which is meant; if it is the respondent's own job, 'my contribution to my work' is odd in English too, and if it is the shared work, naming it (for example, the team's or the school's work) would remove the ambiguity in every language."
+          },
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-ru-tpacket-supervisor-support-r3",
+              "version": 1
+            },
+            "unit": "i-190335a44786",
+            "text": "ru reconciler: Both translators flagged the same ambiguity in \"my contribution to the work\": \"the work\" can be the shared work of the team, unit or school, or the respondent's own job (a: «вклад в общую работу» would fix the first reading; b: «в работу» keeps both). Both kept it open in translation. For the writer: say which reading is meant (for example \"to our work\" or \"to the team's work\", or drop \"to the work\") so the three language versions do not settle it differently. Both also noted that \"acknowledged\" does not say how (aloud, privately or in front of others); a lesser point, since i-566254ab85b2 covers acknowledgement in front of others."
+          }
+        ],
+        "person_decision": {
+          "id": "dl-042",
+          "queue_entry": "dq-031",
+          "option": "rework",
+          "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+          "delegated_under": "dl-009",
+          "provisional": true,
+          "audit": "methodologist's confirmation at audit: not yet",
+          "basis": "One more round. Guidance for the rework packet: name whose work is meant, and keep the item distinct from ss-appreciation-b5 and from i-566254ab85b2 (the reconcilers' remarks in dq-031)."
+        }
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "version": 7,
+        "status": "reviewed",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that my work was useful.",
+        "response_type": "frequency",
+        "keying": "positive",
+        "rationale": "No need condition (appreciation); covers a concrete spoken expression, addressed to the employee, that the employee's work is valued as useful.",
+        "remarks": [
+          {
+            "from": "reconciliation",
+            "file": {
+              "id": "reconciliation-he-tpacket-supervisor-support-r3",
+              "version": 1
+            },
+            "unit": "i-aaabf87cd08c",
+            "text": "he reconciler: Both translators flagged an ambiguity in 'told me that my work was useful' (a: the tense of the reported clause, ongoing 'is useful' versus a finished 'was useful'; b: useful to whom), and they resolved the tense in opposite directions (a present, b past), because Hebrew reported speech does not backshift. The writer should state whether the item is about the respondent's work in general or a particular piece of work, and how it differs from i-a9faeff3070e ('said that something I did was useful'); under the past reading the two items are close in Hebrew."
+          }
+        ],
+        "person_decision": {
+          "id": "dl-043",
+          "queue_entry": "dq-032",
+          "option": "rework",
+          "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+          "delegated_under": "dl-009",
+          "provisional": true,
+          "audit": "methodologist's confirmation at audit: not yet",
+          "basis": "One more round. Guidance for the rework packet: say whether the item means work in general or one piece of work, and keep it distinct from i-a9faeff3070e (the reconciler's remark in dq-032)."
+        }
+      }
+    ]
+  }
+}

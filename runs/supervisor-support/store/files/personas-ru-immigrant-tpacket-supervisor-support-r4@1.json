@@ -1,0 +1,111 @@
+{
+  "id": "personas-ru-immigrant-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:21:15Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+      "version": 1
+    },
+    "language": "ru",
+    "simulated": true,
+    "persona": {
+      "id": "immigrant",
+      "description": "A Russian-speaking immigrant who has worked in Israel for eight years as a laboratory technician in a hospital, reading in Russian; Hebrew is a second language. Reads carefully and literally; workplace terms come from another system ('начальник', 'заведующая'). The supervisor is a woman.",
+      "forms_read": "*/f"
+    },
+    "probes": [
+      {
+        "unit": "i-0642c8e0f564",
+        "restatement": "When other people are present, my supervisor (a woman) spoke well of my work.",
+        "answer": "Sometimes or often. I think of a staff meeting where the head of the lab said something positive about my results in front of the others.",
+        "unsure": "вклад",
+        "time_frame": "No time frame is given. The imperfective past reads as repeated behaviour, which makes sense for me after eight years.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-168200303e07",
+        "restatement": "When I needed help with a task, my supervisor (a woman) worked on it together with me.",
+        "answer": "Sometimes. I think of a sample run where the head of the lab sat with me and we did the procedure together.",
+        "unsure": "",
+        "time_frame": "'Когда мне нужна была помощь' describes occasions, not a fixed period; it makes sense.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "restatement": "When I needed to talk about a difficulty at work, my supervisor (a woman) gave me her attention.",
+        "answer": "Sometimes. I think of when I came to her with a problem about a colleague and she listened and stopped what she was doing.",
+        "unsure": "",
+        "time_frame": "No fixed period is given; the need clause makes it about occasions, which makes sense.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-96715348e54d",
+        "restatement": "My supervisor (a woman) told me that the work which I do is important.",
+        "answer": "Sometimes or often. I think of her saying that our tests are needed for the patients.",
+        "unsure": "",
+        "time_frame": "The imperfective 'говорила' means repeated telling, which makes sense over time.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-b74474997367",
+        "restatement": "What is the gender of your supervisor, the one who manages me directly?",
+        "answer": "Male, female, another gender, or I prefer not to say. I would have to decide which manager is meant: the head of the lab, or the head of the department above her.",
+        "unsure": "ваш руководитель",
+        "time_frame": "Not applicable as a time frame. The question does not say which supervisor is meant, and I have more than one person over me.",
+        "severity": "uncertain"
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "restatement": "Male (of male sex).",
+        "answer": "I would choose this if my supervisor were a man.",
+        "unsure": "",
+        "time_frame": "Not applicable.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "restatement": "Female (of female sex).",
+        "answer": "I would choose this for my supervisor, who is a woman.",
+        "unsure": "",
+        "time_frame": "Not applicable.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-335bbea015db",
+        "restatement": "I prefer not to answer.",
+        "answer": "I would choose this if I did not want to say the gender of my manager.",
+        "unsure": "",
+        "time_frame": "Not applicable.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [
+      {
+        "unit": "i-b74474997367",
+        "return_to": "writer",
+        "quote": "What is the gender of your supervisor, the one who manages me directly?",
+        "reason": "The question says only 'ваш руководитель' and does not say which supervisor is meant; a reader with more than one person over them has to guess the referent."
+      }
+    ],
+    "escalations": []
+  }
+}

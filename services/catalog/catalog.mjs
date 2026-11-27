@@ -77,21 +77,21 @@ const mentions = (text, token) => new RegExp(`(^|[^a-z0-9-])${token.replace(/[-]
 
 /** The TRAPD trail of a unit: every file in the run that rated, translated, decided or probed any version of it. */
 function trailOf(run, unitId, latest) {
-  const packets = run.usedBy(unitId).filter((f) => ['review-packet@1', 'translation-packet@1', 'translation-packet@2', 'rework-packet@1', 'question-set@1'].includes(f.schema));
+  const packets = run.usedBy(unitId).filter((f) => ['review-packet@1', 'translation-packet@1', 'translation-packet@2', 'rework-packet@1', 'rework-packet@2', 'question-set@1'].includes(f.schema));
   const out = { reviews: [], rights_checks: [], reworks: [], translation_packets: [], translations: [], reconciliations: [], panel_ratings: [], decisions: [], persona_reports: [] };
   const add = (key, f) => { if (key && !out[key].includes(refKey(f))) out[key].push(refKey(f)); };
   const unitInPacket = (p) => p.inputs.some((r) => r.id === unitId) || (p.content?.units ?? []).some((u) => u.id === blindId(p.id, unitId) || u.of === blindId(p.id, unitId));
   for (const p of packets) {
     if (p.schema === 'review-packet@1') {
       for (const f of run.usedBy(p.id)) add(f.schema === 'review@1' ? 'reviews' : f.schema === 'rights-check@1' ? 'rights_checks' : null, f);
-    } else if (p.schema === 'rework-packet@1') {
+    } else if (p.schema.startsWith('rework-packet@')) {
       for (const f of run.usedBy(p.id)) if (f.schema === 'item-rework@1') add('reworks', f);
     } else if (p.schema.startsWith('translation-packet') && unitInPacket(p)) {
       add('translation_packets', p);
       for (const f of run.usedBy(p.id)) {
         if (f.schema === 'translation@1') add('translations', f);
         if (f.schema === 'reconciliation@1') add('reconciliations', f);
-        if (f.schema.startsWith('translation-decision')) add('decisions', f);
+        if (f.schema.startsWith('translation-decision') || f.schema === 'translation-choice@1') add('decisions', f);
         if (f.schema === 'persona-report@1') add('persona_reports', f);
       }
     }
@@ -130,14 +130,19 @@ function textsOf(latest) {
   return { en, he: lang('he'), ru: lang('ru') };
 }
 
-/** Queue entries that name the unit, a blind id of it, or a decision file of its trail; plus its translations' depends_on. */
-function openDecisions(queue, unitId, trail, texts, run) {
+/**
+ * Queue entries that name the unit, a blind id of it, or a decision file of its trail; plus its translations'
+ * depends_on; plus a rights question answered by a rewrite (`rights_history`), which stays open until the owner
+ * has looked at the new text (ADR-004; review of dq-027, I6).
+ */
+function openDecisions(queue, unitId, trail, texts, run, latest) {
   const tokens = [unitId];
   for (const p of trail.files.translation_packets) tokens.push(blindId(p.split('@')[0], unitId));
   for (const p of run.usedBy(unitId).filter((f) => f.schema === 'review-packet@1')) tokens.push(blindId(p.id, unitId));
   for (const d of trail.files.decisions) tokens.push(d.split('@')[0]);
   const ids = new Set(queue.filter((e) => tokens.some((t) => mentions(e.text, t))).map((e) => e.id));
   for (const l of ['he', 'ru']) for (const d of texts[l].depends_on ?? []) ids.add(d);
+  for (const h of latest?.content.rights_history ?? []) ids.add(h.queue_entry);
   ids.add('dq-038');
   return [...ids].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
 }
@@ -161,7 +166,8 @@ export function itemEntryContent(run, queue, latest, runLabel) {
     status_history: latest.transitions.map((t) => ({ from: t.from, to: t.to, by: `${t.by.kind} ${t.by.name}`, at: t.at, ...(t.provisional ? { provisional: true } : {}), ...(t.to === 'rejected' && t.remarks ? { reason: t.remarks } : {}) })),
     texts,
     trail,
-    open_decisions: openDecisions(queue, latest.id, trail, texts, run),
+    open_decisions: openDecisions(queue, latest.id, trail, texts, run, latest),
+    ...(c.rights_history?.length ? { rights_marks: c.rights_history.map((h) => h.mark) } : {}),
     licence: LICENCE,
   };
 }

@@ -1,0 +1,101 @@
+{
+  "id": "tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation-packet@2",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-appreciation-b2",
+      "version": 3
+    },
+    {
+      "id": "ss-appreciation-b3",
+      "version": 7
+    },
+    {
+      "id": "ss-emotional-b1",
+      "version": 3
+    },
+    {
+      "id": "ss-instrumental-b1",
+      "version": 3
+    },
+    {
+      "id": "ss-q-gender",
+      "version": 6
+    }
+  ],
+  "produced_at": "2026-11-26T23:09:51Z",
+  "status": "ready",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "units": [
+      {
+        "id": "i-0642c8e0f564",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "In front of other people, my supervisor spoke well of my contribution.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-168200303e07",
+        "kind": "item",
+        "facet": "instrumental",
+        "text_en": "When I needed assistance with a task, my supervisor worked on it with me.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-29d65556ce8c",
+        "kind": "item",
+        "facet": "emotional",
+        "text_en": "When I needed to talk about a difficulty at work, my supervisor gave me their attention.",
+        "offers_not_needed": true
+      },
+      {
+        "id": "i-96715348e54d",
+        "kind": "item",
+        "facet": "appreciation",
+        "text_en": "My supervisor told me that the work I do is important.",
+        "offers_not_needed": false
+      },
+      {
+        "id": "i-b74474997367",
+        "kind": "question",
+        "question_kind": "referent-gender",
+        "text_en": "What is your supervisor's gender?",
+        "note": "Routing: Asked in the language versions whose items vary by the supervisor's gender: Hebrew (dq-007, provisional choice) and Russian, because the Russian items as they stand have male-supervisor and female-supervisor forms and need this answer to pick one. Not asked in English, whose items do not change. If the Russian supervisor-gender forms are dropped (dq-024), the Russian version does not ask it. male: the male-supervisor form of the Hebrew and Russian items. female: the female-supervisor form. other or nosay: the form to show, in Hebrew and in Russian, is queue entry dq-024 (owner, with the bilingual experts); there is no provisional choice, so these two answers wait on that decision. Continue to the role question on any answer."
+      },
+      {
+        "id": "i-4153ba18c926",
+        "kind": "option",
+        "of": "i-b74474997367",
+        "text_en": "Male"
+      },
+      {
+        "id": "i-0050620f8b84",
+        "kind": "option",
+        "of": "i-b74474997367",
+        "text_en": "Female"
+      },
+      {
+        "id": "i-eadce80c1b6e",
+        "kind": "option",
+        "of": "i-b74474997367",
+        "text_en": "Another gender"
+      },
+      {
+        "id": "i-335bbea015db",
+        "kind": "option",
+        "of": "i-b74474997367",
+        "text_en": "I prefer not to say"
+      }
+    ]
+  }
+}

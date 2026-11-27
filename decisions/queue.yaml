@@ -14,7 +14,8 @@
   affects: [.agents/skills/shared, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-010
 
 - id: dq-002
   kind: choose
@@ -28,7 +29,8 @@
   affects: []
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-011
 
 - id: dq-003
   kind: choose
@@ -42,7 +44,8 @@
   affects: [item-quality-rules, item-writing, item-review]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-012
 
 - id: dq-004
   kind: approve
@@ -68,7 +71,8 @@
   affects: [methodologist-panel, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-013
 
 - id: dq-006
   kind: choose
@@ -81,7 +85,8 @@
   affects: [psychometric-analysis, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-014
 
 - id: dq-007
   kind: choose
@@ -110,7 +115,8 @@
   affects: [item-translation, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-015
 
 - id: dq-009
   kind: choose
@@ -122,7 +128,8 @@
   affects: [scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-016
 
 - id: dq-010
   kind: approve
@@ -135,6 +142,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+  partly_decided: 'dl-017 (under the owner''s delegation dl-009): the statistic is weighted kappa; the threshold stays open for the owner and the human methodologist.'
 
 - id: dq-011
   kind: choose
@@ -147,7 +155,8 @@
   affects: [construct-analysis]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-018
 
 - id: dq-012
   kind: approve
@@ -174,7 +183,8 @@
   affects: [schemas/, services/pipeline/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-034
 
 - id: dq-014
   kind: choose
@@ -188,7 +198,8 @@
   affects: [scale-domain-foundations, schemas/item@1.json, services/pipeline/item-pipeline.mjs]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-019
   driver_key: "rejected-items"
 
 - id: dq-015
@@ -203,7 +214,8 @@
   affects: [corpus, services/retrieval-stub]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-020
 
 - id: dq-016
   kind: choose
@@ -217,7 +229,8 @@
   affects: [scale-ip-guard, services/pipeline/rights-guard.mjs, scale-factory-binding]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-021
 
 - id: dq-017
   kind: approve
@@ -244,7 +257,8 @@
   affects: [ss-emotional-b1, ss-instrumental-b1, ss-appreciation-b2]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-022
 
 - id: dq-019
   kind: choose
@@ -311,7 +325,8 @@
   affects: [services/pipeline/, services/retrieval/, schemas/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-035
 
 - id: dq-024
   kind: choose
@@ -322,11 +337,13 @@
     - {id: respondent-picks, summary: 'Ask which form the respondent prefers to read', consequence: 'One more question; no third form'}
   evidence: [runs/supervisor-support/agent-output/questions-supervisor-support-v1.json, runs/supervisor-support/store/files/ss-q-gender@1.json]
   recommendation: {option: respondent-picks, by: phase-4 worker session, rationale: 'It needs no third form and no rejected wording; not checked against Hebrew or Russian survey practice. The question writer also took ss-q-gender to apply to Russian (its supervisor past verbs are gendered); dq-007 names only Hebrew.'}
-  provisional_choice: null
+  provisional_choice: respondent-picks
+  provisional_basis: 'The coordinating session''s provisional choice (dl-038 withdrew its delegated answer dl-023): ask the respondent which form to read; it covers the Russian forms too, since the Russian past verbs agree with the supervisor. The owner and the bilingual experts confirm it; not applied by the driver while waiting.'
   affects: [item-translation, bundle-assembly, ss-q-gender]
   owner: owner, with the bilingual experts
   opened_at: 2026-11-26
   status: waiting
+  note: "Concept question for the owner and the bilingual experts with this entry (escalated by the Russian reconciler of tpacket-supervisor-support-r4 and by all three Russian panelists of r5, provisional agents; two simulated Russian personas of r5, immigrant and newcomer, flagged «Другой» to the reconciler, and the driver ordered no reconciler step): under «пол», the word Russian forms use for this question, the option «Другой» may read as \"another sex\" rather than a gender, or puzzle respondents who read «пол» as two categories. Options the reconciler named: keep «пол» (the r5 panel agreed on «Каков пол …» / «Другой», dq-054); use «гендер» (closer concept, less familiar loanword, other register); keep the set and test it in the Russian cognitive interviews. None chosen. Evidence: runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r4@1.json, the open_for_expert lists of runs/supervisor-support/store/files/rating-ru-*-tpacket-supervisor-support-r5@1.json. Related: dq-050, dq-054."
 
 - id: dq-025
   kind: choose
@@ -341,7 +358,8 @@
   affects: [ss-appreciation-b3]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-039
   driver_key: "ss-appreciation-b3|rework-cap"
 
 - id: dq-026
@@ -356,7 +374,8 @@
   affects: [review-packet-supervisor-support-r2-v1, review-packet-supervisor-support-r3-v1]
   owner: owner; human methodologist at audit
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-040
 
 - id: dq-027
   kind: choose
@@ -370,7 +389,8 @@
   affects: [services/pipeline/, decisions/log.yaml, ADR-002]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-026
 
 - id: dq-028
   kind: choose
@@ -385,7 +405,8 @@
   affects: [ss-appreciation-b5]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-041
   driver_key: "ss-appreciation-b5|rework-cap"
 
 - id: dq-029
@@ -395,7 +416,9 @@
     - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log; applying a person's choice to the store is not built yet (ADR-002, open questions)"}
   evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r2@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
-  provisional_choice: null
+  provisional_choice: proposed
+  provisional_by: dl-009
+  provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r2]
   owner: bilingual experts; owner
   opened_at: 2026-11-26
@@ -409,7 +432,9 @@
     - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log; applying a person's choice to the store is not built yet (ADR-002, open questions)"}
   evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r2@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r2@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
-  provisional_choice: null
+  provisional_choice: proposed
+  provisional_by: dl-009
+  provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r2]
   owner: bilingual experts; owner
   opened_at: 2026-11-26
@@ -429,7 +454,8 @@
   affects: [ss-appreciation-a4]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-042
   driver_key: "ss-appreciation-a4|rework-cap"
 
 - id: dq-032
@@ -445,7 +471,8 @@
   affects: [ss-appreciation-a5]
   owner: owner; human methodologist
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-043
   driver_key: "ss-appreciation-a5|rework-cap"
 
 - id: dq-033
@@ -455,7 +482,9 @@
     - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log; applying a person's choice to the store is not built yet (ADR-002, open questions)"}
   evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r3@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r3@1.json]
   recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
-  provisional_choice: null
+  provisional_choice: proposed
+  provisional_by: dl-009
+  provisional_basis: 'Under the owner''s delegation (dl-009), on the coordinating session''s instruction: each split unit takes its reconciler''s version (the reconciliation''s proposed forms), provisional, with dq-033 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.'
   affects: [tpacket-supervisor-support-r3]
   owner: bilingual experts; owner
   opened_at: 2026-11-26
@@ -488,6 +517,10 @@
   recommendation: {option: merge-commit, by: phase-4 worker session, rationale: "It is how the owner has merged so far and costs nothing; a tag is the fallback if a squash merge is wanted."}
   provisional_choice: null
   affects: [services/pipeline/service.test.mjs, phase-4-service]
+  owner: owner
+  opened_at: 2026-11-26
+  status: decided
+  decided_in: dl-030
 
 - id: dq-036
   kind: approve
@@ -500,7 +533,8 @@
   affects: [services/analysis/, services/catalog/, services/bundle/, catalog/, schemas/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-036
 
 - id: dq-037
   kind: approve
@@ -514,7 +548,8 @@
   affects: [psychometric-analysis, services/analysis/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-031
 
 - id: dq-038
   kind: approve
@@ -558,6 +593,7 @@
   owner: owner, with the human methodologist
   opened_at: 2026-11-26
   status: waiting
+  note: 'Folded into the methodologist panel''s proposal under dq-037 (dl-031); the proposal must answer it, and the owner fixes it with the criteria.'
 
 - id: dq-041
   kind: choose
@@ -571,7 +607,8 @@
   affects: [bundle-assembly, catalog/bundle-specs/]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-032
 
 - id: dq-042
   kind: choose
@@ -585,7 +622,8 @@
   affects: [services/bundle/, bundle-assembly, scale-catalog-keeping]
   owner: owner
   opened_at: 2026-11-26
-  status: waiting
+  status: decided
+  decided_in: dl-033
 
 - id: dq-043
   kind: approve
@@ -629,3 +667,138 @@
   opened_at: 2026-11-26
   note: "2026-11-26: the owner wrote «реши сам» (decide yourself). The agent applied its recommendation, raise, as the provisional choice: persona at high with pairs not below writer-a, writer-b and writer-q. It stays waiting until the owner logs it. 2026-11-27: the owner wrote «Подтверждаю dq-045» (dl-044)."
   status: decided
+
+- id: dq-046
+  kind: approve
+  question: 'Approve ADR-004 (the driver applies people''s decided answers from the decision log: a decision is accepted on its queue entry by an owner role, or by delegation under an owner''s delegates_to entry, and is marked; rework-cap, rights and translation-split answers become person transitions; a provisional token only on a translation entry; remarks on questions and decisions that reopen a question go to writer-q)?'
+  options:
+    - {id: approve, summary: Approve as proposed, consequence: 'The dq-027 code stays; it can be merged'}
+    - {id: revise, summary: Change the design first, consequence: 'The person-decision code is redone; the decisions it applied in the run are applied again'}
+  evidence: [docs/adr/adr-004-person-decisions.md, services/pipeline/person-decisions.test.mjs, services/pipeline/decisions.mjs]
+  recommendation: {option: approve, by: phase-5 worker session, rationale: 'It removes the hand edits dq-027 named and keeps every applied answer traceable to a log entry; a delegated answer is never shown as the owner''s. A review by claude-fable-5-2 is pending when this entry is written.'}
+  affects: [services/pipeline/, schemas/, decisions/log.yaml]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+
+- id: dq-047
+  kind: choose
+  question: "ss-appreciation-a4@7 (\"My supervisor acknowledged my contribution to our shared work.\") is still returned after 3 rework rounds (run budget): 'Our shared work' is unclear (shared with the supervisor, or with a team?) and does not fit respondents who work alone; drop it and refer to the respondent's contribution only. 'Acknowledged' can be read as merely confirming or noting receipt rather than recognising value, which also makes the Hebrew and Russian renderings uncertain; a verb that plainly means recognising the contribution as valuable would fix it.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-a4@7.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r5-v1@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-a4]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-a4|rework-cap|2"
+
+- id: dq-048
+  kind: choose
+  question: "ss-appreciation-b5@6 (\"My supervisor told me that my contribution was valuable for the work of our team.\") is still returned after 3 rework rounds (run budget): Remove the team reference so the item asks only whether the supervisor told the respondent their contribution was valuable (for example, valuable to the work, without naming a team). The team frame also brings colleagues into a supervisor-only item.. Drop it, ask its writer once more, or accept it as it stands?"
+  options:
+    - {id: drop, summary: "Drop the item", consequence: "Its facet keeps the other items"}
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Accept it as it stands", consequence: "A person overrides the review"}
+  evidence: [runs/supervisor-support/store/files/ss-appreciation-b5@6.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r5-v1@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-appreciation-b5]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-appreciation-b5|rework-cap|2"
+
+- id: dq-049
+  kind: choose
+  question: "The Hebrew panel (three agents, provisional) agreed on 7 unit(s) of tpacket-supervisor-support-r4 and split on 2 (i-0642c8e0f564, i-335bbea015db). Confirm the agreed versions and choose a version for each split unit; the split units' items and questions wait in reviewed (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log, with unit_choices per split unit (proposed, alternative, a or b); the driver applies it (ADR-004)"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r4@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r4@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r4@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r4@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r4]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r4-he"
+
+- id: dq-050
+  kind: choose
+  question: "The Russian panel (three agents, provisional) agreed on 8 unit(s) of tpacket-supervisor-support-r4 and split on 1 (i-eadce80c1b6e). Confirm the agreed versions and choose a version for each split unit; the split units' items and questions wait in reviewed (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: choose, summary: "Confirm the agreed units and choose per split unit", consequence: "Recorded in the decision log, with unit_choices per split unit (proposed, alternative, a or b); the driver applies it (ADR-004)"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r4@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r4@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r4@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r4@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice on a split: the panel skill sends it to a person (ADR-002, open question 3)."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r4]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  note: "The split unit i-eadce80c1b6e (\"Another gender\") carries a concept question, recorded on dq-024 (the word «пол» and the third option); choose it with dq-024."
+  driver_key: "translation-decision-tpacket-supervisor-support-r4-ru"
+
+- id: dq-051
+  kind: approve
+  question: "Rights question on ss-emotional-b1@4 (\"When I needed to talk about a difficulty at work, my supervisor listened to me.\"): ss-emotional-b1: the writer flagged a resemblance (COPSOQ III, Social Support from Supervisor: its item on how often the immediate superior is willing to listen to the respondent's problems at work, if needed. Recalled from memory, not checked against the source (the scale's item texts are not among my inputs); the specification's existing_scales entry names this scale as three items with an if-needed condition. The resemblance is in content (listening, problems at work, need condition); this item is a statement about listening received, not a question about willingness.); rights question for the owner. Keep it, or rewrite or drop it? (binding, Decisions and owners: rights questions, owner, no provisional)"
+  options:
+    - {id: keep, summary: "Keep it", consequence: "It is reviewed and translated"}
+    - {id: rework, summary: "Have its writer rewrite it", consequence: "A new version, reviewed and checked again"}
+    - {id: drop, summary: "Drop it", consequence: "Its facet keeps the other items"}
+  evidence: [runs/supervisor-support/store/files/ss-emotional-b1@4.json, runs/supervisor-support/store/files/review-packet-supervisor-support-r6-v1@1.json, runs/supervisor-support/store/files/rights-packet-supervisor-support-r6@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "No provisional choice: rights are the owner's."}
+  provisional_choice: null
+  affects: [ss-emotional-b1]
+  owner: owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-emotional-b1|rights|2"
+
+- id: dq-052
+  kind: choose
+  question: "ss-q-gender@9 (\"What is your immediate supervisor's gender?\") has open remarks after 2 question rework rounds (run budget): he reconciler: Both translators struggled with 'your immediate supervisor's': the round 1 Hebrew term for 'immediate' is an adjective that agrees with the supervisor's gender, which this question cannot presuppose. a reworded it with an adverb, b kept the masculine form and flagged it. The English is not wrong; for the item writer to consider, without resolving it in translation: since the packet note says the screening question has already defined the term, 'your supervisor's' would carry the same meaning and would let Hebrew use the round 1 noun phrase הממונה שלך unchanged. / he reconciler: Both translators had to reword 'I prefer not to say' because the Hebrew present of 'prefer' agrees with the respondent's gender, and both noted a slight shift in meaning. The English is standard and not at fault; recorded only because both struggled with the same unit. A verbless English option such as 'Prefer not to say' would not change the Hebrew difficulty.. Ask its writer once more, or keep it as it stands?"
+  options:
+    - {id: rework, summary: "One more rework round", consequence: "The run budget is raised for it"}
+    - {id: accept, summary: "Keep it as it stands", consequence: "A person overrides the remarks"}
+  evidence: [runs/supervisor-support/store/files/ss-q-gender@9.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r5@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The run budget is spent; the next step is a person's."}
+  provisional_choice: null
+  affects: [ss-q-gender]
+  owner: owner; human methodologist
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "ss-q-gender|question-rework-cap"
+
+- id: dq-053
+  kind: approve
+  question: "The Hebrew panel (three agents, provisional) agreed on 5 unit(s) of tpacket-supervisor-support-r5. Confirm the agreed versions (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: confirm, summary: "Confirm the panel's versions", consequence: "The units stay translated and lose nothing; the decision is no longer provisional once logged"}
+    - {id: change, summary: "Change some versions", consequence: "The changed units are retranslated or replaced by the expert's version"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/rating-he-psychometrician-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/rating-he-subject-expert-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/rating-he-cross-cultural-tpacket-supervisor-support-r5@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The agreed units are provisional until the bilingual experts confirm them."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r5]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r5-he"
+
+- id: dq-054
+  kind: approve
+  question: "The Russian panel (three agents, provisional) agreed on 5 unit(s) of tpacket-supervisor-support-r5. Confirm the agreed versions (binding, Decisions and owners: choose a translation)."
+  options:
+    - {id: confirm, summary: "Confirm the panel's versions", consequence: "The units stay translated and lose nothing; the decision is no longer provisional once logged"}
+    - {id: change, summary: "Change some versions", consequence: "The changed units are retranslated or replaced by the expert's version"}
+  evidence: [runs/supervisor-support/store/files/reconciliation-ru-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/rating-ru-psychometrician-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/rating-ru-subject-expert-tpacket-supervisor-support-r5@1.json, runs/supervisor-support/store/files/rating-ru-cross-cultural-tpacket-supervisor-support-r5@1.json]
+  recommendation: {option: null, by: "pipeline driver (code)", rationale: "The agreed units are provisional until the bilingual experts confirm them."}
+  provisional_choice: null
+  affects: [tpacket-supervisor-support-r5]
+  owner: bilingual experts; owner
+  opened_at: 2026-11-26
+  status: waiting
+  driver_key: "translation-decision-tpacket-supervisor-support-r5-ru"

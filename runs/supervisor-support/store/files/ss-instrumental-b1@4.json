@@ -1,0 +1,166 @@
+{
+  "id": "ss-instrumental-b1",
+  "version": 4,
+  "schema": "item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@item-pipeline.1"
+  },
+  "inputs": [
+    {
+      "id": "ss-instrumental-b1",
+      "version": 3
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:19:56Z",
+  "status": "translated",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "role",
+        "name": "item-writing"
+      },
+      "at": "2026-11-26T10:22:25Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:07:33Z",
+      "evidence": [
+        "rework-supervisor-support-writer-b-r4-answer@1",
+        "rework-supervisor-support-writer-b-r4@1"
+      ],
+      "remarks": "Rework by writer-b (revise): Answers the rights remark (dl-022, paraphrase): the general 'helped me with it' is replaced by the concrete behaviour 'worked on it with me', so the main clause no longer follows the 'get help from the supervisor if needed' item I had recalled. This narrows the item a little, to hands-on help, which is the definition's example. The need condition stays in the item because the specification requires it for this facet; that condition is the only thing the new text shares with the recalled item, so I do not flag it again. From memory, not checked against any published text."
+    },
+    {
+      "from": "draft",
+      "to": "reviewed",
+      "by": {
+        "kind": "code",
+        "name": "coordinator"
+      },
+      "at": "2026-11-26T23:09:47Z",
+      "evidence": [
+        "review-packet-supervisor-support-r5-v1@1",
+        "rights-packet-supervisor-support-r5@1"
+      ]
+    },
+    {
+      "from": "reviewed",
+      "to": "translated",
+      "by": {
+        "kind": "role",
+        "name": "methodologist-panel"
+      },
+      "at": "2026-11-26T23:19:56Z",
+      "evidence": [
+        "translation-decision-tpacket-supervisor-support-r4-he@1",
+        "translation-decision-tpacket-supervisor-support-r4-ru@1"
+      ],
+      "provisional": true,
+      "remarks": "Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners)."
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "facet": "instrumental",
+    "text_en": "When I needed assistance with a task, my supervisor worked on it with me.",
+    "response_type": "frequency",
+    "keying": "positive",
+    "rationale": "The supervisor working on a task with the respondent is direct practical assistance with a task, the definition's own example of tangible help within the supervisor's reach; the need condition is in the item.",
+    "pool": {
+      "id": "pool-supervisor-support-writer-b",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "evidence": [
+      {
+        "id": "rework-supervisor-support-writer-b-r4-answer",
+        "version": 1
+      },
+      {
+        "id": "review-packet-supervisor-support-r5-v1",
+        "version": 1
+      },
+      {
+        "id": "rights-packet-supervisor-support-r5",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r4-he",
+        "version": 1
+      },
+      {
+        "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+        "version": 1
+      }
+    ],
+    "rights_history": [
+      {
+        "queue_entry": "dq-018",
+        "decision": "dl-022",
+        "option": "paraphrase",
+        "decided_by": "coordinating agent session under dl-009 (owner's delegation)",
+        "delegated_under": "dl-009",
+        "previous_version": 1,
+        "previous_text_en": "When I needed help with a task, my supervisor helped me with it.",
+        "mark": "Rewritten after the rights question dq-018 was answered by a rewrite under dl-022 (delegated under dl-009; not the owner's own judgement); the new text passed only the automated check, not the owner."
+      }
+    ],
+    "rework_notes": [
+      {
+        "rework": {
+          "id": "rework-supervisor-support-writer-b-r4-answer",
+          "version": 1
+        },
+        "action": "revise",
+        "note": "Answers the rights remark (dl-022, paraphrase): the general 'helped me with it' is replaced by the concrete behaviour 'worked on it with me', so the main clause no longer follows the 'get help from the supervisor if needed' item I had recalled. This narrows the item a little, to hands-on help, which is the definition's example. The need condition stays in the item because the specification requires it for this facet; that condition is the only thing the new text shares with the recalled item, so I do not flag it again. From memory, not checked against any published text.",
+        "previous_text_en": "When I needed help with a task, my supervisor helped me with it."
+      }
+    ],
+    "translations": {
+      "he": {
+        "forms": {
+          "*/m": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד יחד איתי על המשימה.",
+          "*/f": "כשנזקקתי לעזרה במשימה, הממונה שלי עבדה יחד איתי על המשימה."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r4-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Когда мне нужна была помощь с задачей, мой руководитель работал над ней вместе со мной.",
+          "*/f": "Когда мне нужна была помощь с задачей, моя руководительница работала над ней вместе со мной."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    }
+  }
+}

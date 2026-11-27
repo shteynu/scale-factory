@@ -1,0 +1,28 @@
+{
+  "step": "rate-translation-ru-subject-expert",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "outputs": [
+    {
+      "id": "rating-ru-subject-expert-tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "at": "2026-11-26T23:30:48Z"
+}

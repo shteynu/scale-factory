@@ -1,4 +1,4 @@
-import { blindId } from './item-pipeline.mjs';
+import { blindId, unitDependsOn } from './item-pipeline.mjs';
 import { questionUnits } from './questions.mjs';
 
 /**
@@ -38,7 +38,7 @@ function unitProblems(label, forms, dependsOn, language) {
   return out;
 }
 
-/** Content check for translation@1, reconciliation@1 and translation-decision@1 and @2. */
+/** Content check for translation@1, reconciliation@1, translation-decision@1 and @2 and translation-choice@1. */
 export function formsCheck(file) {
   const { language, units = [] } = file.content ?? {};
   const out = [];
@@ -51,8 +51,32 @@ export function formsCheck(file) {
       out.push(...unitProblems(`${u.unit} proposed`, u.proposed, u.depends_on, language));
       if (u.alternative) out.push(...unitProblems(`${u.unit} alternative`, u.alternative, u.depends_on, language));
     }
-    if (file.schema.startsWith('translation-decision@')) out.push(...unitProblems(`${u.unit} final`, u.final, u.depends_on, language));
+    if (file.schema.startsWith('translation-decision@') || file.schema === 'translation-choice@1') out.push(...unitProblems(`${u.unit} final`, u.final, u.depends_on, language));
   }
+  return out;
+}
+
+/**
+ * Content check for translation-choice@1 beyond its schema: the basis has
+ * the parts its kind needs and names the file's queue entry, and the
+ * envelope's `provisional` follows the basis (a provisional choice, or a
+ * decision that waits for an audit, is provisional).
+ */
+export function choiceCheck(file) {
+  const out = formsCheck(file);
+  const { basis, queue_entry: queueEntry } = file.content ?? {};
+  if (!basis) return out;
+  if (basis.kind === 'decision') {
+    if (!basis.decision) out.push('basis: a decision basis names its decision');
+    else if (basis.decision.queue_entry !== queueEntry) out.push(`basis: the decision answers ${basis.decision.queue_entry}, the choice is for ${queueEntry}`);
+    for (const k of ['queue_entry', 'provisional_choice', 'provisional_basis', 'authority']) if (k in basis) out.push(`basis: a decision basis has no ${k}`);
+  } else {
+    for (const k of ['queue_entry', 'provisional_choice', 'authority']) if (!(k in basis)) out.push(`basis: a provisional basis names its ${k}`);
+    if ('decision' in basis) out.push('basis: a provisional basis has no decision');
+    if (basis.queue_entry && basis.queue_entry !== queueEntry) out.push(`basis: it names ${basis.queue_entry}, the choice is for ${queueEntry}`);
+  }
+  const provisional = basis.kind === 'provisional' || Boolean(basis.decision?.provisional);
+  if (Boolean(file.provisional) !== provisional) out.push(`provisional is ${file.provisional}, but its basis is ${provisional ? '' : 'not '}provisional`);
   return out;
 }
 
@@ -61,6 +85,7 @@ export const translationChecks = {
   'reconciliation@1': formsCheck,
   'translation-decision@1': formsCheck,
   'translation-decision@2': formsCheck,
+  'translation-choice@1': choiceCheck,
 };
 
 /** Units of a translation-side file that do not match the packet's units exactly. */
@@ -167,9 +192,12 @@ export function finalFor(decision, itemId) {
 /**
  * Code step after adjudication in both languages: each item gets its final
  * Hebrew and Russian forms and moves to `translated`, by the panel,
- * provisionally. Returns moved and held items.
+ * provisionally. Returns moved and held items. A language's version may come
+ * from a choice for split units (translation-choice@1, ADR-004) instead of
+ * the panel's decision; `actor`, `decision` (a log id) and `remarks` then
+ * name who moves it and on what.
  */
-export function applyTranslations(coordinator, itemIds, decisionRefs) {
+export function applyTranslations(coordinator, itemIds, decisionRefs, { actor = { kind: 'role', name: 'methodologist-panel' }, decision, remarks } = {}) {
   const decisions = decisionRefs.map((r) => coordinator.file(r));
   const moved = [];
   // Idempotent: only items still waiting move.
@@ -180,13 +208,14 @@ export function applyTranslations(coordinator, itemIds, decisionRefs) {
     const translations = {};
     for (const d of decisions) {
       const u = finalFor(d, id);
-      if (u) translations[d.content.language] = { forms: u.final, decision: { id: d.id, version: d.version }, depends_on: u.depends_on };
+      if (u) translations[d.content.language] = { forms: u.final, decision: { id: d.id, version: d.version }, depends_on: unitDependsOn(u.depends_on) };
     }
     const content = { ...unit.content, translations, evidence: [...unit.content.evidence, ...decisionRefs] };
-    const result = coordinator.transition(id, 'translated', { kind: 'role', name: 'methodologist-panel' }, {
+    const result = coordinator.transition(id, 'translated', actor, {
       evidence: decisionRefs,
       content,
-      remarks: 'Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners).',
+      ...(decision ? { decision } : {}),
+      remarks: remarks ?? 'Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners).',
     });
     if (result.ok) moved.push(id);
     else held.push({ id, reason: result.refusal.detail });

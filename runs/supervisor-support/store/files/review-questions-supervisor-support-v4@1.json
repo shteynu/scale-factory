@@ -1,0 +1,88 @@
+{
+  "id": "review-questions-supervisor-support-v4",
+  "version": 1,
+  "schema": "review@1",
+  "produced_by": {
+    "role": "item-review",
+    "skill": "item-review@draft"
+  },
+  "model": "claude-opus-5-5",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-26T23:08:32Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "questions-supervisor-support",
+      "version": 4
+    },
+    "ratings": [
+      {
+        "item": "ss-q-instruction",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Sets the referent with the specification's definition and the time frame once (\"in the past three months\", spec-supervisor-support@4 time_frame); the short-tenure sentence now counts time as supervisor, matching the spec and ss-q-tenure. English wording is gender-neutral (\"they\"). Whether the definition fits teachers stays with dq-022 (provisional: keep), not a defect of this text."
+      },
+      {
+        "item": "ss-q-screening",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Uses the same definition as the instruction; Yes/No is exhaustive; routing sends No past every supervisor question, the instruction and the items and counts the respondent unscored, as the spec's population requires. The Yes branch names the gender question first; in English that question is skipped by its own routing, which is consistent when the two are read together."
+      },
+      {
+        "item": "ss-q-role",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Covers the spec's school roles (principal, coordinator, teacher, other) and business roles, with Other (please specify) making the list exhaustive; \"best describes\" settles the light overlap between Coordinator and Manager or team leader. Asked after the gender question so Hebrew role nouns can agree (dq-007). The Hebrew option form for Another gender and I prefer not to say waits on dq-024, a recorded human decision, not a writer fix."
+      },
+      {
+        "item": "ss-q-tenure",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Now asks time in the supervisor relation, so the spec's under-four-weeks flag and short-tenure rule apply; options are exhaustive and do not overlap (Less than 4 weeks / 4 weeks to 3 months / More than 3 months); routing maps each answer to the flag and to the instruction wording that applies."
+      },
+      {
+        "item": "ss-q-gender",
+        "relevance": 4,
+        "other_facet": null,
+        "neighbor_confusion": null,
+        "clarity": "clear",
+        "double_barreled": false,
+        "leading": false,
+        "other_rule": null,
+        "verdict": "accept",
+        "remark": "Gives the supervisor-gender answer dq-007's provisional choice needs, and the routing now names Russian as well as Hebrew; it is a question about a third party's gender and has I prefer not to say and Another gender, so the options are exhaustive. Which item form Another gender and I prefer not to say receive is not defined: it waits on dq-024, which has no provisional choice. That is a recorded human decision, not a writer defect, but those two answers cannot be routed to items until it is made."
+      }
+    ],
+    "patterns": []
+  }
+}

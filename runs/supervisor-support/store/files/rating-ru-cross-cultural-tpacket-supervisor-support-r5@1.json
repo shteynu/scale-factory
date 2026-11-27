@@ -1,0 +1,78 @@
+{
+  "id": "rating-ru-cross-cultural-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-cross-cultural",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:29:32Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r5",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "cross-cultural",
+    "units": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "choice": "proposed",
+        "reason": "Chooses the reconciler's proposed question (translator b, \"Каков пол вашего непосредственного руководителя?\") as one set with the nominative options below. It is the standard form-field question, it asks the English question directly, and it keeps the round-1 term and formal вы. The alternative (translator a, \"Какого пола ваш непосредственный руководитель?\") is more spoken, but it needs genitive options (Мужского, Женского, Другого) that read poorly as stand-alone labels. Question and options must not be mixed, so the choice is one set."
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "choice": "proposed",
+        "reason": "\"Мужской\" (nominative, agreeing with пол in the proposed question) is the standard label on Russian forms and keeps the same meaning as \"Male\". It follows the question chosen for i-f82e9e1dc5d9."
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "choice": "proposed",
+        "reason": "\"Женский\" (nominative, agreeing with пол) is parallel to \"Мужской\" and keeps the meaning of \"Female\". It follows the question chosen for i-f82e9e1dc5d9."
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "choice": "proposed",
+        "reason": "\"Другой\" keeps the source's third category, parallel to the other options, and follows the chosen question. The English \"Another gender\" and the Russian \"Другой\" in a пол frame both name a category outside male and female, which is the meaning to keep. Neither version is more specific or more neutral than the source, so the choice rests on the question frame. The concept question is flagged for the bilingual experts below; the unit is not sent to a person as none, because a version keeps the source meaning."
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "choice": "proposed",
+        "reason": "\"Предпочитаю не отвечать\" is identical in both translations and in the proposal. It is the common Russian form-field wording for \"I prefer not to say\", in the first person present, so it does not agree with the respondent's gender and fits either question frame. It keeps the meaning of declining to answer and adds no \"do not know\"."
+      }
+    ],
+    "open_for_expert": [
+      "Register of the chosen question \"Каков пол вашего непосредственного руководителя?\": confirm it reads as a natural form-field question and not too bookish, against the spoken alternative \"Какого пола ваш непосредственный руководитель?\". The choice of the question and of the nominative options is one set; they must not be mixed.",
+      "Concept of the third option: \"Другой\" in a пол frame may read as \"another sex\" rather than as \"another gender\", and Russian readers may not take it as a gender-identity category. Confirm whether Russian-speaking respondents in Israel understand this option as the source intends, and whether a different wording is preferable (the \"Другое\" option does not agree with the question frame).",
+      "The question is asked before the supervisor's gender is known and uses the generic masculine \"руководитель\" for the referent. Confirm that this reads as neutral generic usage to a respondent whose supervisor is a woman.",
+      "\"пол\" renders \"gender\" in the question. Russian readers take it mostly as sex (as on documents). Confirm whether this shift matters for the routing purpose.",
+      "\"Предпочитаю не отвечать\" does not separate \"do not want to say\" from \"do not know\", as in the English. No \"do not know\" option is added here; confirm that this is acceptable.",
+      "Routing, not wording: the forms shown after \"Другой\" and after \"Предпочитаю не отвечать\" are queue entry dq-024, outside this packet. The option wording does not depend on it, but those two answers cannot route until dq-024 is decided."
+    ]
+  }
+}

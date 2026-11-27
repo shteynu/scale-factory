@@ -93,12 +93,26 @@ if a new folder pattern), `decisions/queue.yaml`.
 ## Decisions made
 
 - dl-002, dl-004 (autonomy; multi-agent consent; push every branch).
+- dl-009: the owner's delegation to the coordinating session, relayed (this
+  session did not see the owner's message). Decided under it, each marked
+  `delegated_under: dl-009` and never as the owner's own judgment: dl-010
+  to dl-033 (dq-001, 002, 003, 005, 006, 008, 009, 010 in part, 011, 014,
+  015, 016, 018, 027, 035, 037, 041, 042). dl-023 (dq-024) withdrawn by
+  dl-038 (co-owned by the bilingual experts); dl-039 to dl-043 supersede
+  the five methodologist-co-owned decisions (dq-025, 026, 028, 031, 032) as
+  provisional, "methodologist's confirmation at audit: not yet".
+- The owner's own: dl-034 to dl-036 (ADR-001, ADR-002, ADR-003 accepted;
+  dq-013, dq-023, dq-036); dl-037 (merge main into this branch: 0b2cba4,
+  42b93ca, e0b9f4b). main's dl-006 (kit public, dq-012), dl-007, dl-008 kept.
 
 ## Assumptions
 
-- dq-007, dq-008 provisional as in phases 3 and 4; dq-024 open, no
-  provisional choice.
-- ADR-001 (dq-013) and ADR-002 (dq-023) proposed.
+- dq-007, dq-008 provisional as in phases 3 and 4.
+- dq-024 waiting with the coordinating session's provisional choice
+  respondent-picks (not applied by the driver while waiting).
+- dq-029, dq-030, dq-033: the reconciler's version as a provisional choice
+  (`provisional_by: dl-009`); the entries wait for the bilingual experts.
+- ADR-004 (person decisions in the driver) proposed, dq-046.
 
 ## Completed
 
@@ -176,20 +190,61 @@ if a new folder pattern), `decisions/queue.yaml`.
   `2026-11-26-fable-2`, claude-fable-5-2, blind): dev 2/3, holdout 2/2; the
   pa-001 failure is a grader false positive (see Known risks).
 
+- Delegated decisions recorded (fb20785, 645b4fd); dq-035 tags
+  `gate/phase-4-round2-snapshot` (492a402) and
+  `gate/phase-4-first-pass-snapshot` (db56b9b) pushed. Merge of main
+  (18df31b), renumbering to dl-009 and later; the owner's ADR approvals.
+- Scope ruling (9955081): dq-024 back to waiting; dl-039 to dl-043.
+- dq-027 build (770ea98, implementer claude-opus-5-5): the driver applies
+  decisions from `decisions/log.yaml` (ADR-004, proposed, dq-046):
+  delegation scope (owner alone or with the methodologist at audit; any
+  other co-owner holds; a delegated `independent` on rights refused);
+  translation choices (`translation-choice@1`, `panel_otherwise`);
+  rework caps (`rework-packet@2`, one extra round, then `|rework-cap|2`);
+  rights rewrites with `rights_history` and catalog `rights_marks`;
+  question rework (`question-rework-packet@1`, capped). Review by
+  claude-fable-5-2 (c0fa9d0: 2 blocking, 7 important, 9 minor), fixes
+  (d719fb7), re-review (375d8ab: no blocking, 3 new important), fixes
+  (d310e2d). `docs/reviews/phase-5-dq-027-review.md`.
+- The run (6add2d9 to 414984c), all provisional, on the binding's models:
+  rework of a4, a5, b2, b3, b5, emotional-b1, instrumental-b1; reviews r5
+  and r6 (opus): b2, b3, emotional-b1, instrumental-b1 accepted; a4 and b5
+  returned again (dq-047, dq-048, rework cap); a5 rejected as a duplicate;
+  emotional-b1 held for rights (dq-051). Questions v4 and v5 accepted.
+  Translation packet r4 (he 7 agreed, 2 split, dq-049; ru 8 agreed, 1
+  split, dq-050) and r5 (ss-q-gender v5; he and ru 5 of 5 agreed, dq-053,
+  dq-054). ss-q-gender reached its question-rework cap (dq-052). Personas
+  r4 and r5 (haiku).
+- Escalation recorded: the Russian «пол» / «Другой» concept question, as a
+  note on dq-024 with a pointer from dq-050.
+- 2026-11-27, by the owner's coordinating session: main (d79f298) merged
+  into this branch. It brings persona effort at high (dq-045, confirmed by
+  the owner as dl-044, numbered after this branch's dl-043) and CI
+  (`.github/workflows/gate.yml`). Conflicts resolved: dq-045 takes main's
+  decided entry; dl-044 follows dl-043. Gate on the merge: 383 tests, 382
+  pass, 1 todo, 0 fail; both checks pass.
+
 ## In progress
 
-- Nothing running.
+None; the run waits on people (see Questions requiring an owner decision).
 
 ## Remaining
 
-1. Owner decisions: dq-036 (ADR-003), dq-037 to dq-042; dq-013 and dq-023
-   (ADR-001, ADR-002) before merging.
-2. A third independent review of the round-2 fixes, if the owner wants one
-   before merging.
-3. Open findings (review response, "Open" rows of both rounds).
-4. The role-8 grader's `forbidden` pattern for "pilot data" is
-   case-sensitive and reads one word back; fix it, then run the set again
-   (not done in the same run, to keep the goal fixed).
+1. People's decisions (Questions requiring an owner decision).
+2. Open findings of the dq-027 review (minor 7 partly fixed: questions in an
+   unanswered question-rework packet still move to translated) and of the
+   earlier rounds' "Open" rows.
+3. The role-8 grader's `forbidden` pattern for "pilot data" is
+   case-sensitive and reads one word back; fix it, then run the set again.
+4. Two Hebrew reconciler remarks on ss-q-gender v5 (use "your supervisor's";
+   "I prefer not to say") are open, not carried to writer-q: the question is
+   at its rework cap (dq-052).
+5. Persona orders give the packet view and the decision file whole, so the
+   English text and the panel reasons reach the persona (r5 Hebrew newcomer
+   reported it); a persona is blind only by instruction. Fix in the order
+   builder: pass the persona only the final forms and unit kinds.
+6. Two r5 Russian personas flagged «Другой» to the reconciler; the driver
+   ordered no reconciler step (recorded on dq-024).
 
 ## Changed files
 
@@ -203,6 +258,15 @@ if a new folder pattern), `decisions/queue.yaml`.
 ## Verification evidence
 
 ### Passed
+
+- After the run and the catalog rebuild (2026-11-27): `node --test
+  scripts/*.test.mjs services/*/*.test.mjs`: 383 tests, 382 pass, 1 todo
+  (the stub's cross-language gap), 0 fail; `check-skills` and
+  `check-boundaries` pass. Before the test fix, four catalog tests failed
+  on the moved run data (a4 back in draft, b3 a form member, ss-q-gender
+  translated, catalog entries newer than the stored bundle); the code was
+  right (a1@2's change log names the bundle that used a1@1). The tests now
+  pick their units from the run's current state.
 
 - After round 2 (the commit adding the review-2 response): `node --test
   scripts/*.test.mjs services/*/*.test.mjs`: 359 tests, 358 pass, 1 todo
@@ -223,6 +287,12 @@ if a new folder pattern), `decisions/queue.yaml`.
 
 None.
 
+### Deviations
+
+- Persona r4, Hebrew newcomer: read the decision file's reasons and the
+  English text, which its order forbade; its probe is not blind. Later
+  persona orders were dispatched with an explicit list of what not to open.
+
 ### Blocked or not run
 
 - No review of the round-2 fixes.
@@ -242,6 +312,8 @@ macOS, Node 22, zsh.
 
 ## Known risks
 
+- Catalog tests read the live run store: a run step can break the gate
+  without a code change. Run the gate after run steps that move statuses.
 - Inherited: one panel instance adjudicated the 19 phase-3 items (dq-021);
   translation panelists share models with translators (dq-009).
 - The estimator treats 1-5 answers as continuous (ADR-003; dq-037 is the
@@ -254,15 +326,15 @@ macOS, Node 22, zsh.
 
 ## Approval gates
 
-- ADR-003 approval (owner); dq-013, dq-023 before merging.
+- ADR-004 approval (owner, dq-046). Merging into main: the owner's.
 
 ## Questions requiring an owner decision
 
-- dq-036 (approve ADR-003), dq-037 (criteria and estimator), dq-038
-  (licence of the project's items), dq-039 (consent and demographics),
-  dq-040 (comparability after partial invariance), dq-041 (role and tenure
-  before the scale), dq-042 (published entries for pilot and client
-  bundles).
+Waiting: dq-004, dq-007, dq-010 (rest), dq-017, dq-019, dq-020, dq-021,
+dq-022, dq-024, dq-029, dq-030, dq-033, dq-034, dq-038, dq-039, dq-040,
+dq-045, dq-046 (ADR-004), dq-047, dq-048 (rework caps), dq-049, dq-050
+(splits), dq-051 (rights, ss-emotional-b1), dq-052 (ss-q-gender cap),
+dq-053, dq-054 (confirm r5 translations); the dq-014 rejected-item lines.
 
 ## Next concrete step
 

@@ -1,0 +1,63 @@
+{
+  "id": "rework-supervisor-support-writer-b-r4-answer",
+  "version": 1,
+  "schema": "item-rework@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-b-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:07:08Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "rework-supervisor-support-writer-b-r4",
+      "version": 1
+    },
+    "writer": "writer-b",
+    "items": [
+      {
+        "id": "ss-appreciation-b2",
+        "action": "revise",
+        "text_en": "My supervisor told me that the work I do is important.",
+        "rationale": "The supervisor saying that the respondent's work is important is a direct expression that their contributions are noticed and valued, the core of the definition; no need condition.",
+        "note": "Answers the rights remark (dl-022, paraphrase): the content is the same, the supervisor stating that the respondent's work is valued, but the wording no longer uses 'valuable' or 'contribution' and does not follow the 'values my contribution' item I had recalled. 'The work I do is important' is kept in the present so it reads as the respondent's work in general, not one finished job. The new text does not remind me of a particular published item; this is from memory, not checked against any published text."
+      },
+      {
+        "id": "ss-appreciation-b3",
+        "action": "revise",
+        "text_en": "In front of other people, my supervisor spoke well of my contribution.",
+        "rationale": "The supervisor speaking well of the respondent's contribution in front of others shows it was noticed and valued and gives the approval and esteem the definition refers to; the respondent reports only what they witnessed; no need condition.",
+        "note": "Answers the review remark and the guidance of dl-039: 'mentioned' is replaced by 'spoke well of', a verb that carries recognition and still reports a fact the respondent witnessed; the public setting ('in front of other people') is unchanged. I chose 'spoke well of' over 'acknowledged' because 'acknowledged' can still be read neutrally in English, and over 'praised' because its plain Russian rendering shifts the register."
+      },
+      {
+        "id": "ss-appreciation-b5",
+        "action": "revise",
+        "text_en": "My supervisor told me that my contribution was valuable for the work of our team.",
+        "rationale": "Being told that one's contribution is valuable for the team's work is the supervisor expressing that the contribution is noticed and valued, which every employee can receive whatever they did; no need condition.",
+        "note": "Answers the Hebrew reconciler's remark and the guidance of dl-041: 'our work' becomes 'the work of our team', so the meaning is the work of the whole team the respondent belongs to, not only of the respondent and the supervisor; nothing else changes. Not done, because I cannot do it: the guidance also asks to keep the item distinct from ss-appreciation-a4 and from i-566254ab85b2. I do not see the other writer's items and cannot resolve that unit id from my packet, so distinctness from those two is not checked by me and is left to the reviewer. Within this packet it differs from ss-appreciation-b2 (the importance of the respondent's work in general) and ss-appreciation-b3 (recognition in front of others). A risk for the interviews: a respondent who works almost alone has to decide who 'our team' is."
+      },
+      {
+        "id": "ss-emotional-b1",
+        "action": "revise",
+        "text_en": "When I needed to talk about a difficulty at work, my supervisor gave me their attention.",
+        "rationale": "Covers the 'listens to the employee's problems at work' part of the definition as the attention the supervisor gave when the respondent needed to talk about a work difficulty; the need condition is in the item.",
+        "note": "Answers the rights remark (dl-022, paraphrase): the content is the same, the supervisor attending to the respondent's work problem when there was one, but the wording no longer uses 'problem' or 'listened to' and has a different structure. 'I needed to talk' replaces 'I had a problem', which keeps the need condition explicit and has ungendered renderings in Russian. The new wording does not remind me of a published item's text; the content (need-conditioned listening to work problems) is the facet definition itself, so that overlap of content remains with any item for this part of the facet. From memory, not checked against any published text."
+      },
+      {
+        "id": "ss-instrumental-b1",
+        "action": "revise",
+        "text_en": "When I needed assistance with a task, my supervisor worked on it with me.",
+        "rationale": "The supervisor working on a task with the respondent is direct practical assistance with a task, the definition's own example of tangible help within the supervisor's reach; the need condition is in the item.",
+        "note": "Answers the rights remark (dl-022, paraphrase): the general 'helped me with it' is replaced by the concrete behaviour 'worked on it with me', so the main clause no longer follows the 'get help from the supervisor if needed' item I had recalled. This narrows the item a little, to hands-on help, which is the definition's example. The need condition stays in the item because the specification requires it for this facet; that condition is the only thing the new text shares with the recalled item, so I do not flag it again. From memory, not checked against any published text."
+      }
+    ]
+  }
+}

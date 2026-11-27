@@ -1,0 +1,102 @@
+{
+  "id": "rating-ru-psychometrician-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-psychometrician",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-fable-5-2",
+  "inputs": [
+    {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-a-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-ru-b-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:18:34Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-ru-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "ru",
+    "panelist": "psychometrician",
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "choice": "proposed",
+        "reason": "a, b and the proposed text are the same wording in both forms, so the choice is between this wording and none. It keeps the source: one behaviour (the supervisor spoke well of the contribution), one condition (others present), no need clause, as the packet requires for an appreciation item (offers_not_needed: false). Strength: «хорошо отзывался» is positive speech about the contribution and not praise («хвалил»), so the item should be no easier or harder to endorse than 'spoke well of' (my reading, not a tested property). The imperfective past reads as repeated behaviour and fits the round-1 anchors Никогда – Всегда. It stays distinct from the round-1 item i-566254ab85b2 («упоминал о моём вкладе в присутствии других людей»): there the supervisor mentions, here the supervisor speaks well; the shared «о моём вкладе» and «в присутствии других людей» are the round-1 terms, and the closeness of the two items is in the content, to be checked in the pilot as a correlated residual. Only the supervisor's noun and verb vary by form (dq-007); nothing agrees with the respondent."
+      },
+      {
+        "unit": "i-168200303e07",
+        "choice": "proposed",
+        "reason": "a, b and the proposed text are the same wording. The need condition stays inside the item, as in the English and as the packet's offers_not_needed: true requires, in the impersonal round-1 construction («мне нужна была …», as in i-b489fb2d35fc), so no respondent-gendered form appears. «работал над ней вместе со мной» keeps the behaviour that makes the item instrumental: joint work on the task, not advice (informational) and not doing it for the respondent. «задача» is the round-1 term. 'assistance' becomes «помощь», the same word as 'help'; this lowers the register slightly and does not change what is asked. One clause of condition and one of behaviour, as in the source, so the length and difficulty are comparable."
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "choice": "proposed",
+        "reason": "a, b and the proposed text are the same wording. «мне нужно было поговорить» keeps 'needed' and stays distinct from the round-1 item i-9d8cfdc76037 («мне хотелось поговорить о трудности на работе … находил для меня время»): the condition differs (need against wish) and the behaviour differs (attention against time), so the two items are not turned into one in Russian. «уделял мне внимание» has the breadth of 'gave me their attention' and does not narrow it to listening, so the item's scope is neither widened nor narrowed against the source. «о трудности на работе» is singular, as in the source and in round 1. Risk I see, as an inference: after a need clause «уделял мне внимание» should read as attention on those occasions, but it could be read as general attentiveness, which would bring the item close to the round-1 i-c800da0ac29d («проявлял внимание к тому, как у меня идут дела на работе»); the same word «внимание» in two emotional items may raise their residual correlation in the Russian version only. That is for the expert and the interviews, not a reason to reject the only wording offered."
+      },
+      {
+        "unit": "i-96715348e54d",
+        "choice": "proposed",
+        "reason": "a, b and the proposed text are the same wording. No need clause and no not-needed option, as for every appreciation item in the specification and in round 1. «говорил мне» (imperfective) is answerable on the frequency anchors; the perfective would read as one occasion. «важна» is no stronger than 'important'. «работа, которую я делаю» keeps 'the work I do' (the activity) and avoids the 'my job' reading of «моя работа», so the item stays about the contribution and not the position. Cost: the embedded clause with two commas is somewhat heavier to read than the English; the meaning and the directness are kept, so I accept it and leave the naturalness to the expert."
+      },
+      {
+        "unit": "i-b74474997367",
+        "choice": "proposed",
+        "reason": "The proposed text (a's, «Какого пола ваш руководитель?») keeps the source, which says only 'your supervisor'. The alternative (b's) adds «непосредственный». The qualifier may be right for the questionnaire, but it is a change to the source: put into the Russian alone it would make the routing question differ between language versions, and the specification names measurement invariance across the language versions as a condition for any comparison. Whether the question says 'immediate' is for the writer, in all three languages, as the reconciliation's source_feedback says. Measurement consequence of the plain wording, as an inference: a respondent with more than one person over them could report another person's gender and be routed to the other item form; the item content they answer is the same in both forms, so the cost is a wrongly agreeing form, not a different construct. Formal lower-case «ваш» follows dq-008 and the round-1 instruction. The generic masculine «руководитель» cannot be avoided before the answer is known. The question form asks for options in the genitive; my choices for the three adjectival options follow it."
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "choice": "proposed",
+        "reason": "The proposed «Мужского» (a's, genitive) is the case the chosen question «Какого пола ваш руководитель?» asks for, so question and option are one pattern and the option answers the question directly, as 'Male' does in English. The alternative «Мужской» (b's, nominative) belongs with a form-label question («Пол вашего руководителя:») that no version of the question unit offers, so choosing it with the proposed question would leave a question and options that do not agree. The category meant is the same in both; the choice affects form, not who selects the option."
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "choice": "proposed",
+        "reason": "«Женского» (a's, genitive), for the same reason as the male option and so that the two are parallel: it is in the case the chosen question asks for. The alternative «Женский» would fit only a form-label question with nominative options throughout."
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "choice": "proposed",
+        "reason": "«Другого пола» (a's) is in the case the chosen question asks for and keeps the source's shape, which names the noun in this option only ('Another gender' against 'Male' and 'Female'); the alternative «Другой» is nominative and would mix cases with the other two options as chosen. Both versions use «пол», so neither resolves the concept point both translators raised: «пол» is commonly read as one of two, and the option may puzzle some respondents or read as marked. I do not choose none, because the proposed text says what the English says as closely as the word used on Russian forms allows, and the difficulty comes from the source option set, not from a translation error; the equivalence skill says a concept that may not carry is flagged, not forced. Measurement note, as an inference: this is a routing option that few respondents are likely to choose, so its wording bears on the scale scores mainly through break-off or skipping of the question by respondents who find it odd, which the Russian cognitive interviews should watch. Which item form this answer shows is dq-024 and is not decided here."
+      },
+      {
+        "unit": "i-335bbea015db",
+        "choice": "proposed",
+        "reason": "a, b and the proposed text are the same wording, «Предпочитаю не отвечать». First-person present without a pronoun: it does not agree with the respondent's gender and does not address the reader, so it needs no forms and no вы / ты choice. It works as a refusal option under either case pattern of the question, and has no final full stop, like the round-1 anchors. It is a non-substantive answer and must be kept apart from the substantive options in routing (dq-024)."
+      }
+    ],
+    "open_for_expert": [
+      "i-0642c8e0f564: is «хорошо отзывался о моём вкладе» a natural collocation and no stronger or weaker than 'spoke well of my contribution'? «отзываться о» usually takes a person or a piece of work, and bare «вклад» is more abstract in Russian than 'contribution' in English (translator a's note).",
+      "i-0642c8e0f564: «в присутствии других людей» (round-1 wording, kept) against the plainer «при других людях»: is the register higher than 'in front of other people' in a way that makes the item harder for some respondents?",
+      "i-168200303e07: does «помощь с задачей» read naturally on a workplace form, and does the loss of the 'assistance' / 'help' distinction matter?",
+      "i-29d65556ce8c: does «уделял мне внимание» after the need clause read as attention given on those occasions and not as general attentiveness? Does the repeated «внимание» make this item read as the same as round-1 i-c800da0ac29d («проявлял внимание к тому, как у меня идут дела на работе»)? Is the singular «о трудности» natural, against the plural «о трудностях»?",
+      "i-96715348e54d: is «работа, которую я делаю, важна» natural or heavy, against «моя работа», which both translators avoided because of the 'my job' reading?",
+      "i-b74474997367: plain «ваш руководитель» (chosen, as the source) or «ваш непосредственный руководитель» (b). This depends on whether the English source adds 'immediate' and on where the question stands relative to the screening question and the instruction that defines the immediate supervisor; it is a source and assembly decision for all three languages, not a Russian wording decision.",
+      "i-b74474997367 with i-4153ba18c926, i-0050620f8b84, i-eadce80c1b6e: the question-and-genitive pattern («Какого пола ваш руководитель?» with «Мужского / Женского / Другого пола») was chosen because it is the only consistent set among the versions offered. Do genitive options standing alone look natural on a Russian form, or is the form-label pattern («Пол вашего руководителя:» with «Мужской / Женский / Другой») what respondents expect? Changing it means changing the question and all three options together; no version of the question unit offers the form-label wording, so that change needs a person or a new translation round.",
+      "i-eadce80c1b6e with i-b74474997367: does the concept of a gender other than male and female carry under «пол» for Russian-speaking respondents (in Israel in particular), or does «Другого пола» puzzle or read as marked? The alternatives the translators name are «гендер» (a less familiar loanword) and bare «Другого». This is the reconciliation's escalation and bears on dq-024 (owner, with the bilingual experts); the Russian cognitive interviews should test the option and record break-off or skipping at this question.",
+      "i-335bbea015db: «Предпочитаю не отвечать» against «Предпочитаю не указывать»: which is the usual wording of this option for these respondents?",
+      "All four items: the */f forms follow the round-1 choice of full agreement («моя руководительница» with a feminine verb); the round-1 open point on whether «руководительница» sounds colloquial or diminishing applies to these items as well. Both forms of each item depend on dq-007, and the pilot must test invariance between the male-supervisor and female-supervisor forms before their scores are pooled."
+    ]
+  }
+}

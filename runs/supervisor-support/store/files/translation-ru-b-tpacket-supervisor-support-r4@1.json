@@ -1,0 +1,201 @@
+{
+  "id": "translation-ru-b-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation@1",
+  "produced_by": {
+    "role": "item-translation",
+    "skill": "item-translation@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:11:34Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "ru",
+    "translator": "translator-b",
+    "strategy": "Meaning first, at the English directness; the earlier panel choices for Russian are kept: formal «вы» (dq-008), «мой руководитель» with the masculine verb for */m and «моя руководительница» with the feminine verb for */f (full agreement, as in round 1), impersonal «мне нужно было / нужна была» for the respondent's need so that no respondent-gendered form appears, «в присутствии других людей», «вклад», «задача». The four items are translated as single sentences with the \"when I needed\" clause kept only where the English has it (instrumental and emotional items); appreciation items have no need clause. The question about the supervisor's gender and its four options are plain forms with one form each (*/*): «пол» agrees with the options «Мужской / Женский / Другой».",
+    "terms": [
+      {
+        "en": "supervisor (in items)",
+        "target": "руководитель / руководительница",
+        "note": "Round 1 term; masculine for */m, feminine for */f, in the item and in the verb."
+      },
+      {
+        "en": "immediate supervisor",
+        "target": "непосредственный руководитель",
+        "note": "Round 1 instruction term; used in the question about the supervisor's gender."
+      },
+      {
+        "en": "gender (of a person)",
+        "target": "пол",
+        "note": "The word on Russian forms; «гендер» not used."
+      },
+      {
+        "en": "contribution",
+        "target": "вклад",
+        "note": "Round 1 term."
+      },
+      {
+        "en": "task",
+        "target": "задача",
+        "note": "Round 1 term."
+      },
+      {
+        "en": "in front of other people",
+        "target": "в присутствии других людей",
+        "note": "Round 1 wording (i-566254ab85b2)."
+      },
+      {
+        "en": "I needed (to)",
+        "target": "мне нужно было / мне нужна была",
+        "note": "Impersonal, no respondent gender; round 1 pattern."
+      },
+      {
+        "en": "gave me their attention",
+        "target": "уделял(а) мне внимание",
+        "note": "Idiomatic; keeps the English level, no «выслушивал»."
+      },
+      {
+        "en": "support / well-being",
+        "target": "поддержка / благополучие",
+        "note": "Round 1 terms; neither occurs in the units of this packet."
+      }
+    ],
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "forms": {
+          "*/m": "В присутствии других людей мой руководитель хорошо отзывался о моём вкладе.",
+          "*/f": "В присутствии других людей моя руководительница хорошо отзывалась о моём вкладе."
+        },
+        "notes": [
+          "Appreciation item, no not-needed option in the packet; translated as a plain past-tense statement, no need clause added.",
+          "«хорошо отзывался о» for \"spoke well of\": same directness, a positive remark about the contribution, not praise addressed to the respondent; the English leaves open whether the remark was made to the others or about the respondent in general, and so does the Russian.",
+          "«в присутствии других людей» keeps the round 1 wording for \"in front of other people\" (i-566254ab85b2); \"other people\" is not narrowed to colleagues, as in the English. «вклад» is the round 1 term for \"contribution\".",
+          "Supervisor-agreement forms as in round 1: */m «мой руководитель … отзывался», */f «моя руководительница … отзывалась» (full agreement, not a masculine «мой» with a feminine verb). The respondent is not marked for gender: «моём вкладе» is neutral.",
+          "Wording rests on the dq-007 provisional choice (separate forms by the supervisor's gender)."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-168200303e07",
+        "forms": {
+          "*/m": "Когда мне нужна была помощь с задачей, мой руководитель работал над ней вместе со мной.",
+          "*/f": "Когда мне нужна была помощь с задачей, моя руководительница работала над ней вместе со мной."
+        },
+        "notes": [
+          "Instrumental item with the not-needed option; the \"when I needed\" condition is kept in the item as in the English: «мне нужна была помощь» (impersonal, no respondent gender; same construction as round 1 «мне нужна была информация»).",
+          "\"it\" in \"worked on it with me\" is the task: «над ней» (agrees with «задачей»). «работал над ней вместе со мной» is hands-on joint work, not advice or a decision; the same practical level as the English, and not «занимался этим вместо меня».",
+          "«задача» is the round 1 term for \"task\". The English \"assistance\" is «помощь», the plain word.",
+          "Supervisor forms */m and */f as in round 1; depends on dq-007."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "forms": {
+          "*/m": "Когда мне нужно было поговорить о трудности на работе, мой руководитель уделял мне внимание.",
+          "*/f": "Когда мне нужно было поговорить о трудности на работе, моя руководительница уделяла мне внимание."
+        },
+        "notes": [
+          "Emotional item with the not-needed option; condition kept: «мне нужно было поговорить» (impersonal, round 1 pattern «мне нужно было»; the English \"needed to talk\" is a need, not a wish, so not «мне хотелось», which round 1 used for \"wanted\").",
+          "\"gave me their attention\": «уделял мне внимание» is the idiomatic collocation and stays at the English level: attention to the person while he or she talks, without saying \"listened\" or \"helped\". English is ambiguous on whether the attention goes to the respondent or to the difficulty; «мне» keeps it on the respondent as the English grammar does.",
+          "\"their\" in the English is the neutral possessive for a supervisor of either gender; Russian needs no possessive here, and the two supervisor forms carry the gender.",
+          "«трудность на работе» follows round 1 (i-9d8cfdc76037). Depends on dq-007."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-96715348e54d",
+        "forms": {
+          "*/m": "Мой руководитель говорил мне, что работа, которую я делаю, важна.",
+          "*/f": "Моя руководительница говорила мне, что работа, которую я делаю, важна."
+        },
+        "notes": [
+          "Appreciation item, no need condition and no not-needed option. A past imperfective («говорил») for repeated telling, which is how the frequency anchors read it; the English simple past is the same.",
+          "«работа, которую я делаю» renders \"the work I do\" literally and stays neutral; the relative clause has a first-person present verb, so no respondent gender. «важна» for \"important\", no stronger (not «очень важна» or «необходима»).",
+          "The item says the supervisor told the respondent so; it does not say that the supervisor praised the work, as in the English.",
+          "Supervisor forms */m and */f as in round 1; depends on dq-007."
+        ],
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      {
+        "unit": "i-b74474997367",
+        "forms": {
+          "*/*": "Какого пола ваш непосредственный руководитель?"
+        },
+        "notes": [
+          "Referent-gender question, asked in the Russian version so that the form of the supervisor items can be chosen (packet routing note; the other and no-answer routes wait on dq-024, which this translation does not decide).",
+          "\"gender\" is «пол», the word printed on Russian forms and the only natural choice here; the English \"gender\" is not distinguished from \"sex\" in Russian forms, and I did not add «гендер» (a loanword that fewer readers know).",
+          "«непосредственный руководитель» is the round 1 term for \"immediate supervisor\"; the English says only \"supervisor\", the instruction already defines the person, and I kept the full term so the question points to the same person and not to any supervisor: a small addition of one qualifier that the instruction carries, flagged for the reconciler. If the reconciler wants the plain «ваш руководитель», it is the same person in the context.",
+          "The masculine noun «руководитель» is used here as the generic name of the role, since the form is not yet chosen; no feminine form is possible before the answer. A single form `*/*`; the question does not agree with the supervisor's or the respondent's gender.",
+          "Formal lower-case «ваш» (dq-008)."
+        ],
+        "depends_on": [
+          "dq-008"
+        ]
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "forms": {
+          "*/*": "Мужской"
+        },
+        "notes": [
+          "Option of i-b74474997367; the adjective agrees with the question's «пол» (masculine: мужской пол), so it reads as an answer to «Какого пола …?»."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "forms": {
+          "*/*": "Женский"
+        },
+        "notes": [
+          "Option of i-b74474997367; agrees with «пол» as «Мужской» does (женский пол); the pair is parallel."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "forms": {
+          "*/*": "Другой"
+        },
+        "notes": [
+          "Option of i-b74474997367; «Другой» agrees with «пол» and answers «Какого пола …?» in the same shape as «Мужской» and «Женский». Not «Иной» (more formal) and not «Другое» (would not agree with «пол»).",
+          "The English \"Another gender\" does not say which genders; «Другой» is no more specific. A reader who thinks of «пол» as only two categories may find «Другой» unexpected; this is the same in the source, and the content of the other-gender route is dq-024."
+        ],
+        "depends_on": []
+      },
+      {
+        "unit": "i-335bbea015db",
+        "forms": {
+          "*/*": "Предпочитаю не отвечать"
+        },
+        "notes": [
+          "Option of i-b74474997367; first-person present, so no respondent gender. «Предпочитаю не отвечать» is the usual wording of this option on Russian forms; the literal «не говорить» would sound as a refusal to speak, and the English \"say\" is here \"answer\".",
+          "Does not address the reader, so no dq-008 dependence."
+        ],
+        "depends_on": []
+      }
+    ],
+    "escalations": []
+  }
+}

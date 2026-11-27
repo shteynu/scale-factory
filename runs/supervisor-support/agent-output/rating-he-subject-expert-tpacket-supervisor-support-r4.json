@@ -1,0 +1,100 @@
+{
+  "id": "rating-he-subject-expert-tpacket-supervisor-support-r4",
+  "version": 1,
+  "schema": "translation-rating@1",
+  "produced_by": {
+    "role": "panel-subject-expert",
+    "skill": "methodologist-panel@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "reconciliation-he-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-he-a-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "translation-he-b-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:18:26Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "reconciliation": {
+      "id": "reconciliation-he-tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    "language": "he",
+    "panelist": "subject-expert",
+    "units": [
+      {
+        "unit": "i-0642c8e0f564",
+        "choice": "alternative",
+        "reason": "דיבר יפה על is the ordinary workplace way to say 'spoke well of' and has the same directness as the English; דיבר טובות על is less usual in speech and in forms and reads a little stilted to a staff reader, though it is understood. Both keep the meaning, the opening בפני אנשים אחרים and the round-1 terms. The 'spoke politely' reading of דיבר יפה is unlikely before על plus an object. Inference, not tested with Hebrew readers."
+      },
+      {
+        "unit": "i-168200303e07",
+        "choice": "proposed",
+        "reason": "a's עבד יחד איתי על המשימה states the joint work plainly and avoids the slang 'fooled' reading of עבד עליה that school and office staff may hear; the repetition of המשימה is a little heavy but not harder than the source. b is shorter and also keeps the meaning, so this is a close call; I prefer clarity for a help item."
+      },
+      {
+        "unit": "i-29d65556ce8c",
+        "choice": "proposed",
+        "reason": "The translations are identical; the wording keeps 'needed to talk' (כשהיה לי צורך), the open sense of 'gave me their attention' and avoids respondent-gendered forms. Only the supervisor's verb varies (dq-007)."
+      },
+      {
+        "unit": "i-96715348e54d",
+        "choice": "proposed",
+        "reason": "The translations are identical and keep the source's present tense and meaning; שאני עושה is written the same for both respondent genders when unpointed. Only the supervisor's verb varies (dq-007)."
+      },
+      {
+        "unit": "i-b74474997367",
+        "choice": "proposed",
+        "reason": "Both keep the source; מה המגדר של הממונה שלך is the plain register of the rest of the questionnaire, and מהו is only marginally more formal. One form, no word agreeing with the supervisor, which a question that collects the supervisor's gender needs. The difference is minor."
+      },
+      {
+        "unit": "i-4153ba18c926",
+        "choice": "proposed",
+        "reason": "The translations are identical; גבר pairs with אישה under a question worded with מגדר."
+      },
+      {
+        "unit": "i-0050620f8b84",
+        "choice": "proposed",
+        "reason": "The translations are identical; אישה is the standard spelling and pairs with גבר."
+      },
+      {
+        "unit": "i-eadce80c1b6e",
+        "choice": "proposed",
+        "reason": "The translations are identical; מגדר אחר repeats the question's term as the English repeats 'gender'."
+      },
+      {
+        "unit": "i-335bbea015db",
+        "choice": "alternative",
+        "reason": "אעדיף שלא לציין is the wording Israeli forms usually use to decline an answer; לומר is closer to 'say' but is more spoken. Both avoid the respondent-gendered מעדיף/ה and keep the meaning at the same directness, so the difference is minor. Inference from usual form wording, not checked by a native speaker."
+      }
+    ],
+    "open_for_expert": [
+      "Status: provisional choice of one agent panelist; nothing was read aloud by a native speaker or pretested.",
+      "i-0642c8e0f564: confirm that דיבר יפה על reads as 'spoke well of' and not 'spoke politely', and that דיבר טובות על is not the more natural form in a questionnaire; also whether this item and round-1 i-566254ab85b2 (הזכיר ... בפני אנשים אחרים) read as different enough.",
+      "i-168200303e07: confirm whether עבד איתי עליה (b) really risks the slang reading 'fooled' for school and business staff; if not, b is shorter and a's repetition במשימה ... על המשימה is unnecessary. Also whether עזרה or the more official סיוע fits.",
+      "i-29d65556ce8c: confirm that הקדיש לי תשומת לב is as strong as 'gave me their attention', and that it differs enough from round-1 i-9d8cfdc76037 (מצא זמן בשבילי).",
+      "i-96715348e54d: שאני עושה is spelled the same for men and women only when unpointed; if the text is pointed or read aloud, respondent forms are needed.",
+      "i-b74474997367 and options: confirm that מגדר is understood by all staff, including school support staff, or whether מין is more familiar (the options would change with it); that גבר / אישה / מגדר אחר are the expected wording; and that the unvocalized ממונה is not heard as presupposing a male supervisor (dq-007 rejects slash forms).",
+      "i-335bbea015db: confirm לציין versus לומר, and that the future אעדיף reads as natural and not stiff; the other way is two respondent forms (מעדיף / מעדיפה), which would make this the only unit needing the respondent's gender.",
+      "Routing for 'Another gender' and 'I prefer not to say' waits on dq-024 and is not part of the text rated here."
+    ]
+  }
+}

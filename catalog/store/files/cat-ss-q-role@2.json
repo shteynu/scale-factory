@@ -1,0 +1,245 @@
+{
+  "id": "cat-ss-q-role",
+  "version": 2,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "cat-ss-q-role",
+      "version": 1
+    },
+    {
+      "id": "ss-q-role",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-27T00:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T00:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "question",
+    "construct": "supervisor-support",
+    "question_kind": "referent-role",
+    "writer": "writer-q",
+    "source": {
+      "id": "ss-q-role",
+      "version": 4
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T11:28:14Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:35:12Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T11:39:01Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:04:09Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "Which of these best describes your supervisor's role?",
+        "options": {
+          "principal": "School principal or deputy principal",
+          "coordinator": "Coordinator",
+          "teacher": "Teacher",
+          "manager": "Manager or team leader",
+          "owner": "Business owner or senior executive",
+          "other": "Other (please specify)"
+        }
+      },
+      "he": {
+        "forms": {
+          "*/*": "איזו מהאפשרויות הבאות מתארת בצורה הטובה ביותר את התפקיד של הממונה שלך?"
+        },
+        "options": {
+          "principal": {
+            "*/m": "מנהל בית ספר או סגן מנהל",
+            "*/f": "מנהלת בית ספר או סגנית מנהלת"
+          },
+          "coordinator": {
+            "*/m": "רכז",
+            "*/f": "רכזת"
+          },
+          "teacher": {
+            "*/*": "מורה"
+          },
+          "manager": {
+            "*/m": "מנהל או ראש צוות",
+            "*/f": "מנהלת או ראשת צוות"
+          },
+          "owner": {
+            "*/m": "בעל העסק או מנהל בכיר",
+            "*/f": "בעלת העסק או מנהלת בכירה"
+          },
+          "other": {
+            "*/*": "תפקיד אחר (נא לפרט)"
+          }
+        },
+        "decision": {
+          "id": "translation-choice-tpacket-supervisor-support-r2-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Что из перечисленного лучше всего описывает роль вашего руководителя?",
+          "*/f": "Что из перечисленного лучше всего описывает роль вашей руководительницы?"
+        },
+        "options": {
+          "principal": {
+            "*/*": "Директор школы или заместитель директора"
+          },
+          "coordinator": {
+            "*/*": "Координатор"
+          },
+          "teacher": {
+            "*/*": "Учитель"
+          },
+          "manager": {
+            "*/*": "Менеджер или руководитель группы"
+          },
+          "owner": {
+            "*/*": "Владелец бизнеса или руководитель высшего звена"
+          },
+          "other": {
+            "*/*": "Другое (укажите)"
+          }
+        },
+        "decision": {
+          "id": "translation-choice-tpacket-supervisor-support-r2-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007",
+          "dq-008"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-questions-supervisor-support-v1@1",
+          "review-questions-supervisor-support-v2@1",
+          "review-questions-supervisor-support-v3@1",
+          "review-questions-supervisor-support-v4@1",
+          "review-questions-supervisor-support-v5@1"
+        ],
+        "rights_checks": [],
+        "reworks": [],
+        "translation_packets": [
+          "tpacket-supervisor-support-r2@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r2@1",
+          "translation-he-b-tpacket-supervisor-support-r2@1",
+          "translation-ru-a-tpacket-supervisor-support-r2@1",
+          "translation-ru-b-tpacket-supervisor-support-r2@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r2@1",
+          "reconciliation-ru-tpacket-supervisor-support-r2@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r2@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r2@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r2@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r2@1"
+        ],
+        "decisions": [
+          "translation-choice-tpacket-supervisor-support-r2-he@1",
+          "translation-choice-tpacket-supervisor-support-r2-ru@1",
+          "translation-decision-tpacket-supervisor-support-r2-he@1",
+          "translation-decision-tpacket-supervisor-support-r2-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r2@1",
+          "personas-he-sales-manager-tpacket-supervisor-support-r2@1",
+          "personas-he-teacher-tpacket-supervisor-support-r2@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r2@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r2@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-008",
+      "dq-029",
+      "dq-030",
+      "dq-038"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-q-role@3",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      },
+      {
+        "entry_version": 2,
+        "at": "2026-11-27T00:00:00Z",
+        "what": "source ss-q-role@3 -> ss-q-role@4; status reviewed -> translated; status_history changed; texts changed; trail changed; open_decisions changed",
+        "why": "reviewed -> translated by code coordinator: Provisional choice for split units; the bilingual experts confirm or change it (binding, Decisions and owners). translation-choice-tpacket-supervisor-support-r2-he@1: provisional choice of dq-030 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-030 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them. | translation-choice-tpacket-supervisor-support-r2-ru@1: provisional choice of dq-029 (proposed: the reconciliation's proposed forms); Under the owner's delegation (dl-009), on the coordinating session's instruction: each split unit takes its reconciler's version (the reconciliation's proposed forms), provisional, with dq-029 added to its depends_on. The binding allows a provisional choice of a translation; the bilingual experts confirm or change it, and this entry stays waiting for them.",
+        "approved_by": null,
+        "revisit_earlier_results": "yes: cat-ss-q-role@1 was used by bundle-bundle-spec-supervisor-support-interview-1@1; results from it should be revisited"
+      }
+    ]
+  }
+}

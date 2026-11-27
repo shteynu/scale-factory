@@ -1,0 +1,42 @@
+{
+  "id": "rework-supervisor-support-writer-a-r3-answer",
+  "version": 1,
+  "schema": "item-rework@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "rework-supervisor-support-writer-a-r3",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:05:01Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "packet": {
+      "id": "rework-supervisor-support-writer-a-r3",
+      "version": 1
+    },
+    "writer": "writer-a",
+    "items": [
+      {
+        "id": "ss-appreciation-a4",
+        "action": "revise",
+        "text_en": "My supervisor acknowledged my contribution to our shared work.",
+        "rationale": "No need condition (appreciation); covers the supervisor's acknowledgement of what the employee contributes to the work the employee and this supervisor do together (the supervisor assigns and oversees the respondent's daily work, so the shared work is the same in schools and businesses), with no emphasis word that could be read as a contrast with the team.",
+        "note": "Answers both reconcilers' remark that 'the work' could be the team's work or the respondent's own job: the work meant is now named, 'our shared work', that is, the work the respondent does under this supervisor, which fits the population definition of the immediate supervisor and avoids 'team', a neighbor construct and absent for some teachers; 'my contribution' is a noun, so there is no gendered first-person past verb in Hebrew or Russian. Per dl-042 the item stays about acknowledging a contribution in general: it says nothing about an audience, so it is distinct from i-566254ab85b2 (acknowledgement in front of others), and the reconciler's lesser point on how the supervisor acknowledged is deliberately left open for the same reason. I cannot see ss-appreciation-b5 and did not compare against it; any overlap is for the reviewer."
+      },
+      {
+        "id": "ss-appreciation-a5",
+        "action": "revise",
+        "text_en": "My supervisor told me that my work as a whole is useful.",
+        "rationale": "No need condition (appreciation); covers a concrete spoken expression, addressed to the employee, that the employee's work taken as a whole is valued as useful, not a comment on one piece of work.",
+        "note": "Answers the Hebrew reconciler's remark and dl-043: the item now means the respondent's work in general ('as a whole'), not one piece of work, which separates it from i-a9faeff3070e ('said that something I did was useful'), an item about a particular thing done. The reported clause is in the present tense ('is useful') so Hebrew and Russian, which do not backshift, no longer resolve the tense in opposite ways; 'told me' stays in the past as the frame for what was received. 'Useful to whom' is left to the supervisor's statement: naming a beneficiary (team, school, customers) would not fit everyone in the population and would move toward neighbor constructs; if the interviews show it matters, that is for the reviewer or interviews to raise."
+      }
+    ]
+  }
+}

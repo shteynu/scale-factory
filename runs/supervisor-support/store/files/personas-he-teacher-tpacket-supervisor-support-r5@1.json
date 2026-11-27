@@ -1,0 +1,80 @@
+{
+  "id": "personas-he-teacher-tpacket-supervisor-support-r5",
+  "version": 1,
+  "schema": "persona-report@1",
+  "produced_by": {
+    "role": "respondent-personas",
+    "skill": "respondent-personas@draft"
+  },
+  "model": "claude-haiku-5-5",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r5",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:32:07Z",
+  "status": "done",
+  "provisional": true,
+  "content": {
+    "decision": {
+      "id": "translation-decision-tpacket-supervisor-support-r5-he",
+      "version": 1
+    },
+    "language": "he",
+    "simulated": true,
+    "persona": {
+      "id": "teacher",
+      "description": "An experienced teacher in an Israeli public school, reading in Hebrew. Knows the school hierarchy (principal, coordinators, the Ministry's inspector); skeptical of forms that come from management; fills the form in a short break between lessons. Their immediate supervisor is a subject coordinator, a woman, whom they see about once a week.",
+      "forms_read": "*/*"
+    },
+    "probes": [
+      {
+        "unit": "i-f82e9e1dc5d9",
+        "restatement": "The form asks what the gender is of the person who directly supervises me (my immediate supervisor).",
+        "answer": "Female. My immediate supervisor is a subject coordinator who is a woman, so I would pick the Female option.",
+        "unsure": "",
+        "time_frame": "Makes sense. It asks about my current immediate supervisor, which is a present-tense fact, and the form does not need a time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-60ae29aa087b",
+        "restatement": "This option means the supervisor is a man.",
+        "answer": "Would not pick it, because my coordinator is a woman. I read it as the option for a male supervisor.",
+        "unsure": "",
+        "time_frame": "Makes sense. The option has no time frame of its own and applies to the current supervisor.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-9bc7b10ce50c",
+        "restatement": "This option means the supervisor is a woman.",
+        "answer": "Would pick it, since my immediate supervisor is a woman. I was thinking of my subject coordinator.",
+        "unsure": "",
+        "time_frame": "Makes sense. The option applies to the current supervisor and needs no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-f9484211cf64",
+        "restatement": "This option means the supervisor's gender is a gender other than man or woman.",
+        "answer": "Would not pick it, because my supervisor is a woman. The wording is clear enough that I know what it is for.",
+        "unsure": "",
+        "time_frame": "Makes sense. The option applies to the current supervisor and needs no time frame.",
+        "severity": "understood"
+      },
+      {
+        "unit": "i-1dad4f4a27bd",
+        "restatement": "I would rather not say what the gender of my supervisor is.",
+        "answer": "Would not pick it in this case, because the gender is known and I have no reason to withhold it. The option is clear as a decline option.",
+        "unsure": "",
+        "time_frame": "Makes sense. It is a decline option for the current supervisor and needs no time frame.",
+        "severity": "understood"
+      }
+    ],
+    "flags": [],
+    "escalations": []
+  }
+}

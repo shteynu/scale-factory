@@ -1,0 +1,135 @@
+{
+  "id": "questions-supervisor-support",
+  "version": 4,
+  "schema": "question-set@1",
+  "produced_by": {
+    "role": "item-writing",
+    "skill": "item-writing@draft"
+  },
+  "model": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "id": "questions-supervisor-support",
+      "version": 3
+    },
+    {
+      "id": "qrework-supervisor-support-r1",
+      "version": 1
+    }
+  ],
+  "produced_at": "2026-11-26T23:05:23Z",
+  "status": "draft",
+  "provisional": true,
+  "content": {
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "writer": "writer-q",
+    "questions": [
+      {
+        "id": "ss-q-instruction",
+        "kind": "instruction",
+        "text_en": "The questions below are about your immediate supervisor: the one person who assigns and oversees most of your daily work. Thinking about the past three months, how often did your supervisor do each of the following? If this person has been your supervisor for less than three months, think about the time since they became your supervisor.",
+        "options": [],
+        "rationale": "Changed as the review returned: the short-tenure sentence now counts time as your supervisor, not time worked together, matching the specification's time_frame and the tenure question's wording; the supervisor definition is kept unchanged because dq-022 provisionally keeps one definition (the simulated teacher's remark waits for the cognitive interviews)."
+      },
+      {
+        "id": "ss-q-screening",
+        "kind": "screening",
+        "text_en": "Do you have an immediate supervisor, that is, one person who assigns and oversees most of your daily work?",
+        "options": [
+          {
+            "id": "yes",
+            "text_en": "Yes"
+          },
+          {
+            "id": "no",
+            "text_en": "No"
+          }
+        ],
+        "routing": "yes: continue to the gender question, then the role question, then the tenure question, then the instruction and the supervisor-support items. no: skip the gender question, the role question, the tenure question, the instruction and all supervisor-support items; the respondent is counted as having no supervisor and is not scored.",
+        "rationale": "Text and options accepted by the review; only the routing names the new order of the two supervisor questions (gender before role), as the review returned for the role question."
+      },
+      {
+        "id": "ss-q-role",
+        "kind": "referent-role",
+        "text_en": "Which of these best describes your supervisor's role?",
+        "options": [
+          {
+            "id": "principal",
+            "text_en": "School principal or deputy principal"
+          },
+          {
+            "id": "coordinator",
+            "text_en": "Coordinator"
+          },
+          {
+            "id": "teacher",
+            "text_en": "Teacher"
+          },
+          {
+            "id": "manager",
+            "text_en": "Manager or team leader"
+          },
+          {
+            "id": "owner",
+            "text_en": "Business owner or senior executive"
+          },
+          {
+            "id": "other",
+            "text_en": "Other (please specify)"
+          }
+        ],
+        "routing": "Reached after the gender question, so the Hebrew role options can follow the supervisor form chosen there. Any answer: continue to the tenure question. The role, and the text of an Other answer, are recorded with the response. If the gender answer was Another gender or I prefer not to say, the form of the Hebrew options is the one decided in dq-024.",
+        "rationale": "Answers the persona remark (ru persona immigrant, simulated, option principal): kept, text and options unchanged. The list is not school-only: it already holds Manager or team leader, Business owner or senior executive and Other (please specify), so a respondent whose supervisor works in a hospital laboratory has options that fit, and the specification's population is staff in schools and in businesses. The school options are for school staff. The remark is a simulated persona's reading and is not evidence about real respondents; the cognitive interviews with non-school staff can test whether the list is understood. Previous rationale: the question follows the gender question so gendered Hebrew role nouns can agree with it (dq-007), and Other asks for a specification."
+      },
+      {
+        "id": "ss-q-tenure",
+        "kind": "referent-tenure",
+        "text_en": "How long has this person been your supervisor?",
+        "options": [
+          {
+            "id": "under4w",
+            "text_en": "Less than 4 weeks"
+          },
+          {
+            "id": "4w3m",
+            "text_en": "4 weeks to 3 months"
+          },
+          {
+            "id": "over3m",
+            "text_en": "More than 3 months"
+          }
+        ],
+        "routing": "Asked after the role question and before the instruction, on any role answer. under4w: the response is flagged as under four weeks as supervisor; the instruction's time-since-they-became-your-supervisor wording applies. 4w3m: not flagged; the same wording applies. over3m: not flagged; the three-month window applies. Continue to the instruction on any answer. The answer is recorded with the response.",
+        "rationale": "Changed as the review returned: the question now asks the time in the supervisor relation, not time worked together, so the specification's under-four-weeks flag and short-tenure rule apply correctly; options are the same."
+      },
+      {
+        "id": "ss-q-gender",
+        "kind": "referent-gender",
+        "text_en": "What is your supervisor's gender?",
+        "options": [
+          {
+            "id": "male",
+            "text_en": "Male"
+          },
+          {
+            "id": "female",
+            "text_en": "Female"
+          },
+          {
+            "id": "other",
+            "text_en": "Another gender"
+          },
+          {
+            "id": "nosay",
+            "text_en": "I prefer not to say"
+          }
+        ],
+        "routing": "Asked in the language versions whose items vary by the supervisor's gender: Hebrew (dq-007, provisional choice) and Russian, because the Russian items as they stand have male-supervisor and female-supervisor forms and need this answer to pick one. Not asked in English, whose items do not change. If the Russian supervisor-gender forms are dropped (dq-024), the Russian version does not ask it. male: the male-supervisor form of the Hebrew and Russian items. female: the female-supervisor form. other or nosay: the form to show, in Hebrew and in Russian, is queue entry dq-024 (owner, with the bilingual experts); there is no provisional choice, so these two answers wait on that decision. Continue to the role question on any answer.",
+        "rationale": "Answers the reconciliation remark (ru reconciler, unit i-598a36a68d38): accepted. The routing now names Russian next to Hebrew, since the Russian items have supervisor-gender forms that need this question, and says the question is not asked in Russian if those forms are dropped (dq-024). Question text and options are kept: the remark does not touch them. Whether Russian keeps its gender forms, and the form for another gender or no answer, stay with dq-024; nothing is decided here."
+      }
+    ]
+  }
+}
