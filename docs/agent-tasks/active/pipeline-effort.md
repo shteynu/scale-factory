@@ -2,11 +2,11 @@
 
 ## Metadata
 
-- Branch: pipeline-effort, then persona-effort (from main at e0b9f4b)
+- Branch: pipeline-effort, then persona-effort (from main at e0b9f4b), then confirm-dq-045 (from main at bd31f17)
 - Base branch: phase-4-service (phases are not yet merged to main)
 - Base commit: 741f7b0
-- Status: done; pipeline-effort merged into main (shteynu/scale-factory#6, e0b9f4b); persona-effort PR open into main
-- Last updated: 2026-11-26
+- Status: done; pipeline-effort merged into main (shteynu/scale-factory#6, e0b9f4b), persona-effort merged into main (shteynu/scale-factory#7, bd31f17); dq-045 confirmed (dl-044)
+- Last updated: 2026-11-27
 
 ## Objective
 
@@ -54,12 +54,12 @@ models: {source: "binding Models, development roles (dl-007)", conflicts: []}
 - dq-045 (persona): the owner left the choice to the agent («реши сам»).
   The agent chose `raise`, its own recommendation: persona at high, with
   pairs persona ≥ writer-a, writer-b and writer-q. Recorded as the
-  provisional choice, still waiting; an agent does not decide for the
-  owner (AGENTS.md, rule 2).
+  provisional choice; an agent does not decide for the owner (AGENTS.md,
+  rule 2). The owner then confirmed it («Подтверждаю dq-045», dl-044;
+  numbered after the phase-5 branch's dl-009 to dl-043).
 
 ## Open
 
-- dq-045: provisional `raise` until the owner logs it.
 - Effort is not part of a stored file's envelope (schema `envelope@1`
   unchanged): a subagent cannot check its own effort. The order shows the
   assigned level only, and is rewritten while it is open; the handing
@@ -67,4 +67,4 @@ models: {source: "binding Models, development roles (dl-007)", conflicts: []}
 
 ## Next concrete step
 
-The owner merges the persona-effort PR into main and, when ready, logs dq-045.
+None on this line. When the phase-5 branch next takes main, its dq-045 (still `keep`, waiting, from before persona-effort) takes main's decided entry.

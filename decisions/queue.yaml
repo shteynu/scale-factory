@@ -627,5 +627,5 @@
   affects: [runs/supervisor-support/models.json]
   owner: owner
   opened_at: 2026-11-26
-  note: "2026-11-26: the owner wrote «реши сам» (decide yourself). The agent applied its recommendation, raise, as the provisional choice: persona at high with pairs not below writer-a, writer-b and writer-q. It stays waiting until the owner logs it."
-  status: waiting
+  note: "2026-11-26: the owner wrote «реши сам» (decide yourself). The agent applied its recommendation, raise, as the provisional choice: persona at high with pairs not below writer-a, writer-b and writer-q. It stays waiting until the owner logs it. 2026-11-27: the owner wrote «Подтверждаю dq-045» (dl-044)."
+  status: decided
