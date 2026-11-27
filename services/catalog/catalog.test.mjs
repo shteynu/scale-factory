@@ -7,7 +7,7 @@ import { createCoordinator } from '../pipeline/coordinator.mjs';
 import { loadSchemas, validateFile } from '../pipeline/schemas.mjs';
 import { createStore } from '../pipeline/store.mjs';
 import { buildCatalog, cardEntryContent, definitions, lineage } from './catalog.mjs';
-import { paths } from './build.mjs';
+import { pinnedPaths } from './snapshot.mjs';
 
 /**
  * Phase 5 check (b), the catalog half (scale-catalog-keeping; provenance-
@@ -20,7 +20,8 @@ import { paths } from './build.mjs';
 const AT = '2026-11-26T16:00:00Z';
 const schemas = loadSchemas();
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'catalog-'));
-const p = paths();
+// The run, queue, cards and catalog as of a pinned commit (snapshot.mjs), never the live files.
+const p = pinnedPaths();
 
 function fresh({ runDir = p.runDir, decisions } = {}) {
   const catalogDir = tmp();

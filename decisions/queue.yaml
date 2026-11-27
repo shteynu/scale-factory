@@ -680,6 +680,7 @@
   owner: owner
   opened_at: 2026-11-26
   status: waiting
+  note: 'ADR-004 was amended on 2026-11-27, still proposed (its section "Amendment of 2026-11-27"): question-rework caps are decided (rework, accept) and remarks are attached to the cap entry (attached_remarks); a person''s reopening is outside the run budget; a unit with its writer is not moved on; persona orders are blind by construction, a persona report is checked, and persona-redo.json redoes a probe. Reviewed in docs/reviews/phase-5-fixes-review.md.'
 
 - id: dq-047
   kind: choose
@@ -772,6 +773,9 @@
   opened_at: 2026-11-26
   status: waiting
   driver_key: "ss-q-gender|question-rework-cap"
+  attached_remarks:
+    - {ref: "reconciliation-he-tpacket-supervisor-support-r5@1|i-f82e9e1dc5d9", from: reconciliation, file: runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r5@1.json, text: "he reconciler: Both translators struggled with 'your immediate supervisor's': the round 1 Hebrew term for 'immediate' is an adjective that agrees with the supervisor's gender, which this question cannot presuppose. a reworded it with an adverb, b kept the masculine form and flagged it. The English is not wrong; for the item writer to consider, without resolving it in translation: since the packet note says the screening question has already defined the term, 'your supervisor's' would carry the same meaning and would let Hebrew use the round 1 noun phrase הממונה שלך unchanged."}
+    - {ref: "reconciliation-he-tpacket-supervisor-support-r5@1|i-1dad4f4a27bd", from: reconciliation, file: runs/supervisor-support/store/files/reconciliation-he-tpacket-supervisor-support-r5@1.json, text: "he reconciler: Both translators had to reword 'I prefer not to say' because the Hebrew present of 'prefer' agrees with the respondent's gender, and both noted a slight shift in meaning. The English is standard and not at fault; recorded only because both struggled with the same unit. A verbless English option such as 'Prefer not to say' would not change the Hebrew difficulty."}
 
 - id: dq-053
   kind: approve

@@ -6,7 +6,8 @@ import path from 'node:path';
 import { loadSchemas, validateFile } from '../pipeline/schemas.mjs';
 import { createStore } from '../pipeline/store.mjs';
 import { AssemblyRefused, assemble } from './assemble.mjs';
-import { buildBundle, root } from './build.mjs';
+import { buildBundle } from './build.mjs';
+import { pinnedPaths } from '../catalog/snapshot.mjs';
 
 /**
  * Phase 5 check (b), the bundle half (bundle-assembly): a deterministic
@@ -15,6 +16,10 @@ import { buildBundle, root } from './build.mjs';
  */
 
 const schemas = loadSchemas();
+// The catalog, the specification, the run and the log as of a pinned commit (catalog/snapshot.mjs), never the live files:
+// later progress of the run or a rebuilt bundle cannot break these tests without a code change.
+const pinned = pinnedPaths();
+const root = pinned.root;
 const catalog = createStore(path.join(root, 'catalog/store'));
 const specFile = path.join(root, 'catalog/bundle-specs/bundle-spec-supervisor-support-interview-1.json');
 const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
@@ -34,7 +39,7 @@ test('bundle: the same specification and catalog give byte-identical bundles and
   for (const lang of spec.content.languages) assert.equal(again.rendered[lang], rendered[lang]);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bundle-'));
   fs.cpSync(path.join(root, 'catalog/store'), path.join(dir, 'store'), { recursive: true });
-  const built = buildBundle(specFile, { catalogDir: dir });
+  const built = buildBundle(specFile, { catalogDir: dir, root, logFile: pinned.logFile });
   for (const lang of spec.content.languages) {
     assert.equal(fs.readFileSync(path.join(built.out, `${lang}.md`), 'utf8'), fs.readFileSync(path.join(root, 'catalog/bundles', `${bundle.id}@1`, `${lang}.md`), 'utf8'), lang);
   }
@@ -157,7 +162,6 @@ test('bundle: the completion estimate comes from the specification\'s per-unit t
 
 test('bundle (re-review, important 3): a published entry whose source is rejected or moved on is refused; the owner releases it by deprecating', async () => {
   const { buildCatalog, definitions } = await import('../catalog/catalog.mjs');
-  const { paths } = await import('../catalog/build.mjs');
   const { createCoordinator } = await import('../pipeline/coordinator.mjs');
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'bundle-held-'));
   const runDir = path.join(base, 'runs/supervisor-support/store');
@@ -178,7 +182,7 @@ test('bundle (re-review, important 3): a published entry whose source is rejecte
   const latest = runs.latest(sourceId);
   const moved = { ...latest, version: latest.version + 1, inputs: [{ id: latest.id, version: latest.version }], transitions: [...latest.transitions, { from: latest.status, to: latest.status, by: { kind: 'code', name: 'coordinator' }, at: '2026-11-26T17:10:00Z', evidence: [], remarks: 'after publication' }], content: { ...latest.content, text_en: 'Changed after publication.' } };
   runs.put(moved);
-  const build = (at) => buildCatalog({ ...paths(), runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at });
+  const build = (at) => buildCatalog({ ...pinned, runDir, runLabel: 'runs/supervisor-support/store', catalogDir, at });
   assert.ok(build('2026-11-26T17:20:00Z').some((r) => r.action === 'held' && r.entry === member));
   const refusedWith = (opts) => { try { assemble(spec, createStore(path.join(catalogDir, 'store')), opts); return []; } catch (e) { return e.problems ?? [String(e)]; } };
   assert.ok(refusedWith({ sources }).some((p) => new RegExp(`${member}@1: its source is now ${sourceId}@\\d+ .*holds a published entry`).test(p)), 'a held entry is refused');

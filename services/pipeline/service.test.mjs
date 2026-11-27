@@ -7,11 +7,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createCoordinator } from './coordinator.mjs';
 import { fixedClock, runDryRun } from './dry-run.mjs';
-import { blindId, itemPipeline, reworkCoverage } from './item-pipeline.mjs';
+import { blindId, itemPipeline, probeCheck, reworkCoverage } from './item-pipeline.mjs';
 import { combineTranslationRatings } from './panel-translation.mjs';
 import { advanceQuestionsReviewed, applyQuestionTranslations, createQuestions, optionKey, questionPipeline, setProblems } from './questions.mjs';
 import { applyRework, buildReworkPackets, buildRoundReviewPacket, itemsNeedingReview, openRemarks } from './rework.mjs';
-import { BLIND_SCHEMAS, blindView, checkModels, checkOrder, drive, effortOf, orderBinding, render } from './run.mjs';
+import { BLIND_SCHEMAS, blindView, checkModels, checkOrder, drive, effortOf, fillEnvelope, orderBinding, personaForm, personaView, render } from './run.mjs';
 import { loadSchemas, validateFile } from './schemas.mjs';
 import { buildRoundTranslationPacket, translationChecks } from './translation.mjs';
 import { openRetrieval } from '../retrieval/interface.mjs';
@@ -278,6 +278,52 @@ test('a blind view of a packet keeps its ref and content and withholds its prove
   assert.ok(!JSON.stringify(view).includes('writer-a'));
 });
 
+test('a persona view holds the chosen text in the persona\'s form, the reader\'s needs and the instruction as context, nothing else', () => {
+  const packet = { id: 'tp', content: { units: [
+    { id: 'u1', kind: 'item', facet: 'f', text_en: 'SOURCE ONE', offers_not_needed: true },
+    { id: 'u2', kind: 'question', question_kind: 'referent-gender', text_en: 'SOURCE TWO', note: 'NOTE' },
+    { id: 'u3', kind: 'option', of: 'u2', text_en: 'SOURCE THREE' },
+    { id: 'u4', kind: 'item', facet: 'f', text_en: 'SOURCE FOUR', offers_not_needed: false },
+  ] } };
+  const decision = { content: { language: 'he', units: [
+    { unit: 'u1', final: { '*/m': 'm-one', '*/f': 'f-one' }, reasons: { psychometrician: 'REASON' } },
+    { unit: 'u2', final: { '*/*': 'two' }, reasons: { psychometrician: 'REASON' } },
+    { unit: 'u3', final: { '*/*': 'three' }, reasons: {} },
+  ], split: [{ unit: 'u4', choices: {}, reasons: { psychometrician: 'REASON' } }] } };
+  const v = personaView(decision, packet, { formsRead: '*/f', instruction: { form: '*/f', text: 'instruction-f' } });
+  assert.deepEqual(v.units, [
+    { unit: 'u1', kind: 'item', offers_not_needed: true, form: '*/f', text: 'f-one' },
+    { unit: 'u2', kind: 'question', form: '*/*', text: 'two' },
+    { unit: 'u3', kind: 'option', of: 'u2', form: '*/*', text: 'three' },
+  ], 'the persona\'s form, else the only form; a split unit is left out');
+  assert.deepEqual(v.context, { instruction: { form: '*/f', text: 'instruction-f' } });
+  assert.doesNotMatch(JSON.stringify(v), /SOURCE|NOTE|REASON|facet|referent-gender/, 'no author\'s label of a question either');
+  assert.equal(personaView(decision, packet, { formsRead: '*/m' }).context, undefined, 'no context when no instruction is given');
+  // The form: the persona's own, then its supervisor's for any respondent, then its own with any supervisor, then one for all.
+  assert.equal(personaForm({ '*/m': 'a', '*/f': 'b' }, 'f/m'), '*/m');
+  assert.equal(personaForm({ 'f/*': 'a', 'm/*': 'b' }, 'f/m'), 'f/*');
+  assert.equal(personaForm({ '*/*': 'a', '*/f': 'b' }, '*/m'), '*/*');
+  assert.equal(personaForm({ '*/f': 'b' }, '*/m'), null, 'no form for this persona: none is guessed');
+});
+
+test('a persona report is checked against its order: the decision, the persona, one probe per decided unit, flags on those units; a redo is about the same decision', () => {
+  const decision = { id: 'd', version: 1, schema: 'translation-decision@2', content: { units: [{ unit: 'u1' }, { unit: 'u2' }] } };
+  const probe = (unit) => ({ unit, restatement: 'r', answer: 'a', unsure: '', time_frame: 't', severity: 'understood' });
+  const report = (over = {}) => ({ content: { decision: { id: 'd', version: 1 }, persona: { id: 'newcomer' }, probes: [probe('u1'), probe('u2')], flags: [], ...over } });
+  assert.deepEqual(probeCheck(report(), [decision], 'newcomer'), []);
+  assert.match(probeCheck(report({ decision: { id: 'd', version: 2 } }), [decision], 'newcomer').join(), /content.decision is d@2, the input decision is d@1/);
+  assert.match(probeCheck(report(), [decision], 'teacher').join(), /persona.id is newcomer, the step is teacher's/);
+  assert.match(probeCheck(report({ probes: [probe('u1')] }), [decision], 'newcomer').join(), /no probe of u2/);
+  assert.match(probeCheck(report({ probes: [probe('u1'), probe('u2'), probe('u2')] }), [decision], 'newcomer').join(), /units probed twice: u2/);
+  assert.match(probeCheck(report({ flags: [{ unit: 'u9' }] }), [decision], 'newcomer').join(), /flags on units the decision does not hold: u9/);
+  const replaced = { id: 'p', version: 1, schema: 'persona-report@1', content: { decision: { id: 'other', version: 1 }, persona: { id: 'newcomer' } } };
+  assert.match(probeCheck(report(), [decision, replaced], 'newcomer').join(), /the report it replaces, p@1, is about another decision or persona/);
+  // The driver fills in what a blind order leaves out; what the agent wrote there does not count.
+  const filled = fillEnvelope({ id: 'p', content: { decision: { id: 'x', version: 9 }, language: 'he' } }, [{ id: 'd', version: 1 }], { decision: { id: 'd', version: 1 } });
+  assert.deepEqual(filled, { id: 'p', inputs: [{ id: 'd', version: 1 }], content: { decision: { id: 'd', version: 1 }, language: 'he' } });
+  assert.equal(fillEnvelope(null, [], {}), null, 'a file that is not an object is left to the step contract');
+});
+
 // The driver through round 2 of the run, with fabricated agent outputs on a temp copy (never the real run).
 // The copy is the run as of a pinned commit, not the live run, so later progress of the run cannot break
 // the test: at ROUND2_SNAPSHOT both b translations of round 2 are stored and neither a translation is.
@@ -494,7 +540,7 @@ test('the driver takes round 2 to translated from agent files alone: orders bind
       const rec = storeFile(`reconciliation-${language}-tpacket-supervisor-support-r2`);
       write(name, envelope(name, {
         packet: { id: packet.id, version: packet.version }, reconciliation: { id: rec.id, version: rec.version }, language, panelist,
-        units: unitIds.map((unit, i) => ({ unit, choice: language === 'ru' && panelist === 'subject-expert' && i === 0 ? 'none' : 'proposed', reason: 'r' })),
+        units: unitIds.map((unit, i) => ({ unit, choice: language === 'ru' && panelist === 'subject-expert' && i === 0 ? 'none' : 'proposed', reason: `reason of the ${panelist} on unit ${i}, withheld from personas` })),
         open_for_expert: [],
       }));
     }
@@ -517,6 +563,37 @@ test('the driver takes round 2 to translated from agent files alone: orders bind
   const personaOrders = report.orders.filter((o) => o.step.startsWith('probe-'));
   assert.ok(personaOrders.length > 0);
   for (const o of personaOrders) assert.ok(!fs.readFileSync(path.join(runDir, 'orders', `${o.order}.md`), 'utf8').includes('store/files/tpacket-'), o.order);
+  // Blind by construction: the order names no file but the skills, its view and its output, and no id of a stored
+  // file (the driver fills in the inputs and content.decision); neither the order nor the view holds an English
+  // source text, a note, or any reason; the view's folder holds persona views only.
+  const sourceTexts = packet.content.units.flatMap((u) => [u.text_en, u.note]).filter(Boolean);
+  const reasons = [he, ru].flatMap((d) => [...d.content.units, ...d.content.split].flatMap((u) => Object.values(u.reasons ?? {})));
+  assert.ok(sourceTexts.length > 0 && reasons.length > 0);
+  for (const o of personaOrders) {
+    const md = fs.readFileSync(path.join(runDir, 'orders', `${o.order}.md`), 'utf8');
+    const named = [...md.matchAll(/`([^`\s]+\.(?:json|md))`/g)].map((m) => m[1]).filter((f) => !f.startsWith('.agents/skills/') && !f.startsWith('schemas/'));
+    const allowed = [`orders/persona-views/${o.order}.json`, `agent-output/${o.order}.json`];
+    assert.ok(named.length > 0 && named.every((n) => allowed.some((a) => n.endsWith(`supervisor-support/${a}`))), `${o.order} names only its view and its output: ${named.join(', ')}`);
+    const view = fs.readFileSync(path.join(runDir, 'orders', 'persona-views', `${o.order}.json`), 'utf8');
+    const storedIds = fs.readdirSync(path.join(runDir, 'store/files')).map((n) => n.replace(/@\d+\.json$/, '')).filter((id) => !id.startsWith('personas-'));
+    for (const text of [md, view]) {
+      assert.ok(!/store\/files\/|orders\/views\/|reconciliation-|rating-/.test(text), `${o.order}: no path to the decision, the packet, the reconciliation or a rating`);
+      for (const id of storedIds) assert.ok(!text.includes(`"${id}"`) && !text.includes(`${id}@`), `${o.order}: names no stored file (${id})`);
+      for (const s of sourceTexts) assert.ok(!text.includes(s), `${o.order}: no English source text or note (${s.slice(0, 40)})`);
+      for (const r of reasons) assert.ok(!text.includes(r), `${o.order}: no panelist's reason`);
+    }
+    const v = JSON.parse(view);
+    const decision = o.order.includes('-he-') ? he : ru;
+    assert.deepEqual(v.units.map((u) => u.unit), decision.content.units.map((u) => u.unit), 'the decided units, no split unit');
+    for (const u of v.units) {
+      assert.deepEqual(Object.keys(u).filter((k) => !['unit', 'kind', 'of', 'offers_not_needed', 'form', 'text'].includes(k)), [], 'only what a reader needs');
+      assert.equal(u.text, decision.content.units.find((x) => x.unit === u.unit).final[u.form]);
+    }
+    const viewDir = fs.readdirSync(path.join(runDir, 'orders', 'persona-views'));
+    assert.ok(viewDir.every((n) => n.startsWith('personas-')), 'the persona views\' folder holds nothing else');
+    const order = JSON.parse(fs.readFileSync(path.join(runDir, 'orders', `${o.order}.json`), 'utf8'));
+    assert.deepEqual(order.fills, { decision: { id: decision.id, version: decision.version } }, 'the driver, not the agent, names the decision');
+  }
   const again = await drive('supervisor-support', options);
   assert.equal(entries(), before + 2);
   assert.deepEqual(again.done, []);
