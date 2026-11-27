@@ -1,0 +1,498 @@
+{
+  "id": "cat-form-supervisor-support-interview-candidate",
+  "version": 3,
+  "schema": "catalog-form@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-form-1"
+  },
+  "inputs": [
+    {
+      "id": "cat-form-supervisor-support-interview-candidate",
+      "version": 2
+    }
+  ],
+  "produced_at": "2026-11-27T12:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T00:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T12:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "construct": "supervisor-support",
+    "form": "interview-candidate",
+    "rule": "Every item of the construct whose current version is reviewed or translated, by facet in the specification's order, then by id. A rule of the build, not a selection: which items reach the pilot is the owner's admission (binding, Decisions and owners).",
+    "construct_spec": {
+      "id": "spec-supervisor-support",
+      "version": 4
+    },
+    "items": [
+      {
+        "entry": {
+          "id": "cat-ss-emotional-a2",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-emotional-a2",
+          "version": 6
+        },
+        "facet": "emotional",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-emotional-a4",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-emotional-a4",
+          "version": 3
+        },
+        "facet": "emotional",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-emotional-a5",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-emotional-a5",
+          "version": 3
+        },
+        "facet": "emotional",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-emotional-b3",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-emotional-b3",
+          "version": 5
+        },
+        "facet": "emotional",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-emotional-b4",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-emotional-b4",
+          "version": 4
+        },
+        "facet": "emotional",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-emotional-b5",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-emotional-b5",
+          "version": 3
+        },
+        "facet": "emotional",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-instrumental-a4",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-instrumental-a4",
+          "version": 6
+        },
+        "facet": "instrumental",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-instrumental-a5",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-instrumental-a5",
+          "version": 4
+        },
+        "facet": "instrumental",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-instrumental-b1",
+          "version": 3
+        },
+        "source": {
+          "id": "ss-instrumental-b1",
+          "version": 4
+        },
+        "facet": "instrumental",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-instrumental-b2",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-instrumental-b2",
+          "version": 7
+        },
+        "facet": "instrumental",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-instrumental-b3",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-instrumental-b3",
+          "version": 3
+        },
+        "facet": "instrumental",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-instrumental-b5",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-instrumental-b5",
+          "version": 3
+        },
+        "facet": "instrumental",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-a2",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-informational-a2",
+          "version": 6
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-a3",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-informational-a3",
+          "version": 3
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-a4",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-informational-a4",
+          "version": 3
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-a5",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-informational-a5",
+          "version": 4
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-b1",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-informational-b1",
+          "version": 3
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-b2",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-informational-b2",
+          "version": 3
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-b4",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-informational-b4",
+          "version": 3
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-informational-b5",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-informational-b5",
+          "version": 3
+        },
+        "facet": "informational",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-appreciation-a1",
+          "version": 2
+        },
+        "source": {
+          "id": "ss-appreciation-a1",
+          "version": 4
+        },
+        "facet": "appreciation",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-appreciation-b1",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-appreciation-b1",
+          "version": 3
+        },
+        "facet": "appreciation",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-appreciation-b2",
+          "version": 3
+        },
+        "source": {
+          "id": "ss-appreciation-b2",
+          "version": 4
+        },
+        "facet": "appreciation",
+        "source_status": "translated"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-appreciation-b3",
+          "version": 3
+        },
+        "source": {
+          "id": "ss-appreciation-b3",
+          "version": 7
+        },
+        "facet": "appreciation",
+        "source_status": "reviewed"
+      },
+      {
+        "entry": {
+          "id": "cat-ss-appreciation-b4",
+          "version": 1
+        },
+        "source": {
+          "id": "ss-appreciation-b4",
+          "version": 3
+        },
+        "facet": "appreciation",
+        "source_status": "translated"
+      }
+    ],
+    "response_format": {
+      "type": "frequency",
+      "anchors": {
+        "en": [
+          {
+            "*/*": "Never"
+          },
+          {
+            "*/*": "Rarely"
+          },
+          {
+            "*/*": "Sometimes"
+          },
+          {
+            "*/*": "Often"
+          },
+          {
+            "*/*": "Always"
+          }
+        ],
+        "he": [
+          {
+            "*/*": "אף פעם"
+          },
+          {
+            "*/*": "לעיתים רחוקות"
+          },
+          {
+            "*/*": "לפעמים"
+          },
+          {
+            "*/*": "לעיתים קרובות"
+          },
+          {
+            "*/*": "תמיד"
+          }
+        ],
+        "ru": [
+          {
+            "*/*": "Никогда"
+          },
+          {
+            "*/*": "Редко"
+          },
+          {
+            "*/*": "Иногда"
+          },
+          {
+            "*/*": "Часто"
+          },
+          {
+            "*/*": "Всегда"
+          }
+        ]
+      },
+      "not_needed": {
+        "en": {
+          "*/*": "I did not need this / there was no occasion"
+        },
+        "he": {
+          "*/*": "לא נזקקתי לכך / לא התעורר מקרה כזה"
+        },
+        "ru": {
+          "*/*": "Мне это не требовалось / не было повода"
+        }
+      },
+      "offered_on_facets": [
+        "emotional",
+        "informational",
+        "instrumental"
+      ],
+      "sources": [
+        {
+          "id": "tpacket-supervisor-support",
+          "version": 1
+        },
+        {
+          "id": "translation-decision-supervisor-support-he",
+          "version": 1
+        },
+        {
+          "id": "translation-decision-supervisor-support-ru",
+          "version": 1
+        }
+      ],
+      "open_decisions": [
+        "dq-021"
+      ]
+    },
+    "scoring": {
+      "rules": [
+        "Scores are the mean of answered items; not-needed answers are missing by design and not at random, and their treatment, the minimum answered items (proposed: three quarters of the items for the total; three per facet if facet scores are admitted after the pilot) and the rule for items or facets with a high not-needed rate are fixed in the pilot protocol.",
+        "The facets are content categories that guide writing and coverage until pilot evidence: no facet score is reported before then.",
+        "A screening question asks whether the respondent has such a person; those without one skip the scale and are counted, not scored."
+      ],
+      "source": {
+        "id": "spec-supervisor-support",
+        "version": 4
+      }
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-018",
+      "dq-021",
+      "dq-029",
+      "dq-030",
+      "dq-038",
+      "dq-049",
+      "dq-050"
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "first form of the construct",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      },
+      {
+        "entry_version": 2,
+        "at": "2026-11-27T00:00:00Z",
+        "what": "items changed; open_decisions changed",
+        "why": "its members or their versions changed",
+        "approved_by": null,
+        "revisit_earlier_results": "yes: cat-form-supervisor-support-interview-candidate@1 was used by bundle-bundle-spec-supervisor-support-interview-1@1; results from it should be revisited"
+      },
+      {
+        "entry_version": 3,
+        "at": "2026-11-27T12:00:00Z",
+        "what": "items changed",
+        "why": "its members or their versions changed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: no bundle in the catalog used cat-form-supervisor-support-interview-candidate@2"
+      }
+    ]
+  }
+}

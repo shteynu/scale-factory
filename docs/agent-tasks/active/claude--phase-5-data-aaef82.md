@@ -6,8 +6,8 @@
 - Base branch: phase-4-service at 9785804 (equal to `main` at the start)
 - Base commit: 9785804
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: phase check reached; fixes re-reviewed once (review 2) and its findings fixed or recorded; round-2 fixes not reviewed again; waiting on owner decisions
-- Last updated: 2026-11-26
+- Status: the four findings the owner asked to fix («Да, исправь», 2026-11-27) are fixed, reviewed once (claude-fable-5-2) and the review's findings fixed or recorded; not reviewed again; waiting on owner decisions
+- Last updated: 2026-11-27
 - Last agent/tool: Claude Code (desktop app), phase-5 worker session (claude-opus-5-5)
 
 ## Objective
@@ -224,6 +224,44 @@ if a new folder pattern), `decisions/queue.yaml`.
   decided entry; dl-044 follows dl-043. Gate on the merge: 383 tests, 382
   pass, 1 todo, 0 fail; both checks pass.
 
+- 2026-11-27, the four findings (owner «Да, исправь», relayed by the
+  coordinating session), all provisional (ADR-004 amended, still proposed):
+  1. Blind personas by construction: persona orders read a persona view
+     (`orders/persona-views/`: the chosen forms, one per unit, the reader's
+     needs, the chosen instruction as context) and name no input: the
+     driver fills in `inputs` and `content.decision` (`fills`), and writes
+     no view of the packet for them. `probeCheck` checks every persona
+     report against its order. The r4 Hebrew newcomer report read the
+     panel's reasons and the English text; it is redone
+     (`briefs/persona-redo.json`) as `personas-he-newcomer-tpacket-supervisor-support-r4@2`
+     on haiku at effort high (7 units, four uncertain on the referent, no
+     flags). Its order was built before the review's fixes (the view in
+     `orders/views/`, the decision named in the envelope); it is kept as
+     the record of what was handed.
+  2. Minor 7: an item or a question whose text is with its writer is not
+     moved to translated by the panel's decisions or a choice until the
+     writer answers (`|held:` key).
+  3. The two Hebrew reconciler remarks on ss-q-gender are attached to
+     dq-052 (`attached_remarks`); a cap `rework` carries them to writer-q
+     with the decision, an `accept` overrides only what is attached.
+  4. The catalog rebuilt (6 entries updated: the redone report in their
+     trails) and the interview bundle rebuilt as spec and bundle version 2
+     from it (`bundle-bundle-spec-supervisor-support-interview-1@2`):
+     every waiting unit and form stays marked WAITING; translated units
+     are provisional with their open decisions listed.
+  Also: the catalog and bundle tests read the run as of the pinned commit
+  7de48d5 (`services/catalog/snapshot.mjs`, tag
+  `gate/phase-5-catalog-snapshot`, dq-035). Review
+  `docs/reviews/phase-5-fixes-review.md` (1 blocking, 5 important, 9
+  minor); fixed: the blocking stale test, the five important ones (a
+  person's reopening is routed whatever the cap says; blind orders by
+  fills; the probe check; tests for the redo, the panel-path hold, the
+  instruction context and the question-cap cases; ADR-004 amended, dq-046
+  noted), and six minors (hold only by the packet that holds the current
+  version; no `question_kind` in the view; `personaForm` fallback;
+  `chosenInstruction` on the current text; the redo list validated and
+  unknown entries held; a final line break before `attached_remarks`).
+
 ## In progress
 
 None; the run waits on people (see Questions requiring an owner decision).
@@ -231,20 +269,25 @@ None; the run waits on people (see Questions requiring an owner decision).
 ## Remaining
 
 1. People's decisions (Questions requiring an owner decision).
-2. Open findings of the dq-027 review (minor 7 partly fixed: questions in an
-   unanswered question-rework packet still move to translated) and of the
-   earlier rounds' "Open" rows.
+2. Open findings of the earlier rounds' "Open" rows.
 3. The role-8 grader's `forbidden` pattern for "pilot data" is
    case-sensitive and reads one word back; fix it, then run the set again.
-4. Two Hebrew reconciler remarks on ss-q-gender v5 (use "your supervisor's";
-   "I prefer not to say") are open, not carried to writer-q: the question is
-   at its rework cap (dq-052).
-5. Persona orders give the packet view and the decision file whole, so the
-   English text and the panel reasons reach the persona (r5 Hebrew newcomer
-   reported it); a persona is blind only by instruction. Fix in the order
-   builder: pass the persona only the final forms and unit kinds.
-6. Two r5 Russian personas flagged «Другой» to the reconciler; the driver
-   ordered no reconciler step (recorded on dq-024).
+4. Persona flags with `return_to: reconciler` are not routed by the
+   driver (the r5 Russian «Другой», recorded on dq-024).
+5. Every persona probe of rounds 2 to 5 had the packet's view (English
+   text) and the decision (the panel's reasons) among its inputs; only the
+   r4 Hebrew newcomer reported using them, and only it is redone. Redoing
+   the other 19 on the blind orders is a list in `briefs/persona-redo.json`
+   and one driver run, if the owner wants it.
+6. Open minors of `docs/reviews/phase-5-fixes-review.md`: an `accept` on a
+   question cap overrides only attached remarks, but attached lines are
+   never withdrawn or marked stale when their report is redone or the text
+   changes; a cap `rework` has a report line only while its packet is
+   pending; `attachRemarks` rewrites the queue file (a person's edit made
+   during a run would be lost); `services/bundle/properties.test.mjs` D3
+   and `services/evals/evals.test.mjs` read the live catalog by design,
+   and nothing in the gate checks that a catalog rebuild would write
+   nothing.
 
 ## Changed files
 
@@ -258,6 +301,12 @@ None; the run waits on people (see Questions requiring an owner decision).
 ## Verification evidence
 
 ### Passed
+
+- After the four fixes and the review's fixes (2026-11-27): `node --test scripts/*.test.mjs services/*/*.test.mjs`: 391 tests, 390 pass, 1 todo (the stub's cross-language gap), 0 fail; `check-skills` and `check-boundaries` pass.
+- The driver twice on the real run after the code changes: nothing done,
+  no order, nothing held, the queue unchanged (idempotent). The new tests
+  were checked to fail before the code they cover existed (the blindness
+  block on the old run.mjs and brief; the stale test on the hold).
 
 - After the run and the catalog rebuild (2026-11-27): `node --test
   scripts/*.test.mjs services/*/*.test.mjs`: 383 tests, 382 pass, 1 todo
@@ -292,10 +341,14 @@ None.
 - Persona r4, Hebrew newcomer: read the decision file's reasons and the
   English text, which its order forbade; its probe is not blind. Later
   persona orders were dispatched with an explicit list of what not to open.
+  Redone as r4@2 (2026-11-27); the r2 to r5 probes all had those files
+  among their inputs (Remaining 5).
 
 ### Blocked or not run
 
 - No review of the round-2 fixes.
+- No second review of the fixes to the phase-5 fixes review; no persona
+  agent was run on a blind order of the new form (the r4 redo predates it).
 
 ### Environment
 
@@ -312,8 +365,12 @@ macOS, Node 22, zsh.
 
 ## Known risks
 
-- Catalog tests read the live run store: a run step can break the gate
-  without a code change. Run the gate after run steps that move statuses.
+- The driver, catalog and bundle tests read pinned commits; D3 of the
+  bundle properties and the evals test read the live catalog, so a catalog
+  or bundle rebuild must be followed by the gate.
+- A persona agent with repository access can still open any file by its
+  name; the order names none and nothing detects such a read (ADR-004,
+  amendment).
 - Inherited: one panel instance adjudicated the 19 phase-3 items (dq-021);
   translation panelists share models with translators (dq-009).
 - The estimator treats 1-5 answers as continuous (ADR-003; dq-037 is the
@@ -338,6 +395,7 @@ dq-053, dq-054 (confirm r5 translations); the dq-014 rejected-item lines.
 
 ## Next concrete step
 
-Wait for the owner on the queue entries above; on request, a review of
-the round-2 fix commits (8c27bff, 557e57a, e0afa35 and the one after) by a
-model other than claude-opus-5-5; fix the role-8 grader pattern and rerun.
+Wait for the owner on the queue entries above (dq-052 now carries the two
+Hebrew remarks); on request, redo the other persona probes on blind orders
+(Remaining 5), route reconciler flags (Remaining 4), and fix the role-8
+grader pattern and rerun.
