@@ -33,8 +33,14 @@ file and the docs that said there was no CI.
 ## Open
 
 - The kit's own gate is not run here; it belongs in shteynu/agent-skills.
-- Branch protection on main (requiring the gate) is a repository setting
-  for the owner.
+- Branch protection on main is not available: GitHub refuses it for a
+  private repository on the free plan ("Upgrade to GitHub Pro or make this
+  repository public", HTTP 403). It needs GitHub Pro or a public
+  repository, both the owner's choice.
+- Slow tests on phase-5: `services/pipeline/person-decisions.test.mjs`
+  (driver on copies of the run) takes about 8 minutes, locally and in CI
+  (run 46005459662: job about 10.5 minutes). The job timeout was raised
+  from 15 to 30 minutes; making those tests faster is the phase-5 line's.
 
 ## Next concrete step
 

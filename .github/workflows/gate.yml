@@ -7,6 +7,9 @@
 # - fetch-depth 0: the driver tests read the run as of pinned commits
 #   (services/pipeline/service.test.mjs, dq-035), which a shallow clone lacks.
 # - No dependencies: the gate is Node 22 built-ins only.
+# - timeout 30 minutes: on the phase-5 branch the driver tests that apply
+#   people's decisions on copies of the run take about 8 minutes, locally
+#   and on the runner; the whole job took about 10.5 minutes there.
 #
 # Blind spots: it does not run the kit's own gate (that runs in
 # shteynu/agent-skills), and it checks no agent output for quality.
@@ -28,7 +31,7 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
