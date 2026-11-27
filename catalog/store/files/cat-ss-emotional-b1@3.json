@@ -1,0 +1,204 @@
+{
+  "id": "cat-ss-emotional-b1",
+  "version": 3,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "cat-ss-emotional-b1",
+      "version": 2
+    },
+    {
+      "id": "ss-emotional-b1",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-27T12:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T00:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T12:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "emotional",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-b",
+    "source": {
+      "id": "ss-emotional-b1",
+      "version": 4
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "draft",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:07:33Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:09:47Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:19:53Z"
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "When I needed to talk about a difficulty at work, my supervisor listened to me.",
+        "options": {}
+      },
+      "he": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      },
+      "ru": {
+        "waiting": [
+          "not translated: the unit is draft"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-packet-supervisor-support-r5-v1@1",
+          "review-packet-supervisor-support-r6-v1@1"
+        ],
+        "rights_checks": [
+          "rights-packet-supervisor-support-r5@1",
+          "rights-packet-supervisor-support-r6@1"
+        ],
+        "reworks": [
+          "rework-supervisor-support-writer-b-r4-answer@1",
+          "rework-supervisor-support-writer-b-r5-answer@1"
+        ],
+        "translation_packets": [
+          "tpacket-supervisor-support-r4@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r4@1",
+          "translation-he-b-tpacket-supervisor-support-r4@1",
+          "translation-ru-a-tpacket-supervisor-support-r4@1",
+          "translation-ru-b-tpacket-supervisor-support-r4@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r4@1",
+          "reconciliation-ru-tpacket-supervisor-support-r4@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r4@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r4@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r4@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r4@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r4@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r4@1"
+        ],
+        "decisions": [
+          "translation-decision-tpacket-supervisor-support-r4-he@1",
+          "translation-decision-tpacket-supervisor-support-r4-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r4@1",
+          "personas-he-newcomer-tpacket-supervisor-support-r4@2",
+          "personas-he-sales-manager-tpacket-supervisor-support-r4@1",
+          "personas-he-teacher-tpacket-supervisor-support-r4@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r4@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r4@1"
+        ]
+      },
+      "missing": [
+        "he: no final text (the unit is draft)",
+        "he: bilingual expert confirmation (people)",
+        "ru: no final text (the unit is draft)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-018",
+      "dq-038",
+      "dq-049",
+      "dq-050",
+      "dq-051"
+    ],
+    "rights_marks": [
+      "Rewritten after the rights question dq-018 was answered by a rewrite under dl-022 (delegated under dl-009; not the owner's own judgement); the new text passed only the automated check, not the owner."
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-emotional-b1@1",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      },
+      {
+        "entry_version": 2,
+        "at": "2026-11-27T00:00:00Z",
+        "what": "source ss-emotional-b1@1 -> ss-emotional-b1@4; status_history changed; texts changed; trail changed; open_decisions changed; rights_marks changed",
+        "why": "draft -> draft by code coordinator: Rework by writer-b (revise): Answers the rights remark (dl-022, paraphrase): the content is the same, the supervisor attending to the respondent's work problem when there was one, but the wording no longer uses 'problem' or 'listened to' and has a different structure. 'I needed to talk' replaces 'I had a problem', which keeps the need condition explicit and has ungendered renderings in Russian. The new wording does not remind me of a published item's text; the content (need-conditioned listening to work problems) is the facet definition itself, so that overlap of content remains with any item for this part of the facet. From memory, not checked against any published text. | draft -> reviewed by code coordinator | reviewed -> draft by code coordinator: Rework by writer-b (revise): Revised. Both reconcilers' remarks (he and ru, unit i-29d65556ce8c) are right that 'gave me their attention' is open in English. The reading meant is listening to the respondent, as the facet definition says ('listens to the employee's problems at work'), not giving time and not attention to the difficulty itself, so 'gave me their attention' is replaced by 'listened to me'. This also drops the singular 'their', which the translations had to resolve. Answer to the ru remark on 'at work': it attaches to 'a difficulty' (a difficulty at work), not to 'talk'; I left the phrase as it is because the alternatives I considered either need a first-person past verb that takes gender in Russian ('a difficulty I faced at work') or narrow the content to the task ('a difficulty in my work'), and the rationale now states the reading. Answer to the he remark on the round-1 emotional item: that item's English text is not in my packet, so I did not compare the two English texts; judged only from what the remark reports ('wanted to talk', Hebrew final 'found time for me'), the revision separates the two by what is received, being listened to here against time being found there, while the opening clauses stay similar. Whether both stay in the pool is for review and selection, not for me. Because the revision names listening to problems at work under a need condition, it reminds me of a COPSOQ III supervisor support item; flagged in close_to_existing for the rights guard instead of rewording.",
+        "approved_by": null,
+        "revisit_earlier_results": "no: no bundle in the catalog used cat-ss-emotional-b1@1"
+      },
+      {
+        "entry_version": 3,
+        "at": "2026-11-27T12:00:00Z",
+        "what": "trail changed",
+        "why": "the source file changed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: no bundle in the catalog used cat-ss-emotional-b1@2"
+      }
+    ]
+  }
+}

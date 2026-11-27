@@ -1,0 +1,62 @@
+{
+  "note": "Persona view: the chosen target-language text only, one form per unit; the source, the packet and every reason are withheld.",
+  "language": "he",
+  "forms_read": "*/m",
+  "units": [
+    {
+      "unit": "i-168200303e07",
+      "kind": "item",
+      "offers_not_needed": true,
+      "form": "*/m",
+      "text": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד יחד איתי על המשימה."
+    },
+    {
+      "unit": "i-29d65556ce8c",
+      "kind": "item",
+      "offers_not_needed": true,
+      "form": "*/m",
+      "text": "כשהיה לי צורך לדבר על קושי בעבודה, הממונה שלי הקדיש לי תשומת לב."
+    },
+    {
+      "unit": "i-96715348e54d",
+      "kind": "item",
+      "offers_not_needed": false,
+      "form": "*/m",
+      "text": "הממונה שלי אמר לי שהעבודה שאני עושה חשובה."
+    },
+    {
+      "unit": "i-b74474997367",
+      "kind": "question",
+      "question_kind": "referent-gender",
+      "form": "*/*",
+      "text": "מה המגדר של הממונה שלך?"
+    },
+    {
+      "unit": "i-4153ba18c926",
+      "kind": "option",
+      "of": "i-b74474997367",
+      "form": "*/*",
+      "text": "גבר"
+    },
+    {
+      "unit": "i-0050620f8b84",
+      "kind": "option",
+      "of": "i-b74474997367",
+      "form": "*/*",
+      "text": "אישה"
+    },
+    {
+      "unit": "i-eadce80c1b6e",
+      "kind": "option",
+      "of": "i-b74474997367",
+      "form": "*/*",
+      "text": "מגדר אחר"
+    }
+  ],
+  "context": {
+    "instruction": {
+      "form": "*/m",
+      "text": "השאלות שלהלן עוסקות בממונה הישיר שלך: האדם האחד שמטיל עליך את רוב העבודה היומיומית שלך ומפקח עליה. כשחושבים על שלושת החודשים האחרונים, באיזו תדירות עשה הממונה שלך כל אחד מהדברים הבאים? אם האדם הזה ממונה עליך פחות משלושה חודשים, יש לחשוב על התקופה מאז שהפך לממונה שלך."
+    }
+  }
+}

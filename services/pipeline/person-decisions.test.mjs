@@ -592,6 +592,20 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
       assert.deepEqual(u.panel_otherwise.map((o) => o.panelist).sort(), Object.keys(choices).filter((p) => choices[p] !== 'proposed').sort(), `${u.unit}: the panelists who chose otherwise`);
     }
     assert.ok(ru.content.units.some((u) => u.panel_otherwise.some((o) => o.panelist === 'cross-cultural')));
+    // The two questions are in the question-rework packet this run built (remarks from the translation stage):
+    // while it has no answer, the choice does not move them (review of dq-027, minor 7); the line says so.
+    const qPacket = fx.storeFile('qrework-supervisor-support-r1', 1);
+    for (const id of ['ss-q-gender', 'ss-q-role']) {
+      assert.ok(qPacket.content.questions.some((q) => q.id === id), id);
+      assert.equal(fx.latest(id).status, 'reviewed', `${id}: held while its text is with its writer`);
+      assert.ok(report.waiting.some((w) => w.on === 'writer' && w.what.startsWith(`${id}:`) && /with its writer in qrework-supervisor-support-r1@1/.test(w.what)), id);
+    }
+    // The writer keeps both questions as they are: the stored choice now moves them.
+    const qOrder = report.orders.find((o) => o.step === 'rework-questions');
+    const set = fx.storeFile('questions-supervisor-support', 3);
+    answer(fx, qOrder.order, { construct_spec: set.content.construct_spec, writer: 'writer-q', questions: set.content.questions });
+    const answered = await drive('supervisor-support', fx.options);
+    assert.ok(!answered.waiting.some((w) => w.on === 'writer'), 'nothing waits on the writer once it answered');
     for (const id of ['ss-emotional-b3', 'ss-q-gender', 'ss-q-role']) {
       const u = fx.latest(id);
       assert.equal(u.status, 'translated', id);
@@ -606,7 +620,8 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     const line = report.decisions.find((d) => d.queue === 'dq-029');
     assert.deepEqual([line.provisional, line.decision, line.authority], [true, null, 'dl-900']);
     assert.ok(line.panel_otherwise.some((x) => /cross-cultural chose alternative/.test(x)), 'the report names the panelists who chose otherwise');
-    assert.ok(!report.waiting.some((w) => w.queue === 'dq-029' && !w.what.startsWith('ss-emotional-b4:')));
+    assert.ok(report.waiting.filter((w) => w.queue === 'dq-029').every((w) => /^(ss-emotional-b4|ss-q-gender|ss-q-role):/.test(w.what)), 'before the answer: the revised unit and the two questions with their writer');
+    assert.ok(!answered.waiting.some((w) => w.queue === 'dq-029' && !w.what.startsWith('ss-emotional-b4:')), 'after it: only the revised unit');
     const again = await drive('supervisor-support', fx.options);
     assert.ok(!again.done.some((d) => /translation-choice/.test(d.code)), 'a second run makes no new choice');
     assert.equal(fs.existsSync(path.join(fx.runDir, 'store/files/translation-choice-tpacket-supervisor-support-r2-ru@2.json')), false);
@@ -666,9 +681,15 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
       entries: [logEntry({ id: 'dl-901', queue: 'dq-030', by: 'bilingual experts', option: 'choose', unitChoices: { 'i-d162915d56d5': 'proposed', 'i-e55f03db9688': 'a' } })],
       queue: { 'dq-030': { status: 'decided', decided_in: 'dl-901' }, 'dq-029': { provisional_choice: 'proposed', provisional_basis: UNDER_DELEGATION } },
     });
-    await drive('supervisor-support', fx.options);
+    const first = await drive('supervisor-support', fx.options);
     const he = fx.storeFile('translation-choice-tpacket-supervisor-support-r2-he', 1);
     assert.deepEqual([he.provisional, he.content.basis.kind], [false, 'decision']);
+    // ss-q-role is in the unanswered question-rework packet: held until its writer answers (minor 7).
+    assert.equal(fx.latest('ss-q-role').status, 'reviewed');
+    const qOrder = first.orders.find((o) => o.step === 'rework-questions');
+    const set = fx.storeFile('questions-supervisor-support', 3);
+    answer(fx, qOrder.order, { construct_spec: set.content.construct_spec, writer: 'writer-q', questions: set.content.questions });
+    await drive('supervisor-support', fx.options);
     const role = fx.latest('ss-q-role');
     assert.equal(role.status, 'translated');
     assert.deepEqual(role.transitions.at(-1).by, { kind: 'code', name: 'coordinator' });
@@ -749,6 +770,200 @@ describe('the driver applies people\'s decisions (copies of the run)', { concurr
     assert.ok(report.waiting.some((w) => w.queue === cap.id && w.what.startsWith('ss-q-role:')));
     const packet = fx.storeFile('qrework-supervisor-support-r3', 1);
     assert.deepEqual(packet.content.questions.map((q) => q.id), ['ss-q-gender'], 'the other question still goes');
-    assert.ok(report.escalations.some((e) => /ss-q-role@/.test(e.file) && e.escalations.some((x) => /not yet carried/.test(x))));
+    assert.ok(report.escalations.some((e) => /ss-q-role@/.test(e.file) && e.escalations.length > 0), 'its remarks stay shown');
+  });
+
+  // Remarks on a question at its cap reach the person who decides the cap entry, and then the writer or nobody:
+  // they are routed, not only shown (the ss-q-gender remarks under dq-052).
+  const cappedRole = async () => {
+    const fx = fixture();
+    const c = createCoordinator({ dir: path.join(fx.runDir, 'store'), definition: questionPipeline, clock: fixedClock() });
+    const setRef = { id: 'questions-supervisor-support', version: 3 };
+    const unit = c.unit('ss-q-role');
+    for (const n of [1, 2]) {
+      c.intake({
+        id: `qrework-supervisor-support-r${n}`, version: 1, schema: 'question-rework-packet@1', produced_by: { role: 'coordinator', skill: 'orchestration@question-pipeline.1' },
+        inputs: [setRef], produced_at: '2026-11-26T12:00:00Z', status: 'ready', provisional: true,
+        content: { construct_spec: c.file(setRef).content.construct_spec, set: { id: 'questions-supervisor-support', version: n }, writer: 'writer-q', questions: [{ id: 'ss-q-role', version: unit.version, status: unit.status, kind: unit.content.kind, text_en: unit.content.text_en, options: [], remarks: [{ from: 'decision', text: `fixture round ${n}` }] }] },
+      });
+    }
+    const report = await drive('supervisor-support', fx.options);
+    const cap = entryByKey(fx, 'ss-q-role|question-rework-cap');
+    return { fx, report, cap };
+  };
+  const attachedLines = (fx, id) => (queueText(fx).split(/^(?=- id: )/m).find((b) => b.startsWith(`- id: ${id}\n`)).match(/^ {4}- \{ref: .*$/gm) ?? []);
+
+  test('remarks on a question at its rework cap are attached to the cap entry, once; the report says so; the entry\'s rework sends them to the question writer with the decision', async () => {
+    const { fx, report, cap } = await cappedRole();
+    const lines = attachedLines(fx, cap.id);
+    assert.ok(lines.length > 0, 'the open remarks are attached to the cap entry');
+    assert.ok(lines.every((l) => /from: (persona|reconciliation|review), file: \S+, text: "/.test(l)), lines.join('\n'));
+    const shown = report.escalations.find((e) => /ss-q-role@/.test(e.file)).escalations;
+    assert.ok(shown.every((x) => x.includes(`attached to ${cap.id}, waiting on a person; carried to writer-q if it decides rework`)), shown.join('\n'));
+    await drive('supervisor-support', fx.options);
+    assert.equal(attachedLines(fx, cap.id).length, lines.length, 'attached once');
+    // The owner decides rework: one more round, which carries the attached remarks and the decision to the writer.
+    addLog(fx, logEntry({ id: 'dl-905', queue: cap.id, by: 'owner', option: 'rework', basis: 'Look at the role options once more.' }));
+    setEntry(fx.queueFile, cap.id, { status: 'decided', decided_in: 'dl-905' });
+    const decided = await drive('supervisor-support', fx.options);
+    // The round given waits for the writer's answer to the packet pending for this set (one packet per set).
+    assert.ok(decided.notes.some((n) => /^ss-q-role: \d+ remark\(s\) wait for the next question-rework packet; qrework-supervisor-support-r3@1 is pending/.test(n)), decided.notes.join('\n'));
+    const pending = decided.orders.find((o) => o.step === 'rework-questions');
+    const set = fx.storeFile('questions-supervisor-support', 3);
+    answer(fx, pending.order, { construct_spec: set.content.construct_spec, writer: 'writer-q', questions: set.content.questions });
+    // The new set is reviewed (all accepted), then the round given is built.
+    const answered = await drive('supervisor-support', fx.options);
+    const reviewOrder = answered.orders.find((o) => o.step === 'review-questions');
+    assert.ok(reviewOrder, 'the new set is reviewed first');
+    const v4 = fx.storeFile('questions-supervisor-support', 4);
+    answer(fx, reviewOrder.order, { packet: { id: v4.id, version: v4.version }, patterns: [], ratings: v4.content.questions.map((q) => ({ item: q.id, relevance: 4, other_facet: null, neighbor_confusion: null, clarity: 'clear', double_barreled: false, leading: false, other_rule: null, verdict: 'accept' })) });
+    const after = await drive('supervisor-support', fx.options);
+    const packets = fs.readdirSync(path.join(fx.runDir, 'store/files')).filter((f) => f.startsWith('qrework-supervisor-support-r') && !fx.initial.has(f)).map((f) => JSON.parse(fs.readFileSync(path.join(fx.runDir, 'store/files', f), 'utf8')));
+    const carrying = packets.find((p) => p.content.questions.some((q) => q.id === 'ss-q-role' && q.remarks.some((r) => r.decision?.id === 'dl-905')));
+    assert.ok(carrying, 'a new question-rework packet lists ss-q-role with the decision');
+    assert.equal(packets.filter((p) => p.content.questions.some((q) => q.id === 'ss-q-role' && !q.remarks.every((r) => /^fixture round/.test(r.text)))).length, 1, 'one round given');
+    const remarks = carrying.content.questions.find((q) => q.id === 'ss-q-role').remarks;
+    const refs = lines.map((l) => l.match(/ref: "([^"]+)"/)[1]);
+    assert.deepEqual(refs.filter((r) => !remarks.some((x) => x.file && `${x.file.id}@${x.file.version}|${x.unit}` === r)), [], 'every attached remark is carried');
+    assert.ok(remarks.some((r) => r.from === 'decision' && r.decision.id === 'dl-905'), 'with the decision');
+    assert.ok(after.decisions.some((d) => d.queue === cap.id && d.decision === 'dl-905'));
+    assert.ok(after.orders.some((o) => o.step === 'rework-questions'));
+    assert.ok(!after.escalations.some((e) => /ss-q-role@/.test(e.file)), 'nothing about it is left unrouted');
+  });
+
+  test('a question rework cap decided accept keeps the question and overrides its remarks: no packet, a decision line, and the report says overridden', async () => {
+    const { fx, cap } = await cappedRole();
+    addLog(fx, logEntry({ id: 'dl-906', queue: cap.id, by: 'owner', option: 'accept', basis: 'Keep the role question as it is.' }));
+    setEntry(fx.queueFile, cap.id, { status: 'decided', decided_in: 'dl-906' });
+    const after = await drive('supervisor-support', fx.options);
+    const packets = fs.readdirSync(path.join(fx.runDir, 'store/files')).filter((f) => f.startsWith('qrework-supervisor-support-r') && !fx.initial.has(f)).map((f) => JSON.parse(fs.readFileSync(path.join(fx.runDir, 'store/files', f), 'utf8')));
+    assert.ok(!packets.some((p) => p.content.questions.some((q) => q.id === 'ss-q-role' && q.remarks.some((r) => !/^fixture round/.test(r.text)))), 'not sent to the writer');
+    assert.ok(after.decisions.some((d) => d.queue === cap.id && d.decision === 'dl-906' && /kept as it stands/.test(d.applied)));
+    const shown = after.escalations.find((e) => /ss-q-role@/.test(e.file)).escalations;
+    assert.ok(shown.every((x) => x.includes(`overridden: ${cap.id} decided accept in dl-906`)), shown.join('\n'));
+    assert.ok(!entryByKey(fx, 'ss-q-role|question-rework-cap|2'), 'no second cap entry');
+  });
+
+  test('after a cap accept, a person\'s decision that reopens the question still goes to its writer, and no second cap entry is opened for it', async () => {
+    const { fx, cap } = await cappedRole();
+    addLog(fx, logEntry({ id: 'dl-906', queue: cap.id, by: 'owner', option: 'accept', basis: 'Keep the role question as it is.' }));
+    setEntry(fx.queueFile, cap.id, { status: 'decided', decided_in: 'dl-906' });
+    addLog(fx, logEntry({ id: 'dl-907', by: 'owner', option: 'reopen', basis: 'The role options need another look after all.', reopens: ['ss-q-role'] }));
+    const after = await drive('supervisor-support', fx.options);
+    // The round waits for the writer's answer to the packet pending for this set (one packet per set), and says so.
+    assert.ok(after.notes.some((n) => /^ss-q-role: 1 remark\(s\) wait for the next question-rework packet; qrework-supervisor-support-r3@1 is pending/.test(n)), after.notes.join('\n'));
+    assert.ok(after.decisions.some((d) => d.decision === 'dl-906' && /kept as it stands; \d+ attached remark\(s\) overridden/.test(d.applied)), 'the accept still overrides the attached remarks');
+    assert.ok(!entryByKey(fx, 'ss-q-role|question-rework-cap|2'), 'a person\'s reopening is not held by the run budget');
+    assert.deepEqual(after.held, []);
+  });
+
+  test('a question rework cap shared with the methodologist: a provisional token, a wrong delegate and an unknown option are held; a delegated rework is applied, provisionally', async () => {
+    const { fx, cap } = await cappedRole();
+    assert.equal(cap.owner, 'owner; human methodologist');
+    setEntry(fx.queueFile, cap.id, { provisional_choice: 'rework' });
+    let r = await drive('supervisor-support', fx.options);
+    assert.ok(r.held.some((h) => h.queue === cap.id && h.failure === 'provisional_not_allowed'), JSON.stringify(r.held));
+    assert.ok(r.waiting.some((w) => w.queue === cap.id), 'it still waits');
+    setEntry(fx.queueFile, cap.id, { provisional_choice: 'null' });
+    addLog(fx, logEntry({ id: 'dl-908', queue: cap.id, by: 'writer-b', delegated: null, option: 'rework' }));
+    setEntry(fx.queueFile, cap.id, { status: 'decided', decided_in: 'dl-908' });
+    r = await drive('supervisor-support', fx.options);
+    assert.ok(r.held.some((h) => h.queue === cap.id && h.failure === 'decision_not_accepted'), JSON.stringify(r.held));
+    addLog(fx, logEntry({ id: 'dl-909', queue: cap.id, option: 'drop' }));
+    setEntry(fx.queueFile, cap.id, { decided_in: 'dl-909' });
+    r = await drive('supervisor-support', fx.options);
+    assert.ok(r.held.some((h) => h.queue === cap.id && h.failure === 'unknown_option' && /takes rework or accept/.test(h.cause)), JSON.stringify(r.held));
+    addLog(fx, logEntry({ id: 'dl-910', queue: cap.id, option: 'rework', basis: 'One more look, under the delegation.' }));
+    setEntry(fx.queueFile, cap.id, { decided_in: 'dl-910' });
+    r = await drive('supervisor-support', fx.options);
+    assert.ok(!r.held.some((h) => h.queue === cap.id), JSON.stringify(r.held));
+    assert.ok(!r.waiting.some((w) => w.queue === cap.id), 'the cap no longer waits');
+    assert.ok(r.notes.some((n) => /^ss-q-role: \d+ remark\(s\) wait for the next question-rework packet/.test(n)), 'the round given waits for the pending packet');
+  });
+
+  test('a persona report on the redo list is ordered again as its next version, blind: the driver fills in what the order does not name; a wrong output is held; an unknown or malformed entry is held by name', async () => {
+    const fx = fixture();
+    const target = 'personas-he-newcomer-tpacket-supervisor-support-r3@1';
+    fs.writeFileSync(path.join(fx.runDir, 'briefs/persona-redo.json'), JSON.stringify({ redo: [
+      { report: target, reason: 'fixture: the probe read what it must not' },
+      { report: 'personas-ru-nobody-tpacket-supervisor-support-r3@1', reason: 'a typing error' },
+      { report: 'not a name' },
+    ] }));
+    const first = await drive('supervisor-support', fx.options);
+    const name = 'personas-he-newcomer-tpacket-supervisor-support-r3-v2';
+    const o = first.orders.find((x) => x.order === name);
+    assert.ok(o, first.orders.map((x) => x.order).join(', '));
+    assert.equal(o.step, 'probe-he-newcomer');
+    assert.equal(first.orders.filter((x) => x.step.startsWith('probe-')).length, 1, 'no other probe is ordered');
+    assert.ok(first.notes.some((n) => n.startsWith(`${target} is redone as version 2: fixture`)));
+    assert.ok(first.held.some((h) => h.step === 'persona-redo' && h.failure === 'no_such_report' && h.report === 'personas-ru-nobody-tpacket-supervisor-support-r3@1'));
+    assert.ok(first.held.some((h) => h.step === 'persona-redo' && h.failure === 'unreadable' && /not a name/.test(h.cause)));
+    const order = JSON.parse(fs.readFileSync(path.join(fx.runDir, 'orders', `${name}.json`), 'utf8'));
+    const decisionRef = { id: 'translation-decision-tpacket-supervisor-support-r3-he', version: 1 };
+    assert.deepEqual(order.inputs, [decisionRef, { id: 'tpacket-supervisor-support-r3', version: 1 }, { id: 'personas-he-newcomer-tpacket-supervisor-support-r3', version: 1 }]);
+    assert.deepEqual(order.fills, { decision: decisionRef });
+    assert.deepEqual(order.file, { id: 'personas-he-newcomer-tpacket-supervisor-support-r3', version: 2 });
+    const md = fs.readFileSync(path.join(fx.runDir, 'orders', `${name}.md`), 'utf8');
+    for (const id of ['translation-decision-', 'tpacket-supervisor-support-r3@', '"tpacket-supervisor-support-r3"', `${target}`, 'reconciliation-', 'store/files/']) assert.ok(!md.includes(id), `the order names no ${id}`);
+    // The view: the r3 decision's units, and the instruction as context from the decision on its current text (r2).
+    const view = JSON.parse(fs.readFileSync(path.join(fx.runDir, 'orders/persona-views', `${name}.json`), 'utf8'));
+    const decision = fx.storeFile(decisionRef.id, 1);
+    assert.deepEqual(view.units.map((u) => u.unit), decision.content.units.map((u) => u.unit));
+    const r2 = fx.storeFile('translation-decision-tpacket-supervisor-support-r2-he', 1);
+    const instr = r2.content.units.find((u) => u.unit === blindId('tpacket-supervisor-support-r2', 'ss-q-instruction'));
+    assert.ok(instr, 'round 2 decided the instruction');
+    assert.deepEqual(view.context, { instruction: { form: '*/m', text: instr.final['*/m'] } });
+    assert.ok(!JSON.stringify(view).includes(fx.latest('ss-q-instruction').content.text_en), 'not the English instruction');
+    // The output, as a persona writes it from the order: no inputs, no content.decision. First with a unit the
+    // decision does not hold: held.
+    const probes = decision.content.units.map((u) => ({ unit: u.unit, restatement: 'r', answer: 'a', unsure: '', time_frame: 't', severity: 'understood' }));
+    const write = (ps) => {
+      answer(fx, name, { decision: { id: 'x', version: 9 }, language: 'he', simulated: true, persona: { id: 'newcomer', description: 'd', forms_read: '*/m' }, probes: ps, flags: [], escalations: [] });
+      const out = path.join(root, order.output);
+      const file = JSON.parse(fs.readFileSync(out, 'utf8'));
+      delete file.inputs;
+      delete file.content.decision;
+      fs.writeFileSync(out, JSON.stringify(file, null, 2));
+    };
+    write([...probes, { ...probes[0], unit: 'i-000000000000' }]);
+    const wrong = await drive('supervisor-support', fx.options);
+    assert.ok(wrong.held.some((h) => h.order === name && /probes of units the decision does not hold: i-000000000000/.test(h.cause)), JSON.stringify(wrong.held));
+    assert.equal(fx.latest('personas-he-newcomer-tpacket-supervisor-support-r3').version, 1, 'a wrong report does not replace the stored one');
+    // The whole report: stored as version 2, with the inputs and the decision the driver filled in; not ordered again.
+    write(probes);
+    const stored = await drive('supervisor-support', fx.options);
+    assert.ok(stored.done.some((d) => d.step === 'probe-he-newcomer' && d.stored === 'personas-he-newcomer-tpacket-supervisor-support-r3@2'), JSON.stringify(stored.held));
+    const v2 = fx.storeFile('personas-he-newcomer-tpacket-supervisor-support-r3', 2);
+    assert.deepEqual(v2.inputs, order.inputs);
+    assert.deepEqual(v2.content.decision, decisionRef);
+    const again = await drive('supervisor-support', fx.options);
+    assert.ok(!again.orders.some((x) => x.step.startsWith('probe-')), 'a redo once stored is not ordered again');
+  });
+
+  test('an agreed unit whose text is with its writer is not moved by the panel\'s decisions until the writer answers; then it is', async () => {
+    const fx = fixture();
+    const files = path.join(fx.runDir, 'store/files');
+    // ss-appreciation-a4 as it was when round 3 was decided: reviewed (@5), the decisions not yet applied ...
+    fs.rmSync(path.join(files, 'ss-appreciation-a4@6.json'));
+    const attempts = path.join(fx.runDir, 'store/log/attempts.jsonl');
+    fs.writeFileSync(attempts, fs.readFileSync(attempts, 'utf8').split('\n').filter((l) => !l.includes('"step":"code:apply-translations","key":"tpacket-supervisor-support-r3@1|')).join('\n'));
+    // ... and with its writer in a rework packet that has no answer yet.
+    const old = fx.storeFile('rework-supervisor-support-writer-a-r2', 1);
+    const a4 = fx.storeFile('ss-appreciation-a4', 5);
+    const entry = { ...old.content.items.find((i) => i.id === 'ss-appreciation-a4'), version: 5, text_en: a4.content.text_en };
+    fs.writeFileSync(path.join(files, 'rework-supervisor-support-writer-a-r9@1.json'), JSON.stringify({ ...old, id: 'rework-supervisor-support-writer-a-r9', inputs: [{ id: 'ss-appreciation-a4', version: 5 }], content: { ...old.content, items: [entry] } }, null, 2));
+    const first = await drive('supervisor-support', fx.options);
+    assert.equal(fx.latest('ss-appreciation-a4').status, 'reviewed', 'held while its text is with its writer');
+    const lines = first.waiting.filter((w) => w.on === 'writer' && w.what.startsWith('ss-appreciation-a4:'));
+    assert.equal(lines.length, 1, 'one line, from the packet that holds its current version');
+    assert.match(lines[0].what, /with its writer in rework-supervisor-support-writer-a-r9@1, which has no answer yet/);
+    assert.ok(first.done.some((d) => d.code === 'apply-translations' && d.key.endsWith('|held:ss-appreciation-a4')), JSON.stringify(first.done.map((d) => d.key ?? d.stored)));
+    // The writer keeps it: the same decisions now move it.
+    answer(fx, 'rework-supervisor-support-writer-a-r9-answer', { packet: { id: 'rework-supervisor-support-writer-a-r9', version: 1 }, writer: 'writer-a', items: [{ id: 'ss-appreciation-a4', action: 'keep', note: 'The remark is answered by the current text.' }] });
+    const answered = await drive('supervisor-support', fx.options);
+    const moved = fx.latest('ss-appreciation-a4');
+    assert.equal(moved.status, 'translated', JSON.stringify(answered.held));
+    assert.deepEqual(moved.inputs.slice(1).map((r) => r.id), ['translation-decision-tpacket-supervisor-support-r3-he', 'translation-decision-tpacket-supervisor-support-r3-ru']);
+    assert.ok(!answered.waiting.some((w) => w.on === 'writer' && w.what.startsWith('ss-appreciation-a4:')), 'it no longer waits on its writer');
   });
 });

@@ -4,8 +4,9 @@
 # into main.
 #
 # - The kit submodule is public (dl-006), so the checkout needs no token.
-# - fetch-depth 0: the driver tests read the run as of pinned commits
-#   (services/pipeline/service.test.mjs, dq-035), which a shallow clone lacks.
+# - fetch-depth 0: the driver, catalog and bundle tests read the run as of
+#   pinned commits (services/pipeline/service.test.mjs,
+#   services/catalog/snapshot.mjs; dq-035), which a shallow clone lacks.
 # - No dependencies: the gate is Node 22 built-ins only.
 # - timeout 30 minutes: on the phase-5 branch the driver tests that apply
 #   people's decisions on copies of the run take about 8 minutes, locally

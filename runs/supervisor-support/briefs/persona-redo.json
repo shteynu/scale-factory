@@ -1,0 +1,9 @@
+{
+  "note": "Persona reports the driver orders again, by name, with the reason (run.mjs, persona probe). Each redo is the next version of the report, from the persona view (the chosen forms only), with the report it replaces as an input. Decided by the run's coordinating session (owner's request to fix the open findings, relayed 2026-11-27); simulated probes, not data about people.",
+  "redo": [
+    {
+      "report": "personas-he-newcomer-tpacket-supervisor-support-r4@1",
+      "reason": "Not blind: the Hebrew newcomer persona of round 4 read the panel's reasons in the decision file and the English source text, which its order forbade, and used them; its restatements cannot be taken as a reader's of the Hebrew alone. Redone on its model from the persona view."
+    }
+  ]
+}

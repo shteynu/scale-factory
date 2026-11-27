@@ -135,6 +135,36 @@ export const DECISION_SCHEMAS = ['translation-decision@1', 'translation-decision
 export const CHOICE_SCHEMA = 'translation-choice@1';
 
 /**
+ * A persona report is about the decision it was ordered for, by its step's persona, and probes each decided unit
+ * once and nothing else; its flags are on those units. A redo (the report it replaces among the inputs) is about
+ * the same decision and persona (review of the phase-5 fixes, important 3). The driver fills in `inputs` and
+ * `content.decision` (run.mjs, the persona order), so a persona that copies a ref wrongly cannot misfile a report.
+ */
+export function probeCheck(out, inputs, persona) {
+  const decision = inputs.find((f) => DECISION_SCHEMAS.includes(f.schema));
+  if (!decision) return ['no decision among the inputs'];
+  const errors = [];
+  const c = out.content ?? {};
+  if (c.decision?.id !== decision.id || c.decision?.version !== decision.version) errors.push(`content.decision is ${c.decision?.id}@${c.decision?.version}, the input decision is ${decision.id}@${decision.version}`);
+  if (c.persona?.id !== persona) errors.push(`persona.id is ${c.persona?.id}, the step is ${persona}'s`);
+  const units = decision.content.units.map((u) => u.unit);
+  const probed = (c.probes ?? []).map((p) => p.unit);
+  const missing = units.filter((u) => !probed.includes(u));
+  const extra = probed.filter((u) => !units.includes(u));
+  const twice = probed.filter((u, i) => probed.indexOf(u) !== i);
+  if (missing.length) errors.push(`no probe of ${missing.join(', ')}`);
+  if (extra.length) errors.push(`probes of units the decision does not hold: ${extra.join(', ')}`);
+  if (twice.length) errors.push(`units probed twice: ${[...new Set(twice)].join(', ')}`);
+  const flagged = (c.flags ?? []).map((x) => x.unit).filter((u) => !units.includes(u));
+  if (flagged.length) errors.push(`flags on units the decision does not hold: ${flagged.join(', ')}`);
+  const replaced = inputs.find((f) => f.schema === 'persona-report@1');
+  if (replaced && (replaced.content.decision.id !== decision.id || replaced.content.decision.version !== decision.version || replaced.content.persona.id !== persona)) {
+    errors.push(`the report it replaces, ${replaced.id}@${replaced.version}, is about another decision or persona`);
+  }
+  return errors;
+}
+
+/**
  * The decisions a unit's translation may name in its depends_on (the
  * translation schema's list). A choice file's depends_on also names its queue
  * entry; the unit keeps the schema's list and names the choice file as its
@@ -321,8 +351,10 @@ export const itemPipeline = {
       role: 'respondent-personas',
       skill: 'respondent-personas@draft',
       content: { language },
-      accepts: [...DECISION_SCHEMAS.map((schema) => ({ schema, status: 'done' })), ...PACKETS],
+      // A redo also takes the report it replaces (run.mjs, persona-redo.json), so that its key differs.
+      accepts: [...DECISION_SCHEMAS.map((schema) => ({ schema, status: 'done' })), ...PACKETS, { schema: 'persona-report@1', status: 'done' }],
       produces: [{ schema: 'persona-report@1', status: 'done' }],
+      check: (out, inputs) => probeCheck(out, inputs, persona),
     }]))),
     'check-rights': {
       role: 'scale-ip-guard',

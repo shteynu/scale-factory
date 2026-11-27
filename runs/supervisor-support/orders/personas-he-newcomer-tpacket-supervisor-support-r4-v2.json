@@ -1,0 +1,26 @@
+{
+  "pipeline": "item",
+  "step": "probe-he-newcomer",
+  "inputs": [
+    {
+      "id": "translation-decision-tpacket-supervisor-support-r4-he",
+      "version": 1
+    },
+    {
+      "id": "tpacket-supervisor-support-r4",
+      "version": 1
+    },
+    {
+      "id": "personas-he-newcomer-tpacket-supervisor-support-r4",
+      "version": 1
+    }
+  ],
+  "output": "runs/supervisor-support/agent-output/personas-he-newcomer-tpacket-supervisor-support-r4-v2.json",
+  "file": {
+    "id": "personas-he-newcomer-tpacket-supervisor-support-r4",
+    "version": 2
+  },
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "role": "persona"
+}

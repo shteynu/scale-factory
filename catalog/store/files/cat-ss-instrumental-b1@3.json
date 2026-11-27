@@ -1,0 +1,216 @@
+{
+  "id": "cat-ss-instrumental-b1",
+  "version": 3,
+  "schema": "catalog-item@1",
+  "produced_by": {
+    "role": "coordinator",
+    "skill": "orchestration@catalog.1-catalog-item-1"
+  },
+  "inputs": [
+    {
+      "id": "cat-ss-instrumental-b1",
+      "version": 2
+    },
+    {
+      "id": "ss-instrumental-b1",
+      "version": 4
+    }
+  ],
+  "produced_at": "2026-11-27T12:00:00Z",
+  "status": "draft",
+  "provisional": true,
+  "transitions": [
+    {
+      "from": null,
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-26T16:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T00:00:00Z",
+      "evidence": []
+    },
+    {
+      "from": "draft",
+      "to": "draft",
+      "by": {
+        "kind": "code",
+        "name": "catalog-keeping"
+      },
+      "at": "2026-11-27T12:00:00Z",
+      "evidence": []
+    }
+  ],
+  "content": {
+    "kind": "item",
+    "construct": "supervisor-support",
+    "facet": "instrumental",
+    "response_type": "frequency",
+    "keying": "positive",
+    "writer": "writer-b",
+    "source": {
+      "id": "ss-instrumental-b1",
+      "version": 4
+    },
+    "source_store": "runs/supervisor-support/store",
+    "source_status": "translated",
+    "source_provisional": true,
+    "status_history": [
+      {
+        "from": null,
+        "to": "draft",
+        "by": "role item-writing",
+        "at": "2026-11-26T10:22:25Z"
+      },
+      {
+        "from": "draft",
+        "to": "draft",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:07:33Z"
+      },
+      {
+        "from": "draft",
+        "to": "reviewed",
+        "by": "code coordinator",
+        "at": "2026-11-26T23:09:47Z"
+      },
+      {
+        "from": "reviewed",
+        "to": "translated",
+        "by": "role methodologist-panel",
+        "at": "2026-11-26T23:19:56Z",
+        "provisional": true
+      }
+    ],
+    "texts": {
+      "en": {
+        "text": "When I needed assistance with a task, my supervisor worked on it with me.",
+        "options": {}
+      },
+      "he": {
+        "forms": {
+          "*/m": "כשנזקקתי לעזרה במשימה, הממונה שלי עבד יחד איתי על המשימה.",
+          "*/f": "כשנזקקתי לעזרה במשימה, הממונה שלי עבדה יחד איתי על המשימה."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r4-he",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      },
+      "ru": {
+        "forms": {
+          "*/m": "Когда мне нужна была помощь с задачей, мой руководитель работал над ней вместе со мной.",
+          "*/f": "Когда мне нужна была помощь с задачей, моя руководительница работала над ней вместе со мной."
+        },
+        "decision": {
+          "id": "translation-decision-tpacket-supervisor-support-r4-ru",
+          "version": 1
+        },
+        "depends_on": [
+          "dq-007"
+        ]
+      }
+    },
+    "trail": {
+      "files": {
+        "reviews": [
+          "review-packet-supervisor-support-r5-v1@1"
+        ],
+        "rights_checks": [
+          "rights-packet-supervisor-support-r5@1"
+        ],
+        "reworks": [
+          "rework-supervisor-support-writer-b-r4-answer@1"
+        ],
+        "translation_packets": [
+          "tpacket-supervisor-support-r4@1"
+        ],
+        "translations": [
+          "translation-he-a-tpacket-supervisor-support-r4@1",
+          "translation-he-b-tpacket-supervisor-support-r4@1",
+          "translation-ru-a-tpacket-supervisor-support-r4@1",
+          "translation-ru-b-tpacket-supervisor-support-r4@1"
+        ],
+        "reconciliations": [
+          "reconciliation-he-tpacket-supervisor-support-r4@1",
+          "reconciliation-ru-tpacket-supervisor-support-r4@1"
+        ],
+        "panel_ratings": [
+          "rating-he-cross-cultural-tpacket-supervisor-support-r4@1",
+          "rating-he-psychometrician-tpacket-supervisor-support-r4@1",
+          "rating-he-subject-expert-tpacket-supervisor-support-r4@1",
+          "rating-ru-cross-cultural-tpacket-supervisor-support-r4@1",
+          "rating-ru-psychometrician-tpacket-supervisor-support-r4@1",
+          "rating-ru-subject-expert-tpacket-supervisor-support-r4@1"
+        ],
+        "decisions": [
+          "translation-decision-tpacket-supervisor-support-r4-he@1",
+          "translation-decision-tpacket-supervisor-support-r4-ru@1"
+        ],
+        "persona_reports": [
+          "personas-he-newcomer-tpacket-supervisor-support-r4@1",
+          "personas-he-newcomer-tpacket-supervisor-support-r4@2",
+          "personas-he-sales-manager-tpacket-supervisor-support-r4@1",
+          "personas-he-teacher-tpacket-supervisor-support-r4@1",
+          "personas-ru-immigrant-tpacket-supervisor-support-r4@1",
+          "personas-ru-newcomer-tpacket-supervisor-support-r4@1"
+        ]
+      },
+      "missing": [
+        "he: bilingual expert confirmation (people)",
+        "ru: bilingual expert confirmation (people)",
+        "cognitive interviews (live participants; not done)"
+      ]
+    },
+    "open_decisions": [
+      "dq-007",
+      "dq-018",
+      "dq-038",
+      "dq-049",
+      "dq-050"
+    ],
+    "rights_marks": [
+      "Rewritten after the rights question dq-018 was answered by a rewrite under dl-022 (delegated under dl-009; not the owner's own judgement); the new text passed only the automated check, not the owner."
+    ],
+    "licence": "project's own; terms not set (dq-038)",
+    "changelog": [
+      {
+        "entry_version": 1,
+        "at": "2026-11-26T16:00:00Z",
+        "what": "first catalog version",
+        "why": "catalogued from ss-instrumental-b1@1",
+        "approved_by": null,
+        "revisit_earlier_results": "no: this entry was never published, so no result was produced from it"
+      },
+      {
+        "entry_version": 2,
+        "at": "2026-11-27T00:00:00Z",
+        "what": "source ss-instrumental-b1@1 -> ss-instrumental-b1@4; status draft -> translated; status_history changed; texts changed; trail changed; open_decisions changed; rights_marks changed",
+        "why": "draft -> draft by code coordinator: Rework by writer-b (revise): Answers the rights remark (dl-022, paraphrase): the general 'helped me with it' is replaced by the concrete behaviour 'worked on it with me', so the main clause no longer follows the 'get help from the supervisor if needed' item I had recalled. This narrows the item a little, to hands-on help, which is the definition's example. The need condition stays in the item because the specification requires it for this facet; that condition is the only thing the new text shares with the recalled item, so I do not flag it again. From memory, not checked against any published text. | draft -> reviewed by code coordinator | reviewed -> translated by role methodologist-panel: Provisional: the panel of agents chose the version; the bilingual experts confirm it (binding, Decisions and owners).",
+        "approved_by": null,
+        "revisit_earlier_results": "no: no bundle in the catalog used cat-ss-instrumental-b1@1"
+      },
+      {
+        "entry_version": 3,
+        "at": "2026-11-27T12:00:00Z",
+        "what": "trail changed",
+        "why": "the source file changed",
+        "approved_by": null,
+        "revisit_earlier_results": "no: no bundle in the catalog used cat-ss-instrumental-b1@2"
+      }
+    ]
+  }
+}

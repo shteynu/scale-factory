@@ -3,7 +3,9 @@
 - **Status:** proposed, waiting for the owner (dq-046; binding, Decisions
   and owners: architecture records are the owner's, no provisional). Code built
   on it in branch `claude/phase-5-data-aaef82` is provisional.
-- **Date:** 2026-11-26.
+- **Date:** 2026-11-26; amended 2026-11-27 (section "Amendment of 2026-11-27",
+  after the owner's «Да, исправь» on four findings of the phase-5 run and the
+  review `docs/reviews/phase-5-fixes-review.md`), still proposed.
 - **Builds on:** ADR-001 (accepted, dq-013): files with an envelope, the
   coordinator as code; ADR-002 (accepted, dq-023): the driver, the queue entries it
   keeps by `driver_key`, rework, the panel's translation decision.
@@ -195,8 +197,9 @@ Option 1.
   choice named, reopens nothing and is noted, not routed); step
   `rework-questions` answers with a new version of the set, which is
   reviewed as before. Capped like items (`MAX_REWORK_ROUNDS` packets per
-  question, then `<question>|question-rework-cap`). Remarks no packet has
-  carried stay in `report.escalations`.
+  question, then `<question>|question-rework-cap`, decided as in the
+  amendment below). Remarks no packet has carried stay in
+  `report.escalations`, and at the cap are also attached to the cap entry.
 
 ### Answers to ADR-002's open questions
 
@@ -225,8 +228,8 @@ Option 1.
   list (dq-007, dq-008); the queue entry of a choice is in the choice file
   (`depends_on`, `queue_entry`), which the unit names as its `decision`.
 - Choices are not probed by the personas (only the panel's decision@2 is).
-- Decisions on question-rework caps, spec caps and question-round caps are
-  not applied; they wait.
+- Decisions on spec caps and question-round caps are not applied; they
+  wait. (Question-rework caps are applied since the amendment below.)
 - It never decides whether a delegation covers a question beyond the
   scope rule above (`delegationScope`); a wider or narrower scope is a
   ruling that changes that one function.
@@ -237,6 +240,70 @@ Option 1.
   chosen in two log entries, the transition cites the first and names the
   other in its remarks; a choice in one language and a provisional one in
   the other move the unit by the provisional code rule.
+
+## Amendment of 2026-11-27
+
+Four findings of the phase-5 run, fixed on the owner's «Да, исправь», and the
+review of the fixes (`docs/reviews/phase-5-fixes-review.md`, claude-fable-5-2).
+Proposed with the rest of this record (dq-046); the code is provisional.
+
+- **Question-rework caps are decided.** A question's cap is a chain of
+  entries, `<question>|question-rework-cap`, then `…|2`, … (owner, with
+  the human methodologist; a delegated answer is accepted as for the item
+  cap, provisional until the audit; a provisional token is held). `rework`
+  gives one more round, carried to `writer-q` with the decision. `accept`
+  keeps the question as it stands and overrides the remarks attached to
+  its entry when it was decided, and only those: a remark that comes later
+  opens the next entry of the chain. Any other option is held
+  (`unknown_option`).
+- **A person's reopening is outside the run budget.** An accepted decision
+  whose `reopens` names a question goes to `writer-q` whatever the cap
+  says (also after an `accept`); the cap limits the rounds the pipeline
+  asks for, not a person's.
+- **`attached_remarks` on a cap entry.** While a question waits at its
+  cap, the driver appends each open remark to the entry, once, as
+  `    - {ref: "<file@version|unit>", from: <source>, file: <path>, text: "<text>"}`
+  under `  attached_remarks:`, so that the person deciding the entry sees
+  the remarks that came after it was opened. A new field of the queue
+  format (human-gates' decision record has no such field); the driver only
+  appends it. Attached lines are not withdrawn when their report is redone
+  or the text changes (an open limit, recorded in the review).
+- **A unit with its writer is not moved on** (review of dq-027, minor 7):
+  an item in a rework packet with no answer, or a question in a
+  question-rework packet whose set has no next version, is not moved to
+  `translated` by the panel's decisions or by a choice until its writer
+  answers. Only a packet that holds the unit's current version holds it
+  back. The step is keyed by what it holds (`|held:<ids>`), so the same
+  decisions are applied after the answer.
+- **Persona orders are blind by construction.** A persona reads a *persona
+  view* the driver writes to `runs/<construct>/orders/persona-views/`
+  (persona views only): for each decided unit its id, kind, `of`,
+  `offers_not_needed`, one form (the persona's own, then `*/<s>`, then
+  `<r>/*`, then `*/*`; a unit with none of these holds the order) and its
+  chosen text; the chosen instruction as context when the packet does not
+  hold it (from a decision on its current English text). Never the English
+  source, a note, an author's label, or a panelist's or reconciler's
+  reason. The order names neither its inputs nor the decision: the
+  envelope it gives leaves out `inputs` and `content.decision`, which the
+  driver fills in when it stores the file (`fills` in the order's JSON;
+  `--check` fills them in the same way), and it writes no view of the
+  packet. This supersedes ADR-002's "persona orders read the blind view".
+  The limit: an agent with access to the repository can still find any
+  file by its name, and nothing detects that it did; the order and the
+  brief name none, and the brief forbids it.
+- **A persona report is checked** against its order (`probeCheck`): its
+  `content.decision` is the decision among the inputs, its persona is the
+  step's, it probes each decided unit once and nothing else, and flags
+  only those units; a redo is about the same decision and persona.
+- **Redoing a persona probe.** `runs/<construct>/briefs/persona-redo.json`
+  lists reports to redo, `{"redo": [{"report": "<id>@<version>", "reason":
+  "…"}]}`, written by a session for a probe that is known to be unsound
+  (here: `personas-he-newcomer-tpacket-supervisor-support-r4@1` read the
+  panel's reasons and the English text). The driver orders the next
+  version of each, with the report it replaces among the inputs (so the
+  step's key differs); the new version is then the one the remark index
+  reads. An entry that is malformed or names no stored report is held by
+  name.
 
 ## Consequences
 

@@ -8,7 +8,7 @@ import { createCoordinator } from '../pipeline/coordinator.mjs';
 import { loadSchemas, validateFile } from '../pipeline/schemas.mjs';
 import { createStore } from '../pipeline/store.mjs';
 import { buildCatalog, cardEntryContent, definitions, lineage } from './catalog.mjs';
-import { paths } from './build.mjs';
+import { pinnedPaths } from './snapshot.mjs';
 
 /**
  * Catalog properties (E4 QA, phase 5). Cases come from scale-catalog-keeping
@@ -24,7 +24,8 @@ import { paths } from './build.mjs';
  */
 
 const schemas = loadSchemas();
-const p = paths();
+// The run, queue, cards and catalog as of a pinned commit (snapshot.mjs), never the live files.
+const p = pinnedPaths();
 const T0 = '2026-11-26T16:00:00Z';
 const T1 = '2026-11-26T17:00:00Z';
 const T2 = '2026-11-26T18:00:00Z';
