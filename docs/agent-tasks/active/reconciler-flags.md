@@ -6,7 +6,7 @@
 - Base branch: main
 - Base commit: 3cac6da
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: the owner answered spec v1's open questions; the product role writes v2
+- Status: spec v2 drafted (35 criteria, open questions A to D); waiting for the owner's approval
 - Last updated: 2026-11-28
 - Last agent/tool: Claude Code (desktop app), claude-opus-5-5, coordinating session
 
@@ -95,6 +95,20 @@ lines:
     skipped_roles: {}
     skills: [agent-foundations, task-tracker, verification, human-gates, scale-factory-binding, translation-reconciliation, respondent-personas]
     gaps: []
+  - id: L2
+    goal: The project role skills follow the approved spec (its criterion 34) - translation-reconciliation (persona flags as input), methodologist-panel (the flag shown to panelists, labeled simulated), scale-domain-foundations (Item statuses, translated -> translated correction).
+    done_when: [spec criterion 34's checks; the role sets of methodologist-panel and translation-reconciliation against their baselines; the project gate]
+    touches: [.agents/skills/translation-reconciliation/, .agents/skills/methodologist-panel/, .agents/skills/scale-domain-foundations/, evals/roles/]
+    needs: [L1]   # the approved spec and decision record fix what the skills must say
+    human_decisions: [owner accepts each changed project skill (provisional use allowed, dl-005); the human methodologist reviews domain skills at audit]
+    kind: role-change
+    roles:
+      - {role: implementer, skill: implementation, runs_in: this-session, context: "the line's", model: inherited, effort: high, after: ["L1 gate:record approved"]}
+      - {role: evals, skill: agent-evals, runs_in: subagent, context: fresh, model: "the role's own row in runs/<construct>/models.json; rubric grader sonnet", effort: "the role's", after: [implementer]}
+      - {role: reviewer, skill: code-review, runs_in: subagent, context: fresh, model: fable, effort: high, after: [evals]}
+    skipped_roles: {}
+    skills: [skill-authoring, agent-evals, scale-factory-binding]
+    gaps: [G1]   # translation-reconciliation has no role set; one is built before its evals step
 topology:
   kind: this-session
   preferred: null
@@ -156,6 +170,13 @@ one writer at a time on one line is enough here.
 
 ## Decisions made
 
+- 2026-11-28, coordinating session (development-factory `The chain for
+  each kind of line`): the project-skill changes of spec v2 criterion 34
+  are line L2, a role-change line, not part of L1, because a change to a
+  pipeline role skill is checked against that role's evaluation set
+  (binding `Autonomous operation`). L2 follows L1's approved record on
+  the same branch; the topology stays `this-session`.
+
 - 2026-11-28, owner, answering "Take my recommended answers to the 8
   questions into spec v2?" with «Yes, write v2». The answers to spec v1's
   open questions, as the coordinating session recommended them:
@@ -191,8 +212,8 @@ one writer at a time on one line is enough here.
 
 ## Questions requiring an owner decision
 
-- Approve `reconciler-flags.spec.md` v2 once written (the answers to v1's
-  open questions are in `Decisions made`).
+- Approve `reconciler-flags.spec.md` v2; answer its open questions A to D
+  (or leave them open: the spec names what waits on each).
 
 ## Next concrete step
 
