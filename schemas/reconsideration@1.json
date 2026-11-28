@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reconsideration@1",
+  "title": "The reconciler's answer to simulated persona flags, one language",
+  "description": "Draft (ADR-005, proposed; not in force until the owner approves the record). Output of translation-reconciliation (role 6) for a reconsideration-packet@1: one answer per packet unit, covering each of the unit's flags with a note, of one of four kinds: `changed` (a changed proposed version, different from the current one, with its reason, the differences from the current version classified as in reconciliation@1, an optional alternative, open points and depends_on); `keep` (the current version kept, with a reason); `escalate` (a question for a person); `source` (feedback to the English source, routed to the writer as a reconciliation's source feedback is). It does not choose: a changed proposal goes to the panel. The envelope's inputs (filled in by the driver) are the packet and the persona reports it answers. Which fields each kind needs, and that a quoted restatement is labeled simulated, is checked by code (ADR-005, the reconsider step's check), as reworkCoverage checks item-rework@1. Provisional by construction.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "reconsideration@1"
+        },
+        "status": {
+          "const": "done"
+        },
+        "provisional": {
+          "const": true
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "packet",
+            "language",
+            "answers",
+            "escalations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "language": {
+              "$ref": "translation@1#/$defs/language"
+            },
+            "answers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/answer"
+              }
+            },
+            "escalations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "answer": {
+      "type": "object",
+      "required": [
+        "unit",
+        "flags",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "$ref": "envelope@1#/$defs/id"
+        },
+        "flags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "flag",
+              "note"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "flag": {
+                "type": "string",
+                "pattern": "^f[0-9]+$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "kind": {
+          "enum": [
+            "changed",
+            "keep",
+            "escalate",
+            "source"
+          ]
+        },
+        "differences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "wording",
+                  "meaning",
+                  "register",
+                  "format"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "keeps_source": {
+                "enum": [
+                  "proposed",
+                  "current",
+                  "both",
+                  "neither"
+                ]
+              }
+            }
+          }
+        },
+        "proposed": {
+          "$ref": "translation@1#/$defs/forms"
+        },
+        "proposed_from": {
+          "enum": [
+            "a",
+            "b",
+            "combined",
+            "new"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternative": {
+          "$ref": "translation@1#/$defs/forms"
+        },
+        "open_points": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "depends_on": {
+          "$ref": "translation@1#/$defs/depends_on"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

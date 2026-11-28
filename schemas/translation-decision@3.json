@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation-decision@3",
+  "title": "The panel's combined choice of translation after a reconsideration, one language",
+  "description": "Draft (ADR-005, proposed; not in force until the owner approves the record). Written by the coordinator from the three panelists' translation-rating@2 files on a reconsideration@1 that changed a proposal (methodologist-panel, Combining): a unit whose three choices give the same forms is decided, provisionally (binding, Decisions and owners: the panel chooses; bilingual experts confirm); every other unit is split and goes to a person. Same meaning as translation-decision@2, whose files stay valid: units are named by their blind id in the translation packet `packet`, so readers of @2 (finalFor, decidedIn, the persona view) read it the same way. Added: the reconsideration it rests on; per unit the decision whose version it revises (`revises`) and the persona reports whose flags led to it (`flagged_by`); the choice `current` (the version the unit held when the reconsideration was ordered). `proposed` and `alternative` are the reconsideration's, `a` and `b` the translators'. `queue_entry` is set when a unit is split, as in @2; the decision's own confirmation entry is found by its id (driver_key).",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation-decision@3"
+        },
+        "status": {
+          "const": "done"
+        },
+        "provisional": {
+          "const": true
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "packet",
+            "reconciliation",
+            "reconsideration",
+            "language",
+            "ratings",
+            "units",
+            "split",
+            "open_for_expert",
+            "queue_entry"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "reconciliation": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "reconsideration": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "language": {
+              "$ref": "translation@1#/$defs/language"
+            },
+            "ratings": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "envelope@1#/$defs/ref"
+              }
+            },
+            "units": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "revises",
+                  "flagged_by",
+                  "choices",
+                  "final",
+                  "reasons",
+                  "depends_on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "revises": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  },
+                  "flagged_by": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "envelope@1#/$defs/ref"
+                    }
+                  },
+                  "choices": {
+                    "$ref": "#/$defs/choices"
+                  },
+                  "final": {
+                    "$ref": "translation@1#/$defs/forms"
+                  },
+                  "reasons": {
+                    "$ref": "#/$defs/reasons"
+                  },
+                  "depends_on": {
+                    "$ref": "translation@1#/$defs/depends_on"
+                  }
+                }
+              }
+            },
+            "split": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "revises",
+                  "flagged_by",
+                  "choices",
+                  "reasons"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "revises": {
+                    "$ref": "envelope@1#/$defs/ref"
+                  },
+                  "flagged_by": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "envelope@1#/$defs/ref"
+                    }
+                  },
+                  "choices": {
+                    "$ref": "#/$defs/choices"
+                  },
+                  "reasons": {
+                    "$ref": "#/$defs/reasons"
+                  }
+                }
+              }
+            },
+            "open_for_expert": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "queue_entry": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^dq-[0-9]+$"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "choice": {
+      "enum": [
+        "proposed",
+        "alternative",
+        "a",
+        "b",
+        "current",
+        "none"
+      ]
+    },
+    "choices": {
+      "type": "object",
+      "required": [
+        "psychometrician",
+        "subject-expert",
+        "cross-cultural"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "psychometrician": {
+          "$ref": "#/$defs/choice"
+        },
+        "subject-expert": {
+          "$ref": "#/$defs/choice"
+        },
+        "cross-cultural": {
+          "$ref": "#/$defs/choice"
+        }
+      }
+    },
+    "reasons": {
+      "type": "object",
+      "required": [
+        "psychometrician",
+        "subject-expert",
+        "cross-cultural"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "psychometrician": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject-expert": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cross-cultural": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

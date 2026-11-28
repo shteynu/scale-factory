@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "translation-rating@2",
+  "title": "One panelist's choice of translation after a reconsideration, one language",
+  "description": "Draft (ADR-005, proposed; not in force until the owner approves the record). Output of one methodologist panelist (role M), alone and blind to the other panelists, for a reconsideration@1 that changed a proposal: per changed unit, which version keeps the source meaning best, having seen the simulated persona flags the reconsideration answered - the reconsideration's proposed or alternative version, translator a's or b's, the version the unit holds now (`current`), or none. Same meaning as translation-rating@1, for the units of a reconsideration; the A step of a translation round still writes @1, whose files stay valid. The coordinator combines the three ratings into translation-decision@3. The code check (ADR-005) requires exactly the reconsideration's changed units, and the reconsideration and packet the panelist was given.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "translation-rating@2"
+        },
+        "status": {
+          "const": "done"
+        },
+        "provisional": {
+          "const": true
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "reconsideration_packet",
+            "reconsideration",
+            "language",
+            "panelist",
+            "units",
+            "open_for_expert"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "reconsideration_packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "reconsideration": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "language": {
+              "$ref": "translation@1#/$defs/language"
+            },
+            "panelist": {
+              "enum": [
+                "psychometrician",
+                "subject-expert",
+                "cross-cultural"
+              ]
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "unit",
+                  "choice",
+                  "reason"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "unit": {
+                    "$ref": "envelope@1#/$defs/id"
+                  },
+                  "choice": {
+                    "enum": [
+                      "proposed",
+                      "alternative",
+                      "a",
+                      "b",
+                      "current",
+                      "none"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "open_for_expert": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

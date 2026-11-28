@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reconsideration-packet@1",
+  "title": "Reconsideration packet for the reconciler of one language",
+  "description": "Draft (ADR-005, proposed; not in force until the owner approves the record). Written by the coordinator for translation-reconciliation (role 6) when simulated personas flag translated units `return_to: reconciler` (persona-report@1): per flagged unit, under its blind id in the translation packet it was translated in, the English source, both translations, the earlier reconciliation's proposal, the version the unit holds now (the one the personas read, from the decision `current_from`) and each flag with the persona, the form and text it read, its reason and its quoted restatement, labeled simulated (persona-simulation, Filter, not data). A unit released by a person's decision (a holding entry decided, or a reconsideration cap decided `rework`) carries that decision, which the reconciler does not reopen. `number` counts the reconsideration packets of this translation packet and language from 1; the file's id and its answer's id are built from it. Read blind: its provenance (the units' ids and versions, the decisions, the reports) is withheld from the agent. The reconciler answers with reconsideration@1 and does not choose. Provisional by construction: it carries the panel's provisional decisions and simulated flags. The code check (ADR-005) requires unit and flag ids unique in the packet, every flag's report and every `current_from` among the envelope's inputs, and the id built from `language`, `packet` and `number`.",
+  "allOf": [
+    {
+      "$ref": "envelope@1"
+    },
+    {
+      "properties": {
+        "schema": {
+          "const": "reconsideration-packet@1"
+        },
+        "status": {
+          "const": "ready"
+        },
+        "provisional": {
+          "const": true
+        },
+        "content": {
+          "type": "object",
+          "required": [
+            "packet",
+            "reconciliation",
+            "translations",
+            "language",
+            "number",
+            "units"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "packet": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "reconciliation": {
+              "$ref": "envelope@1#/$defs/ref"
+            },
+            "translations": {
+              "type": "object",
+              "required": [
+                "a",
+                "b"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "a": {
+                  "$ref": "envelope@1#/$defs/ref"
+                },
+                "b": {
+                  "$ref": "envelope@1#/$defs/ref"
+                }
+              }
+            },
+            "language": {
+              "$ref": "translation@1#/$defs/language"
+            },
+            "number": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/unit"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "version": {
+      "type": "object",
+      "required": [
+        "forms",
+        "depends_on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "forms": {
+          "$ref": "translation@1#/$defs/forms"
+        },
+        "depends_on": {
+          "$ref": "translation@1#/$defs/depends_on"
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "unit",
+        "kind",
+        "text_en",
+        "translations",
+        "reconciled",
+        "current",
+        "current_from",
+        "earlier",
+        "flags",
+        "person_decisions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "$ref": "envelope@1#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "item",
+            "question",
+            "option"
+          ]
+        },
+        "facet": {
+          "$ref": "envelope@1#/$defs/id"
+        },
+        "of": {
+          "$ref": "envelope@1#/$defs/id"
+        },
+        "question_kind": {
+          "enum": [
+            "instruction",
+            "screening",
+            "referent-role",
+            "referent-gender",
+            "referent-tenure"
+          ]
+        },
+        "offers_not_needed": {
+          "type": "boolean"
+        },
+        "text_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "translations": {
+          "type": "object",
+          "required": [
+            "a",
+            "b"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "$ref": "#/$defs/version"
+            },
+            "b": {
+              "$ref": "#/$defs/version"
+            }
+          }
+        },
+        "reconciled": {
+          "type": "object",
+          "required": [
+            "proposed"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "proposed": {
+              "$ref": "translation@1#/$defs/forms"
+            },
+            "proposed_from": {
+              "enum": [
+                "a",
+                "b",
+                "combined",
+                "new"
+              ]
+            },
+            "alternative": {
+              "$ref": "translation@1#/$defs/forms"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "current": {
+          "$ref": "#/$defs/version"
+        },
+        "current_from": {
+          "$ref": "envelope@1#/$defs/ref"
+        },
+        "earlier": {
+          "type": "array",
+          "items": {
+            "$ref": "envelope@1#/$defs/ref"
+          }
+        },
+        "flags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/flag"
+          }
+        },
+        "person_decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/person_decision"
+          }
+        }
+      }
+    },
+    "flag": {
+      "type": "object",
+      "required": [
+        "id",
+        "report",
+        "persona",
+        "form",
+        "text_read",
+        "reason",
+        "quote",
+        "simulated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^f[0-9]+$"
+        },
+        "report": {
+          "$ref": "envelope@1#/$defs/ref"
+        },
+        "persona": {
+          "type": "object",
+          "required": [
+            "id",
+            "description",
+            "forms_read"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "envelope@1#/$defs/id"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "forms_read": {
+              "type": "string",
+              "pattern": "^(m|f|\\*)/(m|f|\\*)$"
+            }
+          }
+        },
+        "form": {
+          "type": "string",
+          "pattern": "^(m|f|\\*)/(m|f|\\*)$"
+        },
+        "text_read": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "restatement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "misunderstood",
+            "uncertain",
+            "understood"
+          ]
+        },
+        "simulated": {
+          "const": true
+        }
+      }
+    },
+    "person_decision": {
+      "type": "object",
+      "required": [
+        "kind",
+        "queue_entry",
+        "id",
+        "option",
+        "decided_by",
+        "delegated_under",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "holding-entry",
+            "reconsideration-cap"
+          ]
+        },
+        "queue_entry": {
+          "type": "string",
+          "pattern": "^dq-[0-9]+$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^dl-[0-9]+$"
+        },
+        "option": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delegated_under": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^dl-[0-9]+$"
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provisional": {
+          "const": true
+        },
+        "audit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

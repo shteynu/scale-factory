@@ -6,7 +6,7 @@
 - Base branch: main
 - Base commit: 3cac6da
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: spec approved by the owner (v2 with answers A to D, written as v3); architect next
+- Status: ADR-005 proposed by the architect; its findings P1 to P3 (spec silent) with the product role; then the owner approves the record
 - Last updated: 2026-11-28
 - Last agent/tool: Claude Code (desktop app), claude-opus-5-5, coordinating session
 
@@ -154,6 +154,14 @@ one writer at a time on one line is enough here.
   waiting, even when its `status` reads `decided` (from v2's criterion 33
   and ADR-004 `Accepting a decision`).
 
+- Architect role (subagent, fresh context, claude-opus-5-5, effort xhigh as
+  briefed): `docs/adr/adr-005-reconciler-flags.md` (proposed), draft
+  schemas `reconsideration-packet@1`, `reconsideration@1`,
+  `translation-rating@2`, `translation-decision@3`. All 35 criteria
+  mapped; 14 implementation steps; L2's skill changes listed. Checked by
+  the coordinating session: only new files; gate 391 tests, 390 pass,
+  0 fail, 1 todo; check-skills and check-boundaries pass.
+
 ## In progress
 
 - Waiting for the owner: approval of spec v1 and the answers to its open
@@ -236,7 +244,10 @@ one writer at a time on one line is enough here.
 
 ## Questions requiring an owner decision
 
-- Approve the decision record, once the architect writes it.
+- Approve ADR-005, after the product role answers its findings P1 to P3
+  (a flag on a unit not `translated`; a person's answer to a split
+  reconsideration decision; a kept flag after its confirmation entry is
+  decided).
 
 ## Next concrete step
 
