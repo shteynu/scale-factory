@@ -6,7 +6,7 @@
 - Base branch: main
 - Base commit: 3cac6da
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: spec v2 drafted (35 criteria, open questions A to D); waiting for the owner's approval
+- Status: spec approved by the owner (v2 with answers A to D, written as v3); architect next
 - Last updated: 2026-11-28
 - Last agent/tool: Claude Code (desktop app), claude-opus-5-5, coordinating session
 
@@ -204,16 +204,31 @@ one writer at a time on one line is enough here.
      own (as agents' escalations under ADR-004); the dq-024 case is
      answer 2.
 
+- 2026-11-28, owner, answering "Approve spec v2 with my answers to A–D?"
+  with «Approve with answers»: spec v2 is approved together with these
+  answers to its open questions, as the coordinating session recommended
+  them; the product role writes them into v3, which carries the approval:
+  - A. A holding entry is a waiting queue entry with no `driver_key` whose
+    `affects` names the flagged unit or its question (on the real run:
+    dq-024 only; no entry is edited by hand).
+  - B. A reconsideration already made on a flag whose report is later
+    replaced by a redo stays as it is; nothing is undone. The redone
+    report's flags are judged like any flag (current or not).
+  - C. At the cap entry a person may answer `accept` (keep the current
+    translation) or `rework` (one more reconsideration); the driver
+    applies the answer as it applies rework-cap answers under ADR-004.
+  - D. A held flag is shown in the driver report only, naming its holding
+    entry; nothing is appended to that entry.
+
 ## Approval gates
 
-- Spec: owner, never provisional.
+- Spec: owner, never provisional. Approved 2026-11-28 (v2 with answers A to D).
 - Decision record: owner, never provisional.
 - Merge to `main`: owner.
 
 ## Questions requiring an owner decision
 
-- Approve `reconciler-flags.spec.md` v2; answer its open questions A to D
-  (or leave them open: the spec names what waits on each).
+- Approve the decision record, once the architect writes it.
 
 ## Next concrete step
 
