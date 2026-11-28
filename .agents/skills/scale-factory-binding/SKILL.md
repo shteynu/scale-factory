@@ -4,7 +4,7 @@ description: Project binding of the scale factory - who owns each human decision
 metadata:
   tree-code: P1
   depends-on: scale-domain-foundations, human-gates, orchestration, retrieval-corpus
-  kit-commit: 298b32b
+  kit-commit: aa26343
 ---
 
 # Scale Factory Binding
