@@ -6,7 +6,7 @@
 - Base branch: main
 - Base commit: 3cac6da
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: ADR-005 proposed by the architect; its findings P1 to P3 (spec silent) with the product role; then the owner approves the record
+- Status: spec v4 (draft: criterion 8 for P3, new criterion 36, owner questions P1 and P2) and ADR-005 (proposed) wait for the owner
 - Last updated: 2026-11-28
 - Last agent/tool: Claude Code (desktop app), claude-opus-5-5, coordinating session
 
@@ -162,6 +162,13 @@ one writer at a time on one line is enough here.
   the coordinating session: only new files; gate 391 tests, 390 pass,
   0 fail, 1 todo; check-skills and check-boundaries pass.
 
+- Product role: spec v4 answering the architect's findings: P3 from the
+  records (criterion 8), the part of P1 about units past `translated`
+  from the records (new criterion 36); P1 for units not yet `translated`
+  and P2 are owner questions. Checked: only the header, the precedence
+  sentence, criteria 8 and 36, `Open questions` and `Versions` differ
+  from v3.
+
 ## In progress
 
 - Waiting for the owner: approval of spec v1 and the answers to its open
@@ -244,10 +251,9 @@ one writer at a time on one line is enough here.
 
 ## Questions requiring an owner decision
 
-- Approve ADR-005, after the product role answers its findings P1 to P3
-  (a flag on a unit not `translated`; a person's answer to a split
-  reconsideration decision; a kept flag after its confirmation entry is
-  decided).
+- Approve spec v4 with answers to its questions P1 (a flag on a unit not
+  yet `translated`) and P2 (a person's answer to the split entry of a
+  reconsideration decision); approve ADR-005.
 
 ## Next concrete step
 

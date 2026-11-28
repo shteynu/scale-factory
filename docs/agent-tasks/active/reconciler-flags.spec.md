@@ -1,11 +1,12 @@
 # Spec: Persona flags addressed to the reconciler reach a step that acts on them
 
-- Version: 3
-- Status: approved
-- Approved by: the owner, 2026-11-28, «Approve with answers» (v2 together
-  with answers A to D; task file `Decisions made`, commit 12d6ce7). Not
-  provisional (binding, `Decisions and owners`, "Approve a development
-  spec").
+- Version: 4
+- Status: draft
+- Approved by: — v4 is not yet approved; the owner approves it, never
+  provisionally (binding, `Decisions and owners`, "Approve a development
+  spec"). v3 was approved by the owner, 2026-11-28, «Approve with answers»
+  (v2 together with answers A to D; task file `Decisions made`, commit
+  12d6ce7).
 - Line: L1, branch `reconciler-flags` (task file
   `docs/agent-tasks/active/reconciler-flags.md`)
 - Sources:
@@ -184,7 +185,7 @@ that person. Every driver report shows where each flag stands.
 
 ## Acceptance criteria
 
-The cases of criteria 14–24 and 32 take precedence over criterion 1.
+The cases of criteria 14–24, 32 and 36 take precedence over criterion 1.
 "Reported" means it appears in the driver's printed report on every run
 that finds that state, not only on the run that made it. "Appended to an
 entry" means lines added under that queue entry in `decisions/queue.yaml`,
@@ -302,12 +303,27 @@ is appended today (ADR-004 amendment).
      bilingual experts: the flag's report and unit, the persona's quoted
      restatement labeled simulated, and the reconciler's reason.
    - The report shows it as kept, naming that entry.
+   - If a person has decided the confirmation entry, by a decision that
+     ADR-004 accepts, since the reconsideration was ordered, then nothing
+     is appended to it. The report shows the flag as kept, naming the entry
+     and the log id, for that person (as in criteria 19 and 35). An entry
+     whose recorded answer is not accepted still counts as undecided here,
+     as in criterion 33.
 
    Check: test: after a keep, no rating order; the confirmation entry has
    exactly one appended line for the flag, holding the report id, the unit,
    "simulated" and the reason; every other line of the queue file is
-   byte-equal; a second run appends nothing.
-   Source: OA-6; ADR-002 `Rework` (`keep` answers a remark, by analogy);
+   byte-equal; a second run appends nothing. Test: order the
+   reconsideration, then log an accepted decision of the confirmation
+   entry, then store a keep. `decisions/queue.yaml` is byte-equal before
+   and after, and the report shows the flag kept with the entry and the
+   log id. With a delegated answer on that co-owned entry, the line is
+   appended as before.
+   Source: OA-6; criteria 19, 31 (a note only while the entry waits), 33
+   and 35; ADR-004 amendment (`attached_remarks` is appended only while
+   its entry waits); human-gates `Recording a decision` (a decided entry
+   is the person's record); ADR-002 `Rework` (`keep` answers a remark, by
+   analogy);
    ADR-004 amendment (`attached_remarks`: appended once, the driver only
    appends).
 9. Given an answer that escalates, then:
@@ -529,6 +545,22 @@ is appended today (ADR-004 amendment).
     output is today.
     Check: test, as the existing order-binding tests, for the new step.
     Source: `run.mjs` `orderBinding`; ADR-002 `Changes after the reviews`.
+36. Given a reconciler flag on a unit the owner has moved past `translated`
+    (`interviewed`, `in_pilot`, `verified` or `rejected`; for an option,
+    its question), then:
+    - no reconsideration is ordered, now or later;
+    - the flag is reported for the owner, naming the unit's status;
+    - nothing is appended to any entry.
+
+    Flags on a unit that is not yet `translated` are open question P1.
+    Check: test: move a flagged item and a flagged option's question to
+    `interviewed` with an owner's log entry; no reconciler order, the
+    report names the status and the owner, and `decisions/queue.yaml` is
+    byte-equal; a second run is the same.
+    Source: scale-domain-foundations `Item statuses` ("Transitions after
+    `translated` belong to people; the coordinator refuses them from any
+    agent"; the correction of OA-1 is `translated -> translated` only);
+    human-gates `The rule`.
 
 ### Notes to people's entries
 
@@ -752,18 +784,38 @@ A hint for splitting the work, not design:
 
 ## Open questions
 
-None are open. v1's eight questions are answered (OA-1 to OA-8), and v2's
-questions A to D are answered (OA-A to OA-D) and written into criteria 21,
-24, 29, 30, 32 and 33.
+v1's eight questions are answered (OA-1 to OA-8), and v2's questions A to
+D are answered (OA-A to OA-D) and written into criteria 21, 24, 29, 30, 32
+and 33. The architect's findings on v3 (ADR-005, `Findings for the product
+role`, 19a4074) leave two questions for the owner. Finding P3 is answered
+from the records in criterion 8. Finding P1, for units past `translated`,
+is answered in criterion 36.
 
-**What can go ahead** now that the owner has approved this spec: the
-design and the building of every criterion, 1 to 35. A decision record, if
-the architect writes one, is the owner's to approve, never provisionally.
-The skill changes of criterion 34 are provisional until the owner accepts
-them.
+| # | Question | Options and what each changes | Blocks criteria | Waiting for |
+| --- | --- | --- | --- | --- |
+| P1 | A reconciler flag on a unit that is not yet `translated`: an agreed unit whose item or question is still `reviewed`, for example because the other language or a sibling option was split and waits for a person. Criteria 1, 11 and 16 assume a stored translation. | (a) Hold the flag, reported with its cause, until the unit is `translated`; then judge it as any flag (criteria 15–19, 32, 1). This is the architect's interim. The flag waits as long as the person's choice it depends on, and the misread version is the one that first moves the unit to `translated`. (b) Route it now. A changed panel choice becomes the translation the unit takes when it moves to `translated`, so no correction is needed later. The move to `translated` and the confirmation note (criterion 31) must then take the newer decision, which is more design. (c) Route it now, but apply a changed choice only once the unit is `translated`, by criterion 11's correction. | 1 and 16 for such units; In scope, first bullet | Owner. |
+| P2 | What does a person's answer to the split entry of a reconsideration decision (criterion 6) do? ADR-004 applies `unit_choices` only through `reviewed -> translated`, and no person rule changes a `translated` unit (ADR-004 open question 3). OA-1 covers the panel's choice only. | (a) Apply it: a person's choice on the split unit, or a provisional `proposed` set under the owner's delegation, makes a new version by criterion 11's correction. It is performed in the chooser's name, citing the log id, never on a delegated answer, and is provisional when the token is. This answers ADR-004 open question 3 for this case. (b) Report it, not applied. This is the architect's interim: the unit keeps its earlier translation, the flag stays waiting on a person with the entry, and a later line builds applying it. (c) Apply only a person's own choice, never a provisional token. | 6 (after a person's answer), 26 | Owner. The entries themselves are the bilingual experts' with the owner. |
 
-**What waits:** nothing on an open question. A driver run of this line on
-the real run waits for the owner's merge (`Non-goals`).
+**What can go ahead** once the owner approves v4: the design and the building of every criterion, 1 to
+36. A decision record, if the architect writes one, is the owner's to
+approve, never provisionally. The skill changes of criterion 34 are
+provisional until the owner accepts them.
+
+While P1 and P2 are open, the architect's interim behaviour may be built.
+For P1 that is option (a): hold, then judge once `translated`. For P2 that
+is option (b): report, not applied. Under either other option of P1, the
+held flags are routed on the next run, since the driver works by content.
+Under P2 (a) or (c), a recorded answer is applied on the next run once the
+rule is built. In that case the consequence text of split entries written
+under the interim ("recorded but not yet applied") is out of date, and
+must be said so in the report, because the driver only appends to entries.
+No flag on the real run is affected: all five are on `translated` units
+(`Problem`), and no reconsideration decision exists yet.
+
+**What waits:** routing a flag on a `reviewed` unit other than by the
+interim (P1); applying a person's answer to a reconsideration's split entry
+(P2). A driver run of this line on the real run waits for the owner's merge
+(`Non-goals`).
 
 ## Versions
 
@@ -816,3 +868,21 @@ the real run waits for the owner's merge (`Non-goals`).
   - `Open questions`: A–D removed, and none remain; "what can go ahead /
     what waits" is updated.
   - Added or removed criteria: none.
+- 4 (2026-11-28): answers the architect's findings P1 to P3 on v3
+  (ADR-005, `Findings for the product role`, 19a4074). Draft again,
+  because it changes an approved spec; by the product role.
+  - Changed:
+    - 8: no line is appended to a confirmation entry that a person decided
+      after the reconsideration was ordered; the kept flag is reported with
+      the entry and the log id (P3, from criteria 19, 31, 33 and 35 and
+      ADR-004);
+    - the sentence before criterion 1: criterion 36 also takes
+      precedence.
+  - Added:
+    - 36: a flag on a unit past `translated` is not routed and is reported
+      for the owner (P1, from `Item statuses`).
+  - Open questions P1 (a flag on a unit not yet `translated`) and P2 (a
+    person's answer to a reconsideration's split entry), each with the
+    architect's interim allowed meanwhile.
+  - Work built against v3 is unaffected except criterion 8's append, which
+    now skips a decided entry, and the new criterion 36.
