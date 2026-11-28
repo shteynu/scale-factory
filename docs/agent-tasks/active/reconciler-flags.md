@@ -6,7 +6,7 @@
 - Base branch: main
 - Base commit: 3cac6da
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: intake done, plan recorded; product role drafting the spec
+- Status: spec v1 drafted (draft, 30 criteria, 8 open questions); waiting for the owner's approval
 - Last updated: 2026-11-28
 - Last agent/tool: Claude Code (desktop app), claude-opus-5-5, coordinating session
 
@@ -124,9 +124,18 @@ one writer at a time on one line is enough here.
 - Intake and plan (this file).
 - Gap log started: `docs/agent-tasks/skill-gaps.md` (plan step 2).
 
+- Product role: `reconciler-flags.spec.md` v1, draft (subagent, fresh
+  context, claude-opus-5-5, effort high as briefed; the applied effort is
+  not visible to the subagent). Checked by the coordinating session: the
+  five reconciler flags on the real run (r2: ss-emotional-a2 he,
+  ss-emotional-b4 he, ss-appreciation-a1 ru; r5: ss-q-gender--other ru,
+  twice) and ADR-004 still proposed (dq-046 waiting) match the store and
+  the queue.
+
 ## In progress
 
-- Product role: the spec `reconciler-flags.spec.md`.
+- Waiting for the owner: approval of spec v1 and the answers to its open
+  questions 1 to 8.
 
 ## Remaining
 
@@ -153,9 +162,17 @@ one writer at a time on one line is enough here.
 
 ## Questions requiring an owner decision
 
-- Approve the spec, once drafted.
+- Approve `reconciler-flags.spec.md` v1; answer its open questions 1 to 8
+  (or leave them open: the spec names what may go ahead without them).
 
 ## Next concrete step
 
-Brief the product role (product-spec, opus, high, fresh context) to draft
-`docs/agent-tasks/active/reconciler-flags.spec.md`.
+On the owner's answers: the product role writes spec v2 with them (or the
+owner approves v1 as it stands); once approved, brief the architect
+(architecture-decisions, opus, xhigh, fresh context).
+
+For the retrospective: the request was one sentence; the spec found that
+acting on a flag means a new reconciler step, a new panel rating and a new
+persona probe, with 8 owner questions. Whether the product role widened
+the scope or the line was larger than the phase-5 note said is to be read
+at the retrospective, not decided now.
