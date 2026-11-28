@@ -100,7 +100,7 @@ calibration, no panel decision leaves provisional status.
 | Evaluation sets and baselines (E5 role sets, E9 quality set) | `evals/` |
 | Pipeline runs: analyst drafts, agent outputs, coordinator stores | `runs/` |
 | Run registers of autonomous runs, one file per run, written by the managing session (session-management `The run register`) | `docs/agent-tasks/runs/` (planned) |
-| Skill gap log, kept across runs (development-factory `Skill gaps`) | `docs/agent-tasks/skill-gaps.md` (planned) |
+| Skill gap log, kept across runs (development-factory, Skill gaps) | `docs/agent-tasks/skill-gaps.md` |
 | Development specs, one per line, next to its task file and named after its branch with the ending .spec.md (product-spec) | `docs/agent-tasks/active/` |
 | Rights-guard comparison set (published items quoted from the corpus) | `corpus/comparison/` |
 

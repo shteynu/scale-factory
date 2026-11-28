@@ -5,7 +5,7 @@
 - Branch: kit-sdd-plan
 - Base branch: main
 - Base commit: fc7be90
-- Status: plan recorded; next step waits for the owner's choice of a line
+- Status: step 1 in progress: the proving run is the line `reconciler-flags` (its own task file)
 - Last updated: 2026-11-28
 - Last agent/tool: Claude Code (desktop app), claude-opus-5-5
 
@@ -89,13 +89,21 @@ In order; each step is its own line of work.
 
 ## Open
 
-- Owner: choose the line for the proving run (step 1); for dq-027, decide
-  it in the queue.
-- Owner, cleanup in this repository: the worktrees and branches
-  `kit-pin-ps-cr-evals` and `kit-pin-qa-evals` (local and on GitHub), and
-  this branch `kit-sdd-plan` once merged.
+- None for the owner at this level; the proving run's questions are in
+  `active/reconciler-flags.md`.
 
 ## Decided
+
+- 2026-11-28: the line for the proving run is `reconciler-flags` (phase 5
+  `Remaining` 4: the driver routes persona flags addressed to the
+  reconciler), the owner's choice («Reconciler flags (Recommended)»). The
+  plan's candidate dq-027 was out of date when this file was written: it
+  was decided as dl-026 and built, reviewed and merged in phase 5
+  (ADR-004, merge 2b8fd37). Progress is in
+  `active/reconciler-flags.md`; the gap log `skill-gaps.md` is started
+  with it (step 2). The cleanup that `Open` asked for (branches
+  `kit-pin-ps-cr-evals`, `kit-pin-qa-evals`, `kit-sdd-plan`, local and on
+  GitHub) is done; none of them exists.
 
 - 2026-11-28: the owner states that the kit is the product and
   scale-factory its proving ground («Кит как продукт, development-factory,
@@ -105,7 +113,5 @@ In order; each step is its own line of work.
 
 ## Next concrete step
 
-A new session reads this file, asks the owner which line to prove the
-chain on (dq-027 or another), then opens
-`.agents/skills/shared/development-factory/SKILL.md` and starts its intake
-for that line.
+Follow `active/reconciler-flags.md`; after its retrospective, step 2's gap
+entries and then step 3.
