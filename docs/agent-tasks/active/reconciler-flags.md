@@ -146,6 +146,14 @@ one writer at a time on one line is enough here.
   twice) and ADR-004 still proposed (dq-046 waiting) match the store and
   the queue.
 
+- Spec v3, `approved` by the owner (v2 with answers A to D), written by
+  the product role; the coordinating session checked that only criteria
+  21, 24, 29, 30, 32 and 33 differ from v2. Reading to note for the owner:
+  criterion 33 counts an entry whose recorded answer is not accepted (a
+  delegated answer on an entry the bilingual experts co-own) as still
+  waiting, even when its `status` reads `decided` (from v2's criterion 33
+  and ADR-004 `Accepting a decision`).
+
 ## In progress
 
 - Waiting for the owner: approval of spec v1 and the answers to its open

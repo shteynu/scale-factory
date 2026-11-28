@@ -1,9 +1,11 @@
 # Spec: Persona flags addressed to the reconciler reach a step that acts on them
 
-- Version: 2
-- Status: draft
-- Approved by: — (the owner approves; never provisionally: binding,
-  `Decisions and owners`, "Approve a development spec")
+- Version: 3
+- Status: approved
+- Approved by: the owner, 2026-11-28, «Approve with answers» (v2 together
+  with answers A to D; task file `Decisions made`, commit 12d6ce7). Not
+  provisional (binding, `Decisions and owners`, "Approve a development
+  spec").
 - Line: L1, branch `reconciler-flags` (task file
   `docs/agent-tasks/active/reconciler-flags.md`)
 - Sources:
@@ -15,6 +17,9 @@
   - The owner's answers to v1's eight open questions, 2026-11-28 (task
     file `Decisions made`, committed at 5973d29). Cited below as **OA-N**,
     meaning owner, 2026-11-28, task file `Decisions made`, answer N.
+  - The owner's answers to v2's open questions A to D, given with the
+    approval, 2026-11-28, «Approve with answers» (task file `Decisions
+    made`, committed at 12d6ce7). Cited below as **OA-A** to **OA-D**.
   - Recorded decisions and queue entries: dq-024 (its `note`), dq-029,
     dq-030, dq-050, dq-052, dq-053, dq-054 (waiting); dq-045 / dl-044
     (persona effort); dl-002, dl-004 (autonomous work); dl-005 (provisional
@@ -128,9 +133,10 @@ that person. Every driver report shows where each flag stands.
   (`run.mjs` lines 1029–1042; ADR-002 `Changes after the reviews`: "Every
   panel decision, split or not, ... has a queue entry"). For the real run:
   dq-029, dq-030, dq-054.
-- **Holding entry**: a waiting queue entry, written by a person, that holds
-  open the matter a flag is about (OA-2). For the real run this is dq-024,
-  for F4 and F5. Which entries count in general is open question A.
+- **Holding entry**: a waiting queue entry that holds open the matter a
+  flag is about (OA-2). It is a waiting entry with no `driver_key` whose
+  `affects` names the flagged unit or its question (OA-A). For the real run
+  this is dq-024 only, for F4 and F5; no entry is edited by hand.
 
 ## In scope
 
@@ -444,13 +450,22 @@ is appended today (ADR-004 amendment).
 21. Given a persona report replaced by a redo (a later version of the same
     report), then the flags of the replaced version that no
     reconsideration has carried are not carried; only the latest version's
-    flags count. A flag already carried before its report was replaced is
-    open question B.
+    flags count. For a flag already carried before its report was replaced:
+    - the reconsideration and everything that followed it stay as they
+      are; nothing is undone;
+    - the redone report's flags are judged like any flag. A flag on a
+      translation that is no longer current falls under criterion 16;
+      otherwise criteria 1, 24 and the rest apply as usual.
+
     Check: test with `briefs/persona-redo.json` naming a report whose flag
-    is not yet carried.
+    is not yet carried. Test: a report whose flag was carried and answered,
+    then redone. The answer, any new decision and unit version, and any
+    appended lines are byte-equal before and after the redo. A flag of the
+    redone report on the changed unit is reported as not current; one on a
+    kept unit reaches the cap entry of criterion 24.
     Source: ADR-004 amendment (`Redoing a persona probe`: the new version
     is the one read); `rework.mjs` (only the latest version of each file is
-    read).
+    read); OA-B.
 22. Given a run after which no new agent output and no new decision has
     arrived, when the driver runs again, then it writes no new order,
     stored file, queue entry or appended queue line for any reconciler
@@ -481,16 +496,34 @@ is appended today (ADR-004 amendment).
     - the flag is reported with that entry.
 
     A delegated answer to the entry is not accepted, per ADR-004's scope
-    for entries the bilingual experts co-own. What a person's answer to it
-    does is open question C.
+    for entries the bilingual experts co-own. The entry offers two options,
+    and the driver applies an accepted answer as it applies rework-cap
+    answers under ADR-004:
+    - `accept`: the current translation is kept; the flags on the entry
+      are not carried and the unit does not change;
+    - `rework`: one more reconsideration carries the entry's open flags,
+      with the person's decision (log id, basis) in the order. The round
+      counts as given once it is ordered, whatever its answer. While it is
+      unanswered nothing more is carried.
+
+    A flag still open after either answer opens the next entry of the
+    chain, not a second reconsideration. Any other option is held as an
+    unknown option.
     Check: test: one reconsideration answered, then a new flag: no order,
-    one entry with the owner field `bilingual experts; owner`; a second
-    run adds no entry; a third flag adds one appended line to the same
-    entry.
-    Source: OA-4; ADR-002 and ADR-004 (caps: `MAX_REWORK_ROUNDS`,
-    `run.mjs` line 47; cap entries found by `driver_key`; `attached_remarks`;
-    `delegationScope`: a co-owner other than the human methodologist leaves
-    a delegated answer waiting); AGENTS.md rule 2.
+    one entry with the owner field `bilingual experts; owner` and the
+    options `accept` and `rework`; a second run adds no entry; a third flag
+    adds one appended line to the same entry. Test: an accepted `accept`;
+    no order, the unit unchanged, and the flags reported as answered by
+    that log id. Test: an accepted `rework`: one reconsideration ordered,
+    whose order contains the log id and basis; a later flag opens the
+    next entry of the chain. Test: an unknown option is held; a delegated
+    answer leaves the entry waiting.
+    Source: OA-4; OA-C; ADR-002 and ADR-004 (caps: `MAX_REWORK_ROUNDS`,
+    `run.mjs` line 47; cap entries found by `driver_key` and chained
+    `|2`, ...; `Rework cap`: `rework` and `accept`; amendment: any other
+    option held `unknown_option`; `attached_remarks`; `delegationScope`: a
+    co-owner other than the human methodologist leaves a delegated answer
+    waiting); AGENTS.md rule 2.
 25. Given the reconciler's output with another id, version or model than
     its order names, or more than one file, then it is held as any agent
     output is today.
@@ -528,17 +561,29 @@ is appended today (ADR-004 amendment).
     - the flag is reported as held, naming that entry;
     - the hold does not count toward the cap of criterion 24.
 
-    Which entries are holding entries is open question A. A panel
-    decision's confirmation entry is never one, or every translated unit
-    would be held: every panel decision has one (criterion 6). Whether the
-    held flag is also appended to the entry is open question D.
-    Check: test: a person-written waiting entry that holds the matter of a
-    flagged unit (built to the rule that answers open question A): no
-    reconciler order; the report names the entry. A store whose only
-    waiting entry for the unit is its confirmation entry: the flag is
-    routed (criterion 1).
-    Source: OA-2; ADR-002 `Changes after the reviews` (confirmation entries
-    for every panel decision).
+    A holding entry is a waiting entry with no `driver_key` whose `affects`
+    names the flagged unit or, for an option, its question (OA-A). A panel
+    decision's confirmation entry is never one, since the driver writes it
+    with a `driver_key`; otherwise every translated unit would be held
+    (criterion 6). The held flag is shown in the driver report only,
+    naming its holding entry; nothing is appended to that entry (OA-D).
+    Check: test, each case with `decisions/queue.yaml` byte-equal after
+    the run:
+    - a waiting entry with no `driver_key` whose `affects` names the
+      flagged item: no reconciler order; the report names the entry;
+    - one whose `affects` names the question of a flagged option: held the
+      same way;
+    - a waiting entry with a `driver_key` whose `affects` names the unit
+      (a cap entry, as dq-052): the flag is routed (criterion 1);
+    - a store whose only waiting entry for the unit is its confirmation
+      entry: the flag is routed;
+    - an entry with no `driver_key` that is not waiting, or whose
+      `affects` names neither the unit nor its question: the flag is
+      routed.
+
+    Source: OA-2; OA-A; OA-D; ADR-002 `Changes after the reviews`
+    (confirmation entries for every panel decision, found by
+    `driver_key`).
 33. Given a flag held under criterion 32, when its holding entry is
     decided by an accepted decision (ADR-004 `Accepting a decision`: for an
     entry the bilingual experts co-own, a delegated answer does not count),
@@ -547,13 +592,16 @@ is appended today (ADR-004 amendment).
     - otherwise the flag is routed as in criterion 1.
 
     The order gives the reconciler the holding entry and the person's
-    decision (log id, option, basis) as a decision it does not reopen.
+    decision (log id, option, basis) as a decision it does not reopen. An
+    entry whose recorded answer is not accepted still counts as waiting
+    under OA-A's rule, even if its `status` reads `decided`.
     Check: test: decide the holding entry in the log with an accepted
     decision; the next run orders the reconsideration, and the order
     contains the log id, option and basis. With a delegated answer on a
-    co-owned entry, the flag stays held.
+    co-owned entry, the flag stays held, also when the entry's `status`
+    reads `decided`.
     Source: OA-2 ("routed after the person answers if still current");
-    human-gates `The rule`; ADR-004 `Accepting a decision` (scope).
+    OA-A; human-gates `The rule`; ADR-004 `Accepting a decision` (scope).
 
 ### Reporting, effort, the gate
 
@@ -623,24 +671,26 @@ is appended today (ADR-004 amendment).
     - F1 and F2 are carried by a reconsideration of the Hebrew reconciler,
       and F3 by one of the Russian reconciler, each order carrying its
       flag's quote labeled simulated (criteria 1, 2; OA-5);
-    - F4 and F5 are held, each reported with dq-024; no reconsideration is
-      ordered for `ss-q-gender--other` (criterion 32; OA-2);
+    - F4 and F5 are held, each reported with dq-024 and no other entry;
+      no reconsideration is ordered for `ss-q-gender--other`. dq-052 and
+      dq-054 name the same question but have a `driver_key`, so they do
+      not hold it (criterion 32; OA-2; OA-A);
     - no rating order, new decision or new unit version is made for any of
       the five; no line is appended to any entry; none of the five is
       listed as an unrouted escalation;
     - nothing under the real `runs/` or `decisions/` is written.
 
     Check: snapshot test asserting each of these states.
-    Source: the request; OA-2; OA-5; dq-024 `note`; phase-4 task file; the
-    store files.
+    Source: the request; OA-2; OA-5; OA-A; OA-D; dq-024 `note`; phase-4
+    task file; the store files.
 30. Given the snapshot run of criterion 29, then nothing this line produces
     chooses between «пол» and «гендер» or a third option. dq-024, dq-050,
-    dq-052, dq-053 and dq-054 are byte-equal before and after, except a
-    line appended to dq-024 if open question D is answered that way.
+    dq-052, dq-053 and dq-054 are byte-equal before and after; nothing is
+    appended to dq-024 (OA-D).
     Check: snapshot test comparing those entries' blocks before and after;
     manual review of the diff of the snapshot's `decisions/queue.yaml`.
     Source: human-gates `The rule`; binding, "Choose a translation"; dq-024
-    (owner, with the bilingual experts); OA-2.
+    (owner, with the bilingual experts); OA-2; OA-D.
 
 ## Expected areas
 
@@ -702,38 +752,18 @@ A hint for splitting the work, not design:
 
 ## Open questions
 
-v1's eight questions are answered (OA-1 to OA-8). These remain, narrower,
-because the answers leave them underdetermined. The kind of each is per
-human-gates; who decides is per the binding, `Decisions and owners`.
+None are open. v1's eight questions are answered (OA-1 to OA-8), and v2's
+questions A to D are answered (OA-A to OA-D) and written into criteria 21,
+24, 29, 30, 32 and 33.
 
-| # | Question | Options and what each changes | Blocks criteria | Waiting for |
-| --- | --- | --- | --- | --- |
-| A | Which waiting entries count as holding the matter of a flag (OA-2)? OA-2 and OA-5 fix the real-run outcome: dq-024 holds F4–F5, and F1–F3 are not held. A confirmation entry cannot count (criterion 32). | (a) A waiting entry with no `driver_key` (written by a person or session, not the driver) whose `affects` names the unit, or the question an option belongs to. On the real run only dq-024 holds `ss-q-gender--other`: dq-052 and dq-054 have driver keys, and dq-007 and dq-021 name no unit. Cost: such an entry holds flags on all of a question's options, whatever its matter. (b) An explicit mark that the entry holds a unit's translation in a language, written into the entry by whoever opens it. This is a queue format change, and dq-024 needs the mark added by a person or session (not this line) before the real run, or F4–F5 would be routed. (c) A list kept beside the run, like `persona-redo.json`, naming each held unit and language with its entry, written by a session. Ruled out: "the unit's translation names a waiting entry in `depends_on`" would hold F1–F3 by dq-007 and not F4–F5 (their translation names only dq-008), against OA-2 and OA-5. | 32 (the rule), 33; 29 and 30 assert only the real-run outcome | Owner. |
-| B | A flag already carried whose report is later replaced by a redo, if the owner later orders the redo of phase-5 `Remaining` 5 (OA-5 routes the r2 flags without redoing first, but does not exclude a later redo). | (a) The reconsideration and what followed stand; the redone report's flags are routed as new flags, subject to the cap of one. (b) The reconsideration stands, but what it changed is reported as resting on a replaced report, for the bilingual experts with the confirmation entry. (c) The units it changed return to their earlier translation (a further correction). | 21 (carried case only) | Owner. |
-| C | What does a person's answer to the reconsideration cap entry of criterion 24 offer and do? OA-4 sets the cap and the entry's owner, not its options. | (a) Options such as "one more reconsideration" and "keep as is", applied by the driver as rework-cap answers are (ADR-004), from an accepted decision of the bilingual experts or the owner. (b) The entry only waits and is shown; nothing applies an answer, as spec-cap entries today (ADR-004, `What it does not do`). | 24 (after an answer) | Owner. |
-| D | Is a flag held under criterion 32 also appended to its holding entry in `decisions/queue.yaml`, or shown with it in the driver report only? OA-2 says "shown with that entry". | (a) The report only. dq-024 stays byte-equal, and its `note` already names the r5 flags by hand. (b) Appended once to the entry, as criteria 8 and 31 append to confirmation entries. dq-024 gains lines that repeat its note. | 32, 30 | Owner. |
+**What can go ahead** now that the owner has approved this spec: the
+design and the building of every criterion, 1 to 35. A decision record, if
+the architect writes one, is the owner's to approve, never provisionally.
+The skill changes of criterion 34 are provisional until the owner accepts
+them.
 
-**What can go ahead while A–D are open** (after the owner approves this
-spec; a decision record, if the architect writes one, is also the
-owner's):
-- the design;
-- the building of criteria 1–20, 22, 23, 25–28, 31, 34 and 35;
-- criterion 24 up to the entry;
-- criterion 21 for flags not yet carried;
-- criteria 32 and 33 apart from the rule that picks holding entries;
-- the skill changes of criterion 34, provisional until the owner accepts
-  them.
-
-**What waits:**
-- the rule for holding entries in criteria 32 and 33 (question A);
-- what an answer to the cap entry does (question C);
-- the carried case of criterion 21 (question B);
-- whether a held flag is appended to its entry (question D).
-
-Criteria 29 and 30 can be written now, since OA-2 and OA-5 fix the
-real-run outcome. They pass only once question A is answered by a rule that
-yields that outcome. No driver run of this line on the real run before
-question A is answered.
+**What waits:** nothing on an open question. A driver run of this line on
+the real run waits for the owner's merge (`Non-goals`).
 
 ## Versions
 
@@ -769,3 +799,20 @@ question A is answered.
   - New open questions A–D: what OA-2 and OA-4 leave underdetermined, and
     the carried case left from v1's question 5. The snapshot base moves to
     5973d29.
+- 3 (2026-11-28): approved by the owner, «Approve with answers» (v2
+  together with answers A to D; task file `Decisions made`, 12d6ce7), not
+  provisional. The answers are written in, cited as OA-A to OA-D.
+  - Changed:
+    - Terms, `Holding entry`: the rule of OA-A;
+    - 21: a carried flag whose report is redone stays as it is, and the
+      redone flags are judged like any flag (OA-B);
+    - 24: the cap entry's options, `accept` and `rework`, applied as
+      rework-cap answers (OA-C);
+    - 29: F4–F5 held by dq-024 only (OA-A, OA-D);
+    - 30: nothing appended to dq-024 (OA-D);
+    - 32: the holding-entry rule (OA-A) and report-only display (OA-D);
+    - 33: an entry whose recorded answer is not accepted still counts as
+      waiting (OA-A read with ADR-004).
+  - `Open questions`: A–D removed, and none remain; "what can go ahead /
+    what waits" is updated.
+  - Added or removed criteria: none.
