@@ -6,7 +6,7 @@
 - Base branch: main
 - Base commit: 3cac6da
 - Current HEAD: see `git log`; this file is updated with every step
-- Status: spec v1 drafted (draft, 30 criteria, 8 open questions); waiting for the owner's approval
+- Status: the owner answered spec v1's open questions; the product role writes v2
 - Last updated: 2026-11-28
 - Last agent/tool: Claude Code (desktop app), claude-opus-5-5, coordinating session
 
@@ -154,6 +154,35 @@ one writer at a time on one line is enough here.
 
 - Nothing run yet.
 
+## Decisions made
+
+- 2026-11-28, owner, answering "Take my recommended answers to the 8
+  questions into spec v2?" with «Yes, write v2». The answers to spec v1's
+  open questions, as the coordinating session recommended them:
+  1. A `translated` unit whose panel chooses a changed version stays
+     `translated`; a new version carries the new translation, provisional
+     (a `translated -> translated` correction in `scale-domain-foundations`
+     `Item statuses`; the skill change is the owner's to accept, provisional
+     use allowed, dl-005; the human methodologist reviews it at audit).
+  2. A flag on a unit whose matter a person's queue entry holds open (the r5
+     «Другой» flags while dq-024 waits) is held, shown with that entry, and
+     routed after the person answers if still current.
+  3. The driver appends a note to the earlier decision's waiting
+     confirmation entry, naming the new decision and the units it changed.
+  4. Cap: one reconsideration per unit and language; the cap entry's owner
+     is "bilingual experts; owner".
+  5. The three r2 flags are routed as they stand, without redoing the
+     probes first (a persona that saw the English and still misread gives
+     a real signal).
+  6. The reconciler's `keep` ends the flag; it is listed for the bilingual
+     experts with the confirmation entry.
+  7. Panelists rating a changed proposal see the persona's flag, labeled
+     simulated (a `methodologist-panel` change, accepted by the owner,
+     reviewed by the human methodologist at audit).
+  8. A reconciler's escalation is shown only, with no queue entry of its
+     own (as agents' escalations under ADR-004); the dq-024 case is
+     answer 2.
+
 ## Approval gates
 
 - Spec: owner, never provisional.
@@ -162,8 +191,8 @@ one writer at a time on one line is enough here.
 
 ## Questions requiring an owner decision
 
-- Approve `reconciler-flags.spec.md` v1; answer its open questions 1 to 8
-  (or leave them open: the spec names what may go ahead without them).
+- Approve `reconciler-flags.spec.md` v2 once written (the answers to v1's
+  open questions are in `Decisions made`).
 
 ## Next concrete step
 
