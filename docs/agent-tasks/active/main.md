@@ -103,11 +103,9 @@ Nothing.
 ## Remaining
 
 These are gaps the readiness check found. All of them are development or
-owner decisions, so none is started:
+owner decisions, so none is started (upstream kit work moved to
+`shteynu/agent-skills`):
 
-- The kit's tree gate does not yet check that every schema a skill
-  mentions exists, or that every role skill has an eval set. This is an
-  upstream change in `shteynu/agent-skills`.
 - `schemas/`, `catalog/` and `services/retrieval-stub/` do not exist yet.
   The binding marks them planned.
 - The E9 retrieval contract is waiting for approval (dq-004).
