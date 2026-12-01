@@ -1,4 +1,4 @@
-# Route persona flags addressed to the reconciler (proving run of the SDD chain)
+# Route persona flags addressed to the reconciler
 
 ## Metadata
 
@@ -7,28 +7,27 @@
 - Base commit: 3cac6da
 - Current HEAD: see `git log`; this file is updated with every step
 - Status: spec v4 (draft: criterion 8 for P3, new criterion 36, owner questions P1 and P2) and ADR-005 (proposed) wait for the owner
-- Last updated: 2026-11-28
-- Last agent/tool: Claude Code (desktop app), claude-opus-5-5, coordinating session
+- Last updated: 2026-12-01
+- Last agent/tool: Antigravity (scope cleaned to questionnaire generator)
 
 ## Objective
 
-The proving run of the kit's SDD chain (`shteynu/agent-skills`: `docs/agent-tasks/active/kit-sdd-plan.md`, plan step 1):
-one real line of this project through `development-factory` end to end,
-with a spec the owner approves in `reconciler-flags.spec.md`.
+Route simulated-persona flags addressed to the reconciler (`return_to:
+reconciler`, `schemas/persona-report@1.json`,
+`services/pipeline/briefs/persona.md`) to a pipeline step that acts on
+them, by an approved spec (`reconciler-flags.spec.md`).
 
-The line: a simulated persona that finds a problem in a translation flags
-the unit with `return_to: reconciler` (`schemas/persona-report@1.json`,
-`services/pipeline/briefs/persona.md`). Today the driver routes only
-`return_to: writer` flags (`services/pipeline/rework.mjs`, ADR-002
-`Rework`); a reconciler flag is only listed among the report's escalations
-(`services/pipeline/run.mjs`, the loop over `persona-report@1`), and no
-step is ordered for it. Seen on the real run: two simulated Russian
-personas of r5 flagged «Другой» to the reconciler and the driver ordered
-no reconciler step (dq-024 `note`). Phase 5 `Remaining` 4.
+Today the driver routes only `return_to: writer` flags
+(`services/pipeline/rework.mjs`, ADR-002 `Rework`); a reconciler flag is
+only listed among the report's escalations (`services/pipeline/run.mjs`,
+the loop over `persona-report@1`), and no step is ordered for it. Seen on
+the real run: two simulated Russian personas of r5 flagged «Другой» to the
+reconciler and the driver ordered no reconciler step (dq-024 `note`).
+Phase 5 `Remaining` 4.
 
-Owner's choice of this line: 2026-11-28, «Reconciler flags
-(Recommended)», when the plan's candidate (dq-027) turned out to be built
-and merged already (phase 5, ADR-004).
+Owner's choice of this line: 2026-11-28, «Reconciler flags (Recommended)».
+(Kit-level proving-run tracking lives separately in `shteynu/agent-skills`,
+`docs/agent-tasks/active/kit-sdd-plan.md`.)
 
 ## Plan
 
@@ -171,15 +170,16 @@ one writer at a time on one line is enough here.
 
 ## In progress
 
-- Waiting for the owner: approval of spec v1 and the answers to its open
-  questions 1 to 8.
+- Waiting for the owner: approval of spec v4 (with answers to P1 and P2)
+  and ADR-005.
 
 ## Remaining
 
-1. Spec approved by the owner.
-2. Architect: a decision record if the spec needs one; owner approval.
-3. Implementer, reviewer, QA as in the plan.
-4. Retrospective: gap log entries, cases for the role skills' sets.
+1. Owner approval of spec v4 (with P1/P2) and ADR-005.
+2. L1: implementer, reviewer, QA as in the plan.
+3. L2: update the three domain skills (`translation-reconciliation`,
+   `methodologist-panel`, `scale-domain-foundations`), add role-6 eval set,
+   run evals and review.
 
 ## Verification evidence
 
@@ -257,12 +257,6 @@ one writer at a time on one line is enough here.
 
 ## Next concrete step
 
-On the owner's answers: the product role writes spec v2 with them (or the
-owner approves v1 as it stands); once approved, brief the architect
-(architecture-decisions, opus, xhigh, fresh context).
-
-For the retrospective: the request was one sentence; the spec found that
-acting on a flag means a new reconciler step, a new panel rating and a new
-persona probe, with 8 owner questions. Whether the product role widened
-the scope or the line was larger than the phase-5 note said is to be read
-at the retrospective, not decided now.
+Wait for the owner's answers to P1 and P2 and approval of spec v4 and
+ADR-005; once approved, start L1 implementation (14 steps in ADR-005) and
+L2 domain-skill updates + role-6 eval set.
