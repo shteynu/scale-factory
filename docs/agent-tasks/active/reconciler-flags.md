@@ -12,7 +12,7 @@
 
 ## Objective
 
-The proving run of the kit's SDD chain (`kit-sdd-plan.md`, plan step 1):
+The proving run of the kit's SDD chain (`shteynu/agent-skills`: `docs/agent-tasks/active/kit-sdd-plan.md`, plan step 1):
 one real line of this project through `development-factory` end to end,
 with a spec the owner approves in `reconciler-flags.spec.md`.
 

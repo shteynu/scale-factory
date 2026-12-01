@@ -11,8 +11,8 @@
   `docs/agent-tasks/active/reconciler-flags.md`)
 - Sources:
   - The request: the owner's choice of this line, 2026-11-28, «Reconciler
-    flags (Recommended)» (task file `Objective`; `kit-sdd-plan.md`,
-    `Decided`): "the driver routes a persona's flag addressed to the
+    flags (Recommended)» (task file `Objective`; `shteynu/agent-skills`
+    `docs/agent-tasks/active/kit-sdd-plan.md`, `Decided`): "the driver routes a persona's flag addressed to the
     reconciler to a step that acts on it, instead of only listing it among
     the escalations" (task file, `intake.goal`).
   - The owner's answers to v1's eight open questions, 2026-11-28 (task
